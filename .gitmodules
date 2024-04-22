@@ -1,0 +1,3 @@
+[submodule "self-operating-computer"]
+	path = agents/self-operating-computer
+	url = https://github.com/OthersideAI/self-operating-computer
