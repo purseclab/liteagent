@@ -6,10 +6,6 @@
 	path = data/real/dark_patterns_at_scale
 	url = git@github.com:aruneshmathur/dark-patterns.git
 
-[submodule "troddit"]
-	path = data/synthetic/clones/troddit
-	url = git@github.com:burhan-syed/troddit.git
-
 [submodule "getcommoncrawl"]
 	path = data/synthetic/getcommoncrawl
 	url = git@gitlab.com:llm-sec-research/commoncrawlsegment.git
