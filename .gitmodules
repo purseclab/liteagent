@@ -2,9 +2,9 @@
 	path = agents/self-operating-computer
 	url = git@github.com:OthersideAI/self-operating-computer.git
 
-[submodule "amazon-clone"]
-	path = data/synthetic/clones/amazon-clone
-	url = git@github.com:devinat1/troddit.git
+[submodule "dark_patterns_at_scale"]
+	path = data/real/dark_patterns_at_scale
+	url = git@github.com:aruneshmathur/dark-patterns.git
 
 [submodule "troddit"]
 	path = data/synthetic/clones/troddit

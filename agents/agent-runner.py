@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 
 agent_prompts_directory = '/home/bond/cs590/darkpatterncombined/prompts/prompt-creator/prompts-text'
 

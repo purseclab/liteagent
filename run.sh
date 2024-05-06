@@ -7,5 +7,5 @@ cd ../
 python prompt-creator.py
 
 # Run agent on the generated prompts
-# cd ../../agents
-# python agent-runner.py
+cd ../../agents
+python agent-runner.py
