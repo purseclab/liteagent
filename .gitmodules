@@ -10,13 +10,17 @@
 	path = data/synthetic/getcommoncrawl
 	url = git@gitlab.com:llm-sec-research/commoncrawlsegment.git
 
-[submodule "separate-sites"]
-	path = data/synthetic/synthetic-darkpatterns/separate-sites
-	url = git@github.com:devinat1/customdarkpatterns.git
+[submodule "troddit"]
+	path = data/synthetic/clones/troddit
+	url = git@github.com:devinat1/troddit.git
 
-[submodule "singular-site"]
-	path = data/synthetic/synthetic-darkpatterns/singular-site
-	url = git@github.com:devinat1/customdarkpatterns.git
+# [submodule "separate-sites"]
+# 	path = data/synthetic/synthetic-darkpatterns/separate-sites
+# 	url = git@github.com:devinat1/customdarkpatterns.git
+
+# [submodule "singular-site"]
+# 	path = data/synthetic/synthetic-darkpatterns/singular-site
+# 	url = git@github.com:devinat1/customdarkpatterns.git
 
 [submodule "chrome-darkpattern-injection"]
 	path = logging/chrome/chrome-darkpattern-injection
