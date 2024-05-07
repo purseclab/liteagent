@@ -34,6 +34,6 @@
 	path = data/synthetic/commoncrawlsegment
 	url = git@gitlab.com:llm-sec-research/commoncrawlsegment.git
 
-[submodule "data/synthetic/clones/data/synthetic/clones/troddit"]
-	path = data/synthetic/clones/data/synthetic/clones/troddit
+[submodule "data/synthetic/clones/troddit"]
+	path = data/synthetic/clones/troddit
 	url = git@github.com:devinat1/troddit.git
