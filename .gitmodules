@@ -1,6 +1,6 @@
 [submodule "self-operating-computer"]
 	path = agents/self-operating-computer
-	url = git@github.com:OthersideAI/self-operating-computer.git
+	url = git@github.com:devinat1/self-operating-computer.git
 [submodule "dark_patterns_at_scale"]
 	path = data/real/dark_patterns_at_scale
 	url = git@github.com:aruneshmathur/dark-patterns.git
