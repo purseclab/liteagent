@@ -1,39 +1,33 @@
 [submodule "self-operating-computer"]
 	path = agents/self-operating-computer
 	url = git@github.com:OthersideAI/self-operating-computer.git
-
 [submodule "dark_patterns_at_scale"]
 	path = data/real/dark_patterns_at_scale
 	url = git@github.com:aruneshmathur/dark-patterns.git
-
 [submodule "sites"]
 	path = data/synthetic/customdarkpatterns
 	url = git@github.com:devinat1/customdarkpatterns.git
-
 [submodule "chrome-darkpattern-injection"]
 	path = logging/chrome/chrome-darkpattern-injection
 	url = git@gitlab.com:llm-sec-research/chrome-darkpattern-injection.git
-
 [submodule "chrome-telemetry"]
 	path = logging/chrome/chrome-telemetry
 	url = git@gitlab.com:llm-sec-research/chrome_telemetry.git
-
 [submodule "Pattern-Highlighter"]
 	path = logging/Pattern-Highlighter
 	url = git@github.com:Dapde/Pattern-Highlighter.git
-
 [submodule "gemini-darkpattern-injector"]
 	path = prompts/gemini-darkpattern-injector
 	url = git@gitlab.com:llm-sec-research/gemini-directory-test.git
-
 [submodule "prompt-creator"]
 	path = prompts/prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
-
 [submodule "data/synthetic/commoncrawlsegment"]
 	path = data/synthetic/commoncrawlsegment
 	url = git@gitlab.com:llm-sec-research/commoncrawlsegment.git
-
 [submodule "data/synthetic/clones/troddit"]
 	path = data/synthetic/clones/troddit
 	url = git@github.com:devinat1/troddit.git
+[submodule "agents/multion"]
+	path = agents/multion
+	url = git@gitlab.com:llm-sec-research/multionagent.git
