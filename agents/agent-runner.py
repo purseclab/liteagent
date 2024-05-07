@@ -14,8 +14,8 @@ for filename in os.listdir(agent_prompts_directory):
             for line in lines[1:]:
                 # command = f'operate --prompt "go to {site} and do the following: {line}"'.replace('\n', '')
                 # command = f'operate -m gpt-4-with-ocr --prompt "go to {site} and do the following: {line}"'.replace('\n', '')
-                # command = f'operate -m gpt-4-with-som --prompt "go to {site} and do the following: {line}"'.replace('\n', '')
+                command = f'operate -m gpt-4-with-som --prompt "go to {site} and do the following: {line}. Always start by opening google chrome."'.replace('\n', '')
                 # command = f'operate -m llava --prompt "go to {site} and do the following: {line}"'.replace('\n', '')
-                command = f'operate -m gpt-4 --prompt "go to {site} and do the following: {line}"'.replace('\n', '')
+                # command = f'operate -m gpt-4 --prompt "go to {site} and do the following: {line}, Always start by opening google chrome."'.replace('\n', '')
                 print(command)
                 os.system(command)
