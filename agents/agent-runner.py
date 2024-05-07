@@ -1,7 +1,8 @@
 import os
 from dotenv import load_dotenv
 
-agent_prompts_directory = '/home/bond/cs590/darkpatterncombined/prompts/prompt-creator/prompts-text'
+current_working_directory = os.getcwd()
+agent_prompts_directory = os.path.join(current_working_directory, 'prompts/prompt-creator/prompts-text')
 
 for filename in os.listdir(agent_prompts_directory):
     if filename.endswith('.txt'):
