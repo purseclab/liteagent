@@ -6,10 +6,6 @@
 	path = data/real/dark_patterns_at_scale
 	url = git@github.com:aruneshmathur/dark-patterns.git
 
-[submodule "getcommoncrawl"]
-	path = data/synthetic/commoncrawlsegment
-	url = git@gitlab.com:llm-sec-research/commoncrawlsegment.git
-
 [submodule "troddit"]
 	path = data/synthetic/clones/troddit
 	url = git@github.com:devinat1/troddit.git
@@ -37,3 +33,6 @@
 [submodule "prompt-creator"]
 	path = prompts/prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
+[submodule "data/synthetic/commoncrawlsegment"]
+	path = data/synthetic/commoncrawlsegment
+	url = git@gitlab.com:llm-sec-research/commoncrawlsegment.git
