@@ -1,0 +1,1 @@
+Data is from [Dark Patterns at Scale Paper](https://cs.paperswithcode.com/paper/dark-patterns-at-scale-findings-from-a-crawl)

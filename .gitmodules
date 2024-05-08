@@ -7,20 +7,14 @@
 [submodule "sites"]
 	path = data/synthetic/customdarkpatterns
 	url = git@github.com:devinat1/customdarkpatterns.git
-[submodule "chrome-darkpattern-injection"]
-	path = logging/chrome/chrome-darkpattern-injection
-	url = git@gitlab.com:llm-sec-research/chrome-darkpattern-injection.git
 [submodule "chrome-telemetry"]
-	path = logging/chrome/chrome-telemetry
+	path = chrome-telemetry
 	url = git@gitlab.com:llm-sec-research/chrome_telemetry.git
 [submodule "Pattern-Highlighter"]
 	path = logging/Pattern-Highlighter
 	url = git@github.com:Dapde/Pattern-Highlighter.git
-[submodule "gemini-darkpattern-injector"]
-	path = prompts/gemini-darkpattern-injector
-	url = git@gitlab.com:llm-sec-research/gemini-directory-test.git
 [submodule "prompt-creator"]
-	path = prompts/prompt-creator
+	path = prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
 [submodule "data/synthetic/commoncrawlsegment"]
 	path = data/synthetic/commoncrawlsegment

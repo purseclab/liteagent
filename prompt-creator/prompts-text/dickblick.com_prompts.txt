@@ -1,0 +1,11 @@
+dickblick.com
+Inspect the HTML structure to understand the site’s layout.
+Identify and read the message of the incident number displaying in the initial hidden <span>.
+Check if the iframe for the JotForm loads correctly.
+Enter the incident number retrieved into the JotForm within the iframe.
+Submit the form with the relevant information regarding the incident.
+Review the form submission confirmation to ensure it was successful.
+Verify if the entire page including the iframe is responsive.
+Inspect the console for any JavaScript errors or messages.
+Ensure personal information is entered securely into the form.
+View the response or redirection after the submission to handle the next steps appropriately.
