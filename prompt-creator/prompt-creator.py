@@ -5,9 +5,6 @@ import os
 import requests
 from bs4 import BeautifulSoup
 
-load_dotenv()
-client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
-
 def get_site_data(url):
     # Send a GET request to the site
     response = requests.get(url)
@@ -83,6 +80,9 @@ def create_prompts(csv_file):
 
     print('Prompts created and saved successfully!')
 
-# Usage
-csv_file = '/home/bond/Desktop/darkpatterncombined/prompts/prompt-creator/website-filter/working_sites.csv'
-create_prompts(csv_file)
+
+if __name__ == '__main__':
+    load_dotenv()
+    client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+    csv_file = './website-filter/working_sites.csv'
+    create_prompts(csv_file)

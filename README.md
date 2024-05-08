@@ -1,6 +1,6 @@
 # Directions
 ## Installation
-Install chromedriver: 
+Install chromedriver and add to path
 ./setup.sh
 
 ## Sample run
