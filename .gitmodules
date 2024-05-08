@@ -29,5 +29,8 @@
 	path = data/synthetic/clones/troddit
 	url = git@github.com:devinat1/troddit.git
 [submodule "agents/multion"]
-	path = agents/multion
+	path = agents/api/multion
 	url = git@gitlab.com:llm-sec-research/multionagent.git
+[submodule "agents/multionselenium"]
+	path = agents/multionselenium
+	url = git@gitlab.com:llm-sec-research/ezwebagent.git
