@@ -1,8 +1,7 @@
 # Directions
 ## Installation
-conda create -n darkpatternproj python=3.10
-conda activate darkpatternproj
-pip install -r requirements.txt
+Install chromedriver: 
+./setup.sh
 
 ## Sample run
 ./run.sh
