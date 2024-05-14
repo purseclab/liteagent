@@ -19,3 +19,6 @@
 [submodule "agents/multionselenium"]
 	path = agents/multionselenium
 	url = git@gitlab.com:llm-sec-research/ezwebagent.git
+[submodule "agents/vimGPT"]
+	path = agents/vimGPT
+	url = git@github.com:ishan0102/vimGPT.git
