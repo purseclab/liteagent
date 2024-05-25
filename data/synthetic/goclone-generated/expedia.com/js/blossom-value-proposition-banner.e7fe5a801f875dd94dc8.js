@@ -1,0 +1,3 @@
+/*@license For license information please refer to blossom-value-proposition-banner.licenses.txt*/
+(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[81083],{98113:function(n,e,o){o.r(e),o.d(e,{ValuePropositionBanner:function(){return u}});var l=o(67294),i=o(24478),u=function(n){var e,o,u=n.templateComponent;if(!u)return null;var t="LANDING"===(null===(e=null==u?void 0:u.config)||void 0===e?void 0:e.view),a=(null===(o=null==u?void 0:u.config)||void 0===o?void 0:o.view)||"";return l.createElement("div",{className:t?"ValuePropositionBannerLP":"ValuePropositionBanner"},l.createElement(i.B,{inputs:{placementId:a}}))};e.default=u}}]);
+//# sourceMappingURL=blossom-value-proposition-banner.e7fe5a801f875dd94dc8.js.map

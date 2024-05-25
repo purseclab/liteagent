@@ -25,3 +25,9 @@
 [submodule "agents/skyvern"]
 	path = agents/skyvern
 	url = git@github.com:devinat1/skyvern.git
+[submodule "data/synthetic/netflix"]
+	path = data/synthetic/netflix
+	url = git@github.com:devinat1/netflix-clone-graphql-datastax.git
+[submodule "data/synthetic/youtube"]
+	path = data/synthetic/youtube
+	url = git@github.com:devinat1/youtube.git

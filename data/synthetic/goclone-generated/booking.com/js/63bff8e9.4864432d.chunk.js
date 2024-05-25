@@ -1,0 +1,2 @@
+"use strict";(self["b-index-lp-web-mfe__LOADABLE_LOADED_CHUNKS__"]=self["b-index-lp-web-mfe__LOADABLE_LOADED_CHUNKS__"]||[]).push([["63bff8e9"],{"1cbf4d2a":function(e,n,_){_.r(n),_.d(n,{default:function(){return a}});var f=_("ead71eb0"),d=_.n(f),r=_("e32ecee7"),t=_.n(r);var a=()=>d().createElement(t(),{regionId:"IndexPage"})}}]);
+//# sourceMappingURL=https://istatic.booking.com/internal-static/capla/static/js/63bff8e9.4864432d.chunk.js.map

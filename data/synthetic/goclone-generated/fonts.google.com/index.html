@@ -1,0 +1,30 @@
+<link rel="stylesheet" type="text/css" href="css/rs=AE60u5ddVZgMOSwneo2pTO-53y999jz_1A">
+        const wasPageRefreshed = sessionStorage.getItem('refreshToken') == 'true';
+        const tabCount = Number(localStorage.getItem('tabCount'));
+        const isDarkTheme = localStorage.getItem('isDarkTheme') === 'true';
+        const isOsSettingDarkTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if(tabCount == 0 && !wasPageRefreshed){
+          if (isOsSettingDarkTheme) {
+            document.body.classList.add('gf-dark-theme');
+          } else {
+            document.body.classList.remove('gf-dark-theme');
+          }
+        } else {
+          if (isDarkTheme) {
+            document.body.classList.add('gf-dark-theme');
+          } else {
+            document.body.classList.remove('gf-dark-theme');
+          }
+        }
+      window['CONFIG'] = 'WyJjb25maWciLG51bGwsIi8iLCIvIiwiLy8iLCJmb250cy5nb29nbGVhcGlzLmNvbSIsMCwwLDAsWzk0Mzc4NTE1LDcxODY5Njg5XSwwLDAsMSwiMTAyNTY5NSIsW10sMzAsImh0dHBzOi8vZm9udHMuZ3N0YXRpYy5jb20vcy9pL3Nob3J0LXRlcm0vcmVsZWFzZS8iXQ\x3d\x3d';
+      if ('serviceWorker' in navigator) {
+        (function() {
+          navigator.serviceWorker.getRegistrations().then(function (registrations) {
+            for (let registration of registrations) {
+              registration.unregister();
+            }
+          });
+        })();
+      }
+<script src="js/lottie_light.js"></script>

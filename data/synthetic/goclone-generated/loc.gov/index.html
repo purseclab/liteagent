@@ -1,0 +1,5479 @@
+<!DOCTYPE html>
+
+
+<html lang="en" class="no-js" prefix="lc: http://loc.gov/#">
+<head>
+
+<meta name="description"
+      content="The Library of Congress is the nation's oldest federal cultural institution, and it serves as the research arm of Congress. It is also the largest library in the world, with more than 162 million items. The collections include books, sound recordings, motion pictures, photographs, maps, and manuscripts." />
+
+<meta name="dc.identifier"
+      content="http://www.loc.gov/" />
+
+<meta rel="canonical"
+      href="http://loc.gov/" />
+
+    
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="version" content="$Revision$"/>
+<meta name="msvalidate.01" content="5C89FB9D99590AB2F55BD95C3A59BD81"/>
+<link title="schema(DC)" rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/>
+<meta name="dc.language" content="eng" />
+<meta name="dc.source" content="Library of Congress, Washington, D.C. 20540 USA" />
+
+
+
+<meta property="fb:admins" content="libraryofcongress"/>
+<meta property="og:site_name" content="The Library of Congress"/>
+<meta property="og:type" content="article" />
+
+
+<meta property="twitter:site" content="librarycongress"/>
+
+
+
+ 
+
+
+    <title>
+       Home | Library of Congress
+    </title>
+    <meta name="dc.title"
+          content="Home | Library of Congress" />
+    <meta property="og:title"
+          content="Home | Library of Congress" />
+
+    
+        <meta name='description' content='The world&#39;s largest library. View historic photos, maps, books and more. Contact experts for help with research. Plan a visit. Home of U.S. Copyright Office.'/>
+        <meta property="og:description" content="The world&#39;s largest library. View historic photos, maps, books and more. Contact experts for help with research. Plan a visit. Home of U.S. Copyright Office." />
+    
+
+    <meta name="dc.rights" content="Text is U.S. Government Work" />
+    <link rel="dc.rights" title="Rights Restriction" href="http://www.loc.gov/text-us-government-work" />
+
+    
+        <meta name='dc.type' content='web page'/>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <meta property="og:image" content='http://www.loc.gov/static/images/favicons/open-graph-logo.png' />
+        <meta property="og:image:secure_url" content='https://www.loc.gov/static/images/favicons/open-graph-logo.png' />
+        <meta property="og:image:width" content="1200"/>
+        <meta property="og:image:height" content="630"/>
+    
+
+    
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<link href='/static/stylesheets/base.css'
+    type='text/css'
+    rel='stylesheet' />
+<link href="/static/fonts/OpenSans-Regular.woff2"
+    rel='preload'
+    as='font'
+    type='font/woff2'
+    crossorigin />
+<link href="/static/fonts/OpenSans-Bold.woff2"
+    rel='preload'
+    as='font'
+    type='font/woff2'
+    crossorigin />
+<link href="/static/css/fa/fonts/fontawesome-webfont.woff2?v=4.6.3"
+    rel='preload'
+    as='font'
+    type='font/woff2'
+    crossorigin />
+
+<link href="/static/fonts/RobotoSlab-Bold.woff2"
+    rel='preload'
+    as='font'
+    type='font/woff2'
+    crossorigin />
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="js/satelliteLib-6b47f831c184878d7338d4683ecf773a17973bb9.js"></script>
+
+
+
+<script type="text/javascript"
+    src='/static/js/lib/jquery-1.8.2.js'></script>
+
+
+
+
+
+
+
+    
+
+<script type="text/javascript">
+/**
+ * Timing.js 1.0.4
+ * Copyright 2015 Addy Osmani
+ */
+(function(window) {
+    'use strict';
+
+    /**
+     * Navigation Timing API helpers
+     * timing.getTimes();
+     **/
+    window.timing = window.timing || {
+        /**
+         * Outputs extended measurements using Navigation Timing API
+         * @param  Object opts Options (simple (bool) - opts out of full data view)
+         * @return Object      measurements
+         */
+        getTimes: function(opts) {
+            var performance = window.performance || window.webkitPerformance || window.msPerformance || window.mozPerformance;
+
+            if (performance === undefined) {
+                return false;
+            }
+
+            var timing = performance.timing;
+            var api = {};
+            opts = opts || {};
+
+            if (timing) {
+                if(opts && !opts.simple) {
+                    for (var k in timing) {
+                        // hasOwnProperty does not work because properties are
+                        // added by modifying the object prototype
+                        if(isNumeric(timing[k])) {
+                            api[k] = parseFloat(timing[k]);
+                        }
+                    }
+                }
+
+
+                // Time to first paint
+                if (api.firstPaint === undefined) {
+                    // All times are relative times to the start time within the
+                    // same objects
+                    var firstPaint = 0;
+
+                    // Chrome
+                    if (window.chrome && window.chrome.loadTimes) {
+                        // Convert to ms
+                        firstPaint = window.chrome.loadTimes().firstPaintTime * 1000;
+                        api.firstPaintTime = firstPaint - (window.chrome.loadTimes().startLoadTime*1000);
+                    }
+                    // IE
+                    else if (typeof window.performance.timing.msFirstPaint === 'number') {
+                        firstPaint = window.performance.timing.msFirstPaint;
+                        api.firstPaintTime = firstPaint - window.performance.timing.navigationStart;
+                    }
+                    // Firefox
+                    // This will use the first times after MozAfterPaint fires
+                    //else if (window.performance.timing.navigationStart && typeof InstallTrigger !== 'undefined') {
+                    //    api.firstPaint = window.performance.timing.navigationStart;
+                    //    api.firstPaintTime = mozFirstPaintTime - window.performance.timing.navigationStart;
+                    //}
+                    if (opts && !opts.simple) {
+                        api.firstPaint = firstPaint;
+                    }
+                }
+
+                // Total time from start to load
+                api.loadTime = timing.loadEventEnd - timing.fetchStart;
+                // Time spent constructing the DOM tree
+                api.domReadyTime = timing.domComplete - timing.domInteractive;
+                // Time consumed preparing the new page
+                api.readyStart = timing.fetchStart - timing.navigationStart;
+                // Time spent during redirection
+                api.redirectTime = timing.redirectEnd - timing.redirectStart;
+                // AppCache
+                api.appcacheTime = timing.domainLookupStart - timing.fetchStart;
+                // Time spent unloading documents
+                api.unloadEventTime = timing.unloadEventEnd - timing.unloadEventStart;
+                // DNS query time
+                api.lookupDomainTime = timing.domainLookupEnd - timing.domainLookupStart;
+                // TCP connection time
+                api.connectTime = timing.connectEnd - timing.connectStart;
+                // Time spent during the request
+                api.requestTime = timing.responseEnd - timing.requestStart;
+                // Request to completion of the DOM loading
+                api.initDomTreeTime = timing.domInteractive - timing.responseEnd;
+                // Load event time
+                api.loadEventTime = timing.loadEventEnd - timing.loadEventStart;
+            }
+
+            return api;
+        },
+        /**
+         * Uses console.table() to print a complete table of timing information
+         * @param  Object opts Options (simple (bool) - opts out of full data view)
+         */
+        printTable: function(opts) {
+            var table = {};
+            var data  = this.getTimes(opts) || {};
+            Object.keys(data).sort().forEach(function(k) {
+                table[k] = {
+                    ms: data[k],
+                    s: +((data[k] / 1000).toFixed(2))
+                };
+            });
+            console.table(table);
+        },
+        /**
+         * Uses console.table() to print a summary table of timing information
+         */
+        printSimpleTable: function() {
+            this.printTable({simple: true});
+        }
+    };
+
+    function isNumeric(n) {
+        return !isNaN(parseFloat(n)) && isFinite(n);
+    }
+
+    // Expose as a commonjs module
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = window.timing;
+    }
+
+})(typeof window !== 'undefined' ? window : {});
+;;
+</script>
+<script type="text/javascript">
+// Stub window.loc_ux_tracking so we dont have to riddle the pages
+// with if(window.loc_ux_tracking) everywhere.  Also create an alias
+// `UX`
+jQuery(function($){
+    if(!window.loc_ux_tracking){
+        window.loc_ux_tracking = {
+            trackFileDownloadEvent: function(){},
+            trackUserInteractionEvent: function(){},
+            trackUserInterfaceAction: function(){},
+        }
+    }
+    window.UX = window.loc_ux_tracking;
+    UX.download = UX.trackFileDownloadEvent;
+    UX.interaction = UX.trackUserInteractionEvent;
+    UX.interface = UX.trackUserInterfaceAction;
+
+    function getMediaPosition(player) {
+        /*
+         * To support the two media players (JW Player and mediaElement) a facade function
+         * wwas created in order to get the current position in a video.
+         *
+         * getMediaPosition() returns the current position in the video.
+         * @param {playerObject} player
+         * @return {currentPosition} number
+         */
+        switch(player.type) {
+            case 'jwPlayer': {
+                return player.getPosition();
+            }
+            case 'mediaElement': {
+                return player.getCurrentTime();
+            }
+        }
+        return null;
+    }
+
+
+    function getMediaDuration(player) {
+        /*
+         * To support the two media players (JW Player and mediaElement) a facade function
+         * wwas created in order to get the length of a video.
+         *
+         * getMediaPosition() returns the length of the video.
+         * @param {playerObject} player
+         * @return {currentPosition} number
+         */
+        switch(player.type) {
+            case 'jwPlayer': {
+                return player.getDuration();
+            }
+            case 'mediaElement': {
+                return player.duration;
+            }
+        }
+        return null;
+    }
+
+    /*
+    function mediaPlayerInterface(player, playerType) {
+        // given the media player type, this function will modify the objects such that the methods
+        // called in track_player are the same for both jwPlayer and mediaElement
+        switch(playerType) {
+            case 'jwPlayer': {
+                // Want to mimic the jwPlayers functions so if jwPlayer do nothing
+                break;
+            }
+            case 'mediaElement': {
+                player.getPosition = function() {
+                    return player.getCurrentTime();
+                }
+
+                player.getDuration = function() {
+                    return player.duration;
+                }
+                break;
+            }
+        }
+        return player;
+    }
+    */
+
+    // Register calls to Adobe for metrics tracking
+    $.omniture = UX.track_player = function(player, playerType, shortName, isVideo) {
+
+        player.type = playerType;
+        var eventData = {
+            player: player,
+            shortName: shortName
+        };
+        eventData.mediaType = isVideo ? 'video' : 'audio';
+
+
+        switch(playerType) {
+            case 'jwPlayer': {
+                player.on('pause', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.on('buffer', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.on('idle', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.on('complete', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.on('play', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.on('seeked', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.on('seeking', function(event) {handleMediaEvent(event, eventData)}, this);
+                break;
+            }
+            case 'mediaElement': {
+                player.addEventListener('pause', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.addEventListener('buffer', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.addEventListener('idle', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.addEventListener('ended', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.addEventListener('play', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.addEventListener('seeked', function(event) {handleMediaEvent(event, eventData)}, this);
+                player.addEventListener('seeking', function(event) {handleMediaEvent(event, eventData)}, this);
+                break;
+            }
+            default:
+                break;
+        }
+
+    };
+
+    //Handle various media events and send data to Adobe. This also sends data to the legacy locjukebox reporting suite
+    function handleMediaEvent(event, eventData) {
+        if (typeof s != "undefined") {
+            var player = eventData.player;
+            var mediaName = eventData.shortName;
+            var mediaType = eventData.mediaType;
+            var mediaPlayerName = "LOC JW Player";
+            var mediaOffset = 0;
+            var legacyTracking = s_gi('locjukebox');
+
+            legacyTracking.trackingServer = s.trackingServerSecure;
+            legacyTracking.prop4 = mediaName;
+
+            if (getMediaPosition(player) > 0) {
+                mediaOffset = Math.floor(getMediaPosition(player));
+            }
+
+            switch (event.type) {
+                case 'play':
+                    if (mediaOffset == 0) {
+                        setTimeout(function() {
+                            // s.Media.open(mediaName, getMediaDuration(player), mediaPlayerName);
+                            // s.Media.play(mediaName, mediaOffset);
+                            legacyTracking.prop8 = "[Button Click] - Start " + mediaType;
+                            legacyTracking.tl();
+                            // console.log('play event fired off');
+                        }, 500);
+                    }
+                    else {
+                        // s.Media.play(mediaName, mediaOffset);
+                        legacyTracking.prop8 = "[Button Click] - Resume " + mediaType;
+                        legacyTracking.tl();
+                    }
+                    break;
+
+                case 'seeked':
+                    // s.Media.stop(mediaName, mediaOffset);
+                    // s.Media.play(mediaName, mediaOffset);
+                    legacyTracking.prop8 = "[Scrub] - Specific Point in " + mediaType + " Clip";
+                    legacyTracking.tl();
+                    // console.log('seek event fired off');
+                    break;
+
+                case 'pause':
+                    // s.Media.stop(mediaName, mediaOffset);
+                    legacyTracking.prop8 = "[Button Click] - Pause " + mediaType;
+                    legacyTracking.tl();
+                    // console.log('pause event fired off');
+                    break;
+
+                case 'seeking':
+                    // s.Media.stop(mediaName, mediaOffset);
+                    // console.log('seeking event fired off');
+                    break;
+
+                case 'buffer':
+                case 'idle':
+                    break;
+
+                case 'ended':
+                case 'complete':
+                    // s.Media.stop(mediaName, mediaOffset);
+                    // s.Media.close(mediaName);
+                    mediaOffset = 0;
+                    legacyTracking.prop8 = "[End Clip] - " + mediaType;
+                    legacyTracking.tl();
+                    break;
+            }
+        }
+    }
+});
+
+// General analytics properties.  Adobe will inspect the global scope
+// and execute this function if it finds it.
+var doPageMetricsPlugin = function(s){
+
+    // window.UX = window.loc_ux_tracking;  // This resets the UX object removing track_player causing a bug for the video player
+    UX.download = UX.trackFileDownloadEvent;
+    UX.interaction = UX.trackUserInteractionEvent;
+    UX.interface = UX.trackUserInterfaceAction;
+
+    return s;
+};
+</script>
+
+
+    
+
+
+<script type="text/javascript">
+    var analytics = {};
+    jQuery(function($){
+        
+        analytics.item = null;
+        
+
+        
+        analytics.options = {
+  "access_group": [
+    ""
+  ],
+  "access_group_raw": "",
+  "all": null,
+  "api_version": "1",
+  "app_context": null,
+  "application_version": "$Revision$",
+  "attribute": null,
+  "attribute!": null,
+  "attribute_map": null,
+  "cache_tags": [],
+  "callback": null,
+  "clip": null,
+  "clip_image_width": null,
+  "clip_rotation": null,
+  "content_filter": null,
+  "content_replacement": "",
+  "count": null,
+  "dates": null,
+  "default_count": 25,
+  "delimiter": null,
+  "digital_id": null,
+  "display_level": null,
+  "distance": null,
+  "downloadOption": null,
+  "duration": 0.0026769638061523438,
+  "embed": [],
+  "embed!": [],
+  "excludeTerms": null,
+  "facetLimits": "",
+  "facetPrefix": null,
+  "facet_count": null,
+  "facet_style": null,
+  "field": null,
+  "format": null,
+  "host": "www.loc.gov",
+  "ical": false,
+  "id": null,
+  "iiif": false,
+  "index": null,
+  "inputEncoding": "UTF-8",
+  "is_portal": null,
+  "item": null,
+  "items": null,
+  "keys": null,
+  "language": null,
+  "latlong": null,
+  "method": "GET",
+  "newSearch": null,
+  "new_clip_url": false,
+  "onsite": false,
+  "operator": null,
+  "outputEncoding": "UTF-8",
+  "page_campaigns": [],
+  "path_info": "/",
+  "port": "443",
+  "portal": "home",
+  "proxypath": null,
+  "query_string": "",
+  "redirect_proxy": false,
+  "redirect_to_item": null,
+  "referer": null,
+  "region": "",
+  "release_id": 123456789,
+  "request_params": {},
+  "request_url": "https://loc.gov/",
+  "resource": "",
+  "resource_sequence": null,
+  "scheme": "https",
+  "searchIn": null,
+  "searchTerms": "",
+  "segments": null,
+  "site_id": null,
+  "site_type": null,
+  "solrQuery": "",
+  "sortBy": null,
+  "sortOrder": null,
+  "startPage": null,
+  "style": null,
+  "suggested": null,
+  "target": null,
+  "template": "home/home",
+  "timestamp": 1716435396.063762,
+  "unionFacets": "",
+  "webcast_permalink": null
+};
+        
+
+        
+
+        
+        analytics.status = null;
+        
+
+        
+        analytics.title = null;
+        
+
+        
+        analytics.views= null;
+        
+    });
+</script>
+
+
+
+
+    
+<meta name="msapplication-TileColor"
+      content="#ffffff" />
+<meta name="msapplication-TileImage"
+      content='ms-icon-144x144.png' />
+
+
+
+<link title="Library of Congress Search"
+      href='https://www.loc.gov/search/opensearch.xml'
+        rel="search"
+        type="application/opensearchdescription+xml" />
+
+
+</head>
+<body>
+<p id="top" class="screen-readers-only" tabindex="-1" style="outline: none;">Top of page</p>
+<div id='body' class='
+    
+    '>
+
+
+
+
+
+
+
+
+<style>.header-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 998;
+  background-color: #000000;
+  /* fallback */
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.header {
+  background-color: #fff;
+  border-top: 4px solid #F05129;
+  border-bottom: 1px solid #808080;
+  position: relative;
+  z-index: 999;
+}
+.header-container {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  .header-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+}
+@media (min-width: 993px) {
+  .header-row {
+    align-items: flex-end;
+  }
+}
+</style>
+
+
+<header class="header" role="banner">
+    <a class="skip-nav" href="#skip-to-content">Skip to main content</a>
+    <div class="header-container">
+        <div class="header-row">
+            
+            
+
+
+<style>.header-logo {
+  width: 161px;
+}
+@media (min-width: 993px) {
+  .header-logo {
+    width: 363px;
+    padding: 25px 0;
+  }
+}
+.header-logo > a {
+  display: block;
+  width: 363px;
+  height: 90px;
+}
+.header-logo > a > img {
+  width: 100%;
+  height: auto;
+}
+.header-logo > a > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+@media (max-width: 992px) {
+  .header-logo > a {
+    width: 161px;
+    height: 40px;
+  }
+}
+@media (max-width: 480px) {
+  .header-logo > a {
+    width: auto;
+    min-width: 100px;
+    height: auto;
+    display: flex;
+    align-items: center;
+  }
+}
+@media print {
+  .header-logo > a {
+    display: none;
+  }
+}
+@media (max-width: 992px) {
+  .header-logo {
+    padding: 0;
+  }
+}
+@media print {
+  .header-logo {
+    padding: 1rem 0;
+    height: 68px;
+    display: block;
+  }
+  .header-logo:after {
+    content: url("/static/images/logo-loc-new-branding.svg?$Revision$");
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+</style>
+<script>jQuery(function($) {
+    // UX Interaction Tracking - Logo, Menu, Search, Breadcrumbs
+    $('.header-logo a').live('click', function() {
+        UX.interaction($(this), 'LC Logo', 'Click', '');
+    });
+
+});
+</script>
+
+
+<div class="header-logo">
+    <a href="/">
+        <img src=imgs/logo-loc-new-branding.svg width="363" height="90" alt="" />
+        <span>Library of Congress</span>
+    </a>
+</div>
+
+            
+            
+            
+
+
+<style>.header-search {
+  flex: 1 1 0%;
+  padding-left: 30px;
+}
+@media (min-width: 993px) {
+  .header-search {
+    padding: 25px 0 25px 210px;
+  }
+}
+.header-search > form {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #000;
+  -webkit-transition: all 0.3s ease 0s;
+  -moz-transition: all 0.3s ease 0s;
+  -ms-transition: all 0.3s ease 0s;
+  -o-transition: all 0.3s ease 0s;
+  transition: all 0.3s ease 0s;
+}
+@media (max-width: 768px) {
+  .header-search > form {
+    flex: 1 0 100%;
+  }
+}
+.header-search > form .header-search-formats {
+  position: relative;
+  color: #000;
+  border-bottom: 1px solid #000;
+  flex: 0 0 100%;
+  display: flex;
+}
+@media (min-width: 481px) {
+  .header-search > form .header-search-formats {
+    flex: none;
+    border: none;
+  }
+}
+.header-search > form .header-search-formats .header-search-format-select {
+  border: none;
+  width: 100%;
+  font-size: 12px;
+  /*
+                &:hover,
+                &:focus {
+                    box-shadow: inset 0 0 3px #000 !important;
+                }*/
+}
+@media (max-width: 480px) {
+}
+.header-search > form .header-search-formats .header-search-format-select::-ms-expand {
+  display: none;
+}
+.header-search > form .header-search-input-wrapper {
+  flex: 1 1 1%;
+  position: relative;
+}
+.header-search > form .header-search-input-wrapper .header-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  border: none;
+  border-left: 1px solid #000;
+  /*
+                &:focus {
+                    box-shadow: inset 0 0 3px @gray-dark !important;
+                }*/
+}
+@media (max-width: 480px) {
+  .header-search > form .header-search-input-wrapper .header-search-input {
+    border: none;
+  }
+}
+.header-search > form .header-search-button {
+  font-size: 18px;
+  padding: 0 10px;
+  /*
+            .icon {
+                line-height: inherit;
+            }
+
+            &:hover,
+            &:focus {
+                color: #000;
+                background-color: @gray-light;
+                border-color: @gray-light;
+            }*/
+}
+.header-search > form .header-search-button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+@media (max-width: 768px) {
+  .header-search > form {
+    display: none;
+  }
+  .header-search > form.header-search-form-active {
+    display: flex;
+  }
+}
+.header-search .header-search-toggle {
+  display: none;
+  height: 32px;
+  font-size: 1.25rem;
+  padding: 0 10px;
+  background-color: #000;
+  border-color: #000;
+}
+.header-search .header-search-toggle span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+@media (max-width: 768px) {
+  .header-search .header-search-toggle {
+    display: inline-block;
+    float: right;
+  }
+  .header-search .header-search-toggle.header-search-toggle-close {
+    background-color: transparent;
+    border-color: transparent;
+    color: #0076AD;
+    font-size: 36px;
+    color: #F05129;
+    height: auto;
+    flex: none;
+  }
+  .header-search .header-search-toggle.header-search-toggle-close:hover,
+  .header-search .header-search-toggle.header-search-toggle-close:focus {
+    background-color: transparent;
+    border-color: transparent;
+    color: #002347;
+  }
+}
+.header-search select:focus,
+.header-search input:focus,
+.header-search button:focus {
+  z-index: 2;
+  position: relative;
+}
+@media (max-width: 768px) {
+  .header-search {
+    min-height: 32px;
+    box-sizing: border-box;
+    margin: 0 !important;
+  }
+  .header-search.header-search-close {
+    padding: 0 55px 0 1rem !important;
+    z-index: 2;
+    background: #fff;
+    overflow: hidden;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+}
+@media print {
+  .header-search {
+    display: none;
+  }
+}
+/* autocomplete */
+.autocomplete-w1 {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  margin: 0;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+.autocomplete {
+  box-sizing: border-box;
+  border: 1px solid #808080;
+  border-top-color: transparent;
+  background-color: #fff;
+  cursor: default;
+  text-align: left;
+  max-height: 350px;
+  overflow: auto;
+  margin: 0;
+}
+.autocomplete .selected {
+  background: #F6F6F6;
+}
+.autocomplete div {
+  padding: 2px 5px;
+  white-space: nowrap;
+}
+.autocomplete strong {
+  font-weight: normal;
+  color: #0076AD;
+}
+.autocomplete-status {
+  font-weight: normal;
+  font-size: 10px;
+  float: right;
+  text-align: right;
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+}
+</style>
+<script>jQuery(function($) {
+    // UX Interaction Tracking - Logo, Menu, Search, Breadcrumbs
+    $('.header-search-format-select').change(function() {
+        var label;
+        $('.header-search-format-select option:selected').each(function() {
+            label = $(this).text().trim();
+        });
+        UX.interaction($(this), 'Search', 'Select Format', label);
+    });
+    // search toggle
+    function searchActive() {
+        $('.header-search > form').addClass('header-search-form-active');
+        $('.header-search .header-search-format-select').focus();
+        $('.header-search-toggle i').switchClass('icon-search', 'icon-times', 50);
+        $('.header-search-toggle').addClass('header-search-toggle-close');
+        $('.header-search').addClass('header-search-close');
+    };
+    function searchInactive() {
+        $('.header-search > form').removeClass('header-search-form-active');
+        $('.header-search-toggle i').switchClass('icon-times', 'icon-search', 50);
+        $('.header-search-toggle').removeClass('header-search-toggle-close');
+        $('.header-search').removeClass('header-search-close');
+    };
+
+    $('.header-search-toggle').live('click', function() {
+        if ($('.header-search > form').hasClass('header-search-form-active')) {
+            searchInactive();
+            //UX Interaction Tracking
+            UX.interaction($(this), 'Search', 'Hide', '');
+        } else {
+            searchActive();
+            //UX Interaction Tracking
+            UX.interaction($(this), 'Search', 'Show', '');
+        }
+    });
+
+    $(window).on("load resize",function(e){
+        $('.autocomplete-w1').parent().css('width', '100%');
+    });
+
+});
+</script>
+
+
+<div class="header-search">
+    <label for="search" class="test screen-readers-only">Search</label>
+    
+    
+<form role="search" method="get" action="/search/" aria-label="Global">
+    <div class="header-search-formats">
+        <select name="in"
+                id="searchFormat"
+                aria-label="Filter search by"
+                class="header-search-format-select select">
+            <option value="">Everything</option>
+
+            
+            <option value="original-format:sound recording"
+                
+                    >Audio Recordings</option>
+            
+            <option value="original-format:book"
+                
+                    >Books/Printed Material</option>
+            
+            <option value="original-format:film, video"
+                
+                    >Films, Videos</option>
+            
+            <option value="original-format:legislation"
+                
+                    >Legislation</option>
+            
+            <option value="original-format:manuscript/mixed material"
+                
+                    >Manuscripts/Mixed Material</option>
+            
+            <option value="original-format:map"
+                
+                    >Maps</option>
+            
+            <option value="original-format:notated music"
+                
+                    >Notated Music</option>
+            
+            <option value="original-format:newspaper"
+                
+                    >Newspapers</option>
+            
+            <option value="original-format:periodical"
+                
+                    >Periodicals</option>
+            
+            <option value="original-format:personal narrative"
+                
+                    >Personal Narratives</option>
+            
+            <option value="original-format:photo, print, drawing"
+                
+                    >Photos, Prints, Drawings</option>
+            
+            <option value="original-format:software, e-resource"
+                
+                    >Software, E-Resources</option>
+            
+            <option value="original-format:web archive"
+                
+                    >Web Archives</option>
+            
+            <option value="original-format:web page"
+                
+                    >Web Pages</option>
+            
+            <option value="original-format:3d object"
+                
+                    >3D Objects</option>
+            
+            
+        </select>
+    </div>
+    <div class='header-search-input-wrapper'>
+        <input  type="search"
+                title="Search the Library of Congress"
+                name="q"
+                id="search"
+                class='locsuggest header-search-input'
+                maxlength="250"
+                value=''
+                onFocus="this.select();" />
+        <div class='searchtarget'>
+            <input id='search_within_default'
+                type="hidden"
+                name="new"
+                value="true" />
+        </div>
+    </div>
+    <button class="header-search-button button-accent"
+            type="submit"
+            value="submit"><span>Search</span><i
+            class="icon icon-search"></i></button>
+
+    
+    <input type='hidden'
+        name='st'
+        value=''/>
+    
+    
+</form>
+
+    
+    <button class="header-search-toggle"><span>Search toggle</span><i class="icon icon-search"></i></button>
+</div>
+
+            
+            
+            
+
+
+<style>.header-menu {
+  position: relative;
+}
+@media (min-width: 769px) {
+  .header-menu {
+    padding-left: 15px;
+  }
+}
+.header-menu .header-menu-button {
+  color: #000;
+  border: 0;
+  background: none;
+  font-size: 36px;
+  width: 31px;
+  height: 70px;
+  line-height: 1;
+  padding: 0 15px;
+  margin-right: -14px;
+  box-sizing: content-box;
+}
+.header-menu .header-menu-button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+@media (min-width: 993px) {
+  .header-menu .header-menu-button {
+    height: auto;
+    line-height: normal;
+    padding: 9px 15px 18px;
+  }
+}
+.header-menu.header-menu-active .header-menu-button {
+  background: #F6F6F6;
+}
+.header-menu .header-menu-container {
+  display: none;
+  background: #F6F6F6;
+  position: absolute;
+  top: auto;
+  right: -14px;
+  z-index: 999;
+}
+@media (min-width: 993px) {
+  .header-menu .header-menu-container {
+    top: auto;
+  }
+}
+.header-menu .header-menu-container.header-menu-container-active {
+  display: block;
+  height: auto;
+  overflow: auto;
+  opacity: 1;
+}
+.header-menu .header-menu-container > ul {
+  padding-left: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 53px 0 2rem;
+}
+ul .header-menu .header-menu-container > ul {
+  padding-left: 40px;
+}
+@media (min-width: 481px) {
+  .header-menu .header-menu-container > ul {
+    padding: 0 153px 0 2rem;
+  }
+}
+.header-menu .header-menu-container > ul a {
+  color: #242424;
+}
+.header-menu .header-menu-container > ul > li {
+  padding: 0.5rem 50px 0.5rem 0;
+  white-space: nowrap;
+}
+.header-menu .header-menu-container > ul > li:first-child {
+  padding-top: 1rem;
+}
+.header-menu .header-menu-container > ul > li:last-child {
+  padding-bottom: 1rem;
+}
+.header-menu .header-menu-container > ul.header-menu-tertiary > li:first-child,
+.header-menu .header-menu-container > ul.header-menu-external > li:first-child {
+  border-top: 1px solid #808080;
+}
+@media print {
+  .header-menu {
+    display: none;
+  }
+}
+</style>
+<script>jQuery(function($) {
+    $('.header-menu-link a.menu-link').live('click', function () {
+        $('.header-submenu, .header-menu, .header-menu-link').toggleClass('on-off');
+    });
+    var delay = 800,
+        global_nav_header_timeout;
+    $('.header-menu li').live('hover', function(event) {
+        $('.header-dropdown img').each(function(index, image){
+            var data_source = $(image).attr('data-src');
+            if(data_source){
+                $(image).attr({src: data_source, 'data-src': null});
+            }
+        });
+
+        if( $(event.target).parents('.hover').length ){
+            return;
+        }
+
+        $('.header-menu li.hover').removeClass('hover');
+        $(event.target).closest('li').addClass('hover');
+        global_nav_header_timeout = setTimeout(function(){
+            $('.header-dropdown').hide();
+            $('.header-dropdown', $(event.target).closest('li')).show();
+        }, delay);
+    }, function(event){
+        clearTimeout( global_nav_header_timeout );
+        $(event.target).closest('li').removeClass('hover');
+        $('.header-dropdown', $(event.target).closest('li')).hide();
+    });
+
+    $('.header-menu').live('hover',  function(event) {/*
+        do nothing on hover over, only on hover out
+    */}, function(event){
+        $('.header-menu li.hover').removeClass('hover');
+        $(event.target).parents('.header-dropdown').hide();
+    });
+
+    //Metrics tracking how users are using the new header
+    $('.header-menu a, .intersite-navigation a, .locfoot a').live('click', function(event){
+        s.linkTrackVars = s.linkTrackVar + ",prop57";
+        var label = $(this).attr('name');
+        if ( !label ){
+            label = $(this).text().trim();
+        }
+        s.prop57 = label;
+        s.tl(this,'o',label);
+    });
+
+    function headerMenuActive() {
+        $('.header-menu-container').removeClass('header-menu-container-active').attr('aria-hidden', 'true');
+        $('.header-menu').removeClass('header-menu-active');
+        $('.header-menu-button').attr('aria-expanded', 'false');
+        $('.header-menu-button i').switchClass('icon-times', 'icon-bars', 50);
+        //$('.header-overlay').hide();
+    };
+    function headerMenuInactive() {
+        $('.header-menu-container').addClass('header-menu-container-active').attr('aria-hidden', 'false');
+        $('.header-menu').addClass('header-menu-active');
+        $('.header-menu-button').attr('aria-expanded', 'true');
+        $('.header-menu-button i').switchClass('icon-bars', 'icon-times', 50);
+        //$('.header-overlay').show();
+    };
+    $('.header-menu-button').live('click', function() {
+        if ($('.header-menu-container').hasClass('header-menu-container-active')) {
+            headerMenuActive();
+            //UX Interaction Tracking
+            UX.interaction($(this), 'Hamburger Menu', 'Close', '');
+        } else {
+            headerMenuInactive();
+            //UX Interaction Tracking
+            UX.interaction($(this), 'Hamburger Menu', 'Open', '');
+        }
+    });
+    $("html").live("click touchstart keydown",function(event) {
+        headerMenuActive();
+    });
+    $(".header-menu").live("click touchstart keydown",function(event) {
+        event.stopPropagation();
+        // allow escape key to close for accessibility
+        if (event.which == 27) {
+            headerMenuActive();
+        }
+    });
+    // menu position and height
+    $(window).live("load resize scroll",function(e){
+        var headerHeight = $('.header-menu').outerHeight();
+        $('.header-menu-container').css({"top": headerHeight});
+    });
+
+    // UX Interaction Tracking - Logo, Menu, Search, Breadcrumbs
+    $('.header-menu-container ul li').live('click', function() {
+        var label = $(this).text().trim();
+        UX.interaction($(this), 'Hamburger Menu', 'Click', label);
+    });
+});
+</script>
+
+
+<nav class="header-menu" aria-labelledby="header-menu-button">
+    <button class="header-menu-button" id="header-menu-button" aria-controls="header-menu-container">
+        <span>menu </span><i class="icon icon-bars"></i>
+    </button>
+    <div class="header-menu-container" id="header-menu-container">
+        <ul class="">
+            <li class=""><a href="/discover/">Discover</a></li>
+            <li class=""><a href="/services-and-programs/">Services</a></li>
+            <li class=""><a href="/visit/">Visit</a></li>
+            <li class=""><a href="/education/">Education</a></li>
+            <li class=""><a href="/connect/">Connect</a></li>
+            <li class=""><a href="https://library-of-congress-shop.myshopify.com/" target="_blank">Shop <i class="icon icon-external-link"><span>external link</span></i></a></li>
+            <li class=""><a href="/programs/support-the-library-of-congress/about-this-program/">Donate</a></li>
+            <li class=""><a href="/about/">About</a></li>
+        </ul>
+        <ul class="header-menu-tertiary">
+            <li class=""><a href="https://ask.loc.gov/">Ask a Librarian</a></li>
+            <li class=""><a href="/help/">Help</a></li>
+            <li class=""><a href="/contact/">Contact</a></li>
+        </ul>
+        <ul class="header-menu-external">
+            <li class=""><a href="https://catalog.loc.gov/">Search Online Catalog</a></li>
+            <li class=""><a href="http://copyright.gov/">Copyright.gov</a></li>
+            <li class=""><a href="https://www.congress.gov/">Congress.gov</a></li>
+        </ul>
+    </div>
+</nav>
+
+            
+        </div>
+    </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+<style>.breadcrumbs-wrapper {
+  background-color: #fff;
+  position: relative;
+  z-index: 2;
+}
+.breadcrumbs-container {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: transparent;
+  box-sizing: border-box;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  font-size: 12px;
+}
+@media (max-width: 768px) {
+  .breadcrumbs-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.breadcrumbs-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.header-breadcrumbs {
+  flex: 1 1 0%;
+  margin-right: 2rem;
+}
+@media (max-width: 768px) {
+  .header-breadcrumbs > a::before {
+    content: "\000AB \0000a0";
+  }
+  .header-breadcrumbs > a:not(:last-of-type) {
+    display: none;
+  }
+}
+@media (min-width: 769px) {
+  .header-breadcrumbs > a::after {
+    content: "\0000a0 \000BB";
+    color: #242424;
+  }
+}
+@media (max-width: 768px) {
+  .header-breadcrumbs > .active {
+    display: none;
+  }
+}
+</style>
+<script>
+
+jQuery(function($) {
+    $(".header-breadcrumbs a:contains('at the Library of Congress'), .header-breadcrumbs span:contains('at the Library of Congress')").html(function(_, html) {
+        return html.split('at the Library of Congress').join("<span class='screen-readers-only'>at the Library of Congress</span>");
+    });
+    // UX Interaction Tracking - Logo, Menu, Search, Breadcrumbs
+    $('.header-breadcrumbs a').live('click', function(event){
+        var label = $(this).attr('name');
+        if ( !label ){
+            label = $(this).text().trim();
+        }
+        UX.interaction($(this), 'Breadcrumbs', 'click', label);
+    });
+});
+</script>
+
+
+
+
+
+
+<div class="content without-padding
+    
+    ">
+    
+    <a name="skip-to-content"
+       id="skip-to-content"></a>
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+
+<style>.homepage-section-heading {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #242424;
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 2.125rem;
+  text-align: center;
+}
+.homepage-section-heading small,
+.homepage-section-heading .small {
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1;
+  color: #242424;
+}
+.homepage-section-heading small.block,
+.homepage-section-heading .small.block {
+  display: block;
+  margin-bottom: 2px;
+}
+a .homepage-section-heading {
+  color: inherit !important;
+}
+.homepage-section-heading small,
+.homepage-section-heading .small {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+}
+.homepage-section-heading small.match-header,
+.homepage-section-heading .small.match-header {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  text-transform: none;
+  font-weight: normal;
+  font-size: inherit;
+}
+.homepage-section-heading .subheading {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  display: block;
+  margin-top: 5px;
+  text-transform: none;
+}
+.video-player-home {
+  position: relative;
+  padding-bottom: 56.25%;
+  /* 16:9 */
+  height: 0;
+}
+.video-player-home > .video-player-home-inner,
+.video-player-home > .jwplayer {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.trending-item-video-wrapper .video-player-home .video-player-home-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.video-text-home {
+  padding: 10px;
+}
+.video-text-home .trending-item-title {
+  font-size: 1.125rem;
+}
+.video-text-home a .trending-item-title {
+  color: #242424;
+}
+@media (max-width: 768px) {
+  .video-text-home {
+    padding-bottom: 2rem;
+  }
+}
+</style>
+
+<main class="home-container">
+    <h1 class="screen-readers-only">The Library of Congress Homepage</h1>
+    
+
+    
+
+<style>.featured {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: #fff;
+  position: relative;
+}
+@media (max-width: 768px) {
+  .featured {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+@media (max-width: 768px) {
+  .featured {
+    padding: 0;
+  }
+}
+.featured .play-pause-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  font-size: 18px;
+  z-index: 2;
+}
+.featured > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.featured video {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: auto;
+}
+.featured .featured-slider {
+  padding: 0;
+  max-height: 560px;
+  overflow: hidden;
+}
+.featured .featured-slider.slick-initialized {
+  max-height: none;
+  overflow: visible;
+}
+.featured .featured-slider .featured-slider-slide {
+  padding: 0;
+  position: relative;
+}
+.featured .featured-slider .featured-slider-slide img {
+  margin: 0;
+}
+.featured .featured-slider .slick-prev {
+  box-sizing: border-box;
+  padding: 0;
+  /* inherited from button */
+  position: absolute;
+  top: 50%;
+  text-align: center;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  z-index: 100;
+  font-family: FontAwesome;
+  font-size: 0 !important;
+  line-height: 0;
+  background-color: transparent;
+  color: #000;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  left: 0;
+  right: auto;
+  /* from fontAwesome core.less */
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: auto !important;
+  height: auto !important;
+}
+.featured .featured-slider .slick-prev:before {
+  font-size: 96px !important;
+  line-height: 60px !important;
+}
+.featured .featured-slider .slick-prev.slick-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (max-width: 992px) {
+  .featured .featured-slider .slick-prev {
+    width: 60px;
+    height: 60px;
+  }
+  .featured .featured-slider .slick-prev:before {
+    font-size: 96px !important;
+    line-height: 60px !important;
+  }
+}
+@media (max-width: 768px) {
+  .featured .featured-slider .slick-prev {
+    width: 50px;
+    height: 50px;
+  }
+  .featured .featured-slider .slick-prev:before {
+    font-size: 48px !important;
+    line-height: 50px !important;
+  }
+}
+.featured .featured-slider .slick-prev:before {
+  content: "\f104";
+}
+@media (max-width: 768px) {
+  .featured .featured-slider .slick-prev {
+    left: 13px;
+    margin-top: 46.66666667%;
+    /* 1200 x 560 */
+    top: 10px !important;
+  }
+}
+@media (max-width: 480px) {
+  .featured .featured-slider .slick-prev {
+    top: 20px !important;
+  }
+}
+@media (min-width: 769px) {
+  .featured .featured-slider .slick-prev {
+    left: 20px;
+    background-image: url("/static/images/slick-left-arrow.svg");
+    background-repeat: no-repeat;
+    background-position: left center;
+    width: 40px !important;
+    height: 66px !important;
+  }
+  .featured .featured-slider .slick-prev::before {
+    content: "" !important;
+  }
+}
+.featured .featured-slider .slick-next {
+  box-sizing: border-box;
+  padding: 0;
+  /* inherited from button */
+  position: absolute;
+  top: 50%;
+  text-align: center;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  z-index: 100;
+  font-family: FontAwesome;
+  font-size: 0 !important;
+  line-height: 0;
+  background-color: transparent;
+  color: #000;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  left: auto;
+  right: 0;
+  /* from fontAwesome core.less */
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: auto !important;
+  height: auto !important;
+}
+.featured .featured-slider .slick-next:before {
+  font-size: 96px !important;
+  line-height: 60px !important;
+}
+.featured .featured-slider .slick-next.slick-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (max-width: 992px) {
+  .featured .featured-slider .slick-next {
+    width: 60px;
+    height: 60px;
+  }
+  .featured .featured-slider .slick-next:before {
+    font-size: 96px !important;
+    line-height: 60px !important;
+  }
+}
+@media (max-width: 768px) {
+  .featured .featured-slider .slick-next {
+    width: 50px;
+    height: 50px;
+  }
+  .featured .featured-slider .slick-next:before {
+    font-size: 48px !important;
+    line-height: 50px !important;
+  }
+}
+.featured .featured-slider .slick-next:before {
+  content: "\f105";
+}
+@media (max-width: 768px) {
+  .featured .featured-slider .slick-next {
+    right: 13px;
+    margin-top: 46.66666667%;
+    /* 1200 x 560 */
+    top: 10px !important;
+  }
+}
+@media (max-width: 480px) {
+  .featured .featured-slider .slick-next {
+    top: 20px !important;
+  }
+}
+@media (min-width: 769px) {
+  .featured .featured-slider .slick-next {
+    right: 20px;
+    background-image: url("/static/images/slick-right-arrow.svg");
+    background-repeat: no-repeat;
+    background-position: right center;
+    width: 40px !important;
+    height: 66px !important;
+  }
+  .featured .featured-slider .slick-next::before {
+    content: "" !important;
+  }
+}
+.featured .text-box-wrapper {
+  padding: 15px 50px 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+@media (min-width: 769px) {
+  .featured .text-box-wrapper {
+    text-align: left;
+    background-color: rgba(0, 0, 0, 0.75);
+    width: calc(100% - 40px);
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 60px 14px 16px;
+  }
+}
+@media (min-width: 993px) {
+  .featured .text-box-wrapper {
+    width: calc(100% - 240px);
+    bottom: 32px;
+  }
+}
+@media (min-width: 769px) {
+  .featured .text-box-wrapper * {
+    color: #fff !important;
+  }
+}
+.featured .text-box-wrapper .title {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #242424;
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  margin: 0 0 6px;
+  line-height: 1.1;
+}
+.featured .text-box-wrapper .title small,
+.featured .text-box-wrapper .title .small {
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1;
+  color: #242424;
+}
+.featured .text-box-wrapper .title small.block,
+.featured .text-box-wrapper .title .small.block {
+  display: block;
+  margin-bottom: 2px;
+}
+a .featured .text-box-wrapper .title {
+  color: inherit !important;
+}
+.featured .text-box-wrapper .title small,
+.featured .text-box-wrapper .title .small {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+}
+.featured .text-box-wrapper .title small.match-header,
+.featured .text-box-wrapper .title .small.match-header {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  text-transform: none;
+  font-weight: normal;
+  font-size: inherit;
+}
+.featured .text-box-wrapper .title .subheading {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  display: block;
+  margin-top: 5px;
+  text-transform: none;
+}
+@media (max-width: 992px) {
+  .featured .text-box-wrapper .title {
+    font-size: 24px;
+  }
+}
+.featured .text-box-wrapper .description {
+  margin: 0;
+}
+.featured .text-box-wrapper .paging-info {
+  position: absolute;
+  right: 15px;
+  bottom: 14px;
+  font-weight: bold;
+}
+@media (max-width: 768px) {
+  .featured .text-box-wrapper .paging-info {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+}
+.featured .featured-slider-link {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.featured .featured-slider-link:hover::after,
+.featured .featured-slider-link:focus::after {
+  content: "";
+  color: #0076AD;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 4px solid #0076AD;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+@media (min-width: 993px) {
+  .featured .featured-slider-link {
+    position: absolute;
+    display: block;
+  }
+}
+</style>
+<script>
+jQuery(function($){
+    // video fix
+    $('.featured-slider').on('init', function(){
+        $('video').each(function () {
+            var promise = this.play();
+
+            if (promise !== undefined) {
+                promise.then(_ => {
+                    // Autoplay started!
+                }).catch(error => {
+                    // Autoplay was prevented.
+                    // Show a "Play" button so that user can start playback.
+                });
+            }
+        });
+    });
+
+    // custom paging
+    var $status = $('.paging-info');
+    var $slickElement = $('.featured-slider');
+    $slickElement.on('init reInit afterChange', function(event, slick, currentSlide, nextSlide){
+        var i = (currentSlide ? currentSlide : 0) + 1;
+        $status.text(i + '/' + slick.slideCount);
+    });
+
+    // configuration
+    $('.featured-slider').slick({
+        infinite: true,
+        rows: 0, // a fix for extra divs issue
+        
+            
+            // AB Testing
+            autoplay: true,
+            autoplaySpeed: 7000,
+            
+        
+        responsive: [{
+            breakpoint: 768,
+            settings: {
+                adaptiveHeight: true
+            }
+        }]
+    });
+
+    // play/pause button
+    $('#play-pause-button').click(function(){
+        if ($(this).hasClass("paused")){
+            $('.featured-slider').slick('slickPlay').slick('slickSetOption', 'pauseOnDotsHover', true);
+            $(this).children("span").html("Pause");
+            $(this).children(".icon").removeClass("icon-play").addClass("icon-pause");
+            $(this).removeClass("paused").attr({
+                "aria-pressed": "true",
+                "aria-label": "Pause"
+            });;
+        } else {
+            $('.featured-slider').slick('slickPause').slick('slickSetOption', 'pauseOnDotsHover', false);
+            $(this).children("span").html("Play");
+            $(this).children(".icon").removeClass("icon-pause").addClass("icon-play");
+            $(this).addClass("paused").attr({
+                "aria-pressed": "false",
+                "aria-label": "Play"
+            });
+        }
+    });
+
+    // UX Interaction Tracking - Carousel
+    $('.featured-slider').on('swipe', function(event, slick, direction) {
+        // track only if slide change triggered by the user
+        var label = 'left' == direction ? 'next' : 'prev';
+        UX.interaction($(this), 'Homepage Carousel', 'Rotate', label);
+    });
+
+    $('.featured-slider .slick-prev').on('click', function() {
+        // track only if slide change triggered by the user
+        UX.interaction($(this), 'Homepage Carousel', 'Rotate',  'prev');
+    });
+
+    $('.featured-slider .slick-next').on('click', function() {
+        // track only if slide change triggered by the user
+        UX.interaction($(this), 'Homepage Carousel', 'Rotate',  'next');
+    });
+
+    $('.featured-slider .featured-slider-dots li').on('click', function(event){
+        var position = Number($(event.target).text()),
+            item = $('.featured-slider .slick-slide').get(position),
+            title = $('.title', item).text(),
+            label = 'Thumbnail[' + position + ']:' + title;
+        UX.interaction($(this), 'Homepage Carousel', 'Select', label);
+    });
+
+    $('.featured-slider a').on('click', function(event){
+        var target = $(event.currentTarget),
+            title = target.attr('data-title'),
+            position = target.parents('.slick-slide').attr('data-slick-index'),
+            label = '[' + position + ']:' + title;
+        UX.interaction($(this), 'Homepage Carousel', 'Clickthrough', label);
+    });
+});
+</script>
+
+<section class="featured">
+    <h2>Featured Items</h2>
+    <button id="play-pause-button" class="play-pause-button" type="button" aria-pressed="true" aria-label="pause">
+        <i class="icon icon-pause"></i>
+        <span class="screen-readers-only">Pause</span>
+    </button>
+    <div id="featured-slider" class="featured-slider">
+        
+        <div class="featured-slider-slide">
+            
+            <img class="" src=imgs/2022aahm-1200x560.jpg alt="A front view of the Queen of Peace Shrine and Gardens in a largely Vietnamese neighborhood of Port Arthur, Texas. A large, three-part arch framing a garden with statuary inside." />
+            
+            <a href="https://asianpacificheritage.gov/"
+                class="featured-slider-link"
+                data-title="May Is Asian Pacific American Heritage Month"
+                data-link="https://asianpacificheritage.gov/">
+            <div class="text-box-wrapper ">
+                <h3 class="title">May Is Asian Pacific American Heritage Month</h3>
+                <p class="description">Celebrate how Asian and Pacific Islanders have enriched American history.</p>
+                <div class="paging-info"></div>
+            </div>
+            </a>
+        </div>
+        
+        <div class="featured-slider-slide">
+            
+            <img class="" src=imgs/jewish-heritage_1200x560.jpg alt="Photograph shows half-length portrait of two girls wearing banners with slogan &quot;ABOLISH CH[ILD] SLAVERY!!&quot; in English and Yiddish, one carrying American flag; spectators stand nearby. Probably taken during May 1, 1909 labor parade in New York City" />
+            
+            <a href="https://www.jewishheritagemonth.gov/"
+                class="featured-slider-link"
+                data-title="May Is Jewish American Heritage Month"
+                data-link="https://www.jewishheritagemonth.gov/">
+            <div class="text-box-wrapper ">
+                <h3 class="title">May Is Jewish American Heritage Month</h3>
+                <p class="description">Several federal institutions recognize Jewish contributions to America.</p>
+                <div class="paging-info"></div>
+            </div>
+            </a>
+        </div>
+        
+        <div class="featured-slider-slide">
+            
+            <img class="" src=imgs/2024-shop_1200x560.jpg alt="image of a sweatshirt, a book, a charm, a decorative pin, and a cup and saucer set from the Library&#39;s catalog" />
+            
+            <a href="https://library-of-congress-shop.myshopify.com/"
+                class="featured-slider-link"
+                data-title="Library of Congress Shop"
+                data-link="https://library-of-congress-shop.myshopify.com/">
+            <div class="text-box-wrapper ">
+                <h3 class="title">Library of Congress Shop</h3>
+                <p class="description">Browse a vast selection of Library-themed gifts and apparel.</p>
+                <div class="paging-info"></div>
+            </div>
+            </a>
+        </div>
+        
+        <div class="featured-slider-slide">
+            
+            <img class="" src=imgs/live24-1200x560.jpg alt="A view of the Great Hall of the Thomas Jefferson Building of the Library of Congress, with many people shown enjoying the beautiful architecture in the hall, on the stairs and in the gallery above" />
+            
+            <a href="/live/"
+                class="featured-slider-link"
+                data-title="Thursday Night Fun &amp; Programs"
+                data-link="/live/">
+            <div class="text-box-wrapper ">
+                <h3 class="title">Thursday Night Fun &amp; Programs</h3>
+                <p class="description">&#39;Live! at the Library&#39; features evening engagement in a gorgeous setting.</p>
+                <div class="paging-info"></div>
+            </div>
+            </a>
+        </div>
+        
+        <div class="featured-slider-slide">
+            
+            <img class="" src=imgs/congress_A-L.jpg alt="Exterior view of the U.S. Capitol with blue sky and green lawn" />
+            
+            <a href="https://www.congress.gov/"
+                class="featured-slider-link"
+                data-title="Congress.gov"
+                data-link="https://www.congress.gov/">
+            <div class="text-box-wrapper ">
+                <h3 class="title">Congress.gov</h3>
+                <p class="description">Track bills on the official site for U.S. federal legislative information.</p>
+                <div class="paging-info"></div>
+            </div>
+            </a>
+        </div>
+        
+    </div>
+</section>
+
+
+    
+
+
+    
+
+<nav class="horizontal-scrolling-navigation-wrapper">
+    <div id="horizontalScrollingNavigation" class="horizontal-scrolling-navigation dragscroll" aria-label="Programs, services">
+        <button id="horizontalScrollingNavigationAdvancerLeft" class="horizontal-scrolling-navigation-advancer horizontal-scrolling-navigation-advancer-left" type="button" aria-hidden="true"><span class="screen-readers-only">previous</span><i class="icon icon-angle-left"></i></button>
+        <ul id="horizontalScrollingNavigationItems" class="horizontal-scrolling-navigation-items">
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="https://catalog.loc.gov/">
+                    Library Catalog
+                </a>
+            </li>
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="/collections/">
+                    Digital Collections
+                </a>
+            </li>
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="https://research-appointments.loc.gov/">
+                    Researchers
+                </a>
+            </li>
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="/visit/">
+                    Visitors
+                </a>
+            </li>
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="/teachers/">
+                    Teachers
+                </a>
+            </li>
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="https://blogs.loc.gov/">
+                    Blogs
+                </a>
+            </li>
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="https://copyright.gov/">
+                    U.S. Copyright Office
+                </a>
+            </li>
+            
+            <li class="horizontal-scrolling-navigation-item">
+                <a href="/services-and-programs/">
+                    More...
+                </a>
+            </li>
+            
+        </ul>
+        <button id="horizontalScrollingNavigationAdvancerRight" class="horizontal-scrolling-navigation-advancer horizontal-scrolling-navigation-advancer-right" type="button" aria-hidden="true"><span class="screen-readers-only">next</span><i class="icon icon-angle-right"></i></button>
+    </div>
+</nav>
+
+
+<style>.horizontal-scrolling-navigation-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 44px;
+  box-sizing: border-box;
+  border: 1px solid #808080;
+}
+.horizontal-scrolling-navigation {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  text-align: center;
+  scrollbar-width: none;
+}
+.horizontal-scrolling-navigation::-webkit-scrollbar {
+  display: none;
+}
+.horizontal-scrolling-navigation-items {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+  display: flex;
+  transition: transform 0.2s ease-in-out;
+  width: min-content;
+}
+/* Don't even bother IE 10+ and Edge 16+ */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .horizontal-scrolling-navigation-items {
+    display: inline-flex;
+    width: auto;
+  }
+}
+@supports (-ms-ime-align:auto) {
+  .horizontal-scrolling-navigation-items {
+    display: inline-flex;
+    width: auto;
+  }
+}
+.horizontal-scrolling-navigation-items-no-transition {
+  transition: none;
+}
+.horizontal-scrolling-navigation-item {
+  margin: 0;
+  font-size: 18px;
+}
+.horizontal-scrolling-navigation-item > a {
+  padding: 0 18px;
+  color: #242424;
+}
+.horizontal-scrolling-navigation-item:first-child > a {
+  padding-left: 0;
+}
+.horizontal-scrolling-navigation-advancer {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background-color: transparent;
+  border-color: transparent;
+  color: #000;
+  padding: 0 5px;
+  height: auto;
+}
+.horizontal-scrolling-navigation-advancer .icon {
+  font-size: 2rem !important;
+  line-height: 1;
+}
+.horizontal-scrolling-navigation-advancer:hover,
+.horizontal-scrolling-navigation-advancer:focus {
+  background-color: transparent;
+  border-color: transparent;
+  color: #000;
+}
+[data-overflowing="none"] .horizontal-scrolling-navigation-advancer {
+  display: none;
+}
+/* Don't even bother IE 10+ and Edge 16+ */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .horizontal-scrolling-navigation-advancer {
+    display: none;
+  }
+}
+@supports (-ms-ime-align:auto) {
+  .horizontal-scrolling-navigation-advancer {
+    display: none;
+  }
+}
+.horizontal-scrolling-navigation-advancer-right {
+  left: auto;
+  right: 0;
+  padding-right: 13px;
+}
+.horizontal-scrolling-navigation-advancer-left {
+  padding-left: 13px;
+}
+[data-overflowing="both"] .horizontal-scrolling-navigation-advancer-left,
+[data-overflowing="left"] .horizontal-scrolling-navigation-advancer-left {
+  opacity: 1;
+}
+[data-overflowing="both"] .horizontal-scrolling-navigation-advancer-right,
+[data-overflowing="right"] .horizontal-scrolling-navigation-advancer-right {
+  opacity: 1;
+}
+</style>
+<script>
+/*
+ben frain
+https://benfrain.com/a-horizontal-scrolling-navigation-pattern-for-touch-and-mouse-with-moving-current-indicator/
+example
+https://benfrain.com/playground/scroller.html
+*/
+
+var SETTINGS = {
+    navBarTravelling: false,
+    navBarTravelDirection: "",
+	navBarTravelDistance: 150
+}
+
+// Out advancer buttons
+var horizontalScrollingNavigationAdvancerLeft = document.getElementById("horizontalScrollingNavigationAdvancerLeft");
+var horizontalScrollingNavigationAdvancerRight = document.getElementById("horizontalScrollingNavigationAdvancerRight");
+
+var horizontalScrollingNavigation = document.getElementById("horizontalScrollingNavigation");
+var horizontalScrollingNavigationItems = document.getElementById("horizontalScrollingNavigationItems");
+
+horizontalScrollingNavigation.setAttribute("data-overflowing", determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation));
+
+// Handle the scroll of the horizontal container
+var last_known_scroll_position = 0;
+var ticking = false;
+
+function doSomething(scroll_pos) {
+    horizontalScrollingNavigation.setAttribute("data-overflowing", determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation));
+}
+
+horizontalScrollingNavigation.addEventListener("scroll", function() {
+    last_known_scroll_position = window.scrollY;
+    if (!ticking) {
+        window.requestAnimationFrame(function() {
+            doSomething(last_known_scroll_position);
+            ticking = false;
+        });
+    }
+    ticking = true;
+});
+
+horizontalScrollingNavigationAdvancerLeft.addEventListener("click", function() {
+	// If in the middle of a move return
+    if (SETTINGS.navBarTravelling === true) {
+        return;
+    }
+    // If we have content overflowing both sides or on the left
+    if (determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation) === "left" || determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation) === "both") {
+        // Find how far this panel has been scrolled
+        var availableScrollLeft = horizontalScrollingNavigation.scrollLeft;
+        // If the space available is less than two lots of our desired distance, just move the whole amount
+        // otherwise, move by the amount in the settings
+        if (availableScrollLeft < SETTINGS.navBarTravelDistance * 2) {
+            horizontalScrollingNavigationItems.style.transform = "translateX(" + availableScrollLeft + "px)";
+        } else {
+            horizontalScrollingNavigationItems.style.transform = "translateX(" + SETTINGS.navBarTravelDistance + "px)";
+        }
+        // We do want a transition (this is set in CSS) when moving so remove the class that would prevent that
+        horizontalScrollingNavigationItems.classList.remove("horizontal-scrolling-navigation-items-no-transition");
+        // Update our settings
+        SETTINGS.navBarTravelDirection = "left";
+        SETTINGS.navBarTravelling = true;
+    }
+    // Now update the attribute in the DOM
+    horizontalScrollingNavigation.setAttribute("data-overflowing", determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation));
+});
+
+horizontalScrollingNavigationAdvancerRight.addEventListener("click", function() {
+    // If in the middle of a move return
+    if (SETTINGS.navBarTravelling === true) {
+        return;
+    }
+    // If we have content overflowing both sides or on the right
+    if (determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation) === "right" || determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation) === "both") {
+        // Get the right edge of the container and content
+        var navBarRightEdge = horizontalScrollingNavigationItems.getBoundingClientRect().right;
+        var navBarScrollerRightEdge = horizontalScrollingNavigation.getBoundingClientRect().right;
+        // Now we know how much space we have available to scroll
+        var availableScrollRight = Math.floor(navBarRightEdge - navBarScrollerRightEdge);
+        // If the space available is less than two lots of our desired distance, just move the whole amount
+        // otherwise, move by the amount in the settings
+        if (availableScrollRight < SETTINGS.navBarTravelDistance * 2) {
+            horizontalScrollingNavigationItems.style.transform = "translateX(-" + availableScrollRight + "px)";
+        } else {
+            horizontalScrollingNavigationItems.style.transform = "translateX(-" + SETTINGS.navBarTravelDistance + "px)";
+        }
+        // We do want a transition (this is set in CSS) when moving so remove the class that would prevent that
+        horizontalScrollingNavigationItems.classList.remove("horizontal-scrolling-navigation-items-no-transition");
+        // Update our settings
+        SETTINGS.navBarTravelDirection = "right";
+        SETTINGS.navBarTravelling = true;
+    }
+    // Now update the attribute in the DOM
+    horizontalScrollingNavigation.setAttribute("data-overflowing", determineOverflow(horizontalScrollingNavigationItems, horizontalScrollingNavigation));
+});
+
+horizontalScrollingNavigationItems.addEventListener(
+    "transitionend",
+    function() {
+        // get the value of the transform, apply that to the current scroll position (so get the scroll pos first) and then remove the transform
+        var styleOfTransform = window.getComputedStyle(horizontalScrollingNavigationItems, null);
+        var tr = styleOfTransform.getPropertyValue("-webkit-transform") || styleOfTransform.getPropertyValue("transform");
+        // If there is no transition we want to default to 0 and not null
+        var amount = Math.abs(parseInt(tr.split(",")[4]) || 0);
+        horizontalScrollingNavigationItems.style.transform = "none";
+        horizontalScrollingNavigationItems.classList.add("horizontal-scrolling-navigation-items-no-transition");
+        // Now lets set the scroll position
+        if (SETTINGS.navBarTravelDirection === "left") {
+            horizontalScrollingNavigation.scrollLeft = horizontalScrollingNavigation.scrollLeft - amount;
+        } else {
+            horizontalScrollingNavigation.scrollLeft = horizontalScrollingNavigation.scrollLeft + amount;
+        }
+        SETTINGS.navBarTravelling = false;
+    },
+    false
+);
+
+function determineOverflow(content, container) {
+    var containerMetrics = container.getBoundingClientRect();
+    var containerMetricsRight = Math.floor(containerMetrics.right);
+    var containerMetricsLeft = Math.floor(containerMetrics.left);
+    var contentMetrics = content.getBoundingClientRect();
+    var contentMetricsRight = Math.floor(contentMetrics.right);
+    var contentMetricsLeft = Math.floor(contentMetrics.left);
+	 if (containerMetricsLeft > contentMetricsLeft && containerMetricsRight < contentMetricsRight) {
+        return "both";
+    } else if (contentMetricsLeft < containerMetricsLeft) {
+        return "left";
+    } else if (contentMetricsRight > containerMetricsRight) {
+        return "right";
+    } else {
+        return "none";
+    }
+}
+</script>
+<script>/**
+ * @fileoverview dragscroll - scroll area by dragging
+ * @version 0.0.8
+ * @license MIT, see http://github.com/asvd/dragscroll
+ * @copyright 2015 asvd <heliosframework@gmail.com>
+ */
+
+
+(function (root, factory) {
+    if (typeof define === 'function' && define.amd) {
+        define(['exports'], factory);
+    } else if (typeof exports !== 'undefined') {
+        factory(exports);
+    } else {
+        factory((root.dragscroll = {}));
+    }
+}(this, function (exports) {
+    var _window = window;
+    var _document = document;
+    var mousemove = 'mousemove';
+    var mouseup = 'mouseup';
+    var mousedown = 'mousedown';
+    var EventListener = 'EventListener';
+    var addEventListener = 'add'+EventListener;
+    var removeEventListener = 'remove'+EventListener;
+    var newScrollX, newScrollY;
+
+    var dragged = [];
+    var reset = function(i, el) {
+        for (i = 0; i < dragged.length;) {
+            el = dragged[i++];
+            el = el.container || el;
+            el[removeEventListener](mousedown, el.md, 0);
+            _window[removeEventListener](mouseup, el.mu, 0);
+            _window[removeEventListener](mousemove, el.mm, 0);
+        }
+
+        // cloning into array since HTMLCollection is updated dynamically
+        dragged = [].slice.call(_document.getElementsByClassName('dragscroll'));
+        for (i = 0; i < dragged.length;) {
+            (function(el, lastClientX, lastClientY, pushed, scroller, cont){
+                (cont = el.container || el)[addEventListener](
+                    mousedown,
+                    cont.md = function(e) {
+                        if (!el.hasAttribute('nochilddrag') ||
+                            _document.elementFromPoint(
+                                e.pageX, e.pageY
+                            ) == cont
+                        ) {
+                            pushed = 1;
+                            lastClientX = e.clientX;
+                            lastClientY = e.clientY;
+
+                            e.preventDefault();
+                        }
+                    }, 0
+                );
+
+                _window[addEventListener](
+                    mouseup, cont.mu = function() {pushed = 0;}, 0
+                );
+
+                _window[addEventListener](
+                    mousemove,
+                    cont.mm = function(e) {
+                        if (pushed) {
+                            (scroller = el.scroller||el).scrollLeft -=
+                                newScrollX = (- lastClientX + (lastClientX=e.clientX));
+                            scroller.scrollTop -=
+                                newScrollY = (- lastClientY + (lastClientY=e.clientY));
+                            if (el == _document.body) {
+                                (scroller = _document.documentElement).scrollLeft -= newScrollX;
+                                scroller.scrollTop -= newScrollY;
+                            }
+                        }
+                    }, 0
+                );
+             })(dragged[i++]);
+        }
+    }
+
+
+    if (_document.readyState == 'complete') {
+        reset();
+    } else {
+        _window[addEventListener]('load', reset, 0);
+    }
+
+    exports.reset = reset;
+}));
+</script>
+
+
+
+<script>
+jQuery(function($){
+    $('#horizontalScrollingNavigationItems li a').click(function() {
+        var label = $(this).text().trim();
+        UX.interaction($(this), 'Programs and Services', 'Click', label);
+    });
+});
+</script>
+
+
+    
+
+    
+
+<style>.trending {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: #fff;
+  box-sizing: border-box;
+  padding: 2rem 1rem;
+  background-color: #F6F6F6;
+}
+@media (max-width: 768px) {
+  .trending {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+@media (max-width: 768px) {
+  .trending {
+    padding-top: 2rem;
+  }
+}
+@media (max-width: 480px) {
+  .trending {
+    padding: 2rem 0 0;
+  }
+}
+.trending h2 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #242424;
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 2.125rem;
+  text-align: center;
+}
+.trending h2 small,
+.trending h2 .small {
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1;
+  color: #242424;
+}
+.trending h2 small.block,
+.trending h2 .small.block {
+  display: block;
+  margin-bottom: 2px;
+}
+a .trending h2 {
+  color: inherit !important;
+}
+.trending h2 small,
+.trending h2 .small {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+}
+.trending h2 small.match-header,
+.trending h2 .small.match-header {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  text-transform: none;
+  font-weight: normal;
+  font-size: inherit;
+}
+.trending h2 .subheading {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  display: block;
+  margin-top: 5px;
+  text-transform: none;
+}
+.trending-top-searches {
+  padding: 0 1rem 1rem;
+  text-align: center;
+}
+.trending-top-searches h3 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #242424;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  font-weight: normal;
+  display: inline-block;
+  margin: 0 0.7rem 0 0;
+}
+.trending-top-searches h3 small,
+.trending-top-searches h3 .small {
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1;
+  color: #242424;
+}
+.trending-top-searches h3 small.block,
+.trending-top-searches h3 .small.block {
+  display: block;
+  margin-bottom: 2px;
+}
+a .trending-top-searches h3 {
+  color: inherit !important;
+}
+.trending-top-searches ul {
+  display: inline-block;
+  padding-left: 0;
+  list-style: none;
+  margin: 0 -1rem;
+  margin: 0;
+}
+ul .trending-top-searches ul {
+  padding-left: 40px;
+}
+.trending-top-searches ul > li {
+  display: inline-block;
+  margin: 0 1rem;
+}
+.trending-top-searches ul li {
+  margin: 0;
+}
+.trending-top-searches ul li:after {
+  content: "/";
+  padding: 0 0.7rem 0 1rem;
+  color: #242424;
+}
+.trending-top-searches ul li:last-child:after {
+  content: "";
+}
+.trending-items {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 10px;
+  gap: 10px;
+}
+@media (min-width: 481px) {
+  .trending-items {
+    padding: 1rem;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 769px) {
+  .trending-items {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+}
+@media (min-width: 993px) {
+  .trending-items {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+.trending-item {
+  box-sizing: border-box;
+  background-color: #fff;
+  /* item block */
+}
+.trending-item img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  aspect-ratio: 480 / 320;
+  object-fit: cover;
+}
+.trending-item > a {
+  box-sizing: border-box;
+  background-color: #fff;
+  color: #242424;
+  display: block;
+  position: relative;
+}
+.trending-item-image {
+  display: block;
+  position: relative;
+}
+.trending-item-image:before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #fff;
+  position: absolute;
+  margin-left: -8px;
+  bottom: 0;
+  left: 50%;
+  z-index: 999;
+}
+.trending-item-text {
+  box-sizing: border-box;
+  display: block;
+  padding: 12px;
+  line-height: 1.3;
+}
+@media (max-width: 1200px) {
+  .trending-item-text {
+    min-height: 95px;
+  }
+}
+.trending-item-format {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #0076AD;
+  margin-bottom: 2px;
+}
+.trending-item-title {
+  display: block;
+  font-weight: bold;
+}
+.trending-item-description {
+  display: block;
+}
+/* featured static image */
+.trending-item-featured {
+  grid-column: span 2;
+}
+@media (max-width: 480px) {
+  .trending-item-featured {
+    background-color: #242424;
+  }
+}
+@media (min-width: 769px) {
+  .trending-item-featured {
+    height: 100%;
+  }
+}
+.trending-item-featured > a {
+  background-color: #242424;
+}
+@media (min-width: 769px) {
+  .trending-item-featured > a {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+@media (max-width: 480px) {
+  .trending-item-featured img.tablet {
+    display: none;
+  }
+}
+@media (min-width: 769px) {
+  .trending-item-featured img.tablet {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+.trending-item-featured img.mobile {
+  display: none;
+}
+@media (max-width: 480px) {
+  .trending-item-featured img.mobile {
+    display: block;
+  }
+}
+.trending-item-featured .trending-item-image-featured {
+  display: block;
+  position: relative;
+  height: 100%;
+}
+@media (max-width: 480px) {
+  .trending-item-featured .trending-item-image-featured:before {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #242424;
+    position: absolute;
+    margin-left: -8px;
+    bottom: 0;
+    left: 50%;
+    z-index: 999;
+  }
+}
+.trending-item-featured .trending-item-text {
+  background: rgba(0, 0, 0, 0.7);
+  border-color: transparent;
+  position: absolute;
+  min-height: 95px;
+  top: auto;
+  left: 0;
+  bottom: 0;
+  color: #fff;
+  width: calc(50% - 1rem);
+}
+.trending-item-featured .trending-item-text .trending-item-format {
+  color: orange;
+}
+@media (max-width: 768px) {
+  .trending-item-featured .trending-item-text {
+    width: 100% !important;
+    margin-top: auto;
+    top: auto;
+    padding-bottom: 3rem;
+  }
+}
+@media (max-width: 480px) {
+  .trending-item-featured .trending-item-text {
+    background-color: #242424;
+    position: static;
+  }
+}
+@media (min-width: 1201px) {
+  .trending-item-featured .trending-item-text {
+    min-height: 73px;
+  }
+}
+/* audio featured */
+.trending-item-audio {
+  width: 100%;
+  grid-column: span 2;
+}
+@media (min-width: 769px) {
+  .trending-item-audio {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 993px) {
+  .trending-item-audio {
+    grid-column: span 2;
+  }
+}
+.trending-item-audio .trending-item-audio-wrapper {
+  box-sizing: border-box;
+  background-color: #fff;
+  display: grid;
+  height: 100%;
+  grid-template-columns: 40% 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "audio-image audio-text" "audio-player audio-player";
+}
+@media (min-width: 481px) {
+  .trending-item-audio .trending-item-audio-wrapper {
+    grid-template-columns: 25% 1fr;
+  }
+}
+@media (min-width: 769px) {
+  .trending-item-audio .trending-item-audio-wrapper {
+    grid-template-columns: 41% 1fr;
+  }
+}
+@media (min-width: 1201px) {
+  .trending-item-audio .trending-item-audio-wrapper {
+    grid-template-areas: "audio-image audio-text" "audio-image audio-player";
+    height: 100%;
+    overflow: hidden;
+    padding: 13px;
+  }
+}
+.trending-item-audio .audio-image {
+  grid-area: audio-image;
+}
+@media (max-width: 1200px) {
+  .trending-item-audio .audio-image {
+    padding: 13px;
+  }
+}
+.trending-item-audio .audio-image .audio-image-holder {
+  border: 1px solid #808080;
+  position: relative;
+  height: 100%;
+}
+.trending-item-audio .audio-image .audio-image-holder:after {
+  content: "";
+  display: block;
+  padding-bottom: 100%;
+}
+.trending-item-audio .audio-image .audio-image-holder-content {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+}
+.trending-item-audio .audio-text {
+  grid-area: audio-text;
+}
+@media (max-width: 1200px) {
+  .trending-item-audio .audio-text {
+    padding: 13px 13px 13px 0;
+  }
+}
+.trending-item-audio .audio-text a .trending-item-title {
+  color: #242424;
+}
+@media (min-width: 1201px) {
+  .trending-item-audio .audio-text {
+    padding-left: 13px;
+  }
+}
+.trending-item-audio .audio-player {
+  grid-area: audio-player;
+}
+@media (min-width: 1201px) {
+  .trending-item-audio .audio-player {
+    padding-left: 13px;
+  }
+}
+/* video featured */
+.trending-item-video {
+  grid-column: span 2;
+}
+@media (min-width: 769px) {
+  .trending-item-video {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 993px) {
+  .trending-item-video {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+}
+.trending-item-video .video-text-home {
+  padding: 10px 12px !important;
+}
+.trending-item-video .trending-item-format {
+  margin-bottom: 0;
+}
+.trending-item-video .trending-item-title {
+  line-height: 1.3;
+}
+</style>
+<script>
+jQuery(function($){
+    // trending
+    /* dynamic layout (isotope) has been replaced with CSS Grid */
+    $('.trending-top-searches ul li a').click(function() {
+        var label = $(this).text().trim();
+        UX.interaction($(this), 'Top Searches', 'Click', label);
+    });
+    $('.trending-items a').click(function() {
+        var listItem = $(this).closest('li'),
+            index = $(listItem).parent().children().index(listItem) + 1,
+            label = $(this).text().trim();
+        // If we have a spacer element for isotope layouts, dont include it
+        if($('.trending-items li.trending-item-sizer').length){
+            index = index - 1;
+        }
+        label = '[' + index + ']:' + label;
+        UX.interaction($(this), 'Trending', 'Click', label);
+    });
+    // featured audio and video
+    
+    var featured_video = $('#featured-video').mediaelementplayer({
+        pluginPath: '/static/js/lib/mediaelement-4.2.8/',
+        audioVolume: 'vertical',
+        features: [
+            'playpause',
+            'current',
+            'progress',
+            'duration',
+            'volume',
+            'fullscreen'
+        ],
+        success: function(media, node){
+            // Bind all of our metrics tracking handlers
+            var title = $(media).attr('data-title');
+            UX.track_player(media, title, false);
+            media.addEventListener('play', function() {
+                UX.interaction(
+                    $(this),
+                    'Homepage Featured Video',
+                    'play',
+                    title
+                );
+            }, true);
+        }
+    });
+    
+});
+</script>
+
+<section class="trending">
+    <h2>Trending</h2>
+    <div class="trending-top-searches">
+        <h3>Top Searches:</h3>
+        <ul>
+            
+            <li><a href="/search/?q=Civil War"
+                   id="top_searches_1"
+                >Civil War</a></li>
+            
+            <li><a href="/search/?q=newspapers"
+                   id="top_searches_2"
+                >Newspapers</a></li>
+            
+            <li><a href="/search/?q=prohibition"
+                   id="top_searches_3"
+                >Prohibition</a></li>
+            
+            <li><a href="/search/?q=slavery"
+                   id="top_searches_4"
+                >Slavery</a></li>
+            
+            <li><a href="/search/?q=harriet tubman"
+                   id="top_searches_5"
+                >Harriet Tubman</a></li>
+            
+            <li><a href="/search/?q=child labor"
+                   id="top_searches_6"
+                >Child Labor</a></li>
+            
+        </ul>
+    </div>
+    <ul class="trending-items">
+        
+        
+        <li class="trending-item trending-item-video">
+            <div class="trending-item-video-wrapper">
+                <div class="video-player-home">
+                    <div class="video-player-home-inner">
+                        <video
+                            id="featured-video"
+                            controls
+                            preload="none"
+                            style="max-width: 100%;"
+                            width="100%"
+                            height="100%"
+                            poster="/static/home/images/trending/video-screenshots/a-library-for-me_640x360.jpg"
+                            data-title="The Library of Congress Is a Library for You"
+                            >
+                            <source src="https://stream-media.loc.gov/webcasts/2022/220713mmg0000/220713mmg0000-1280x720_2000.mp4"
+                                    type="video/mp4"
+                                    >
+                        </video>
+                    </div>
+                </div>
+                <div class="video-text-home">
+                    
+                    <a href="/collections/">
+                    <span class="trending-item-format">Watch</span>
+                    <strong class="trending-item-title">The Library of Congress Is a Library for You</strong>
+                    </a>
+                    
+
+                </div>
+            </div>
+        </li>
+        
+        
+        
+        <li class="trending-item">
+            <a href="https://blogs.loc.gov/loc/2024/04/the-adams-building-turns-85/"
+               id="trending_content_1">
+            <span class="trending-item-image"><img
+                  loading="lazy"
+                  src="/static/home/images/trending/blogs/adams-85_480x320.jpg"
+                  width="480"
+                  height="309"
+                  alt=""/></span>
+            <span class="trending-item-text">
+                <span class="trending-item-format">Blog</span>
+                The John Adams Building of the Library of Congress Turns 85
+                
+            </span></a>
+        </li>
+        
+        <li class="trending-item">
+            <a href="/lcm/pdf/LCM_2024_0506.pdf"
+               id="trending_content_2">
+            <span class="trending-item-image"><img
+                  loading="lazy"
+                  src="/static/home/images/trending/lcm/2024mayjun_480x320.jpg"
+                  width="480"
+                  height="309"
+                  alt=""/></span>
+            <span class="trending-item-text">
+                <span class="trending-item-format">Magazine</span>
+                &quot;Collecting Memories&quot; Displays Library Treasures
+                
+            </span></a>
+        </li>
+        
+        <li class="trending-item">
+            <a href="https://newsroom.loc.gov"
+               id="trending_content_3">
+            <span class="trending-item-image"><img
+                  loading="lazy"
+                  src="/static/home/images/trending/evergreen/news2022_480x320.jpg"
+                  width="480"
+                  height="309"
+                  alt=""/></span>
+            <span class="trending-item-text">
+                <span class="trending-item-format">News</span>
+                Get the Latest News from the Library of Congress
+                
+            </span></a>
+        </li>
+        
+        <li class="trending-item">
+            <a href="/events/"
+               id="trending_content_4">
+            <span class="trending-item-image"><img
+                  loading="lazy"
+                  src="/static/home/images/trending/evergreen/events2022_480x320.jpg"
+                  width="480"
+                  height="309"
+                  alt=""/></span>
+            <span class="trending-item-text">
+                <span class="trending-item-format">Events</span>
+                Our Calendar of Upcoming Events, In-Person &amp; Virtual
+                
+            </span></a>
+        </li>
+        
+        <li class="trending-item">
+            <a href="/exhibits/"
+               id="trending_content_5">
+            <span class="trending-item-image"><img
+                  loading="lazy"
+                  src="/static/home/images/trending/exhibits/exhibitions-evergreen-suffrage-48079406641_69c1146579_k.jpg"
+                  width="480"
+                  height="309"
+                  alt=""/></span>
+            <span class="trending-item-text">
+                <span class="trending-item-format">Exhibitions</span>
+                Explore Library Exhibitions in Person &amp; Online
+                
+            </span></a>
+        </li>
+        
+        <li class="trending-item">
+            <a href="https://newsroom.loc.gov/news/library-to-host-monthly-family-days-throughout-the-spring-and-summer/s/59c46125-bd08-4702-afac-c6fc5cddbed4"
+               id="trending_content_6">
+            <span class="trending-item-image"><img
+                  loading="lazy"
+                  src="/static/home/images/trending/programs/family-days_480x320.jpg"
+                  width="480"
+                  height="309"
+                  alt=""/></span>
+            <span class="trending-item-text">
+                <span class="trending-item-format">Family Days</span>
+                Library to Host Family Programming Through Spring &amp; Summer
+                
+            </span></a>
+        </li>
+        
+    </ul>
+</section>
+
+
+    
+
+<style>.your-library {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: #fff;
+  box-sizing: border-box;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  background-color: #F6F6F6;
+  position: relative;
+}
+@media (max-width: 768px) {
+  .your-library {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.your-library::before {
+  content: "";
+  width: 100%;
+  height: 1px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #808080;
+}
+@media (min-width: 481px) {
+  .your-library::before {
+    width: calc(100% - 4rem);
+    left: 2rem;
+  }
+}
+.your-library h2 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #242424;
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 2.125rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+.your-library h2 small,
+.your-library h2 .small {
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1;
+  color: #242424;
+}
+.your-library h2 small.block,
+.your-library h2 .small.block {
+  display: block;
+  margin-bottom: 2px;
+}
+a .your-library h2 {
+  color: inherit !important;
+}
+.your-library h2 small,
+.your-library h2 .small {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+}
+.your-library h2 small.match-header,
+.your-library h2 .small.match-header {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  text-transform: none;
+  font-weight: normal;
+  font-size: inherit;
+}
+.your-library h2 .subheading {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  display: block;
+  margin-top: 5px;
+  text-transform: none;
+}
+.your-library .your-library-abstract {
+  text-align: center;
+}
+.your-library .your-library-links-container {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: #fff;
+  box-sizing: border-box;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  margin-bottom: 10px;
+}
+@media (max-width: 768px) {
+  .your-library .your-library-links-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.your-library .your-library-links-container .your-library-links {
+  padding-left: 0;
+  list-style: none;
+  display: -webkit-box;
+  /* OLD - iOS 6-, Safari 3.1-6, BB7 */
+  display: -ms-flexbox;
+  /* TWEENER - IE 10 */
+  display: -webkit-flex;
+  /* NEW - Safari 6.1+. iOS 7.1+, BB10 */
+  display: -moz-box;
+  display: flex;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  -webkit-flex-flow: row wrap;
+  flex-flow: row wrap;
+  -webkit-flex-align: flex-start;
+  -webkit-align-items: flex-start;
+  -ms-flex-align: flex-start;
+  align-items: flex-start;
+  margin: 0 -1rem;
+}
+ul .your-library .your-library-links-container .your-library-links {
+  padding-left: 40px;
+}
+.your-library .your-library-links-container .your-library-links > li {
+  -webkit-box-flex: 1;
+  /* OLD - iOS 6-, Safari 3.1-6 */
+  -webkit-flex: 1;
+  /* Safari 6.1+. iOS 7.1+, BB10 */
+  -ms-flex: 1;
+  /* IE 10 */
+  -moz-box-flex: 1;
+  flex: 1;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  min-width: 0;
+  /* firefox fix */
+  margin: 0 1rem;
+  box-sizing: border-box;
+  -webkit-box-flex: 0 0 calc(33.33333333% - 2rem) !important;
+  -webkit-flex: 0 0 calc(33.33333333% - 2rem) !important;
+  flex: 0 0 calc(33.33333333% - 2rem) !important;
+  -ms-flex: 0 1 auto;
+  /* ie fix */
+  width: calc(33.33333333% - 2rem);
+  /* ie fix */
+  max-width: calc(33.33333333% - 2rem);
+  /* moz fix */
+  text-align: center;
+  font-weight: bold;
+}
+.your-library .your-library-links-container .your-library-links > li a {
+  color: #242424;
+}
+.your-library .your-library-links-container .your-library-links > li a img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+@media (max-width: 480px) {
+  .your-library .your-library-links-container .your-library-links > li {
+    -webkit-box-flex: 0 0 calc(100% - 2rem) !important;
+    -webkit-flex: 0 0 calc(100% - 2rem) !important;
+    flex: 0 0 calc(100% - 2rem) !important;
+    -ms-flex: 0 1 auto;
+    /* ie fix */
+    width: calc(100% - 2rem);
+    /* ie fix */
+    max-width: calc(100% - 2rem);
+    /* moz fix */
+    margin-bottom: 1rem;
+  }
+}
+.your-library .your-library-exhibitions-container {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: #fff;
+  box-sizing: border-box;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+@media (max-width: 768px) {
+  .your-library .your-library-exhibitions-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions {
+  display: -webkit-box;
+  /* OLD - iOS 6-, Safari 3.1-6, BB7 */
+  display: -ms-flexbox;
+  /* TWEENER - IE 10 */
+  display: -webkit-flex;
+  /* NEW - Safari 6.1+. iOS 7.1+, BB10 */
+  display: -moz-box;
+  display: flex;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  -webkit-flex-flow: row wrap;
+  flex-flow: row wrap;
+  -webkit-flex-align: flex-start;
+  -webkit-align-items: flex-start;
+  -ms-flex-align: flex-start;
+  align-items: flex-start;
+  margin: 0 -1rem;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition {
+  -webkit-box-flex: 1;
+  /* OLD - iOS 6-, Safari 3.1-6 */
+  -webkit-flex: 1;
+  /* Safari 6.1+. iOS 7.1+, BB10 */
+  -ms-flex: 1;
+  /* IE 10 */
+  -moz-box-flex: 1;
+  flex: 1;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  min-width: 0;
+  /* firefox fix */
+  margin: 0 1rem;
+  box-sizing: border-box;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition > h3 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #242424;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition > h3 small,
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition > h3 .small {
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1;
+  color: #242424;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition > h3 small.block,
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition > h3 .small.block {
+  display: block;
+  margin-bottom: 2px;
+}
+a .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition > h3 {
+  color: inherit !important;
+}
+@media (max-width: 992px) {
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition.news {
+    -webkit-box-flex: 0 0 calc(100% - 2rem) !important;
+    -webkit-flex: 0 0 calc(100% - 2rem) !important;
+    flex: 0 0 calc(100% - 2rem) !important;
+    -ms-flex: 0 1 auto;
+    /* ie fix */
+    width: calc(100% - 2rem);
+    /* ie fix */
+    max-width: calc(100% - 2rem);
+    /* moz fix */
+    -webkit-order: 1;
+    -moz-order: 1;
+    order: 1;
+    margin-bottom: 1rem;
+  }
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition.exhibitions {
+    -webkit-order: 2;
+    -moz-order: 2;
+    order: 2;
+  }
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition.events {
+    -webkit-order: 3;
+    -moz-order: 3;
+    order: 3;
+  }
+}
+@media (max-width: 768px) {
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition {
+    -webkit-box-flex: 0 0 calc(100% - 2rem) !important;
+    -webkit-flex: 0 0 calc(100% - 2rem) !important;
+    flex: 0 0 calc(100% - 2rem) !important;
+    -ms-flex: 0 1 auto;
+    /* ie fix */
+    width: calc(100% - 2rem);
+    /* ie fix */
+    max-width: calc(100% - 2rem);
+    /* moz fix */
+    margin-bottom: 2rem;
+  }
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul {
+  padding-left: 0;
+  list-style: none;
+}
+ul .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul {
+  padding-left: 40px;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li {
+  margin-bottom: 1rem;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a {
+  color: #242424;
+  display: block;
+  position: relative;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-exhibition-item {
+  padding-left: 145px;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-exhibition-item .your-library-exhibition-image {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 130px;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-exhibition-item .your-library-exhibition-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 992px) {
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-exhibition-item {
+    /* padding-left: 105px; */
+  }
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-exhibition-item .your-library-exhibition-image {
+    /* width: 90px; */
+  }
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a .your-library-exhibition-date,
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a .your-library-news-date {
+  display: block;
+  color: #0076AD;
+  font-size: 12px;
+  font-weight: bold;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-events-item {
+  padding-left: 60px;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-events-item .your-library-events-date {
+  box-sizing: border-box;
+  display: inline-block;
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 45px;
+  border-top: 3px solid #242424;
+  padding-top: 3px;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-events-item .your-library-events-date .month {
+  display: block;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a.your-library-events-item .your-library-events-date .date {
+  display: block;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a .your-library-events-type {
+  display: block;
+  color: #0076AD;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition ul > li > a .your-library-events-time {
+  display: block;
+  font-size: 12px;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition.exhibitions ul > li,
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition.events ul > li {
+  min-height: 92px;
+}
+@media (max-width: 992px) {
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition.exhibitions ul > li,
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition.events ul > li {
+    /* min-height: 60px; */
+  }
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition .your-library-exhibition-more,
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition .your-library-events-more,
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition .your-library-news-more {
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0;
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition .your-library-exhibition-more {
+  padding-left: 145px;
+}
+@media (max-width: 992px) {
+  .your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition .your-library-exhibition-more {
+    /* padding-left: 105px; */
+  }
+}
+.your-library .your-library-exhibitions-container .your-library-exhibitions .your-library-exhibition .your-library-events-more {
+  padding-left: 60px;
+}
+</style>
+
+<section class="your-library">
+    <h2>Your Library</h2>
+    <p class="your-library-abstract"
+        >Use the largest library in the world online or in person! <a
+       href="/about/">More about the Library</a>.
+    </p>
+    <div class="your-library-links-container">
+        <ul class="your-library-links">
+            <li><a href="/visit/"><img
+                   src="/static/home/images/your-library/01-PlanYourVisit.jpg"
+                   alt=""
+                />Plan Your Visit</a></li>
+            <li><a href="http://www.loc.gov/rr/"><img
+                   src="/static/home/images/your-library/02-ResearchCenter.jpg"
+                   alt=""
+                />Research Centers</a></li>
+            <li><a href="https://ask.loc.gov/"><img
+                   src="/static/home/images/your-library/03-AskLibrarian.jpg"
+                   alt=""
+                />Ask a Librarian</a></li>
+        </ul>
+    </div>
+</section>
+<script>
+jQuery(function($){
+
+    $('.your-library-links li a').click(function() {
+        var label = $(this).text().trim();
+        UX.interaction($(this), 'Your Library', 'Click', label);
+    });
+
+});
+</script>
+
+
+    
+
+<style>
+.public-domain {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: #fff;
+  box-sizing: border-box;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  background-color: #26333B;
+}
+@media (max-width: 768px) {
+  .public-domain {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.public-domain h2 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #242424;
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 2.125rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+.public-domain h2 small,
+.public-domain h2 .small {
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1;
+  color: #242424;
+}
+.public-domain h2 small.block,
+.public-domain h2 .small.block {
+  display: block;
+  margin-bottom: 2px;
+}
+a .public-domain h2 {
+  color: inherit !important;
+}
+.public-domain h2 small,
+.public-domain h2 .small {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+}
+.public-domain h2 small.match-header,
+.public-domain h2 .small.match-header {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  text-transform: none;
+  font-weight: normal;
+  font-size: inherit;
+}
+.public-domain h2 .subheading {
+  font-family: 'Roboto Slab', Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  display: block;
+  margin-top: 5px;
+  text-transform: none;
+}
+.public-domain .public-domain-abstract {
+  text-align: center;
+  color: #fff;
+}
+.public-domain .public-domain-abstract a:link,
+.public-domain .public-domain-abstract a:visited,
+.public-domain .public-domain-abstract a:hover,
+.public-domain .public-domain-abstract a:focus,
+.public-domain .public-domain-abstract a:active {
+  color: #fff;
+}
+.public-domain .grid-view {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  /* OLD - iOS 6-, Safari 3.1-6, BB7 */
+  /* TWEENER - IE 10 */
+  /* NEW - Safari 6.1+. iOS 7.1+, BB10 */
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  -webkit-flex-align: stretch;
+  -webkit-align-items: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  /* search results */
+  display: -webkit-box;
+  /* OLD - iOS 6-, Safari 3.1-6, BB7 */
+  display: -ms-flexbox;
+  /* TWEENER - IE 10 */
+  display: -webkit-flex;
+  /* NEW - Safari 6.1+. iOS 7.1+, BB10 */
+  display: -moz-box;
+  display: flex;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  -webkit-flex-flow: row wrap;
+  flex-flow: row wrap;
+  -webkit-flex-align: flex-start;
+  -webkit-align-items: flex-start;
+  -ms-flex-align: flex-start;
+  align-items: flex-start;
+  margin: 0 -1rem;
+}
+.public-domain .grid-view > li {
+  -webkit-box-flex: ;
+  /* OLD - iOS 6-, Safari 3.1-6 */
+  -webkit-flex: ;
+  /* Safari 6.1+. iOS 7.1+, BB10 */
+  -ms-flex: ;
+  /* IE 10 */
+  -moz-box-flex: ;
+  flex: ;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  min-width: 0;
+  /* firefox fix */
+  margin: 0 0.99950025rem;
+  box-sizing: border-box;
+  -webkit-box-flex: 0 0 calc(25% - 2rem) !important;
+  -webkit-flex: 0 0 calc(25% - 2rem) !important;
+  flex: 0 0 calc(25% - 2rem) !important;
+  -ms-flex: 0 1 auto;
+  /* ie fix */
+  width: calc(25% - 2rem);
+  /* ie fix */
+  max-width: calc(25% - 2rem);
+  /* moz fix */
+  margin-bottom: 2rem;
+  background-color: transparent;
+}
+.public-domain .grid-view > li figure img,
+.public-domain .grid-view > li .figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+@media (max-width: 992px) {
+  .public-domain .grid-view > li {
+    -webkit-box-flex: 0 0 calc(33.33333333% - 2rem) !important;
+    -webkit-flex: 0 0 calc(33.33333333% - 2rem) !important;
+    flex: 0 0 calc(33.33333333% - 2rem) !important;
+    -ms-flex: 0 1 auto;
+    /* ie fix */
+    width: calc(33.33333333% - 2rem);
+    /* ie fix */
+    max-width: calc(33.33333333% - 2rem);
+    /* moz fix */
+  }
+}
+@media (max-width: 768px) {
+  .public-domain .grid-view > li {
+    -webkit-box-flex: 0 0 calc(50% - 2rem) !important;
+    -webkit-flex: 0 0 calc(50% - 2rem) !important;
+    flex: 0 0 calc(50% - 2rem) !important;
+    -ms-flex: 0 1 auto;
+    /* ie fix */
+    width: calc(50% - 2rem);
+    /* ie fix */
+    max-width: calc(50% - 2rem);
+    /* moz fix */
+  }
+}
+@media (max-width: 480px) {
+  .public-domain .grid-view > li {
+    -webkit-box-flex: 0 0 calc(50% - 2rem) !important;
+    -webkit-flex: 0 0 calc(50% - 2rem) !important;
+    flex: 0 0 calc(50% - 2rem) !important;
+    -ms-flex: 0 1 auto;
+    /* ie fix */
+    width: calc(50% - 2rem);
+    /* ie fix */
+    max-width: calc(50% - 2rem);
+    /* moz fix */
+  }
+}
+.public-domain .grid-view > li.merge-cells {
+  -webkit-box-flex: 0 0 calc(100% - 2rem) !important;
+  -webkit-flex: 0 0 calc(100% - 2rem) !important;
+  flex: 0 0 calc(100% - 2rem) !important;
+  -ms-flex: 0 1 auto;
+  /* ie fix */
+  width: calc(100% - 2rem);
+  /* ie fix */
+  max-width: calc(100% - 2rem);
+  /* moz fix */
+}
+.public-domain .grid-view.gallery-view > li {
+  border: 1px solid #EFEFEF;
+  padding: 1rem;
+}
+.public-domain .grid-view.gallery-view > li figure,
+.public-domain .grid-view.gallery-view > li .figure {
+  margin-bottom: 1rem;
+}
+.public-domain .grid-view.list-view {
+  display: -webkit-box;
+  /* OLD - iOS 6-, Safari 3.1-6, BB7 */
+  display: -ms-flexbox;
+  /* TWEENER - IE 10 */
+  display: -webkit-flex;
+  /* NEW - Safari 6.1+. iOS 7.1+, BB10 */
+  display: -moz-box;
+  display: flex;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  -webkit-flex-flow: row wrap;
+  flex-flow: row wrap;
+  -webkit-flex-align: stretch;
+  -webkit-align-items: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  margin: 0 0;
+}
+.public-domain .grid-view.list-view > li {
+  -webkit-box-flex: 1;
+  /* OLD - iOS 6-, Safari 3.1-6 */
+  -webkit-flex: 1;
+  /* Safari 6.1+. iOS 7.1+, BB10 */
+  -ms-flex: 1;
+  /* IE 10 */
+  -moz-box-flex: 1;
+  flex: 1;
+  /* NEW, Spec - Firefox, Chrome, Opera */
+  min-width: 0;
+  /* firefox fix */
+  margin: 0 0;
+  box-sizing: border-box;
+  -webkit-box-flex: 0 0 calc(100% - 0rem) !important;
+  -webkit-flex: 0 0 calc(100% - 0rem) !important;
+  flex: 0 0 calc(100% - 0rem) !important;
+  -ms-flex: 0 1 auto;
+  /* ie fix */
+  width: calc(100% - 0rem);
+  /* ie fix */
+  max-width: calc(100% - 0rem);
+  /* moz fix */
+}
+.public-domain .grid-view > li {
+  padding: 10px;
+  background-color: #fff;
+}
+.public-domain .grid-view > li figure {
+  margin: 0;
+}
+.public-domain .grid-view > li .description {
+  /* display: none; */
+}
+.public-domain .grid-view > li.show-more {
+  display: none;
+}
+.public-domain .public-domain-button-wrapper {
+  text-align: center;
+}
+.public-domain .public-domain-button-wrapper .public-domain-button {
+  margin: 1rem 0 0;
+  padding: 0 15px;
+  border-radius: 30px;
+  border: 1px solid #0076AD;
+  color: #0076AD;
+  background-color: #fff;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+</style>
+<script>
+jQuery(function($){
+    // public domain
+    var public_domain = $('.public-domain .grid-view').isotope({
+        
+        itemSelector: '.public-domain .grid-view > li',
+        percentPosition: true
+    });
+    public_domain.imagesLoaded().progress( function() {
+        public_domain.isotope('layout');
+    });
+
+    $('.public-domain-button-wrapper button').click(function() {
+        $('.public-domain-results .show-more img').each(function(i, img){
+            $(img).attr('src', $(img).attr('data-src'));
+        });
+        public_domain.imagesLoaded().progress( function() {
+            $('.public-domain-results .show-more').removeClass('show-more');
+            $('.public-domain-button').hide();
+            public_domain.isotope('layout');
+            // focus on first show-more item
+            $('#featured_public_domain_13 .description a').focus();
+        });
+    });
+    $('.public-domain-results.search-results a').click(function(event) {
+        var item = $(this).closest('li'),
+            index = $(item).parent().children().index(item) + 1,
+            label = '[' + index + ']:' + item.text().trim();
+        UX.interaction($(this), 'Public Domain', 'Click', label);
+    });
+});</script>
+
+<section class="public-domain"><a id="reuse" name="reuse"></a>
+   <h2>Free to Use and Reuse: Jewish American Heritage</h2>
+   <p class="public-domain-abstract">
+       <p style="color: #fff">Selected portraits, events, and sites represent the historical experiences and achievements of Jewish Americans from the 18th to the 20th century. A formal celebration of Jewish American heritage occurs each year in the United States in May. Unless otherwise noted, the images are from the Prints & Photographs Division.</p> <p style="color: #fff">Browse more <a href="/free-to-use/" style="color: #fff;text-decoration: underline">content that is free to use and reuse <i class="icon icon-angle-double-right"></i></a></p>
+
+   </p>
+   <ul class="search-results grid-view public-domain-results">
+       
+       <li 
+           id="featured_public_domain_1">
+           <figure>
+               <a href="/resource/ppmsca.05651/" tabindex="-1">
+               <img alt="Poster shows a group of men and women looking towards the Statue of Liberty with the Manhattan skyline behind it. A rainbow in red, white, and blue stretches over the statue. Yiddish text is beneath the image."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-1.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.05651/"><span>“Food will win the war. You came here seeking freedom, now you must help to preserve it.” World War I poster by Charles Chambers, in Yiddish, 1917.
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_2">
+           <figure>
+               <a href="/resource/ppmsca.06591/" tabindex="-1">
+               <img alt="Two young women wearing protest sashes look at the camera. They hold small American flags with men and boys standing around them."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-2.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.06591/"><span>Labor parade, New York City. Sashes read “Abolish Child Slavery!” in English and Yiddish. Photo by Bain News Service, 1909.
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_3">
+           <figure>
+               <a href="/resource/ppmsca.56645/" tabindex="-1">
+               <img alt="A large, 9-branch menorah is in the foreground with the White House in the background."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-3.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.56645/"><span>National Hanukkah Menorah in Lafayette Park across from the White House, Washington, D.C. Photo by Warren Leffler, 1979.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_4">
+           <figure>
+               <a href="/resource/gtfy.07184/" tabindex="-1">
+               <img alt="Two Jewish men and two Black men in suits sit at a table with microphones in front of them. Several men and one woman stand in the background."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-4.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/gtfy.07184/"><span>Committee for Jewish-Black relations. Photo by Bernard Gotfryd, 1983.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_5">
+           <figure>
+               <a href="/resource/ppmsca.58222/" tabindex="-1">
+               <img alt="Half-length portrait of a seated woman speaking. She wears a jacket and glasses with her hair pulled back."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-5.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.58222/"><span>Ruth Bader Ginsburg testifies at the congressional hearing for her Supreme Court nomination. Photo by R. Michael Jenkins, 1993.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_6">
+           <figure>
+               <a href="/resource/ihas.200186086.0?st=gallery" tabindex="-1">
+               <img alt="Large illustration shows women at the factory windows surrounded by flames. The text is in both Yiddish and English."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-6.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ihas.200186086.0?st=gallery"><span>“Die Fire Korbunes” (The Fire Victims). Sheet music cover for an elegy about the Triangle Shirtwaist Company fire, New York City, 1911. (Music Division)
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_7">
+           <figure>
+               <a href="/resource/ppmsca.05439/" tabindex="-1">
+               <img alt="Sketch shows a large two-story building with a steeple and many windows, behind a wooden fence."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-7.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.05439/"><span>Kahal Kadosh Beth Elohim Synagogue (1793-1838), Charleston, South Carolina. Drawing by John Rubens Smith, around 1812.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_8">
+           <figure>
+               <a href="/resource/cph.3g03277/" tabindex="-1">
+               <img alt="Harry Houdini stands looking at the camera, wearing a loincloth and wrapped in chains with heavy locks."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-8.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/cph.3g03277/"><span>Harry Houdini, magician and escape artist. Photo by J.F. Blote, 1903. Rare Book & Special Collections Division.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_9">
+           <figure>
+               <a href="/resource/hec.22989/" tabindex="-1">
+               <img alt="Seven baseball players in their uniforms (New York Yankees, Detroit Tigers, and Boston Red Sox) stand in a row leaning on their bats with people gathering in the stands behind them."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-9.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/hec.22989/"><span>Hank Greenberg (far right) on the All Star baseball team, Griffith Stadium, Washington, DC. Photo by Harris & Ewing, 1937.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_10">
+           <figure>
+               <a href="/resource/ppss.01002/" tabindex="-1">
+               <img alt="Man seated at a table, speaking and gesturing with his hands. He&#39;s wearing a suit, and an American flag is in the background."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-10.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppss.01002/"><span>Elie Wiesel, Nobel Peace Prize winner. Photo by Michael Geissinger, 1988.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_11">
+           <figure>
+               <a href="/resource/ppmsca.05655/" tabindex="-1">
+               <img alt="Poster shows a large matzo in the middle with a small box of matzos at the bottom. The text at the top is in Hebrew letters."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-11.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.05655/"><span>Kosher for Passover. Goodman's matzos. Poster by Robert Gage, 1963.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li 
+           id="featured_public_domain_12">
+           <figure>
+               <a href="/resource/cph.3c25114/" tabindex="-1">
+               <img alt="Young woman wearing a dark sleeveless dress with a cameo broach poses with both hands raised in a gesture like animal claws."
+                   
+                   src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-12.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/cph.3c25114/"><span>Barbra Streisand, singer and actress. Photo by Al Ravenna, 1962.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_13">
+           <figure>
+               <a href="/resource/ihas.200182133.0?st=gallery" tabindex="-1">
+               <img alt="A female figure of Liberty stands at the left, and a bald eagle appears above the creators&#39; names. The title appears at the top in Yiddish and English."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-13.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ihas.200182133.0?st=gallery"><span>“Long Live the Land of the Free." Sheet music cover by Solomon Smulowitz and J.M. Rumshisky, 1911. (Music Division)
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_14">
+           <figure>
+               <a href="/resource/cph.3b01119/" tabindex="-1">
+               <img alt="Head-and-shoulders portrait shows Emma Lazarus looking to the left wearing a dark outfit with a white collar. Her signature appears below the portrait."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-14.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/cph.3b01119/"><span>Emma Lazarus, poet. Photomechanical print after photo by William Kurtz, around 1888.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_15">
+           <figure>
+               <a href="/resource/pga.03758/" tabindex="-1">
+               <img alt="Head-and-shoulders portrait shows Isaac Leeser looking to the left wearing a dark suit with a tie. His signature appears below the portrait."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-15.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/pga.03758/"><span>Isaac Leeser, religious leader. Lithograph by I. Goldman, 1868.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_16">
+           <figure>
+               <a href="/resource/cph.3c09117/" tabindex="-1">
+               <img alt="Head-and-shoulders portrait of a young woman. Her dark hair is pulled back from her face with a curl over her forehead."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-16.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/cph.3c09117/"><span>Rebecca Gratz, philanthropist. Photo of a portrait painted by Edward Greene Malbone, around 1800.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_17">
+           <figure>
+               <a href="/resource/hhh.ri0083.photos/?sp=1" tabindex="-1">
+               <img alt="Front view of a two-story building surrounded by a fence. A porch shelters the front entrance. Large windows are on the first and second floors."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-17.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/hhh.ri0083.photos/?sp=1"><span>Touro Synagogue, Congregation Jeshuat Israel, Newport, Rhode Island, dedicated in 1763. Historic American Buildings Survey photo, 1971.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_18">
+           <figure>
+               <a href="https://www.loc.gov/exhibits/haventohome/haven-haven.html#obj28" tabindex="-1">
+               <img alt="A text-only title page with a quote from a poem by Byron and an 1871 acquisition stamp for the Library of Congress."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-18.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="https://www.loc.gov/exhibits/haventohome/haven-haven.html#obj28"><span>Fancy's Sketch Book. By Miss Penina Moise, Charleston, South Carolina, 1833. Title page for a book of poetry. (Rare Book & Special Collections Division)
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_19">
+           <figure>
+               <a href="/resource/highsm.44186/" tabindex="-1">
+               <img alt="The large room has rows of wooden pews and stained glass windows. A pipe organ is on the balcony in the back of the room."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-19.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/highsm.44186/"><span>Interior of Kahal Kadosh Beth Elohim Synagogue (built 1840), Charleston, South Carolina. Photo by Carol M. Highsmith, 2017.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_20">
+           <figure>
+               <a href="/resource/ppmsca.05662/" tabindex="-1">
+               <img alt="Certificate with text and blank spaces in the center for membership information surrounded by eight vignettes showing such religious symbols and scenes as a menorah and Moses with the Ten Commandments."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-20.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.05662/"><span>Independent Order of B'nai B'rith. Membership certificate by Louis Kurz, 1876.
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_21">
+           <figure>
+               <a href="/resource/nclc.03863/" tabindex="-1">
+               <img alt="A large group of boys wearing cold-weather clothes and hats stands on the steps of a building. Some of them are holding newspapers under their arms."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-21.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/nclc.03863/"><span>Newsboys waiting for the "Forwards" Jewish paper at 1 a.m. ... New York City. Photo by Lewis Hine, 1913.
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_22">
+           <figure>
+               <a href="https://chroniclingamerica.loc.gov/lccn/sn83045487/1915-04-16/ed-1/seq-21" tabindex="-1">
+               <img alt="Photo engraving shows Aleichem writing while wearing a suit and tie. Text above the portrait says “Russia Too Sad for Humorist.”
+"
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-22.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="https://chroniclingamerica.loc.gov/lccn/sn83045487/1915-04-16/ed-1/seq-21"><span>"Sholem Aleichem, Yiddish Mark Twain.” Portrait in "The Day Book" newspaper, April 16, 1915. (Chronicling America)
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_23">
+           <figure>
+               <a href="/resource/ppmsc.00139/" tabindex="-1">
+               <img alt="Woman seated on a street car, wearing a hat and glasses, looks out at the photographer."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-23.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsc.00139/"><span>Emma Goldman, political activist, on a street car. Photo by Bain News Service, 1917.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_24">
+           <figure>
+               <a href="/resource/hec.16557/" tabindex="-1">
+               <img alt="Man sitting in a chair looks directly into the camera. He is wearing a judicial robe and holding a multi-page document."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-24.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/hec.16557/"><span>Louis Brandeis, Supreme Court Justice. Photo by Harris & Ewing, around 1920.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_25">
+           <figure>
+               <a href="/resource/npcc.13707/" tabindex="-1">
+               <img alt="President Calvin Coolidge stands at an outdoor lectern. A large crowd of men and women sit behind him, and a military band sits in front."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-25.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/npcc.13707/"><span>Coolidge at cornerstone laying of Jewish Community Center, Washington, DC. Photo by National Photo Co., 1925.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_26">
+           <figure>
+               <a href="/resource/musftpplaybills.200220893.0" tabindex="-1">
+               <img alt="Flier has a mix of typewritten and hand-drawn text. The information, including title, creators, location, dates, and prices, is in English and Yiddish."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-26.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/musftpplaybills.200220893.0"><span>"It Can't Happen Here." Jewish Theatre Project, New York City, 1930s. (Music Division)
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_27">
+           <figure>
+               <a href="/resource/ppmsca.05649/" tabindex="-1">
+               <img alt="Einstein looks past the camera while holding the certificate in one hand and also shaking the hand of the judge who gave him the document."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-27.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ppmsca.05649/"><span>Albert Einstein, physicist, receiving American citizenship certificate. Photo by Al. Aumuller, 1940.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_28">
+           <figure>
+               <a href="/resource/cph.3f05474/" tabindex="-1">
+               <img alt="The poster includes information in English and Yiddish, including dates, location, and prices. A drawing at the bottom of the poster shows three people talking or singing while one of them sews."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-28.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/cph.3f05474/"><span>"Dus Groise Gevins." Play by Sholem Aleichem. Poster for performance at Memorial High School, Roxbury, Massachusetts, 1938
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_29">
+           <figure>
+               <a href="/resource/fsa.8d21921/" tabindex="-1">
+               <img alt="Shop window displays books with titles in Hebrew letters, candlesticks, and other items. A shield-shaped sign in the middle of the window says “God Bless America/It’s Great to Be an American.”
+"
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-29.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/fsa.8d21921/"><span>Window of a Jewish religious shop on Broom Street, New York City. Photo by Marjory Collins, 1942.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_30">
+           <figure>
+               <a href="/resource/fsa.8c27277/" tabindex="-1">
+               <img alt="Two men and two women stand around a scale in a field of beans. One man weighs a basket of beans while the others watch. Two are holding full baskets on their shoulders."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-30.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/fsa.8c27277/"><span>Jewish family who joined the migrants in harvesting the bean crop, Seabrook Farm, Bridgeton, New Jersey. Photo by John Collier, 1942.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_31">
+           <figure>
+               <a href="/resource/fsa.8d03957/" tabindex="-1">
+               <img alt="Half-length portrait of a middle-aged man wearing a U.S. Army uniform and skull cap looks down at a small book in his hand."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-31.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/fsa.8d03957/"><span>Chaplain David Rubin, Orthodox Jewish, of Long Island, New York. U.S. Army chaplain school, Fort Benjamin Harrison, Indiana. Photo by Jack Delano, 1942.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_32">
+           <figure>
+               <a href="/resource/sn78000090/1955-09-16/ed-1/?sp=1&amp;st=image" tabindex="-1">
+               <img alt="Front page of a newspaper. In the center, there is a large illustration of a hand writing in “The Book of Life Year 5716.” Below the book is a shofar (ram’s horn) with a New Year’s greeting.
+"
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-32.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/sn78000090/1955-09-16/ed-1/?sp=1&amp;st=image"><span>Rosh Hashonah issue of The Southern Jewish Weekly (Jacksonville, Fla.), September 16, 1955. (Chronicling America)</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_33">
+           <figure>
+               <a href="/resource/hhh.vi0030.photos/?sp=2&amp;st=image" tabindex="-1">
+               <img alt="Small octagonal building with a gated entrance surrounded by low stone wall and tall palm trees."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-33.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/hhh.vi0030.photos/?sp=2&amp;st=image"><span>Beth Ha-Chaim, Jewish Cemetery Chapel, Charlotte Amalie, St. Thomas, Virgin Islands. Photo by Historic American Buildings Survey, 1958. (Sign above gate translates as House of Life.)</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_34">
+           <figure>
+               <a href="/resource/cph.3c11600/" tabindex="-1">
+               <img alt="Head-and-shoulders portrait of woman smiling while she looks into the camera. She is wearing a pearl necklace"
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-34.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/cph.3c11600/"><span>Ann Landers (Esther Pauline Lederer), advice columnist. Photo by Fred Palumbo, 1961.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_35">
+           <figure>
+               <a href="/resource/ds.04414/" tabindex="-1">
+               <img alt="Group portrait of eleven men wearing suits. They stand in a half circle preparing for a formal group photo."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-35.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ds.04414/"><span>Rabbi Joachim Prinz (center) and other Civil Rights leaders meet with President John F. Kennedy after the March on Washington, DC. Photo by Warren Leffler, 1963,</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_36">
+           <figure>
+               <a href="/resource/ds.12304/" tabindex="-1">
+               <img alt="Poster shows Bella Abzug&#39;s face--smiling widely and wearing a hat."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-36.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/ds.12304/"><span>"This woman's place is in the House -- the House of Representatives! Bella Abzug for Congress." Campaign poster, 1971-1976.
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_37">
+           <figure>
+               <a href="/resource/gtfy.08073/" tabindex="-1">
+               <img alt="Two young boys wearing skull caps sit on a sawhorse used as a street barrier. A black and red flag on the barrier says “Let Our People Go.” Behind the boys is a stroller and a banner that says “FREE SOVIET JEWS” and lists many Jewish American organizations.
+"
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-37.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/gtfy.08073/"><span>Demonstration to free Russian Jews, New York City. Photo by Bernard Gotfryd, 1980s.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_38">
+           <figure>
+               <a href="/resource/gtfy.01934/" tabindex="-1">
+               <img alt="Woman faces the camera while standing in front of one of her large, abstract expressionist paintings. She has short grey hair and wears a bright pink robe."
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-38.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/gtfy.01934/"><span>Lee Krasner, artist. Photo by Bernard Gotfryd, 1983.</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_39">
+           <figure>
+               <a href="/resource/highsm.22301/" tabindex="-1">
+               <img alt="A sidewalk square shows two hands, two shoes, Douglas&#39; signature, and the date “9/10/97.”
+"
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-39.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="/resource/highsm.22301/"><span>Michael Douglas' hand and shoe in cement in front of Grauman's Chinese Theatre in 1997 in Hollywood, California. Photo by Carol M. Highsmith, 2012.
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+       <li class="show-more"
+           id="featured_public_domain_40">
+           <figure>
+               <a href="https://www.loc.gov/exhibits/haventohome/" tabindex="-1">
+               <img alt="The Jewish Immigrant. Vol. 2, no. 1. (January 1909). New York: Hebrew Immigrant Aid Society, 1909.
+"
+                   
+                   data-src="/static/portals/free-to-use/public-domain/jewish-americans/jewish-americans-40.jpg"
+                   
+                    />
+               </a>
+           </figure>
+           <div class="description">
+           <div class="item-description">
+           <h2><a href="https://www.loc.gov/exhibits/haventohome/"><span>Exhibition "From Haven to Home: 350 Years of Jewish American Life"
+</span></a></h2>
+           </div>
+           </div>
+       </li>
+       
+   </ul>
+   <div class="public-domain-button-wrapper">
+       <button
+        class="button button-tertiary button-round"
+        >Show More Images</button>
+   </div>
+</section>
+
+
+</main>
+
+</div>
+
+
+    
+
+
+<style>.footer {
+  background-color: #F6F6F6;
+  border-top: 1px solid #808080;
+  padding-top: 35px;
+  padding-bottom: 40px;
+}
+.footer a {
+  color: #242424;
+}
+@media print {
+  .footer {
+    display: none;
+  }
+}
+.footer-container {
+  max-width: 85.71428571rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  background-color: transparent;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  .footer-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.footer-social-links-wrapper {
+  border-bottom: 1px solid #808080;
+  padding-bottom: 21px;
+  margin-bottom: 21px;
+  text-align: center;
+}
+@media (min-width: 993px) {
+  .footer-social-links-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+.footer-social-title {
+  font-size: 18px;
+  font-weight: normal;
+  color: #242424;
+  margin: 0 25px 0 0;
+}
+@media (max-width: 992px) {
+  .footer-social-title {
+    display: block;
+    margin: 0 0 7px;
+  }
+}
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-social-links > li {
+  padding: 3px;
+}
+.footer-social-links > li i {
+  font-size: 17.5px;
+}
+.footer-social-links > li span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.footer-social-links > li a .icon-external-link {
+  font-size: inherit;
+}
+.footer-social-links > li.footer-social-link-rss a {
+  color: #F05129;
+}
+.footer-social-links > li.footer-social-link-e-mail a {
+  color: #0076AD;
+}
+.footer-social-links > li.footer-social-link-email a {
+  color: #0076AD;
+}
+.footer-social-links > li.footer-social-link-email i {
+  font-size: 36px;
+}
+.footer-social-links > li.footer-social-link-survey {
+  border-left: 1px solid #808080;
+  padding-left: 18px;
+  margin-left: 14px;
+}
+.footer-social-links > li.footer-social-link-survey a {
+  color: #0076AD;
+}
+@media (max-width: 992px) {
+  .footer-social-links > li.footer-social-link-survey {
+    flex-basis: 100%;
+    border: none;
+    padding: 0;
+    margin: 7px 0 0;
+  }
+}
+.footer-social-links > li:not(.footer-social-link-survey) a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-row {
+  align-items: center !important;
+}
+@media (min-width: 993px) {
+  .footer-row {
+    display: -webkit-box;
+    /* OLD - iOS 6-, Safari 3.1-6, BB7 */
+    display: -ms-flexbox;
+    /* TWEENER - IE 10 */
+    display: -webkit-flex;
+    /* NEW - Safari 6.1+. iOS 7.1+, BB10 */
+    display: -moz-box;
+    display: flex;
+    /* NEW, Spec - Firefox, Chrome, Opera */
+    -webkit-flex-flow: row wrap;
+    flex-flow: row wrap;
+    -webkit-flex-align: flex-start;
+    -webkit-align-items: flex-start;
+    -ms-flex-align: flex-start;
+    align-items: flex-start;
+    margin: 0 -1rem;
+  }
+}
+.footer-links-wrapper .footer-links {
+  padding-left: 0;
+  list-style: none;
+  margin: 0 -8.75px;
+  margin-bottom: 0;
+  font-size: 12px;
+}
+ul .footer-links-wrapper .footer-links {
+  padding-left: 40px;
+}
+.footer-links-wrapper .footer-links > li {
+  display: inline-block;
+  margin: 0 8.75px;
+}
+.footer-links-wrapper .footer-links > li {
+  margin-top: 3px;
+  margin-bottom: 3px;
+}
+@media (max-width: 992px) {
+  .footer-links-wrapper {
+    text-align: center;
+    margin-bottom: 21px;
+  }
+}
+@media (min-width: 993px) {
+  .footer-links-wrapper {
+    -webkit-box-flex: 1;
+    /* OLD - iOS 6-, Safari 3.1-6 */
+    -webkit-flex: 1;
+    /* Safari 6.1+. iOS 7.1+, BB10 */
+    -ms-flex: 1;
+    /* IE 10 */
+    -moz-box-flex: 1;
+    flex: 1;
+    /* NEW, Spec - Firefox, Chrome, Opera */
+    min-width: 0;
+    /* firefox fix */
+    margin: 0 1rem;
+    box-sizing: border-box;
+  }
+}
+.footer-links-new {
+  padding-left: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 1rem;
+  text-align: left;
+  margin-bottom: 3rem;
+}
+.footer-links-new > li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+@media (min-width: 481px) {
+  .footer-links-new {
+    columns: 3;
+  }
+}
+@media (min-width: 993px) {
+  .footer-links-new {
+    margin-bottom: 0;
+  }
+}
+.intersites-links-wrapper {
+  margin: 0 14px;
+}
+@media (max-width: 992px) {
+  .intersites-links-wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0 28px;
+  }
+}
+.intersites-links {
+  padding-left: 0;
+  list-style: none;
+  margin: 0 -1rem;
+}
+ul .intersites-links {
+  padding-left: 40px;
+}
+.intersites-links > li {
+  display: inline-block;
+  margin: 0 1rem;
+}
+.intersites-links > li > a {
+  display: block;
+}
+.intersites-links > li > a span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+@media (max-width: 992px) {
+  .intersites-links > li > a {
+    margin: 5px 0;
+  }
+}
+@media (max-width: 992px) {
+  .intersites-links {
+    text-align: center;
+  }
+}
+</style>
+<script>//UX Interaction Tracking
+jQuery(function($){
+    $('.footer-social-links li a').click(function(e){
+        var label = $(this).text().trim();
+        UX.interaction($(this), 'Follow', 'Click', label);
+    });
+    $('.footer-links li a').click(function(e){
+        var label = $(this).text().trim();
+        UX.interaction($(this), 'Footer', 'Click', label);
+    });
+});
+</script>
+
+
+<footer class="footer" role="contentinfo">
+    
+
+<style>.back-to-top a {
+  position: fixed;
+  z-index: 999;
+  bottom: 10px;
+  right: 10px;
+}
+</style>
+<script>jQuery(function ($) {
+    var scroll_timer,
+        displayed = false,
+        $message = $('.back-to-top a').hide(),
+        $window = $(window),
+        top = $(document.body).children(0).position().top;
+
+    $("#back-to-top").click(function(event){
+        $("#top").focus();
+        $window.scrollTop(0);
+        event.preventDefault();
+        return false;
+    });
+
+    $window.scroll(function () {
+        window.clearTimeout(scroll_timer);
+        scroll_timer = window.setTimeout(function () {
+            if($window.scrollTop() <= top){
+                displayed = false;
+                $message.fadeOut(800);
+            }else if(!displayed){
+                displayed = true;
+                $message.stop(true, true).show().click(function(){
+                    $message.fadeOut(800);
+                });
+            }
+        }, 100);
+    });
+
+    $("#back-to-top").click(function(e){
+        UX.interaction($(this), 'Footer', 'click', 'Back to top');
+    });
+});
+</script>
+
+
+<div class="back-to-top">
+    <a class="button button-small" id='back-to-top' href='#top' role="button"><i class="icon icon-arrow-up"></i> <span>Back to top</span></a>
+</div>
+
+    <div class="footer-container">
+        <div class="footer-social-links-wrapper">
+            <span class="footer-social-title"><a href="/connect/">Follow Us</a></span>
+            <ul class="footer-social-links">
+                <li class="footer-social-link-email">
+                    <a href="https://loc.gov/subscribe/" title="Email">
+                        <img src=imgs/email.svg width="32" height="32" alt="Email" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-facebook">
+                    <a href="https://www.facebook.com/libraryofcongress/" title="Library of Congress Facebook">
+                        <img src=imgs/facebook.svg width="32" height="32" alt="Library of Congress Facebook" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-twitter">
+                    <a href="https://www.twitter.com/librarycongress" title="Library of Congress Twitter">
+                        <img src=imgs/twitter.svg width="32" height="32" alt="Library of Congress Twitter" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-youtube">
+                    <a href="https://www.youtube.com/libraryofcongress/" title="Library of Congress Youtube">
+                        <img src=imgs/youtube.svg width="32" height="32" alt="Library of Congress Youtube" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-pinterest">
+                    <a href="https://www.pinterest.com/LibraryCongress/" title="Library of Congress Pinterest">
+                        <img src=imgs/pinterest.svg width="32" height="32" alt="Library of Congress Pinterest" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-flickr">
+                    <a href="https://www.flickr.com/photos/library_of_congress/" title="Library of Congress Flickr">
+                        <img src=imgs/flickr.svg width="32" height="32" alt="Library of Congress Flickr" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-instagram">
+                    <a href="https://instagram.com/librarycongress/" title="Library of Congress Instagram">
+                        <img src=imgs/instagram.svg width="32" height="32" alt="Library of Congress Instagram" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-itunes">
+                    <a href="https://itunes.apple.com/us/artist/library-of-congress/id1280713133?mt=2" title="Library of Congress iTunesU">
+                        <img src=imgs/itunesU.svg width="32" height="32" alt="Library of Congress iTunesU" loading="lazy" />
+                    </a>
+                </li>
+                <li class="footer-social-link-survey"><a
+                    
+                    href="https://www.research.net/r/libraryofcongress?site=homepage"
+                    
+                    title="Take our survey">Take our survey <i class="icon icon-external-link"><span>External</span></i></a></li>
+            </ul>
+        </div>
+        <div class="footer-row">
+            <div class="footer-links-wrapper">
+                
+                <ul class="footer-links">
+                    <li><a href="/accessibility/">Accessibility</a></li>
+                    <li><a href="/legal/">Legal</a></li>
+                    <li><a href="/about/office-of-the-inspector-general/">Inspector General</a></li>
+                    <li><a href="/legal/standard-disclaimer-for-external-links/">External Link Disclaimer</a></li>
+                    <li><a href="https:////www.usa.gov/">USA.gov</a></li>
+                    <li><a href="/careers/">Careers</a></li>
+                    <li><a href="/contact/">Contact</a></li>
+                    <li><a href="https://newsroom.loc.gov">Media</a></li>
+                    <li><a href="/programs/support-the-library-of-congress/">Donate</a></li>
+                    <li><a href="https://library-of-congress-shop.myshopify.com/">Shop</a></li>
+                </ul>
+                
+            </div>
+            <div class="intersites-links-wrapper">
+                <ul class="intersites-links">
+                    <li class="intersites-link-congress"><a href="https://www.congress.gov/"><img src=imgs/congress-gov.svg alt="Congress.gov" width="121" height="24" loading="lazy" /></a></li>
+                    <li class="intersites-link-copyright"><a href="https://copyright.gov"><img src=imgs/copyright-gov.svg alt="United States Copyright Office" width="176" height="24" loading="lazy" /></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+
+    
+
+
+<script>(function(){
+
+var data_listeners = {};
+
+
+window.addDataListener = function(channel, callback){
+    if(!data_listeners[channel]){
+        data_listeners[channel] = [];
+    }
+    data_listeners[channel].push(callback);
+    load_data(channel, callback);
+};
+
+
+/* 
+Uses local storage for messaging. Set message in local storage and
+clear it right away. This is a safe way how to communicate with other
+tabs while not leaving any traces. */
+window.broadcastData = function(channel, data, replay){
+    message_broadcast(channel, data, replay);
+};
+
+
+function message_broadcast(channel, data, replay){
+    var message = {
+        channel: channel,
+        data: data
+    }
+    localStorage.setItem('message', JSON.stringify(message));
+    localStorage.removeItem('message');
+
+    if(replay){
+        save_data(channel, data);
+    }
+};
+
+
+function message_receive(event){
+    var i,
+        channel,
+        data,
+        listeners,
+        listener,
+        message;
+
+    if(!event || event.key != 'message' || !event.newValue){ return; }
+
+    message = JSON.parse(event.newValue);
+    if(!message){ return; }
+
+    channel = message.channel
+    if(!channel){ return; }
+
+    listeners = data_listeners[channel];
+    if(!listeners){ return; }
+
+    data = message.data;
+    for(i = 0; i < listeners.length; i++){
+        listener = listeners[i];
+        listener(data);
+    }
+};
+
+
+function save_data(channel, data){
+    var saved_data = localStorage.getItem(channel),
+        keys,
+        i;
+
+    if(saved_data){
+        try {
+            saved_data = JSON.parse(saved_data);
+        } catch (error) {
+            // We loose the stored state, but dont end up in a vicous cycle
+            // never being able to save it again.
+            saved_data = {};
+        }
+    } else {
+        saved_data = {};
+    }
+    keys = Object.keys(data);
+    for(i = 0; i < keys.length; i++){
+        saved_data[keys[i]] = data[keys[i]];
+    }
+    localStorage.setItem(channel, JSON.stringify(saved_data));
+};
+
+
+function load_data(channel, callback){
+    var data = localStorage.getItem(channel);
+    if(data){
+        data = JSON.parse(data);
+        callback(data);
+    }
+};
+
+window.addEventListener('storage', message_receive);
+
+})();</script>
+
+
+
+
+<script defer='defer'>
+LOCSuggest = {
+	serviceUrl: 'https://www.loc.gov/search/suggest/'
+};
+MEDIA_URL = 'https://media.loc.gov';
+</script>
+
+<script defer='defer'
+    type="text/javascript"
+    src='/static/javascript/base.js'></script>
+
+<!--[if lt IE 9]>
+<script src="js/html5shiv.js"></script>
+<script src="js/selectivizr.js"></script>
+<![endif]-->
+
+
+
+<script defer='defer'>
+PORTAL_FORM_KEY = '7500e8078fc5ca1c650558ec7ba37438';
+</script>
+
+
+
+
+
+    <script defer='defer'>
+
+jQuery(function($) {
+    /*
+        Grid layout
+     */
+
+    var isotope_options = {
+        itemSelector: '.item'
+    };
+    // If in the grid style then make sure the
+    // pages are in order and there are no blank spaces
+
+    
+
+    
+    $('.search-results.grid-view').isotope(isotope_options);
+    imagesLoaded( $('#results'), function() {
+        $('.search-results.grid-view').isotope(isotope_options);
+    });
+    
+
+    var $iconic = $(".iconic");
+    if ($iconic.length > 0) {
+        var loaded_count = 0;
+        $iconic.on("load", function() {
+            loaded_count++;
+            // trigger isotope every once in a while as the images are loading:
+            if (loaded_count % 5 === 0) {
+                $('.search-results.grid-view').isotope(isotope_options);
+            }
+        });
+    }
+
+    // escape key to close focus and hover text
+    $('.search-results.grid-view .description a').on('keyup',function(e) {
+        if(e.keyCode == 27){
+            $(this).blur();
+        }
+    });
+    $('.search-results.grid-view .description a').hover(
+       function(){ $(this).addClass('hovered') },
+       function(){ $(this).removeAttr('class') }
+    )
+    $(document).on('keyup',function(e) {
+       if (e.which == 27) {
+          $('.hovered').addClass('close');
+       }
+    });
+});
+
+jQuery(function($) {
+    
+
+    var slider;
+    function create_slideshow($selector) {
+        slider = $selector.royalSlider({
+            fullscreen: {
+                enabled: true,
+                nativeFS: true
+            },
+            controlNavigation: 'thumbnails',
+            imageScaleMode:'none',
+            imageAlignCenter: false,
+            autoScaleSlider: false,
+            //autoScaleSliderHeight: 800,
+            loop: false,
+            navigateByClick: false,
+            numImagesToPreload: 2,
+            arrowsNav: true,
+            arrowsNavAutoHide: true,
+            arrowsNavHideOnTouch: true,
+            keyboardNavEnabled: true,
+            fadeinLoadedSlide: true,
+            //globalCaption: false,
+            //globalCaptionInside: true,
+            thumbs: {
+                appendSpan: true,
+                firstMargin: true,
+                spacing: 10
+            },
+            deeplinking: {
+                // deep linking options go here
+                enabled: true,
+                change: true,
+                prefix: 'slide-'
+            }
+        }).data("royalSlider");
+
+        $('.royalSlider').royalSlider("updateSliderSize", true);
+
+        
+        
+        if(slider){
+            slider.ev.on('rsAfterContentSet', function (e, slideObject) {
+                var img = slideObject.holder.find('img').eq(0);
+                if (img && img.length && slideObject.caption) {
+                    img.attr('alt', slideObject.caption.text());
+                }
+            });
+        }
+        return slider;
+    }
+
+    function create_overlay(highlight_id, left, top, width, height) {
+        return $('<div id="' + highlight_id + '" class="hit-highlight image-highlight" />')
+        .css({
+            'left': left + '%',
+            'top': top + '%',
+            'width': width + '%',
+            'height': height + '%',
+            'position': 'absolute',
+            'z-index': 10
+        });
+    }
+
+    function position_overlays(page_id, page_width, page_height, coords_list,
+            $image, $container, fudge) {
+        if (!($container.length)) {
+            // no actual search result for this page -- exit this function
+            return true;
+        }
+        $container.find('div.image-highlight').remove();
+        if (!coords_list) {
+            // coords data doesn't exist -- exit this function
+            return true;
+        }
+        var container_width = $container.width();
+        var container_height = $container.height();
+        
+        var image_marginLeft = $image[0].offsetLeft;
+        var image_marginTop = $image[0].offsetTop;
+        var image_width = $image.width();
+        var image_height = $image.height();
+
+        // The overlays are positioned relative to their parent, the
+        // $container, but they need to show up in the right place relative
+        // to the image.
+        // The $container can be larger than the image,
+        // so we take the ratio of the sizes and use it to scale the
+        // positions, widths, and heights of the highlight overlays.
+        // We also make the overlays a little larger so they're more visible
+        // and we shift them a little using the "fudge" numbers.
+        var marginLeft = image_marginLeft / container_width;
+        var marginTop = image_marginTop / container_height;
+        var scaleWidth = image_width / container_width;
+        var scaleHeight = image_height / container_height;
+
+        $.each(coords_list, function (index, coords) {
+            // word coordinates: [left, top, width, height]
+            var highlight_id = "highlight-" + page_id + '-' + index;
+
+            var overlay_left = 100 * (marginLeft + scaleWidth * coords[0] / page_width) + fudge.left;
+            var overlay_top = 100 * (marginTop + scaleHeight * coords[1] / page_height) + fudge.top;
+            var overlay_width = 100 * coords[2] / page_width * scaleWidth + fudge.width;
+            var overlay_height = 100 * coords[3] / page_height * scaleHeight + fudge.height;
+
+            var $highlight_overlay = create_overlay(highlight_id,
+                overlay_left, overlay_top, overlay_width, overlay_height);
+
+            $container.append($highlight_overlay);
+        });
+    }
+
+    var word_coordinates_pages;
+    
+    word_coordinates_pages = {};
+    
+
+    var get_$container;
+    var get_$image;
+    var fudge_numbers;
+
+    
+    
+    get_$container = function(page_id) {
+        return $("#highlights-container-" + page_id);
+    };
+    get_$image = function(page_id) {
+        return $("#iconic-segment-image-" + page_id);
+    };
+    fudge_numbers = {
+        left: -1.3,
+        top: -0.5,
+        width: 2.5,
+        height: 1.3
+    };
+
+    
+        if (!$.isEmptyObject(word_coordinates_pages)) {
+            var $iconic = $(".iconic");
+            var loaded = 0;
+            var loaded_total = $iconic.length;
+            // make sure we wait til all the images are loaded before we try to position the highlights on them:
+            $iconic.one("load", function() {
+                loaded++;
+                if (loaded === loaded_total) {
+                    $.each(word_coordinates_pages, function(page_id, page) {
+                        var $image = get_$image(page_id);
+                        var $container = get_$container(page_id);
+                        position_overlays(page_id, page.width, page.height, page.coords_list,
+                            $image, $container, fudge_numbers);
+                    });
+                }
+            }).each(function() {
+                // to make sure the "on load" event occurs even if the
+                // images are already cached:
+                if (this.complete) {
+                    $(this).load();
+                }
+            });
+        }
+        
+     
+
+
+    
+    $(window).resize(function() {
+        setTimeout(function() {
+            $.each(word_coordinates_pages, function(page_id, page) {
+                var $container = get_$container(page_id);
+                var $image = get_$image(page_id, $container);
+                position_overlays(page_id, page.width, page.height, page.coords_list,
+                    $image, $container, fudge_numbers);
+            });
+        }, 300);
+    });
+});
+</script>
+
+</div>
+
+
+
+
+
+
+
+<script type="text/javascript">
+if(window['_satellite']){
+    _satellite.pageBottom();
+}
+</script>
+</body>
+</html>

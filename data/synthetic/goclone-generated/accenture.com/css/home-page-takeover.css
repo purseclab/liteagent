@@ -1,0 +1,11 @@
+/* Homepage take over for non-en - Mixed media block - bottom padding */
+@media (min-width: 800px){
+  .mixedmediatextblock {
+      padding-bottom: 2.5%;
+  }
+}
+@media (min-width: 1100px){
+  .mixedmediatextblock {
+      padding-bottom: 6.5%;
+  }
+}

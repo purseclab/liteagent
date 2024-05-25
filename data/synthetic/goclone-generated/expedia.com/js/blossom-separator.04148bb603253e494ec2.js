@@ -1,0 +1,3 @@
+/*@license For license information please refer to blossom-separator.licenses.txt*/
+(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[87809],{42479:function(e,t,a){a.r(t),a.d(t,{Separator:function(){return i}});var l=a(67294),o=a(27813),r=a(93351),n=a(60756),i=(0,o.Q)("flexModuleModelStore","context")((function(e){var t=e.templateComponent,a=e.flexModuleModelStore;if(!t||!a)return null;var o=t.metadata,i=t.config,d=o.id,u=i.view,s=a.getModel(d).spacing;return"simple"===u?l.createElement(r.l,{padding:{blockstart:s}},l.createElement("div",{"data-testid":"simple-separator"})):l.createElement(n.B,{blockMargin:s})}));i.displayName="Separator",t.default=i}}]);
+//# sourceMappingURL=blossom-separator.04148bb603253e494ec2.js.map
