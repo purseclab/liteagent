@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-region_lazy-load.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[66513],{95311:function(e,o,n){n.r(o),n.d(o,{LazyLoadRegion:function(){return f}});var t=n(67294),a=n(27813),l=n(50029),s=n(79568),f=(0,a.Q)("context")((function(e){var o=e.blossomComponent,n=e.templateComponent,a=e.context;if(!n||!o)return null;var f=n.config.lazyloadOffset,c=void 0===f||f;return t.createElement(s.Z,{className:"LazyLoadRegion",context:a,forceLazyLoad:!0,hasOffset:c},t.createElement("div",null,t.createElement(l.vZ,{templateComponent:n,blossomComponent:o})))}));o.default=f}}]);
-//# sourceMappingURL=blossom-region_lazy-load.417927ad532261918640.js.map

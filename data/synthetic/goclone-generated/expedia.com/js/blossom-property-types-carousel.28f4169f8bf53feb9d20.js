@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-property-types-carousel.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[67534],{45920:function(e,n,l){l.r(n),l.d(n,{PropertyTypesCarousel:function(){return o}});var u=l(67294),t=l(85926),o=function(e){return e.templateComponent?u.createElement(t.G,null):null};n.default=o}}]);
-//# sourceMappingURL=blossom-property-types-carousel.28f4169f8bf53feb9d20.js.map

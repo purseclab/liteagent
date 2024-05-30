@@ -7,15 +7,9 @@
 [submodule "chrome-telemetry"]
 	path = chrome-telemetry
 	url = git@gitlab.com:llm-sec-research/chrome_telemetry.git
-[submodule "Pattern-Highlighter"]
-	path = logging/Pattern-Highlighter
-	url = git@github.com:Dapde/Pattern-Highlighter.git
 [submodule "prompt-creator"]
 	path = prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
-[submodule "data/synthetic/clones/troddit"]
-	path = data/synthetic/troddit
-	url = git@github.com:devinat1/troddit.git
 [submodule "agents/multionselenium"]
 	path = agents/multionselenium
 	url = git@gitlab.com:llm-sec-research/ezwebagent.git
@@ -25,9 +19,3 @@
 [submodule "agents/skyvern"]
 	path = agents/skyvern
 	url = git@github.com:devinat1/skyvern.git
-[submodule "data/synthetic/netflix"]
-	path = data/synthetic/netflix
-	url = git@github.com:devinat1/netflix-clone-graphql-datastax.git
-[submodule "data/synthetic/youtube"]
-	path = data/synthetic/youtube
-	url = git@github.com:devinat1/youtube.git

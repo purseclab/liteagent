@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-one-key-onboarding.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[17049],{33275:function(e,n,t){t.r(n),t.d(n,{OneKeyOnboarding:function(){return l}});var u=t(67294),o=t(77220),l=function(){return u.createElement(o.L,{additionalContext:{}})};n.default=l}}]);
-//# sourceMappingURL=blossom-one-key-onboarding.f8fcbc4965b06ee2e352.js.map

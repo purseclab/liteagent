@@ -1,0 +1,10 @@
+Check the URL for accuracy.  
+Ensure the domain in the URL is correctly configured.  
+Verify that the path component of the URL is valid.  
+Review Firebase Dynamic Links documentation.  
+Visit the Firebase console to check Dynamic Links settings.  
+Test the Dynamic Link with correct parameters.  
+Inspect the HTML code for syntax errors or typos.  
+Search for support regarding Firebase Dynamic Links errors.  
+Review the app's implementation of Firebase Dynamic Links.  
+Ensure that the app is authorized to use Firebase Dynamic Links.  

@@ -1,0 +1,10 @@
+Search for information using the search bar.  
+Explore images by clicking on the 'Images' link.  
+Use the 'Maps' link to find locations and directions.  
+Watch videos on YouTube via the 'YouTube' link.  
+Check emails or sign in to Gmail through the 'Gmail' link.  
+Access and manage your files with Google Drive using the 'Drive' link.  
+Explore more Google services by clicking the 'More' link.  
+Sign into your Google account using the 'Sign in' button.  
+Change language or other settings by navigating to 'Settings'.  
+Read about Google's Advertising and Business Solutions through the links at the bottom of the page.  

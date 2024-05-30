@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-mad-marquee.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[68938],{86697:function(e,o,n){n.r(o),n.d(o,{MadMarqueeComponent:function(){return f}});var t=n(67294),r=n(29323),a=n(27813),u=n(65297),i=n(16550),l=n(8778),f=function(e){var o=e.page,n=e.context,r=(0,i.useLocation)();if(!o||!o.pageId)return null;var a=(0,l.yw)(n,r,!0);return t.createElement(u.Yx,{inputs:{xPageId:o.pageId,notificationLocation:u.OD.FOOTER,optionalContext:{referer:a}},skipSsr:!0})},s=t.memo((0,a.Q)("flexModuleModelStore","page","context")((0,r.observer)(f)));o.default=s}}]);
-//# sourceMappingURL=blossom-mad-marquee.d43ec639b35ec39a165e.js.map

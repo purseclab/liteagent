@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-recent-searches.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[33299],{89560:function(e,n,l){l.r(n),l.d(n,{RecentSearches:function(){return r}});var t=l(67294),c=l(75895),a=l(93351),r=function(e){return e.templateComponent?t.createElement("div",{className:"RecentSearches"},t.createElement(a.l,{margin:{blockstart:"six",blockend:"four"}},t.createElement(c.E,null))):null};n.default=r}}]);
-//# sourceMappingURL=blossom-recent-searches.354b367a68dfc65a61ff.js.map

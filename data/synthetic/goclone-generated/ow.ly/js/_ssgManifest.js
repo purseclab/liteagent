@@ -1,1 +1,0 @@
-self.__SSG_MANIFEST=new Set(["\u002F404","\u002F[locale]\u002F[[...slug]]","\u002F[locale]\u002Fcontent-generator-embed\u002F[contentfulId]","\u002F[locale]\u002Fembed\u002Fsalary-calculator","\u002F[locale]\u002Fhomepage\u002Flogged-in","\u002F[locale]\u002Fmarketo-embed\u002F[formId]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

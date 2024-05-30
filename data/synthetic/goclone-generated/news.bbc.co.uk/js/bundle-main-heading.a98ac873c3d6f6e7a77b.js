@@ -1,1 +1,0 @@
-"use strict";(self.__LOADABLE_LOADED_CHUNKS__=self.__LOADABLE_LOADED_CHUNKS__||[]).push([[8232],{35960:function(e,l,t){t.r(l),t.d(l,{default:function(){return n}});var _=t(96952),i=t(69680),n=e=>{var{title:l,isVisible:t=!1}=e;return _.createElement(i.c,{level:"1",fontScale:"headlineLarge",isVisuallyHidden:!t},l)}}}]);

@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-reviews-carousel-component.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[483],{45757:function(e,n,t){t.r(n),t.d(n,{ReviewsCarouselComponent:function(){return u}});var l=t(67294),r=t(92586),o=t(64418),u=function(e){return e.templateComponent?l.createElement(l.Fragment,null,l.createElement(o.Experiment,{name:"pending_reviews_carousel_component_on_homepage"},l.createElement(o.ExperimentControl,null),l.createElement(o.ExperimentVariant,{bucket:1},l.createElement(r.i,{inputs:{}})))):null};n.default=u}}]);
-//# sourceMappingURL=blossom-reviews-carousel-component.788d5b1a0f8e6b6c3b8d.js.map

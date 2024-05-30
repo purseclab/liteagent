@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-price-insights-tracking-card.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[59102],{84654:function(e,n,u){u.r(n),u.d(n,{PriceInsightsTrackingCard:function(){return s}});var l=u(67294),r=u(33294),s=function(){return l.createElement(r.P,null)};n.default=s}}]);
-//# sourceMappingURL=blossom-price-insights-tracking-card.dc41b27b555dba559f8a.js.map

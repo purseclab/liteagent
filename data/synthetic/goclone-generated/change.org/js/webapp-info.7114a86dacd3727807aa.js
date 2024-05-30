@@ -1,2 +1,0 @@
-"use strict";(self.__LOADABLE_LOADED_CHUNKS__=self.__LOADABLE_LOADED_CHUNKS__||[]).push([[1289],{55286:(e,_,c)=>{c.d(_,{A:()=>s});const s={name:"corgi",version:"3.1888.0",versionNormalized:"0003.1888.0000",buildTsUtc:"2024-05-22T21:42:23.840Z",commit:"d3549829becbda8489e93790cc2ce9ff1e85c040",env:"production"}}}]);
-//# sourceMappingURL=webapp-info.7114a86dacd3727807aa.js.map

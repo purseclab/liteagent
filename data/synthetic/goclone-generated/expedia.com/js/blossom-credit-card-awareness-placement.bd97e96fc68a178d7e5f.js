@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-credit-card-awareness-placement.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[8350],{26773:function(e,n,t){t.r(n),t.d(n,{CreditCardAwarenessPlacement:function(){return l}});var r=t(67294),u=t(51072),a=t(64418),l=function(e){var n=e.templateComponent,t=(0,a.useExperiment)("EG_Cobrand_Credit_Card_Web_Switch").exposure;return n&&0!==t.bucket?r.createElement(u.m,{inputs:{}}):null};n.default=l}}]);
-//# sourceMappingURL=blossom-credit-card-awareness-placement.bd97e96fc68a178d7e5f.js.map

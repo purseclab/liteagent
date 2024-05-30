@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-personalized-offers-recommendation.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[87779],{63266:function(n,e,o){o.r(e),o.d(e,{OffersRecommendation:function(){return u}});var t=o(97056),r=o(67294),i=o(29323),u=(0,o(27813).Q)("context")((0,i.observer)((function(n){var e,o=n.templateComponent,i=n.context;if(!o)return null;var u=o.config,a=u.customTopMargin,l=u.ratingStarIcon;return r.createElement(t.U9,{inputs:{tripId:null},customTopMargin:a,ratingStarIcon:l,isVrbo:"vrbo"==(null===(e=null==i?void 0:i.site)||void 0===e?void 0:e.brand),isHeaderHidden:!0})})));e.default=u}}]);
-//# sourceMappingURL=blossom-personalized-offers-recommendation.3ccf8073a2675edac253.js.map

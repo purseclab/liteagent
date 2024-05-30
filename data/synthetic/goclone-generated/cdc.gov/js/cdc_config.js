@@ -1,1 +1,0 @@
-var CDC_CONFIG = {"tp5":true,"solr":"https:\/\/wcmssearch.cdc.gov\/srch\/internet_wcms\/wcms_widget","tax":"https:\/\/www.cdc.gov\/config\/tax","nav":"https:\/\/www.cdc.gov\/config\/navs"};

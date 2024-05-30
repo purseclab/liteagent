@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-click-to-claim-toast.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[26306],{41565:function(e,t,a){a.r(t),a.d(t,{ClickToClaimToast:function(){return o}});var l=a(67294),n=a(70882),o=function(e){var t,a=e.templateComponent;return(null===(t=null==a?void 0:a.metadata)||void 0===t?void 0:t.id)?l.createElement("div",{"data-testid":a.metadata.id},l.createElement(n.o,{inputs:{offerCode:""}})):null};t.default=o}}]);
-//# sourceMappingURL=blossom-click-to-claim-toast.7cebf3fbb9f64d787da1.js.map

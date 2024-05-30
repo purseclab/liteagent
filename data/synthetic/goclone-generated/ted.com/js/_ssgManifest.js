@@ -1,1 +1,0 @@
-self.__SSG_MANIFEST=new Set(["\u002F","\u002Fabout","\u002Fmembership\u002Fgift","\u002Fplaylists\u002F[id]\u002F[[...slug]]","\u002Fprismic\u002F[uid]","\u002Fseries\u002F[slug]","\u002Ftalks","\u002Ftopics","\u002Ftopics\u002F[slug]","\u002Fupdate_browser"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

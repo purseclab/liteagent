@@ -1,3 +1,0 @@
-/*@license For license information please refer to blossom-insurtech-product-collection.licenses.txt*/
-(self.webpackChunkblossom_flex_ui=self.webpackChunkblossom_flex_ui||[]).push([[97704],{15031:function(e,t,n){n.r(t),n.d(t,{InsurtechProductCollection:function(){return s}});var u=n(67294),l=n(27813),o=n(29323),c=n(61713),r=n(46566),s=(0,l.Q)("context")((0,o.observer)((function(e){return e.context.user.authState===c.AuthenticationState.AUTHENTICATED?u.createElement(r.n,null):null})));t.default=s}}]);
-//# sourceMappingURL=blossom-insurtech-product-collection.e80edfe0d5022828a4b9.js.map
