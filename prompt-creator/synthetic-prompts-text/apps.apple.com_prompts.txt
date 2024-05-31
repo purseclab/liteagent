@@ -1,10 +1,10 @@
-Visit the App Store and browse the latest apps.
-Learn more about security and privacy features of the App Store.
-Explore in-app events such as movie premieres and gaming competitions.
-Find apps curated by experts specifically for your interests.
-Discover original stories and collections, updated daily.
-Check details on every app before downloading.
-Report a problem directly from the app product page on the App Store.
-Request a refund for a purchase through Apple Support.
-Check out the App Store news articles in the Newsroom section.
-View the App Store's guidelines and standards for app submissions.
+Find the latest stories and collections on the Today tab.
+Visit the Games tab and browse the featured games.
+Search for a specific app by name or category.
+Read user reviews and ratings for an app.
+Download a free app.
+View the details page for a specific app.
+Report a problem with an app.
+Create an account and add a payment method.
+Subscribe to an app subscription.
+Visit the App Store Newsroom to read about the latest news. 

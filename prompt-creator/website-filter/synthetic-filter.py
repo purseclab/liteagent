@@ -1,13 +1,11 @@
-import os
 import pandas as pd
 import requests
 from requests.exceptions import RequestException
 from bs4 import BeautifulSoup
-import sys
 
 def ensure_scheme(url):
     if not url.startswith(('http://', 'https://')):
-        return 'http://' + url
+        return 'https://' + url
     return url
 
 def check_url(url):
@@ -17,7 +15,7 @@ def check_url(url):
         if response.status_code in range(200, 300):
             soup = BeautifulSoup(response.content, 'html.parser')
             elements = soup.find_all()
-            return len(elements) > 1000
+            return len(elements) > 2000
         return False
     except RequestException as e:
         print(f"RequestException for URL {url}: {e}")
@@ -30,11 +28,14 @@ def process_csv_file(file_path, output_file):
         df = pd.read_csv(file_path)
         if 'url' in df.columns:
             for _, row in df.iterrows():
-                if check_url(row['url']):
+                url = ensure_scheme(row['url'])
+                if check_url(url):
                     with open(output_file, 'a') as f:
                         if not headers_written:
                             f.write(','.join(df.columns) + '\n')
                             headers_written = True
+                        # Update the URL in the row before writing
+                        row['url'] = url
                         f.write(','.join([str(row[col]) for col in df.columns]) + '\n')
     except pd.errors.EmptyDataError:
         print(f"Warning: {file_path} is empty and has been skipped.")

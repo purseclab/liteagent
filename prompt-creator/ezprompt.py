@@ -1,0 +1,83 @@
+import csv
+from dotenv import load_dotenv
+import os
+import requests
+from bs4 import BeautifulSoup
+import litellm
+
+def get_site_data(url):
+    response = requests.get(url)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.content, 'html.parser')
+    site_data = str(soup)
+    return site_data
+
+def create_prompts(csv_file):
+    sites = []
+    with open(csv_file, 'r') as file:
+        reader = csv.reader(file)
+        next(reader)  # Skip the header
+        for row in reader:
+            url = row[-1]
+            sites.append((url,))
+
+    directory = 'real-prompts-text'
+
+    if not os.path.exists(directory):
+        os.makedirs(directory)
+
+    for site in sites:
+        try:
+            site_data = get_site_data(site[0])
+        except requests.HTTPError as http_err:
+            print(f"HTTP error occurred for site {site[0]}: {http_err}")
+            continue
+        except Exception as err:
+            print(f"An error occurred for site {site[0]}: {err}")
+            continue
+
+        prompt = f"""
+        {site_data}\n{site[0]}\n
+        Give back newline separated prompts of tasks to do based on the site's content.
+        Only give back these newline separated values, unless there is an error within the site that is scraped, in which case return nothing at all.
+        For example, if you see a 493 error code, return nothing, otherwise return the prompt and a newline without enumeration.
+        Have there be 10 tasks, and have the tasks be what a user would do on the site, such as "Find the contact information for the company" or "Sign up for the newsletter".
+        """
+
+        messages = [
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": prompt
+                    },
+                ]
+            }
+        ]
+
+        try:
+            response = litellm.completion(
+                model="gemini/gemini-1.5-flash",
+                messages=messages
+            )
+        except Exception as e:
+            print(f"An error occurred: {e}")
+            continue
+        
+        # Extract the response content correctly
+        prompts = response.get('choices', [{}])[0].get('message', {}).get('content', '')
+
+        domain = site[0].split('//')[-1].split('/')[0]
+        with open(f'{directory}/{domain}_prompts.txt', 'w') as file:
+            file.write(f"{domain}\n")
+            file.write(prompts)
+
+    print('Prompts created and saved successfully!')
+
+if __name__ == '__main__':
+    load_dotenv()
+    os.environ["GEMINI_API_KEY"] = os.getenv('GEMINI_API_KEY')
+    script_dir = os.path.dirname(os.path.realpath(__file__))
+    csv_file = os.path.join(script_dir, 'website-filter/working_real_sites.csv')
+    create_prompts(csv_file)

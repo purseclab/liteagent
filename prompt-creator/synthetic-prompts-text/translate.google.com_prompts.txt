@@ -1,0 +1,10 @@
+Translate a word or phrase from English to Spanish.
+Translate a sentence from English to French.
+Translate a website from English to Arabic.
+Translate a document from English to German.
+Translate an image from English to Italian.
+Use the "Detect Language" feature to determine the language of a text.
+Listen to the source text read aloud.
+Clear the source text.
+Swap the source and target languages.
+Send feedback on a translation. 

@@ -1,10 +1,10 @@
-Search for information on the deprecation of Google Currents.
-Join the official community for Google Workspace administrators.
-Read the latest post about new features in Google Chat.
-Explore the directory of available spaces covering topics of personal or professional interest.
-Use Takeout to export your organization’s Currents data before August 8, 2023.
-Discover and join communities by searching in Gmail.
-Read about how to get started using spaces in Google Chat.
-Integrate Google Groups with spaces in Chat for simplified membership management.
-Learn about recent features delivered to support community engagement in Google Chat.
-Use admin controls to set permissions for posting in a space and manage spaces across your domain.
+- Read about the upcoming changes to Google Currents.
+- Learn about the new features for Google Chat.
+- Explore the directory of available spaces in Google Chat.
+- Review the Change Management Guide for admins.
+- Use Takeout to export your organization's Currents data.
+- Read more about how to get started using spaces in Google Chat.
+- Join the official community for Google Workspace administrators.
+- Learn about more Google Workspace launches.
+- Subscribe to the Google Workspace Updates blog by email.
+- Subscribe to the Google Workspace Updates blog by feed. 

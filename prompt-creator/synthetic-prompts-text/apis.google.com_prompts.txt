@@ -1,10 +1,10 @@
-Explore Google I/O 2024 sessions
-Learn the basics of building Android apps with Jetpack Compose
-Get started with Google Cloud
-Learn the essentials of Android development
-Understand the basics of Google Search
-Explore Google Maps Platform features
-Write your first Flutter app
-Learn the fundamentals of Firebase
-Join a Google Developer Group
-Subscribe to the Google for Developers newsletter
+Find the contact information for the company.
+Sign up for the newsletter.
+View the latest blog posts.
+Watch Google I/O 2024 on-demand.
+View all developer products.
+Explore developer events.
+Improve technical skills.
+Join a developer community.
+Follow Google for Developers on social media.
+Subscribe to the Google for Developers YouTube channel. 
