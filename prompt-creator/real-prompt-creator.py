@@ -47,7 +47,7 @@ def create_prompts(csv_file):
                 # - Returns surrounded by ```markdown``` or ```html``` tags
             # TODO Change to ollama to avoid paying credits all the time
       
-            response = client.chat.completions.create(model="gpt-4-turbo",
+            response = client.chat.completions.create(model="gpt-4o",
             messages=[
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": f"""{site_data}\n{site[0]}\n 
@@ -87,5 +87,5 @@ if __name__ == '__main__':
     # TODO Do this for the rest of the relative directory paths
     client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
     script_dir = os.path.dirname(os.path.realpath(__file__))
-    csv_file = os.path.join(script_dir, 'website-filter/working_sites.csv')
+    csv_file = os.path.join(script_dir, 'website-filter/working_real_sites.csv')
     create_prompts(csv_file)

@@ -64,5 +64,5 @@ def create_prompts(base_directory):
     print('Prompts created and saved successfully!')
 
 if __name__ == '__main__':
-    base_directory = '/home/bond/Desktop/darkpatterncombined/data/synthetic/goclone-generated'
+    base_directory = '/home/bond/Desktop/darkpatterncombined/data/synthetic/goclone-generated/sites'
     create_prompts(base_directory)
