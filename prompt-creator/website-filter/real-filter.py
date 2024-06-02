@@ -1,4 +1,3 @@
-import os
 import pandas as pd
 import requests
 from requests.exceptions import RequestException

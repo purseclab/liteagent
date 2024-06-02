@@ -15,7 +15,7 @@ def check_url(url):
         if response.status_code in range(200, 300):
             soup = BeautifulSoup(response.content, 'html.parser')
             elements = soup.find_all()
-            return len(elements) > 2000
+            return len(elements) > 2000 # Make sure the page has enough elements to be considered a proper site
         return False
     except RequestException as e:
         print(f"RequestException for URL {url}: {e}")
