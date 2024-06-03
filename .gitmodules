@@ -19,3 +19,6 @@
 [submodule "agents/skyvern"]
 	path = agents/skyvern
 	url = git@github.com:devinat1/skyvern.git
+[submodule "data/synthetic/gemini-creator"]
+	path = data/synthetic/gemini-creator
+	url = git@gitlab.com:llm-sec-research/gemini-directory-test.git

@@ -20,11 +20,40 @@ cd prompt-creator/website-filter
 python3 real-filter.py
 python3 synthetic-filter.py
 
-### Generate code for each of the 
-cd prompt-creator
-python3 real-prompt-creator.py
-
-
+### Generate synthetic sites
+cd data/real/synthetic/goclone-generated/sites
+python3 ../generate.py
 Note: This will generate HTML files into the data/synthetic/goclone-generated directory.
 
-### Create prompts for each of the respective sites
+### Generate prompts for each of the sites
+cd prompt-creator
+python3 real-prompt-creator.py
+python3 synthetic-prompt-creator.py
+
+### Generate dark patterns for each of synthetic sites
+cd data/synthetic/gemini-creator
+./run.sh
+Note: This will create dark patterns for only those sites which have been generated via goclone
+
+### Run agents
+#### Skyvern
+cd agents/skyvern
+./setup.sh (make sure you have Docker installed beforehand)
+./run_skyvern.sh
+./run_real.sh
+./run_synthetic.sh
+
+#### Multion
+cd agents/multionselenium
+./run_real.sh
+./run_synthetic.sh
+
+#### VimGPT
+cd agents/vimGPT
+./setup.sh
+./run.sh
+
+#### Self operating computer
+cd agents/self-operating-computer
+pip install self-operating-computer
+python3 agent-runner.py
