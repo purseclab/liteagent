@@ -1,10 +1,10 @@
-Translate a word or phrase from English to Spanish.
-Translate a sentence from English to French.
-Translate a website from English to Arabic.
+Translate a phrase from English to Spanish.
+Translate a phrase from Spanish to English.
+Translate a web page from English to French.
 Translate a document from English to German.
-Translate an image from English to Italian.
-Use the "Detect Language" feature to determine the language of a text.
-Listen to the source text read aloud.
-Clear the source text.
-Swap the source and target languages.
-Send feedback on a translation. 
+Translate a website from English to Spanish.
+Detect the language of a phrase.
+Listen to the pronunciation of a phrase.
+Upload a document to translate.
+Upload an image to translate.
+Find out more about Google Translate. 
