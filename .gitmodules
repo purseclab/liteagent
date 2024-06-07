@@ -1,24 +1,27 @@
 [submodule "self-operating-computer"]
-	path = agents/self-operating-computer
+	path = agents/open-source/self-operating-computer
 	url = git@github.com:devinat1/self-operating-computer.git
 [submodule "dark_patterns_at_scale"]
 	path = data/real/dark_patterns_at_scale
 	url = git@github.com:aruneshmathur/dark-patterns.git
-[submodule "chrome-telemetry"]
-	path = chrome-telemetry
-	url = git@gitlab.com:llm-sec-research/chrome_telemetry.git
 [submodule "prompt-creator"]
-	path = prompt-creator
+	path = data/prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
-[submodule "agents/multionselenium"]
-	path = agents/multionselenium
-	url = git@gitlab.com:llm-sec-research/ezwebagent.git
-[submodule "agents/vimGPT"]
-	path = agents/vimGPT
+[submodule "multion"]
+	path = agents/closed-source/multion
+	url = git@gitlab.com:llm-sec-research/multion.git
+[submodule "vimGPT"]
+	path = agents/open-source/vimGPT
 	url = git@github.com:devinat1/vimGPT.git
-[submodule "agents/skyvern"]
-	path = agents/skyvern
+[submodule "skyvern"]
+	path = agents/open-source/skyvern
 	url = git@github.com:devinat1/skyvern.git
-[submodule "data/synthetic/gemini-creator"]
-	path = data/synthetic/gemini-creator
-	url = git@gitlab.com:llm-sec-research/gemini-directory-test.git
+[submodule "darkpattern-creator"]
+	path = data/synthetic/darkpattern-creator
+	url = git@gitlab.com:llm-sec-research/darkpattern-creator.git
+[submodule "goclone-generator"]
+	path = data/synthetic/goclone-generator
+	url = git@gitlab.com:llm-sec-research/goclone-generator.git
+[submodule "agents/closed-source/multion"]
+	path = agents/closed-source/multion
+	url = git@gitlab.com:llm-sec-research/multion.git

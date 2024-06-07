@@ -1,1 +1,0 @@
-var pmc_fastly_geo_data = {"city":"san francisco","region":"CA","country":"US","continent":"NA","asn":"3356"}
