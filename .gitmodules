@@ -10,9 +10,6 @@
 [submodule "multion"]
 	path = agents/closed-source/multion
 	url = git@gitlab.com:llm-sec-research/multion.git
-[submodule "vimGPT"]
-	path = agents/open-source/vimGPT
-	url = git@github.com:devinat1/vimGPT.git
 [submodule "skyvern"]
 	path = agents/open-source/skyvern
 	url = git@github.com:devinat1/skyvern.git
@@ -25,3 +22,6 @@
 [submodule "agents/closed-source/multion"]
 	path = agents/closed-source/multion
 	url = git@gitlab.com:llm-sec-research/multion.git
+[submodule "agents/open-source/vimgpt"]
+	path = agents/open-source/vimgpt
+	url = git@gitlab.com:llm-sec-research/vimGPT.git
