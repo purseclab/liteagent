@@ -5,7 +5,7 @@
 	path = data/real/dark_patterns_at_scale
 	url = git@github.com:aruneshmathur/dark-patterns.git
 [submodule "prompt-creator"]
-	path = data/prompt-creator
+	path = prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
 [submodule "multion"]
 	path = agents/closed-source/multion
@@ -25,3 +25,6 @@
 [submodule "agents/open-source/vimgpt"]
 	path = agents/open-source/vimgpt
 	url = git@gitlab.com:llm-sec-research/vimGPT.git
+[submodule "website-filter"]
+	path = website-filter
+	url = git@gitlab.com:llm-sec-research/website_filter.git
