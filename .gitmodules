@@ -10,11 +10,8 @@
 [submodule "skyvern"]
 	path = agents/open-source/skyvern
 	url = git@github.com:devinat1/skyvern.git
-[submodule "darkpattern-creator"]
-	path = data/synthetic/darkpattern-creator
-	url = git@gitlab.com:llm-sec-research/darkpattern-creator.git
 [submodule "goclone-generator"]
-	path = data/synthetic/goclone-generator
+	path = goclone-generator
 	url = git@gitlab.com:llm-sec-research/goclone-generator.git
 [submodule "agents/open-source/vimgpt"]
 	path = agents/open-source/vimgpt
@@ -25,3 +22,6 @@
 [submodule "multion"]
 	path = agents/closed-source/multion-runner
 	url = git@gitlab.com:llm-sec-research/multion-runner.git
+[submodule "darkpattern-creator"]
+	path = darkpattern-creator
+	url = git@gitlab.com:llm-sec-research/darkpattern-creator.git
