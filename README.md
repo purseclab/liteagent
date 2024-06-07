@@ -1,12 +1,15 @@
 # Directions
-## Installation
+## Prerequisites
 Install chromedriver and add to path
-./setup.sh
+Download latest release from [chromedriver releases](https://googlechromelabs.github.io/chrome-for-testing/)
+Add to /usr/local/bin the chromedriver directory after downloading
 
-## Sample run
-./run.sh
+### Download redis server
+sudo apt update
+sudo apt install redis-server
+sudo systemctl enable redis
+Double check that it is running: sudo systemctl status redis
 
-## Steps to run through
 ### Get submodules
 git submodule update
 
