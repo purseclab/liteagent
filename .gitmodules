@@ -7,9 +7,6 @@
 [submodule "prompt-creator"]
 	path = prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
-[submodule "multion"]
-	path = agents/closed-source/multion
-	url = git@gitlab.com:llm-sec-research/multion.git
 [submodule "skyvern"]
 	path = agents/open-source/skyvern
 	url = git@github.com:devinat1/skyvern.git
@@ -19,12 +16,12 @@
 [submodule "goclone-generator"]
 	path = data/synthetic/goclone-generator
 	url = git@gitlab.com:llm-sec-research/goclone-generator.git
-[submodule "agents/closed-source/multion"]
-	path = agents/closed-source/multion
-	url = git@gitlab.com:llm-sec-research/multion.git
 [submodule "agents/open-source/vimgpt"]
 	path = agents/open-source/vimgpt
 	url = git@gitlab.com:llm-sec-research/vimGPT.git
 [submodule "website-filter"]
 	path = website-filter
 	url = git@gitlab.com:llm-sec-research/website_filter.git
+[submodule "agents/closed-source/multion-runner"]
+	path = agents/closed-source/multion-runner
+	url = git@gitlab.com:llm-sec-research/multion-runner.git
