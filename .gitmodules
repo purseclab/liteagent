@@ -22,6 +22,6 @@
 [submodule "website-filter"]
 	path = website-filter
 	url = git@gitlab.com:llm-sec-research/website_filter.git
-[submodule "agents/closed-source/multion-runner"]
+[submodule "multion"]
 	path = agents/closed-source/multion-runner
 	url = git@gitlab.com:llm-sec-research/multion-runner.git
