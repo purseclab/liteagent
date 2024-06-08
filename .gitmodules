@@ -18,7 +18,7 @@
 	url = git@gitlab.com:llm-sec-research/vimGPT.git
 [submodule "website-filter"]
 	path = website-filter
-	url = git@gitlab.com:llm-sec-research/website_filter.git
+	url = git@gitlab.com:llm-sec-research/website-filter.git
 [submodule "multion"]
 	path = agents/closed-source/multion-runner
 	url = git@gitlab.com:llm-sec-research/multion-runner.git

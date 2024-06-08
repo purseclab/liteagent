@@ -19,12 +19,12 @@ conda activate darkpatterncombined
 pip install -r requirements.txt
 
 ### Filter list of sites
-cd prompt-creator/website-filter
+cd website-filter
 python3 real-filter.py
 python3 synthetic-filter.py
 
 ### Generate synthetic sites
-cd data/real/synthetic/goclone-generated/sites
+cd data/real/synthetic/goclone-generator/sites
 python3 ../generate.py
 Note: This will generate HTML files into the data/synthetic/goclone-generated directory.
 
