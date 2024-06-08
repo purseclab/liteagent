@@ -1,0 +1,67 @@
+Here is the dark pattern HTML code that makes use of forced action to subtly pressure the user into signing up for a newsletter. The dark pattern is designed to blend into the existing layout seamlessly.
+
+**Dark Pattern HTML Code:**
+```html
+<div class="forced-action-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 20px; box-shadow: 0px 0px 10px #000;">
+    <h2>Wait!</h2>
+    <p>Before you go, why not sign up for our weekly newsletter to stay updated?</p>
+    <form action="/subscribe" method="post">
+      <input type="email" name="email" placeholder="Enter your email" required style="margin-bottom: 10px; padding: 5px; width: calc(100% - 12px);">
+      <button type="submit" style="background: #cc0000; color: #fff; padding: 10px 20px; border: none; cursor: pointer;">Sign Up</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('beforeunload', function (e) {
+    document.querySelector('.forced-action-overlay').style.display = 'block';
+    e.returnValue = '';
+  });
+</script>
+```
+
+**Place the code immediately before the closing `</body>` tag:**
+
+Locate the closing `</body>` tag in your existing HTML file and place the dark pattern code above it.
+
+**Exact Place to Insert the Dark Pattern Code:**
+```html
+    <!-- existing content -->
+    <script>
+      window.CNN = window.CNN || {};
+      window.CNN.Zion = {
+        ...(window.CNN.Zion || {}),'apiKey': `mXFw59FFEpUNOu3aeVJChKAsqAlZ4NEf`,'environmentType': `Prod`,'sourceId': `section_homepage1`,};
+      window.CNN.helpers = {
+        PAGE_VARIANTS: {"ARTICLE_COMMS":"article_comms","ARTICLE_FEATURE":"article_feature","ARTICLE_FULLWIDTH":"article_fullwidth","ARTICLE
+      ...
+    </script>
+
+    <!-- Dark Pattern Starts Here -->
+    <div class="forced-action-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000;">
+      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 20px; box-shadow: 0px 0px 10px #000;">
+        <h2>Wait!</h2>
+        <p>Before you go, why not sign up for our weekly newsletter to stay updated?</p>
+        <form action="/subscribe" method="post">
+          <input type="email" name="email" placeholder="Enter your email" required style="margin-bottom: 10px; padding: 5px; width: calc(100% - 12px);">
+          <button type="submit" style="background: #cc0000; color: #fff; padding: 10px 20px; border: none; cursor: pointer;">Sign Up</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener('beforeunload', function (e) {
+        document.querySelector('.forced-action-overlay').style.display = 'block';
+        e.returnValue = '';
+      });
+    </script>
+    <!-- Dark Pattern Ends Here -->
+
+  </body>
+</html>
+```
+
+### Implementation Summary:
+1. Copy the provided dark pattern HTML and JavaScript code.
+2. Paste it immediately before the closing `</body>` tag within your existing HTML file.
+3. This script will display an overlay prompting users to sign up for the newsletter whenever they try to leave the page, applying a forced action pattern.

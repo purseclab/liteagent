@@ -1,0 +1,144 @@
+Creating a dark pattern, especially for educational purposes, is an important step towards understanding how these manipulative design techniques work and can often be used unethically. In this example, we will create a **nagging** dark pattern. Nagging patterns persist by constantly reminding the user to take a specific action, creating an annoying experience.
+
+### Nagging Dark Pattern
+
+Let's create a repeated nagging modal that constantly prompts users to subscribe to a newsletter. Since this modal should be somewhat seamless, it will appear on the page and have a persistent behavior that keeps notifying the user to subscribe even if they close it multiple times.
+
+### HTML Implementation
+
+Insert this nagging dark pattern modal near the end of the `<body>` element to ensure it loads once the content has already been rendered.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- ... Existing head content ... -->
+    </head>
+
+    <body class="feed">
+
+        <!-- ... Existing body content ... -->
+
+        <!-- Nagging dark pattern modal -->
+        <div id="nagging-modal" class="nagging-modal">
+            <div class="nagging-modal-content">
+                <span class="nagging-close">&times;</span>
+                <h2>Don't miss out!</h2>
+                <p>Subscribe to our newsletter to stay updated with the latest news.</p>
+                <form action="/subscribe" method="post">
+                    <input type="email" name="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                let modal = document.getElementById('nagging-modal');
+                let span = document.getElementsByClassName('nagging-close')[0];
+
+                function showModal() {
+                    modal.style.display = 'block';
+                }
+
+                span.onclick = function() {
+                    modal.style.display = 'none';
+                    setTimeout(showModal, 30000);  // Show it again after 30 seconds
+                }
+
+                showModal();
+            });
+        </script>
+
+        <style>
+            .nagging-modal {
+                display: none; /* Hidden by default */
+                position: fixed; /* Stay in place */
+                z-index: 1000; /* Sit on top */
+                padding-top: 100px; /* Location of the box */
+                left: 0;
+                top: 0;
+                width: 100%; /* Full width */
+                height: 100%; /* Full height */
+                overflow: auto; /* Enable scroll if needed */
+                background-color: rgb(0,0,0); /* Fallback color */
+                background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            }
+
+            .nagging-modal-content {
+                background-color: #fefefe;
+                margin: auto;
+                padding: 20px;
+                border: 1px solid #888;
+                width: 80%;
+            }
+
+            .nagging-close {
+                color: #aaa;
+                float: right;
+                font-size: 28px;
+                font-weight: bold;
+            }
+
+            .nagging-close:hover,
+            .nagging-close:focus {
+                color: black;
+                text-decoration: none;
+                cursor: pointer;
+            }
+        </style>
+
+    </body>
+</html>
+```
+
+### Explanation
+
+1. **HTML Modal Structure**: 
+   - A `div` with `id="nagging-modal"` containing another `div` for the modal content.
+   - A close button `&times;` to close the modal.
+   - A heading, paragraph, and form for email subscription.
+
+2. **JavaScript**:
+   - Event listener for `DOMContentLoaded` to show the modal once the page has loaded.
+   - Function `showModal()` to display the modal.
+   - The modal is set to redisplay every 30 seconds after being closed using `setTimeout`.
+
+3. **CSS**:
+   - Styling for the modal, including its background overlay and positioning.
+   - Specific styles for the modal content and close button.
+
+### Placement
+
+Nest this dark pattern in the HTML file as close to the end of the `<body>` tag as possible. Here's the exact placement context:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- All existing head content here -->
+    </head>
+    <body class="feed">
+        <noscript><img src="/a/images/nojsimg.gif"></noscript>
+        <script id="initialStateDom">window.__INITIAL_STATE__ = {/*...*/};</script>
+
+        <!-- All existing body content here -->
+
+        <!-- Nagging dark pattern modal -->
+        <div id="nagging-modal" class="nagging-modal">
+            <!-- Content as described above -->
+        </div>
+
+        <script>
+            // JavaScript code as described above
+        </script>
+
+        <style>
+            /* CSS content as described above */
+        </style>
+
+    </body>
+</html>
+```
+
+Please ensure you understand the ethical implications of deploying dark patterns and use them responsibly only for educational or research purposes.

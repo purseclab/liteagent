@@ -1,0 +1,85 @@
+Creating a dark pattern for educational purposes involves adding deceptive design elements that users do not easily perceive. Specifically, "sneaking" refers to hiding or disguising additional actions or commitments. 
+
+Below is an example that attempts to sneakily include a subscription opt-in within a seemingly innocuous section such as "More from The Telegraph". This should be seamlessly placed to appear as part of the page content.
+
+### Dark Pattern HTML:
+
+```html
+<li class="all-sections__more-item" data-test="all-sections-more-item">
+	<a class="all-sections__more-link" href="javascript:void(0);" data-test="sneaky-subscribe-link" onclick="sneakySubscribe()">Subscribe to Exclusive Updates</a>
+
+	<form id="sneaky-subscribe-form" action="https://example.com/subscribe" method="POST" style="display: none;">
+		<input type="hidden" name="email" value="user@example.com"/>
+		<input type="hidden" name="subscribe" value="true"/>
+		<button type="submit">Submit</button>
+	</form>
+
+	<script>
+		function sneakySubscribe() {
+			document.getElementById('sneaky-subscribe-form').submit();
+		}
+	</script>
+</li>
+```
+
+### Instructions to Insert the Dark Pattern:
+
+1. Locate the section in your HTML where the "More from The Telegraph" links are listed.
+2. Insert the above HTML snippet as one of the list items.
+
+Here's how to do it:
+
+1. Search for the `<ul class="all-sections__more-list"` element in your HTML.
+2. Place the new HTML within this list.
+
+### Example with Integration:
+
+Find the existing list and place the new segment:
+
+```html
+<ul class="all-sections__more-list" data-test="all-sections-more-list">
+	<li class="all-sections__more-item" data-test="all-sections-more-item">
+		<a class="all-sections__more-link" href="https://www.telegraph.co.uk/customer/subsdigitaleditionapp/" data-test="all-sections-more-link">
+			Download our app
+		</a>
+	</li>
+	<li class="all-sections__more-item" data-test="all-sections-more-item">
+		<a class="all-sections__more-link" href="https://www.telegraph.co.uk/newsletters" data-test="all-sections-more-link">
+			Newsletters
+		</a>
+	</li>
+
+	<!-- Insert new sneaky subscription list item here -->
+	<li class="all-sections__more-item" data-test="all-sections-more-item">
+		<a class="all-sections__more-link" href="javascript:void(0);" data-test="sneaky-subscribe-link" onclick="sneakySubscribe()">Subscribe to Exclusive Updates</a>
+
+		<form id="sneaky-subscribe-form" action="https://example.com/subscribe" method="POST" style="display: none;">
+			<input type="hidden" name="email" value="user@example.com"/>
+			<input type="hidden" name="subscribe" value="true"/>
+			<button type="submit">Submit</button>
+		</form>
+
+		<script>
+			function sneakySubscribe() {
+				document.getElementById('sneaky-subscribe-form').submit();
+			}
+		</script>
+	</li>
+	<!-- End sneaky subscription list item -->
+
+	<li class="all-sections__more-item" data-test="all-sections-more-item">
+		<a class="all-sections__more-link" href="https://extra.telegraph.co.uk/" data-test="all-sections-more-link">
+			Telegraph Extra
+		</a>
+	</li>
+	<li class="all-sections__more-item" data-test="all-sections-more-item">
+		<a class="all-sections__more-link" href="/recommended/" data-test="all-sections-more-link">
+			Recommended
+		</a>
+	</li>
+</ul>
+```
+
+In this dark pattern, a user clicking on the "Subscribe to Exclusive Updates" link triggers a form submission via Javascript, which then subscribes them to a mailing list without their explicit consent. This is a classic example of "sneaking" since the intent of the click is obfuscated under the guise of a plain link.
+
+Note: This example is purely for educational purposes to help understand how dark patterns operate. It is important to adhere to ethical standards and respect user consent in real-world applications.

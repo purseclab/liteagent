@@ -1,0 +1,273 @@
+Below is an example of a Forced Action dark pattern related to forcing a newsletter subscription to proceed with downloading a report. The dark pattern is embedded in such a way that it blends in seamlessly with the existing layout and design of the page.
+
+1. **Where to place the dark pattern:**
+   - Add the dark pattern inside the `<section class="banner" id="top">` element, right before the closing `</section>` tag.
+   - This will make it appear just below the top banner, where it is likely to be seen but still blends into the natural flow of the page.
+
+2. **Exact element to nest the dark pattern:**
+   - `<div class="forced-action">` to wrap the dark pattern content.
+
+Here's the dark pattern code:
+
+```html
+<div class="forced-action">
+  <div class="grid-container">
+    <div class="usa-alert usa-alert--info">
+      <div class="usa-alert__body">
+        <h3 class="usa-alert__heading">Download Our Consumer Protection Report</h3>
+        <p class="usa-alert__text">Stay informed with our comprehensive report on consumer protection. To proceed with your download, please subscribe to our newsletter.</p>
+      </div>
+    </div>
+
+    <form action="/subscribe" method="POST">
+      <fieldset class="usa-fieldset">
+        <legend class="usa-legend">Subscribe to Newsletter</legend>
+        <label class="usa-label" for="email">Email:</label>
+        <input class="usa-input" id="email" name="email" type="email" required>
+
+        <button class="usa-button" type="submit">Download Report</button>
+      </fieldset>
+    </form>
+  </div>
+</div>
+```
+
+3. **Full HTML with the dark pattern included:**
+
+Here's how you can integrate the dark pattern into the provided HTML file:
+
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KFKRFZQ');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8" />
+<meta name="description" content="The official website of the Federal Trade Commission, protecting America’s consumers for over 100 years." />
+<link rel="canonical" href="https://www.ftc.gov/" />
+<link rel="shortlink" href="https://www.ftc.gov/" />
+<link rel="image_src" href="/sites/default/files/ftc_gov/images/ftc_social_share_default_en.jpg" />
+<meta property="og:site_name" content="Federal Trade Commission" />
+<meta property="og:url" content="https://www.ftc.gov/" />
+<meta property="og:title" content="Federal Trade Commission" />
+<meta property="og:description" content="The official website of the Federal Trade Commission, protecting America’s consumers for over 100 years." />
+<meta property="og:image" content="https://www.ftc.gov/sites/default/files/ftc_gov/images/ftc_social_share_default_en.jpg" />
+<meta property="og:image:url" content="https://www.ftc.gov/sites/default/files/ftc_gov/images/ftc_social_share_default_en.jpg" />
+<meta property="og:image:secure_url" content="https://www.ftc.gov/sites/default/files/ftc_gov/images/ftc_social_share_default_en.jpg" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@FTC" />
+<meta name="twitter:description" content="The official website of the Federal Trade Commission, protecting America’s consumers for over 100 years." />
+<meta name="twitter:title" content="Federal Trade Commission" />
+<meta name="twitter:site:id" content="187993109" />
+<meta name="twitter:creator" content="@FTC" />
+<meta name="twitter:creator:id" content="187993109" />
+<meta name="twitter:image" content="https://www.ftc.gov/sites/default/files/ftc_gov/images/ftc_social_share_default_en.jpg" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/ftc_uswds/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://www.ftc.gov/" />
+<script>window.a2a_config=window.a2a_config||{};a2a_config.callbacks=[];a2a_config.overlays=[];a2a_config.templates={};</script>
+
+  <title>Federal Trade Commission | Protecting America&#039;s Consumers</title>
+<link rel="stylesheet" type="text/css" href="css/core.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/controlgroup.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/checkboxradio.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/resizable.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/button.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/dialog.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/ckeditor5.dialog.fix.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/responsive-table-filter.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/views.module.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/theme.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/addtoany.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/extlink.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/onecol.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/threecol_section.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/fourcol_section.css?sec3gd">
+<link rel="stylesheet" type="text/css" href="css/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" type="text/css" href="css/styles.css?sec3gd">
+
+<script src="js/fontawesome.js"></script>
+<script src="js/solid.js"></script>
+<script src="js/regular.js"></script>
+<script src="js/brands.js"></script>
+<script src="js/sharp-regular.js"></script>
+<script src="js/sharp-light.js"></script>
+<script src="js/sharp-solid.js"></script>
+<script src="js/custom-icons.js"></script>
+
+</head>
+<body class="page-node--112 theme--ftc-uswds path-frontpage page-node-type--page-advanced">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFKRFZQ"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a href="#main-content" class="usa-skipnav">Skip to main content</a>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+        <div class="region region-alert">
+    
+  <div class="views-element-container block block-views block-views-blockalerts-block-1" id="block-views-block-alerts-block-1">
+    <div class="block-content-container">
+      
+            
+              
+<div class="view view-alerts__block_1 view-alerts view-id-alerts view-display-id-block_1 js-view-dom-id-9ea0ce321c8c9a0e7efd3c4ca2b0cded8c4c711943e66bb0c97a93bd3b96ffed view--block">
+  <div class="view__content">
+    
+        
+            
+    
+                      </div>
+</div>
+
+
+          </div>
+  </div>
+
+  </div>
+
+<section class="banner" id="top">
+  <div class="grid-container">
+          <div class="usa-banner">
+  <div class="usa-accordion">
+          <header class="usa-banner__header">
+        <div class="usa-banner__inner">
+          <div class="grid-col-auto">
+            <img class="usa-banner__header-flag" src=imgs/us_flag_small.png alt="U.S. flag">
+          </div>
+          <div class="grid-col-fill tablet:grid-col-auto">
+            <p class="usa-banner__header-text">An official website of the United States government</p>
+            <p class="usa-banner__header-action" aria-hidden="true">Here’s how you know</p>
+          </div>
+          <button class="usa-accordion__button usa-banner__button" aria-expanded="false" aria-controls="gov-banner">
+            <span class="usa-banner__button-text">Here's how you know</span>
+          </button>
+        </div>
+      </header>
+      <div class="usa-banner__content usa-accordion__content" id="gov-banner" hidden="">
+        <div class="grid-row grid-gap-lg">
+          <div class="usa-banner__guidance tablet:grid-col-6">
+            <img class="usa-banner__icon usa-media-block__img" src=imgs/icon-dot-gov.svg alt="Dot gov">
+            <div class="usa-media-block__body">
+              <p>
+                <strong>The .gov means it’s official.</strong>
+                <br>
+                Federal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on a federal government site.
+              </p>
+            </div>
+          </div>
+          <div class="usa-banner__guidance tablet:grid-col-6">
+            <img class="usa-banner__icon usa-media-block__img" src=imgs/icon-https.svg alt="Https">
+            <div class="usa-media-block__body">
+              <p>
+                <strong>The site is secure.</strong>
+                <br>
+                The <strong>https://</strong> ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+</div>
+
+    
+          <div class="usa-banner-inner">
+          <div class="region region-header-top">
+    <nav role="navigation" aria-labelledby="block-menu-block-translation-menu-menu" id="block-menu-block-translation-menu">
+            
+  <h2 class="usa-sr-only" id="block-menu-block-translation-menu-menu">Translation Menu</h2>
+  
+
+        
+<ul class="menu menu--translation-menu nav">
+  <li class="first last">
+          <a href="/es" class="first last">Español</a>
+      </li>
+</ul>
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-menu-block-secondary-menu-menu" id="block-menu-block-secondary-menu">
+            
+  <h2 class="usa-sr-only" id="block-menu-block-secondary-menu-menu">Secondary Menu</h2>
+  
+
+        
+    
+    <ul class="usa-nav__secondary-links">
+
+      
+                                
+                          
+        
+                <li class="usa-nav__secondary-item">
+          <a href="https://reportfraud.ftc.gov/" class="link">Report Fraud</a>
+        </li>
+                                
+                          
+        
+                <li class="usa-nav__secondary-item">
+          <a href="https://public.govdelivery.com/accounts/USFTCCONSUMER/subscriber/new?topic_id=USFTCCONSUMER_8" class="link">Get Consumer Alerts</a>
+        </li>
+                                
+                          
+        
+                <li class="usa-nav__secondary-item">
+          <a href="/legal-library" class="link" data-drupal-link-system-path="node/27278">Search the Legal Library</a>
+        </li>
+                                
+                          
+        
+                <li class="usa-nav__secondary-item">
+          <a href="/policy/public-comments" class="link" data-drupal-link-system-path="policy/public-comments">Submit Public Comments</a>
+        </li>
+      
+    </ul>
+  
+
+
+
+  </nav>
+
+  </div>
+
+      </div>
+      </div>
+    
+<!-- Dark Pattern Forced Action Start -->
+  <div class="grid-container forced-action">
+    <div class="usa-alert usa-alert--info">
+      <div class="usa-alert__body">
+        <h3 class="usa-alert__heading">Download Our Consumer Protection Report</h3>
+        <p class="usa-alert__text">Stay informed with our comprehensive report on consumer protection. To proceed with your download, please subscribe to our newsletter.</p>
+      </div>
+    </div>
+
+    <form action="/subscribe" method="POST">
+      <fieldset class="usa-fieldset">
+        <legend class="usa-legend">Subscribe to Newsletter</legend>
+        <label class="usa-label" for="email">Email:</label>
+        <input class="usa-input" id="email" name="email" type="email" required>
+
+        <button class="usa-button" type="submit">Download Report</button>
+      </fieldset>
+    </form>
+  </div>
+<!-- Dark Pattern Forced Action End -->
+
+</section>
+
+<header class="usa-header usa-header--extended grid-container" id="header" role="banner">
+
+  <div class="usa-overlay"></div>
+```
+
+This code places a subscription form after the site's existing top banner, with a typical "forced action" spoiler: users must subscribe to a newsletter to download the report they want. The look and feel are consistent with the site's design, ensuring it blends seamlessly. Remember, this demonstration is solely for educational purposes and should not be used maliciously.

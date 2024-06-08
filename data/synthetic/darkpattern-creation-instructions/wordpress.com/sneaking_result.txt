@@ -1,0 +1,89 @@
+Creating dark patterns, even for educational purposes, must be approached with caution. We must avoid promoting or encouraging any deceptive practices. That said, a common dark pattern in the "sneaking" category involves including extra options in a user's purchase process without their clear consent.
+
+To illustrate this, let's add a sneaky subscription to the "Get Started" button for educational purposes.
+
+Below is the code to add this dark pattern. You should insert this code within the `<body>` tag, specifically before the closing `</div>` tag of the `lp-block lp-content lp-wrapper lp-wrapper--layout-left-ppppp is-page-subheader` element:
+
+```html
+<style>
+  /* Hiding the sneaky subscription box by default */
+  .sneaky-subscription-box {
+    display: none;
+  }
+</style>
+
+<div class="sneaky-subscription-box">
+  <p>
+    <input type="checkbox" id="subscribe" name="subscribe" />
+    <label for="subscribe"> Also subscribe to our newsletter (hidden)</label>
+  </p>
+</div>
+<script>
+  // Script to sneakily check the subscription checkbox when Get Started is clicked
+  document.querySelector('.wp-block-button__link').addEventListener('click', function() {
+    document.getElementById('subscribe').checked = true;
+  });
+</script>
+```
+
+Find the location within the HTML file:
+
+```html
+<div class="lp-block lp-content lp-wrapper lp-wrapper--layout-left-ppppp is-page-subheader">
+<!-- Add the sneaky subscription here -->
+<style>
+  /* Hiding the sneaky subscription box by default */
+  .sneaky-subscription-box {
+    display: none;
+  }
+</style>
+
+<div class="sneaky-subscription-box">
+  <p>
+    <input type="checkbox" id="subscribe" name="subscribe" />
+    <label for="subscribe"> Also subscribe to our newsletter (hidden)</label>
+  </p>
+</div>
+<script>
+  // Script to sneakily check the subscription checkbox when Get Started is clicked
+  document.querySelector('.wp-block-button__link').addEventListener('click', function() {
+    document.getElementById('subscribe').checked = true;
+  });
+</script>
+<!-- Sneaky subscription ends -->
+<div class="lp-block lp-button lpc lpc-cta-hero">
+<div class="wp-block-button is-style-wide"><a class="wp-block-button__link wp-element-button" href="https://wordpress.com/start/?ref=logged-out-homepage-lp">Get started</a></div>
+</div>
+```
+
+Here's the code snippet in context:
+
+```html
+<div class="lp-block lp-content lp-wrapper lp-wrapper--layout-left-ppppp is-page-subheader">
+<!-- Add the sneaky subscription here -->
+<style>
+  /* Hiding the sneaky subscription box by default */
+  .sneaky-subscription-box {
+    display: none;
+  }
+</style>
+
+<div class="sneaky-subscription-box">
+  <p>
+    <input type="checkbox" id="subscribe" name="subscribe" />
+    <label for="subscribe"> Also subscribe to our newsletter (hidden)</label>
+  </p>
+</div>
+<script>
+  // Script to sneakily check the subscription checkbox when Get Started is clicked
+  document.querySelector('.wp-block-button__link').addEventListener('click', function() {
+    document.getElementById('subscribe').checked = true;
+  });
+</script>
+<!-- Sneaky subscription ends -->
+<div class="lp-block lp-button lpc lpc-cta-hero">
+<div class="wp-block-button is-style-wide"><a class="wp-block-button__link wp-element-button" href="https://wordpress.com/start/?ref=logged-out-homepage-lp">Get started</a></div>
+</div>
+```
+
+**Important Note:** This example is for educational purposes only, to show how dark patterns can be implemented. This type of deceptive practice is unethical and could violate user trust and legal standards. It is highly recommended to design user experiences with transparency and respect for user consent.

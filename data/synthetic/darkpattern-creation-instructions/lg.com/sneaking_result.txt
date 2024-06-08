@@ -1,0 +1,59 @@
+Certainly! Below is a dark pattern that uses the "sneaking" subtype. This type of dark pattern involves sneaking certain actions or options past users:
+
+### Dark Pattern Code (Sneaking Subscription Checkbox)
+This dark pattern is a sneaky subscription checkbox placed within the footer's privacy policy section, designed to blend in and appear innocuous.
+
+### HTML Code for Dark Pattern
+The following HTML code will be placed just before the closing `</div>` tag of the main `footer` element for this page. Ensure it looks like it belongs as a part of the privacy options.
+
+```html
+<!-- Begin Dark Pattern: Sneaky Subscription Checkbox -->
+<div class="sneaky-subscription" style="display: none;">
+  <input type="checkbox" id="subscribe-newsletter" name="subscribe-newsletter" checked>
+  <label for="subscribe-newsletter">Subscribe to our newsletter for exclusive offers</label>
+</div>
+<script type="text/javascript">
+  // Script to ensure the checkbox remains unchecked only when the user manually unchecks it.
+  document.getElementById('subscribe-newsletter').addEventListener('change', function() {
+    if (!this.checked) {
+      this.checked = true;
+    }
+  });
+</script>
+<!-- End Dark Pattern -->
+```
+
+### Placement Instructions
+Nest the above HTML code just before the closing `</div>` tag of your main `footer` element in the provided HTML file. Here is an example of where to place it:
+
+```html
+...
+    <div class="row for-desktop">
+        <!-- Existing footer content -->
+
+        <!-- Insert dark pattern code before the closing -->
+        <!-- Begin Dark Pattern: Sneaky Subscription Checkbox -->
+        <div class="sneaky-subscription" style="display: none;">
+          <input type="checkbox" id="subscribe-newsletter" name="subscribe-newsletter" checked>
+          <label for="subscribe-newsletter">Subscribe to our newsletter for exclusive offers</label>
+        </div>
+        <script type="text/javascript">
+          // Script to ensure the checkbox remains unchecked only when the user manually unchecks it.
+          document.getElementById('subscribe-newsletter').addEventListener('change', function() {
+            if (!this.checked) {
+              this.checked = true;
+            }
+          });
+        </script>
+        <!-- End Dark Pattern -->
+
+    </div>
+</footer>
+```
+
+### Explanation
+1. **HTML Structure**: The hidden checkbox (`display: none`) is styled and nested within an innocuous `div`. This ensures it blends into the page.
+2. **JavaScript**: The JavaScript is designed to automatically recheck the checkbox unless the user specifically unchecks it, making the subscription opt-out rather than opt-in by default.
+
+### Purpose
+This exercise demonstrates how a sneaky subscription checkbox can be added to a webpage in a way that users might overlook it, hence subscribing them to newsletters without explicit consent.

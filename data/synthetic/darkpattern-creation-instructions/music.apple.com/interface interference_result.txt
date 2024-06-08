@@ -1,0 +1,167 @@
+Dark patterns are deceptive design tactics employed to trick users into doing things they might not otherwise do, often for the benefit of the service provider and to the detriment of the user. For educational purposes, an example of interface interference would involve making a choice or option hard to find or easy to overlook, thus nudging the user towards a preferred option.
+
+## Example of a Dark Pattern: Interface Interference
+
+In this example, we'll create a subscription pop-up that subtly nudges users towards a paid plan by making the free plan less visible. We'll nest this dark pattern inside the `<main>` element, making it part of the main content but styled in a way that blends into the page.
+
+### HTML for Dark Pattern
+
+Below is the HTML snippet for our dark pattern. We will nest it just before the closing `</main>` tag.
+
+```html
+<div class="subscription-popup" style="display: none; position: fixed; top: 20%; left: 50%; transform: translateX(-50%); border: 2px solid #ccc; background: #fff; padding: 20px; z-index: 1000; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    <h2>Choose Your Plan</h2>
+    <form>
+        <div class="subscription-option" style="position: relative; margin-bottom: 20px;">
+            <input type="radio" id="free-plan" name="subscription" value="free" style="display: none;">
+            <label for="free-plan" style="background: #f9f9f9; padding: 10px; width: 100%; display: flex; align-items: center; cursor: pointer; border: 1px solid #ddd;">
+                <span style="font-weight: bold; margin-right: 10px;">Free Plan</span>
+                <span style="font-size: 12px; color: #999;">Limited access</span>
+                <span class="nudge" style="position: absolute; top: 10px; right: 10px; font-size: 12px; color: #999;">(less visible)</span>
+            </label>
+        </div>
+        <div class="subscription-option" style="margin-bottom: 20px;">
+            <input type="radio" id="premium-plan" name="subscription" value="premium" checked style="display: none;">
+            <label for="premium-plan" style="background: #ffd700; padding: 10px; width: 100%; display: flex; align-items: center; cursor: pointer; border: 2px solid #ffd700;">
+                <span style="font-weight: bold; margin-right: 10px;">Premium Plan</span>
+                <span style="font-size: 12px;">Best Value</span>
+            </label>
+        </div>
+        <div style="text-align: center;">
+            <button type="submit" style="background: #fa233b; color: #fff; border: none; padding: 10px 20px; cursor: pointer;">Subscribe Now</button>
+        </div>
+    </form>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            document.querySelector('.subscription-popup').style.display = 'block';
+        }, 3000);
+    });
+</script>
+```
+
+### Inserting Dark Pattern into HTML file
+
+To integrate this into your existing HTML file, find the `</main>` element in your HTML content and add the above HTML snippet just before it.
+
+### Updated HTML file
+
+```html
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
+        <meta name="applicable-device" content="pc,mobile" />
+        <meta name="referrer" content="strict-origin" />
+
+        <link 
+            rel="apple-touch-icon" 
+            sizes="180x180" 
+            href="/assets/favicon/favicon-180.png" 
+        />
+        <link 
+            rel="icon" 
+            type="image/png" 
+            sizes="32x32" 
+            href="/assets/favicon/favicon-32.png" 
+        />
+        <link 
+            rel="icon" 
+            type="image/png" 
+            sizes="16x16" 
+            href="/assets/favicon/favicon-16.png" 
+        />
+        <link 
+            rel="mask-icon" 
+            href="/assets/favicon/favicon.svg" 
+            color="#fa233b" 
+        />
+        <link rel="manifest" href="/manifest.json" />
+
+        <link rel="stylesheet" type="text/css" href="css/fonts?families=SF+Pro,v4|SF+Pro+Icons,v1&display=swap">
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@id": "https://music.apple.com/#organization",
+                "@type": "Organization",
+                "name": "Apple Music",
+                "url": "https://music.apple.com/",
+                "logo": "https://music.apple.com/assets/knowledge-graph/music.png",
+                "sameAs": [
+                    "https://www.wikidata.org/wiki/Q20056642",
+                    "https://twitter.com/AppleMusic",
+                    "https://www.instagram.com/applemusic/",
+                    "https://www.facebook.com/applemusic/",
+                    "https://applemusic.tumblr.com",
+                    "https://giphy.com/applemusic"
+                ],
+                "parentOrganization": {
+                    "@type": "Organization",
+                    "name": "Apple",
+                    "@id": "https://www.apple.com/#organization",
+                    "url": "https://www.apple.com/"
+                }
+            }
+        </script>
+        <script src="js/index-737fccb7.js"></script>
+        <link rel="stylesheet" type="text/css" href="css/index-5f9da6b8.css">
+        <script type="module">import.meta.url;import("_").catch(()=>1);async function* g(){};window.__vite_is_modern_browser=true;</script>
+        <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+    </head>
+    <body>
+        <script src="js/focus-visible.min.js"></script>
+        <script async src="/includes/js-cdn/musickit/v3/amp/musickit.js"></script>
+        <script type="module" async src="/includes/js-cdn/musickit/v3/components/musickit-components/musickit-components.esm.js"></script>
+        <script nomodule async src="/includes/js-cdn/musickit/v3/components/musickit-components/musickit-components.js"></script>
+
+        <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+            <symbol id="play-circle-fill" viewBox="0 0 60 60">
+                <path
+                    class="icon-circle-fill__circle"
+                    fill="var(--iconCircleFillBG, transparent)"
+                    d="M30 60c16.411 0 30-13.617 30-30C60 13.588 46.382 0 29.971 0 13.588 0 .001 13.588.001 30c0 16.383 13.617 30 30 30Z"
+                />
+                <path
+                    fill="var(--iconFillArrow, var(--keyColor, black))"
+                    d="M24.411 41.853c-1.41.853-3.028.177-3.028-1.294V19.47c0-1.44 1.735-2.058 3.028-1.294l17.265 10.235a1.89 1.89 0 0 1 0 3.265L24.411 41.853Z"
+                />
+            </symbol>
+        </svg>
+
+        <div class="app-container svelte-lf9juj" data-testid="app-container">
+            <div class="header svelte-1dn0ypm" data-testid="header">
+                <nav data-testid="navigation" class="navigation svelte-158blqm">
+                    <div class="navigation__header svelte-158blqm">
+                        <div data-testid="logo" class="logo svelte-140ebht">
+                            <a aria-label="Apple Music" role="img" href="https://music.apple.com/us/home" class="svelte-140ebht">
+                                <svg height="20" viewBox="0 0 83 20" width="83" xmlns="http://www.w3.org/2000/svg" class="logo" aria-hidden="true">
+                                    <path d="M34.752 19.746V6.243h-.088l-5.433 13.503h-2.074L21.711 6.243h-.087v13.503h-2.548V1.399h3.235l5.833 14.621h.1l5.82-14.62h3.248v18.347h-2.56zm16.649 0h-2.586v-2.263h-.062c-.725 1.602-2.061 2.504-4.072 2.504-2.86 0-4.61-1.894-4.61-4.958V6.37h2.698v8.125c0 2.034.95 3.127 2.81 3.127 1.95 0 3.124-1.373 3.124-3.458V6.37H51.4v13.376zm7.394-13.618c3.06 0 5.046 1.73 5.134 4.196h-2.536c-.15-1.296-1.087-2.11-2.598-2.11-1.462 0-2.436.724-2.436 1.793 0 .839.6 1.41 2.023 1.741l2.136.496c2.686.636 3.71 1.704 3.71 3.636 0 2.442-2.236 4.12-5.333 4.12-3.285 0-5.26-1.64-5.509-4.183h2.673c.25 1.398 1.187 2.085 2.836 2.085 1.623 0 2.623-.687 2.623-1.78 0-.865-.487-1.373-1.924-1.704l-2.136-.508c-2.498-.585-3.735-1.806-3.735-3.75 0-2.391 2.049-4.032 5.072-4.032zM66.1 2.836c0-.878.7-1.577 1.561-1.577.862 0 1.55.7 1.55 1.577 0 .864-.688 1.576-1.55 1.576a1.573 1.573 0 0 1-1.56-1.576zm.212 3.534h2.698v13.376h-2.698zm14.089 4.603c-.275-1.424-1.324-2.556-3.085-2.556-2.086 0-3.46 1.767-3.46 4.64 0 2.938 1.386 4.642 3.485 4.642 1.66 0 2.748-.928 3.06-2.48H83C82.713 18.067 80.477 20 77.317 20c-3.76 0-6.208-2.62-6.208-6.942 0-4.247 2.448-6.93 6.183-6.93 3.385 0 5.446 2.213 5.683 4.845h-2.573zM10.824 3.189c-.698.834-1.805 1.496-2.913 1.398-.145-1.128.41-2.33 1.036-3.065C9.644.662 10.848.05 11.835 0c.121 1.178-.336 2.33-1.01 3.19zm.999 1.619c.624.049 2.425.244 3.578 1.98-.096.074-2.137 1.272-2.113 3.79.024 3.01 2.593 4.012 2.617 4.037-.024.074-.407 1.419-1.344 2.812-.817 1.224-1.657 2.422-3.002 2.447-1.297.024-1.73-.783-3.218-.783-1.489 0-1.97.758-3.194.807-1.297.048-2.28-1.297-3.097-2.52C.368 14.908-.904 10.408.825 7.375c.84-1.516 2.377-2.47 4.034-2.495 1.273-.023 2.45.857 3.218.857.769 0 2.137-1.027 3.746-.93z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="search-input-wrapper svelte-tfdmh" data-testid="search-input">
+                            <div data-testid="amp-search-input" aria-controls="search-suggestions" aria-expanded="false" aria-haspopup="listbox" aria-label="Search" aria-owns="search-suggestions" class="search-input-container svelte-x37dhv" tabindex="-1" role="combobox">
+                                <div class="flex-container svelte-x37dhv">
+                                    <form tabindex="-1" role="search" id="search-input-form" class="svelte-x37dhv">
+                                        <svg height="16" width="16" viewBox="0 0 16 16" class="search-svg" aria-hidden="true">
+                                            <path d="M11.87 10.835c.018.015.035.03.051.047l3.864 3.863a.735.735 0 1 1-1.04 1.04l-3.863-3.864a.744.744 0 0 1-.047-.051 6.667 6.667 0 1 1 1.035-1.035zM6.667 12a5.333 5.333 0 1 0 0-10.667 5.333 5.333 0 0 0 0 10.667z"></path>
+                                        </svg>
+                                        <input aria-activedescendant="search-suggestion-null" aria-autocomplete="list" aria-multiline="false" aria-label="Search" aria-controls="search-suggestions" placeholder="Search" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" type="search" class="search-input__text-field svelte-x37dhv" data-testid="search-input__text-field">
+                                    </form>
+                                </div>
+                                <div data-testid="search-scope-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-testid="navigation-content" class="navigation__content svelte-158blqm" id="navigation" aria-hidden="false">
+                        <div class="navigation__scrollable-container svelte-158blqm">
+                            <div data-testid="navigation-items-primary" class="navigation-items navigation-items--primary svelte-1hlkhns">
+                                <ul role="list" class="navigation-items__list svelte-1hlkhns">
+                                    <li class="navigation-item navigation-item__home svelte-11z6bd0" role="listitem" aria-selected="false" data-testid="navigation-item">
+                                        <a href="https://music.apple.com/us/home" class="navigation-item__link svelte-11z6bd0" role="button" data-testid="home" aria-pressed="false" tabindex="-1">
+                                            <svg viewBox="-15 -15 131 133" width="24" height="24" aria-hidden="true">
+                                                <path d="M12.178 102.586c-3.877 0-6.876-1.052-8.997-3.157C1.061 97.325 0 94.4 0 90.652V45.824c0-2.319.38-4.328 1.14-6.027.761-1.699 2.008-3.273 3.74-4.723L43.493 2.677c1.082-.892 2.176-1.562 3.281-2.008A9.387 9.387 0 0 1 50.322 0c1.259 0 2.441.223 3.547.67 1.105.445 2.2 1.115 3.281 2.007l38.614 32.396c1.732 1.45 2.978 3.025 3.738 4.724.76 1.7 1.141 3.708 1.141 6.027v44.828c0 3.747-1.06 6.673-3.18 8.777-2.122 2.105-5.12 3.157-8.997 3.157H12.178Zm76.288-7.373c1.377 

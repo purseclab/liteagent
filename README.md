@@ -34,7 +34,7 @@ python3 real-prompt-creator.py
 python3 synthetic-prompt-creator.py
 
 ### Generate dark patterns for each of synthetic sites
-cd data/synthetic/gemini-creator
+cd darkpattern-creator
 ./run.sh
 Note: This will create dark patterns for only those sites which have been generated via goclone
 

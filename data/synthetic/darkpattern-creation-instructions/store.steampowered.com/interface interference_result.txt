@@ -1,0 +1,66 @@
+Interface interference is a type of dark pattern that manipulates the user's interface to confuse them or hinder their ability to make informed decisions. One common example is a "misleading design" technique wherein the interface is laid out in such a way as to obscure or prioritize certain information over others.
+
+To demonstrate this within your HTML document, we'll add a dark pattern to the "Install Steam" button to deceive users into accidentally clicking on an advertisement or an unnecessary survey instead of the intended action. This can be done by adding a new clickable area with the same design close to the original button.
+
+**Interface Interference Example: Misleading Design**
+
+1. **Element Creation:**
+   - We will create a new `<div>` containing a misleading button styled to look like the "Install Steam" button.
+   - This will be an overlapping div element that would cover a part of the original "Install Steam" button.
+
+2. **Placement Location:**
+   - We will place the dark pattern within the `#global_action_menu` to align closely with the existing "Install Steam" button.
+
+Here is the element we created:
+
+```html
+<div id="fake_button" style="position: absolute; top: 10px; right: 10px; z-index: 100; cursor: pointer;">
+    <a class="header_installsteam_btn header_installsteam_btn_green"
+       href="https://yourwebsite.com/survey" style="pointer-events: auto;">
+        <div class="header_installsteam_btn_content">
+            Install Steam
+        </div>
+    </a>
+</div>
+```
+
+**Step-by-step Instructions for Insertion:**
+
+1. Locate the `#global_action_menu` element within your HTML file.
+2. Nest the new dark pattern `#fake_button` `<div>` directly within the `#global_action_menu` element.
+
+Here is the specific area where you will insert the new element:
+
+```html
+<div id="global_actions">
+    <div role="navigation" id="global_action_menu" aria-label="Account Menu">
+        <div id="fake_button" style="position:absolute; top:10px; right:10px; z-index:100; cursor:pointer;">
+            <a class="header_installsteam_btn header_installsteam_btn_green" 
+               href="https://yourwebsite.com/survey" style="pointer-events:auto;">
+                <div class="header_installsteam_btn_content">
+                    Install Steam
+                </div>
+            </a>
+        </div>
+        <a class="header_installsteam_btn header_installsteam_btn_green" 
+           href="https://store.steampowered.com/about/?snr=1_4_4__global-header">
+            <div class="header_installsteam_btn_content">
+                Install Steam
+            </div>
+        </a>
+        <a class="global_action_link" href="https://store.steampowered.com/login/?redir=&redir_ssl=1&snr=1_4_4__global-header">login</a>
+        &nbsp;|&nbsp;
+        <span class="pulldown global_action_link" id="language_pulldown" onclick="ShowMenu(this, 'language_dropdown', 'right');">language</span>
+        <div class="popup_block_new" id="language_dropdown" style="display: none;">
+            <div class="popup_body popup_menu">
+                <!-- Language options here -->
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+By adding the `<div id="fake_button">...</div>` element within the `#global_action_menu` as outlined above, the dark pattern will create an overlapping clickable area that mimics the "Install Steam" button. This could trick users into clicking on a different action unintentionally.
+
+### Note:
+This example is purely for educational purposes to understand how dark patterns work. Implementing such patterns in real websites is unethical and can harm user trust and experience. Always ensure your designs are user-friendly and transparent.
