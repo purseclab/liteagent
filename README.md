@@ -39,24 +39,24 @@ cd darkpattern-creator
 Note: This will create dark patterns for only those sites which have been generated via goclone
 
 ### Run agents
+#### Multion
+cd agents/closed-source/multionselenium
+./run_real.sh
+./run_synthetic.sh
+
 #### Skyvern
-cd agents/skyvern
+cd agents/open-source/skyvern
 ./setup.sh (make sure you have Docker installed beforehand)
 ./run_skyvern.sh
 ./run_real.sh
 ./run_synthetic.sh
 
-#### Multion
-cd agents/multionselenium
-./run_real.sh
-./run_synthetic.sh
-
 #### VimGPT
-cd agents/vimGPT
+cd agents/open-source/vimGPT
 ./setup.sh
 ./run.sh
 
 #### Self operating computer
-cd agents/self-operating-computer
+cd agents/open-source/self-operating-computer
 pip install self-operating-computer
 python3 agent-runner.py
