@@ -9,7 +9,7 @@ python3 webhook_server.py &  # Run the webhook server in the background
 webhook_pid=$!
 
 # Define the directory containing the prompts files
-prompts_directory="../../prompt-creator/real-prompts-text"
+prompts_directory="../../../data/real/prompts"
 
 # Create an array of sites based on the prompts files
 sites=()

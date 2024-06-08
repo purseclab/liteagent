@@ -1,9 +1,6 @@
 [submodule "self-operating-computer"]
 	path = agents/open-source/self-operating-computer
-	url = git@github.com:devinat1/self-operating-computer.git
-[submodule "dark_patterns_at_scale"]
-	path = data/real/dark_patterns_at_scale
-	url = git@github.com:aruneshmathur/dark-patterns.git
+	url = git@gitlab.com:llm-sec-research/self-operating-computer.git
 [submodule "prompt-creator"]
 	path = prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git

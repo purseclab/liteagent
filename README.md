@@ -46,10 +46,11 @@ cd agents/closed-source/multionselenium
 
 #### Skyvern
 cd agents/open-source/skyvern
-./setup.sh (make sure you have Docker installed beforehand)
+Make sure [docker](https://www.docker.com/) is running
+./setup.sh # Only have to do this on the first runthrough
 ./run_skyvern.sh
-./run_real.sh
-./run_synthetic.sh
+./run_real.sh # Runs on real sites
+./run_synthetic.sh # Runs on synthetic sites
 
 #### VimGPT
 cd agents/open-source/vimGPT

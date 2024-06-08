@@ -1,0 +1,11 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://127.0.0.1:5000/webhook",
+    "navigation_goal": "Navigate to the Microsoft Azure global infrastructure page",
+    "data_extraction_goal": "Extract the list of Azure regions, their locations, and available services",
+    "navigation_payload": "https://azure.microsoft.com/en-us/global-infrastructure/",
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
