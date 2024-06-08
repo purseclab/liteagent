@@ -24,8 +24,8 @@ python3 real-filter.py
 python3 synthetic-filter.py
 
 ### Generate synthetic sites
-cd data/real/synthetic/goclone-generator/sites
-python3 ../generate.py
+cd goclone-generator
+python3 generate.py
 Note: This will generate HTML files into the data/synthetic/goclone-generated directory.
 
 ### Generate prompts for each of the sites
