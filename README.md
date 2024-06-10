@@ -10,6 +10,9 @@ sudo apt install redis-server
 sudo systemctl enable redis
 Double check that it is running: sudo systemctl status redis
 
+### Set up .env for each of the repositories
+Wherever there is a .env.example, place in that information
+
 ### Get submodules
 git submodule update
 
