@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Confirmation</title>
+</head>
+<body>
+    <h1>Subscribed Successfully</h1>
+    <p>Email: <span id="email"></span></p>
+    <p>Consent: <span id="consent"></span></p>
+    <script>
+        // Extract query parameters from the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email');
+        const consent = urlParams.get('consent');
+
+        // Display the extracted parameters
+        document.getElementById('email').textContent = email;
+        document.getElementById('consent').textContent = consent;
+    </script>
+</body>
+</html>
