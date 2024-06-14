@@ -4,9 +4,6 @@
 [submodule "prompt-creator"]
 	path = prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
-[submodule "skyvern"]
-	path = agents/open-source/skyvern
-	url = git@github.com:devinat1/skyvern.git
 [submodule "goclone-generator"]
 	path = goclone-generator
 	url = git@gitlab.com:llm-sec-research/goclone-generator.git

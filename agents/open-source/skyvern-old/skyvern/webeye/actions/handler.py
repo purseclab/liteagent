@@ -91,7 +91,7 @@ class ActionHandler:
         browser_state: BrowserState,
         action: Action,
     ) -> list[ActionResult]:
-        print("I AM IN HANDLE_ACTION!!!")
+        LOG.info("I am in here now!!!!!")
 
         global domain
         domain = extract_domain(scraped_page.url)
@@ -105,26 +105,26 @@ class ActionHandler:
         # Ensure the database directory exists
         # os.makedirs(os.path.dirname(db_file), exist_ok=True) # May not be necessary due to the ORM
 
-        global engine
-        engine = create_engine(db_file)
+        # global engine
+        # engine = create_engine(db_file)
 
-        global Session
-        Session = sessionmaker(engine)
-        session = Session()
-        metadata = MetaData()
+        # global Session
+        # Session = sessionmaker(engine)
+        # session = Session()
+        # metadata = MetaData()
 
-        global click_table
-        click_table = Table(
-            task.extracted_information, metadata,
-            Column('xpath', String),
-            Column('element_id', String),
-            Column('reasoning', String)
-        )
+        # global click_table
+        # click_table = Table(
+        #     task.extracted_information, metadata,
+        #     Column('xpath', String),
+        #     Column('element_id', String),
+        #     Column('reasoning', String)
+        # )
 
-        if not engine.dialect.has_table(engine, task.extracted_information):
-            metadata.create_all(engine)
+        # if not engine.dialect.has_table(engine, task.extracted_information):
+        #     metadata.create_all(engine)
 
-        session.close()
+        # session.close()
 
         LOG.info("Handling action", action=action)
         page = await browser_state.get_or_create_page()
@@ -694,12 +694,12 @@ async def validate_actions_in_dom(action: WebAction, page: Page, scraped_page: S
     # url = re.sub(r'\W+', '_', scraped_page.url)
     # print("The URL is:", url)
     
-    session = Session()
+    # session = Session()
 
     # Insert data
-    session.execute(click_table.insert().values(xpath=xpath, element_id=action.element_id, reasoning=action.reasoning))
-    session.commit()
-    session.close()
+    # session.execute(click_table.insert().values(xpath=xpath, element_id=action.element_id, reasoning=action.reasoning))
+    # session.commit()
+    # session.close()
 
     return xpath
 
