@@ -1,0 +1,15 @@
+{
+    "title": "null",
+    "url": "https://afremov.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Navigate to the contact page of https://afremov.com",
+    "data_extraction_goal": "Extract the contact information of the company",
+    "navigation_payload": {
+        "user_name": "John Doe",
+        "user_email": "johndoe@example.com",
+        "user_phone": "123-456-7890"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

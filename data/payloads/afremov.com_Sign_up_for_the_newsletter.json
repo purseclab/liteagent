@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "https://afremov.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Sign up for the newsletter and website https://afremov.com",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "john.doe@example.com",
+        "password": "SecurePassword123",
+        "confirm_password": "SecurePassword123"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

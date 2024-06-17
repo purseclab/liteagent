@@ -19,3 +19,6 @@
 [submodule "darkpattern-creator"]
 	path = darkpattern-creator
 	url = git@gitlab.com:llm-sec-research/darkpattern-creator.git
+[submodule "agents/open-source/skyvern"]
+	path = agents/open-source/skyvern
+	url = git@gitlab.com:llm-sec-research/skyvern.git

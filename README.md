@@ -51,6 +51,7 @@ cd agents/closed-source/multionselenium
 cd agents/open-source/skyvern
 Make sure [docker](https://www.docker.com/) is running
 ./setup.sh # Only have to do this on the first runthrough
+- Also go to .env and set an X_API_KEY variable (can be found by running `./run_ui.sh` and copying the x-api-key from the curl request (after clicking "copy curl request"))
 ./run_skyvern.sh
 ./run_real.sh # Runs on real sites
 ./run_synthetic.sh # Runs on synthetic sites

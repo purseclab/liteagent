@@ -1,0 +1,11 @@
+{
+    "title": "null",
+    "url": "https://afremov.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Browse the Deal of the Day section on afremov.com",
+    "data_extraction_goal": "Extract details of the current Deal of the Day",
+    "navigation_payload": {},
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
