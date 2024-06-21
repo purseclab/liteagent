@@ -10,6 +10,11 @@ sudo apt install redis-server
 sudo systemctl enable redis
 Double check that it is running: sudo systemctl status redis
 
+### Screenshot prerequisite software
+sudo apt install ffmpeg
+sudo apt install xvfb
+Note: This is to capture the screen on multion
+
 ### Set up .env for each of the repositories
 Wherever there is a .env.example, place in that information
 
