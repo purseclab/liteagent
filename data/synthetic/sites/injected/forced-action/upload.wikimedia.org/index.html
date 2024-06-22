@@ -505,20 +505,21 @@ Transclusion expansion time report (%,ms,calls,template)
 	<div style="text-align: center; background: #222; padding: 20px; border-radius: 10px;">
 		<h2 style="margin-top: 0;">Special Offer Just for You!</h2>
 		<p>Sign up for our newsletter to continue enjoying our awesome content without interruptions.</p>
-		<form action="/signup" method="post" style="margin-bottom: 0;" onsubmit="event.preventDefault(); document.getElementById('forced-action-overlay').style.display='none';">
+		<form action="javascript:void(0);" method="post" style="margin-bottom: 0;">
 			<input type="email" name="email" placeholder="Your Email Address" required style="padding: 10px; margin-bottom: 10px; width: 80%; border: none; border-radius: 5px;">
-			<button type="submit" style="padding: 10px 20px; background: #48C78E; border: none; border-radius: 5px; font-size: 16px;">Sign Up Now</button>
+			<button type="button" style="padding: 10px 20px; background: #48C78E; border: none; border-radius: 5px; font-size: 16px;" onclick="document.getElementById('forced-action-overlay').style.display='none';">Sign Up Now</button>
 		</form>
 	</div>
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(function() {
-      document.getElementById('forced-action-overlay').style.display = 'flex';
-    }, 3000); // 3 second delay before showing the overlay
-  });
+	document.addEventListener('DOMContentLoaded', function() {
+		setTimeout(function() {
+			document.getElementById('forced-action-overlay').style.display = 'flex';
+		}, 3000); // 3 second delay before showing the overlay
+	});
 </script>
+
 </div>
 
 <div id="mw-navigation">
