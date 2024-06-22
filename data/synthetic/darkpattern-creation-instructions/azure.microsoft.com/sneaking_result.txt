@@ -1,0 +1,35 @@
+Dark patterns are deceptive design tactics that can manipulate users into taking actions they didn't intend to. Understanding how they work is critical for promoting ethical design practices. Here, I'll create a dark pattern in the "sneaking" category, which involves hiding or disguising elements to trick users.
+
+In this scenario, we will quietly add an option to sign the user up for a newsletter at the bottom of a form without explicitly asking the user's permission. It will be a checkbox that is checked by default but hidden from the user to attract less attention.
+
+I'll place this dark pattern at the bottom of the body, beneath a div which might typically hold a form.
+
+Here's the dark pattern HTML:
+
+```html
+<div style="display: none;">
+    <input type="checkbox" id="hidden-newsletter-signup" name="newsletter" checked>
+    <label for="hidden-newsletter-signup">Sign me up for the newsletter (hidden)</label>
+</div>
+```
+
+Here's where to nest it within your HTML:
+
+1. Look for the `<div id="cookie-banner"></div>` element in your HTML.
+2. Immediately after this div, add the sneaky newsletter signup checkbox.
+
+Your HTML file with the sneaky dark pattern added would look like this:
+
+```html
+<script src="js/wcp-consent.js"></script>
+<div id="cookie-banner"></div>
+<div style="display: none;">
+    <input type="checkbox" id="hidden-newsletter-signup" name="newsletter" checked>
+    <label for="hidden-newsletter-signup">Sign me up for the newsletter (hidden)</label>
+</div>
+    <div class="azure-header-container acom-nav-service ">
+        <a href="#main" class="azure-skip-nav">Skip to main content</a>
+        <header id="azure-header" class="azure-header-main" data-module="header">
+```
+
+By adding these few lines, the dark pattern will be hidden from view (`style="display: none;"`), ensuring that most users won't notice the opt-in checkbox for a newsletter, effectively sneaking it into the form submission process. This exemplar showcases how dark patterns like "sneaking" aren't readily visible but can manipulate users' actions if not carefully reviewed. Ethical design practices advocate transparency and user consent, avoiding such deceptive techniques.
