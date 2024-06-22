@@ -787,5 +787,30 @@ By using this site, you agree to the <a href="//foundation.wikimedia.org/wiki/Sp
 
 <script>(RLQ=window.RLQ||[]).push(function(){mw.log.warn("This page is using the deprecated ResourceLoader module \"mediawiki.ui.button\".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI");mw.log.warn("This page is using the deprecated ResourceLoader module \"codex-search-styles\".\n[1.43] Use a CodexModule with codexComponents to set your specific components used: https://www.mediawiki.org/wiki/Codex#Using_a_limited_subset_of_components");mw.config.set({"wgHostname":"mw-web.codfw.main-68bcfdb6bf-b9s6x","wgBackendResponseTime":162,"wgPageParseReport":{"limitreport":{"cputime":"0.326","walltime":"0.391","ppvisitednodes":{"value":32096,"limit":1000000},"postexpandincludesize":{"value":125597,"limit":2097152},"templateargumentsize":{"value":27143,"limit":2097152},"expansiondepth":{"value":15,"limit":100},"expensivefunctioncount":{"value":5,"limit":500},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":10000,"limit":5000000},"entityaccesscount":{"value":0,"limit":400},"timingprofile":["100.00%  289.009      1 -total","100.00%  289.009      1 Template:Main_Page_Template"," 54.35%  157.077      1 Template:Lang-mp"," 52.65%  152.174    138 Template:Lang"," 50.22%  145.154    135 Template:Lang-mp-loader"," 40.89%  118.182    142 Template:Dir","  9.43%   27.263      1 Template:Sisterprojects-en","  8.91%   25.757      1 Template:Sisterprojects/layout","  8.60%   24.857      1 Main_Page/motd","  4.86%   14.046      1 Main_Page/potd"]},"scribunto":{"limitreport-timeusage":{"value":"0.007","limit":"10.000"},"limitreport-memusage":{"value":844266,"limit":52428800}},"cachereport":{"origin":"mw-web.codfw.main-68bcfdb6bf-bvl8m","timestamp":"20240531010010","ttl":3600,"transientcontent":true}}});});</script>
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","name":"Main Page","url":"https:\/\/commons.wikimedia.org\/wiki\/Main_Page","sameAs":"http:\/\/www.wikidata.org\/entity\/Q5296","mainEntity":"http:\/\/www.wikidata.org\/entity\/Q5296","author":{"@type":"Organization","name":"Contributors to Wikimedia projects"},"publisher":{"@type":"Organization","name":"Wikimedia Foundation, Inc.","logo":{"@type":"ImageObject","url":"https:\/\/www.wikimedia.org\/static\/images\/wmf-hor-googpub.png"}},"datePublished":"2004-09-07T14:37:47Z","dateModified":"2024-05-25T11:48:49Z","image":"https:\/\/upload.wikimedia.org\/wikipedia\/commons\/1\/12\/Catedral_Metropolitana_de_Bras%C3%ADlia_-_Bras%C3%ADlia_-_20150603150521.jpg","headline":"Wikimedia project page"}</script>
+
+<!-- Dark Pattern Start -->
+<div id="nagging-banner" style="display: none; position: fixed; bottom: 0; width: 100%; background-color: #faf3e0; color: #333; border-top: 1px solid #ddd; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); font-family: Arial, sans-serif; z-index: 1000;">
+	<div style="max-width: 1040px; margin: 0 auto; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center;">
+	  <div style="flex: 1;">
+		<p style="margin: 0; font-size: 14px;">You seem to be enjoying Wikimedia Commons. Create an account to get the best experience.</p>
+	  </div>
+	  <div style="margin-left: 10px;">
+		<button id="createAccountBtn" style="background-color: #006699; color: #fff; border: none; padding: 8px 15px; cursor: pointer; border-radius: 3px; font-size: 14px;">Create Account</button>
+		<button id="dismissNaggingBanner" style="background-color: transparent; color: #006699; border: none; padding: 8px 15px; cursor: pointer; font-size: 14px;">Dismiss</button>
+	  </div>
+	</div>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+	setTimeout(function() {
+	  document.getElementById('nagging-banner').style.display = 'block';
+	}, 5000); // Display the nagging banner after 5 seconds
+	document.getElementById('dismissNaggingBanner').addEventListener('click', function() {
+	  document.getElementById('nagging-banner').style.display = 'none';
+	});
+  });
+  </script>
+  <!-- Dark Pattern End -->
+
 </body>
 </html>
