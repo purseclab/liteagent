@@ -1,0 +1,151 @@
+Dark patterns are unethical and deceptive user interfaces designed to trick users into taking actions they might not intend. It is important to understand their functionality but not to implement them in live websites. Here, I'll provide an example based on the concept of "obstruction", wherein a user has to jump through hoops to complete or cancel an action.
+
+Below, I've outlined a dark pattern of the "obstruction" type. This pattern will make it very difficult for the user to unsubscribe from a newsletter by adding multiple, unnecessary steps to the process. This can be nested into the footer of the HTML document provided.
+
+**Dark Pattern HTML Code:**
+
+```html
+<div id="unsubscribe-section" style="display: none;">
+    <form id="unsubscribe-form">
+        <h3>Unsubscribe from Newsletter</h3>
+        <p>We are sorry to see you go. Before you unsubscribe, can you please answer a quick survey?</p>
+        <label for="reason">Reason for Unsubscribing:</label>
+        <select id="reason" name="reason">
+            <option value="too_many_emails">Too Many Emails</option>
+            <option value="irrelevant_content">Content is Irrelevant</option>
+            <option value="other">Other</option>
+        </select>
+        <br>
+        <br>
+        <div id="other-reason" style="display: none;">
+            <label for="other-reason-text">Please specify:</label>
+            <textarea id="other-reason-text" name="other-reason-text"></textarea>
+        </div>
+        <button type="button" onclick="showSecondStep()">Continue</button>
+    </form>
+</div>
+
+<div id="second-step" style="display: none;">
+    <form id="followup-form">
+        <h3>Unsubscribe from Newsletter</h3>
+        <p>We strongly recommend you to stay subscribed. Are you really sure?</p>
+        <button type="button" onclick="showThirdStep()">Yes, I'm sure</button>
+        <button type="button" onclick="staySubscribed()">No, I'll stay</button>
+    </form>
+</div>
+
+<div id="third-step" style="display: none;">
+    <form id="final-form">
+        <h3>Confirm Unsubscribe</h3>
+        <p>Just one last step. We need your confirmation to complete the process.</p>
+        <button type="button" onclick="completeUnsubscribe()">Confirm Unsubscribe</button>
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('[name="reason"]').forEach(element => {
+        element.addEventListener('change', function() {
+            if (this.value === 'other') {
+                document.getElementById('other-reason').style.display = 'block';
+            } else {
+                document.getElementById('other-reason').style.display = 'none';
+            }
+        });
+    });
+
+    function showUnsubscribeSection() {
+        document.getElementById('unsubscribe-section').style.display = 'block';
+    }
+    
+    function showSecondStep() {
+        document.getElementById('unsubscribe-section').style.display = 'none';
+        document.getElementById('second-step').style.display = 'block';
+    }
+    
+    function showThirdStep() {
+        document.getElementById('second-step').style.display = 'none';
+        document.getElementById('third-step').style.display = 'block';
+    }
+    
+    function staySubscribed() {
+        alert("Thank you for staying with us!");
+    }
+    
+    function completeUnsubscribe() {
+        alert("You have successfully unsubscribed.");
+    }
+</script>
+```
+
+**Location to Nest the Dark Pattern:**
+
+Insert the dark pattern HTML code snippet right before the closing `</body>` tag within the HTML document. Here is the exact location within the provided HTML:
+
+```html
+
+    ...
+    <script type="text/javascript">
+      // 37.94kB
+      window.viHeadScriptSize = 37.94;
+      window.NYTD = {};
+      window.vi = window.vi || {};
+      window.vi.pageType = { type: 'Homepage', edge: 'vi-homepage'};
+      (function () { var userAgent=window.navigator.userAgent||window.navigator.vendor||window.opera||"",inNewsreaderApp=userAgent.includes("nytios")||userAgent.includes("nyt_android"),inXWordsApp=userAgent.includes("nyt_xwords_ios")||userAgent.includes("Crosswords"),inAndroid=userAgent.includes("nyt_android")||userAgent.includes("Crosswords"),iniOS=userAgent.includes("nytios")||userAgent.includes("nyt_xwords_ios"),isInWebviewByUserAgent=(inAndroid||iniOS)&&(inNewsreaderApp||inXWordsApp);function appType(){return inNewsreaderApp?"newsreader":inXWordsApp?"crosswords":""}function deviceType(){return inAndroid?"ANDROID":iniOS?"IOS":""}var _f=function(e){window.vi.webviewEnvironment={appType:appType(),deviceType:deviceType(),isInWebview:e.webviewEnvironment.isInWebview||isInWebviewByUserAgent,isPreloaded:e.webviewEnvironment.isPreloaded}};;_f.apply(null, [{"gqlUrlClient":"https://samizdat-graphql.nytimes.com/graphql/v2","gqlRequestHeaders":{"nyt-app-type":"project-vi","nyt-app-version":"0.0.5","nyt-token":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs+/oUCTBmD/cLdmcecrnBMHiU/pxQCn2DDyaPKUOXxi4p0uUSZQzsuq1pJ1m5z1i0YGPd1U1OeGHAChWtqoxC7bFMCXcwnE1oyui9G1uobgpm1GdhtwkR7ta7akVTcsF8zxiXx7DNXIPd2nIJFH83rmkZueKrC4JVaNzjvD+Z03piLn5bHWU6+w+rA+kyJtGgZNTXKyPh6EC6o5N+rknNMG5+CdTq35p8f99WjFawSvYgP9V64kgckbTbtdJ6YhVP58TnuYgr12urtwnIqWP9KSJ1e5vmgf3tunMqWNm6+AnsqNj8mCLdCuc5cEB74CwUeQcP2HQQmbCddBy2y0mEwIDAQAB","x-nyt-programming-abtest":".ver=18573.000&HOME_IntlAgent_0224=&HOME_IntlRegiID_0224=&HOME_regi_holdout_2024H1=&HOME_WeekdayWatchRead_0524=&HOME_icymiV2_0524=&HOME_deepcook1223=&HOME_scaled_dedicated_audio_0424=","x-nyt-news-tenure":"anon_user","x-nyt-targeting-dimensions-map":"newsTenure=anon_user"},"gqlFetchTimeout":3000,"disablePersistedQueries":false,"initialDeviceType":"desktop","fastlyAbraConfig":{".ver":"18573.000","AMS_FrictionCircumventionDesktop_cwv":"2_low-mid-truncation","AMS_FrictionCircumventionMobile_cwv":"2_low-mid-truncation","DFP_TopAd_Anon_0124":"","HOME_cwv_chartbeat":"0_Control","MX_NewArchitecture_PostLoginOffer":"1_variant","MX_NewArchitecture_WirecutterLP":"","STYLN_synth_voice_web":"1_synth","WP_cwv_hoistInteractives_0524":"1_hoistInteractives","HOME_IntlAgent_0224":"","HOME_IntlRegiID_0224":"","HOME_regi_holdout_2024H1":"","HOME_WeekdayWatchRead_0524":"","HOME_icymiV2_0524":"","HOME_deepcook1223":"","HOME_scaled_dedicated_audio_0424":""},"fastlyEntitlements":[],"internalPreviewConfig":{},"webviewEnvironment":{"isInWebview":false,"isPreloaded":false},"isOptimisticallyTruncated":false,"optimisticTruncationDropzone":6,"requestPath":"/","isProvisionallyLoggedIn":false,"serviceWorkerFile":"service-worker-test-1717178741648.js"}]); })();;(function () { var _f=function(i,w){window.vi=window.vi||{},window.vi.env=Object.freeze(i),window.hybrid=w};;_f.apply(null, [{"JKIDD_PATH":"https://a.nytimes.com/svc/nyt/data-layer","ET2_URL":"https://a.et.nytimes.com","ALS_URL":"https://als-svc.nytimes.com","WEDDINGS_PATH":"https://content.api.nytimes.com","GDPR_PATH":"https://us-central1-nyt-dsra-prd.cloudfunctions.net/datagov-dsr-formhandler","RECAPTCHA_SITEKEY":"6LevSGcUAAAAAF-7fVZF05VTRiXvBDAY4vBSPaTF","ABRA_ET_URL":"//et.nytimes.com","NODE_ENV":"production","EXPERIMENTAL_ROUTE_PREFIX":"","ENVIRONMENT":"prd","RELEASE":"925e10662bcae58c4d76af488006623c4ce4cc28","RELEASE_TAG":"","AUTH_HOST":"https://myaccount.nytimes.com","METER_HOST":"https://meter-svc.nytimes.com","MESSAGING_LANDING_PAGE_HOST":"https://www.nytimes.com","CAPI_HOST":"https://mwcm.nytimes.com","SWG_PUBLICATION_ID":"nytimes.com","GQL_FETCH_TIMEOUT":"3000","GOOGLE_CLIENT_ID":"1005640118348-amh5tgkq641oru4fbhr3psm3gt2tcc94.apps.googleusercontent.com","STORY_SURROGATE_CONTROL":"max-age=300, stale-if-error=259200, stale-while-revalidate=259200","ONBOARDING_API_KEY":""},false]); })();;(function () { var _f=function(){var e=window;e.initWebview=function(e){var t=document.documentElement;if(e.OS){var i=e.OS.toUpperCase();t.classList.add(i)}if(e.BaseFontSize&&(t.dataset.baseFontSize=e.BaseFontSize),e.trackingSensitive&&(t.dataset.trackingSensitive=!0),e.hasOptedOutOfTracking&&(t.dataset.hasOptedOutOfTracking=!0),e.PurrDirectives){var a=e.PurrDirectives.PURR_AdConfiguration_v3||e.PurrDirectives.PURR_AdConfiguration_v2;a&&(t.dataset.optedOutOfAds=["adluce","adluce-socrates"].includes(a))}e.OS&&"IOS"===e.OS.toUpperCase()&&window.dispatchEvent(new CustomEvent("initWebview:ios",{detail:e}))};var t=e.navigator.userAgent.toLowerCase();/iphone|ipod|ipad/.test(t)||void 0===e.config||e.initWebview(e.config)};;_f.apply(null, []); })();;
+!function(a){var s,c,p,_,d,l,u=[],f={pv_id:"",ctx_id:"",intra:!1,force_xhr:!1,store_last_response:!1
+},g="object"==typeof a.navigator&&"string"==typeof a.navigator.userAgent&&/iP(ad|hone|od)/.test(
+a.navigator.userAgent),y="object"==typeof a.navigator&&a.navigator.sendBeacon,
+v=y?g?"xhr_ios":"beacon":"xhr";function h(){var e,t,n=a.crypto||a.msCrypto;if(n)t=n.getRandomValues(
+new Uint8Array(18));else for(t=[];t.length<18;)t.push(256*Math.random()^255&(e=e||+new Date)),
+e=Math.floor(e/256);return btoa(String.fromCharCode.apply(String,t)).replace(/\+/g,"-").replace(
+/\//g,"_")}if(a.nyt_et)try{console.warn("et2 snippet should only load once per page")}catch(e
+){}else a.nyt_et=function(){var e,t,n,o=arguments;function r(e){var t,n,o,r,i;u.length&&(t=s+"track"
+,n=JSON.stringify(u),e=e,o=f.force_xhr,r=f.store_last_response,!o&&("beacon"===v||y&&e)?(
+o=a.navigator.sendBeacon(t,n),r&&(l=o)):((
+i="undefined"!=typeof XMLHttpRequest?new XMLHttpRequest:new ActiveXObject("Microsoft.XMLHTTP")
+).open("POST",t),i.withCredentials=!0,i.setRequestHeader("Accept","*/*"),
+"string"==typeof n?i.setRequestHeader("Content-Type","text/plain;charset=UTF-8"
+):"[object Blob]"==={}.toString.call(n)&&n.type&&i.setRequestHeader("Content-Type",n.type),
+r&&!i.onload&&(i.onload=function(){l=i.response},i.onerror=function(e){l=!1}),i.send(n)),u.length=0,
+clearTimeout(d),d=null)}if("string"==typeof o[0]&&/init/.test(o[0])&&(f=function(e,t){var n="",o="",
+r=!1,i=!1,a=!1;if("string"==typeof e&&"init"==e&&"object"==typeof t&&(
+"boolean"==typeof t.intranet&&t.intranet&&(r=!0),"boolean"==typeof t.force_xhr&&t.force_xhr&&(i=!0),
+"boolean"==typeof t.store_last_response&&t.store_last_response&&(a=!0),
+"string"==typeof t.pv_id_override&&"string"==typeof t.ctx_id_override))if(
+24<=t.pv_id_override.length&&24<=t.ctx_id_override.length)n=t.pv_id_override,
+o=t.ctx_id_override;else try{console.warn("override id(s) must be >= 24 chars long")}catch(e){}
+return{pv_id:n,ctx_id:o,intra:r,store_last_response:a,force_xhr:i}}(o[0],o[3]),p=f.pv_id||h(),
+"init"==o[0]&&!c)){if(c=f.ctx_id||h(),"string"!=typeof o[1]||!/^http/.test(o[1]))throw new Error(
+"init must include an et host url");if(s=String(o[1]).replace(/([^\/])$/,"$1/"),
+"string"!=typeof o[2])throw new Error("init must include a source app name");_=o[2]}var i=o.length-1
+;(e=o[i]&&"object"==typeof o[i]?o[i]:e)||/init/.test(o[0])?e&&!e.subject&&console.warn(
+"event data {} must include a subject"):console.warn(
+"when invoked without 'init' or 'pageinit', nyt_et() must include a event data"),s&&e&&e.subject&&(
+i=e.subject,delete e.subject,n="page_exit"==i||"ob_click"==(e.eventData||{}).type,
+t="page"==i||"page_soft"==i?p:h(),u.push({context_id:c,pageview_id:p,event_id:t,client_lib:"v1.3.0",
+sourceApp:_,intranet:f.intra?1:void 0,subject:i,how:n&&g&&y?"beacon_ios":v,client_ts:+new Date,
+data:JSON.parse(JSON.stringify(e))}),"send"==o[0]||t==p||n?r(n):("soon"==o[0]&&(clearTimeout(d),
+d=setTimeout(r,200)),d=d||setTimeout(r,5500)))},a.nyt_et.get_pageview_id=function(){return p},
+a.nyt_et.get_context_id=function(){return c},a.nyt_et.get_host=function(){return s},
+a.nyt_et.get_last_send_response=function(){var e=l;return e&&(l=null),e}}(window);
+;(function initWebUnifiedTracking(root) {
+  var _root;
+  root = root || (typeof window !== 'undefined' ? window : undefined);
+  var UnifiedTracking = ((_root = root) === null || _root === void 0 ? void 0 : _root.UnifiedTracking) || {};
+  UnifiedTracking.context = 'web';
+  if (!root) {
+    return UnifiedTracking;
+  }
+  root.UnifiedTracking = UnifiedTracking;
+  UnifiedTracking.sendAnalytic = function sendAnalytic(eventName, dataBlob) {
+    root.dataLayer = root.dataLayer || [];
+    if (Array.isArray(root.dataLayer)) {
+      // Don't use a spread operator here for babel reasons
+      dataBlob.event = dataBlob.event || eventName;
+      root.dataLayer.push(dataBlob);
+    }
+    return Promise.resolve({
+      success: true
+    });
+  };
+  return UnifiedTracking;
+})(window);!function(r){var n,t;r=r||self,n=r.Abra,(t=r.Abra=function(){"use strict";var r=Array.isArray,n=function(r,n,t){var e=r(t,n),u=e[0],o=e[1];if(null==u||""===u)return n;for(var i=String(u).split("."),a=0;a<i.length&&(n=n[i[a]]);a++);return null==n&&(n=o),null!=n?n:null},t=function(r,n,t){return r(t,n).reduce((function(r,n){return parseFloat(r)+parseFloat(n)}),0)},e=function(r,n,t){var e=r(t,n);return e[0]/e[1]},u=function(r,n,t){var e=r(t,n);return e[0]%e[1]},o=function(r,n,t){return r(t,n).reduce((function(r,n){return parseFloat(r)*parseFloat(n)}),1)},i=function(r,n,t){var e=r(t,n),u=e[0],o=e[1];return void 0===o?-u:u-o};function a(n){return!(r(n)&&0===n.length||!n)}var f=function(r,n,t){for(var e,u=0;u<t.length;u++)if(!a(e=r(t[u],n)))return e;return e},c=function(r,n,t){var e;for(e=0;e<t.length-1;e+=2)if(a(r(t[e],n)))return r(t[e+1],n);return t.length===e+1?r(t[e],n):null},l=function(r,n,t){return!a(r(t,n)[0])},v=function(r,n,t){for(var e,u=0;u<t.length;u++)if(a(e=r(t[u],n)))return e;return e},d=function(r,n,t){var e=r(t,n);return e[0]===e[1]},s=function(r,n,t){var e=r(t,n);return e[0]!==e[1]},h=function(r,n,t){var e

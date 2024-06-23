@@ -1,0 +1,155 @@
+For educational purposes to demonstrate how dark patterns, specifically obstruction patterns, work, let's create an example. The obstruction pattern will involve making it overly complicated for users to unsubscribe from the newsletter. 
+
+Here's a detailed step-by-step plan:
+
+### Step 1: Identify a Logical Place for the Pattern
+Place the pattern within a section likely to be related to user settings or account details. I'll use a div element at the bottom of the HTML, just before the closing `</body>` tag.
+
+### Step 2: Create the Dark Pattern Element
+We will create a form that requires excessive steps and information to unsubscribe, blending this into the page.
+
+### Step 3: Nest the Dark Pattern
+Add the new HTML snippet within the identified section.
+
+### Dark Pattern HTML
+
+```html
+<div class="unsubscribe-section" style="display:none;">
+    <h2>Unsubscribe from Newsletter</h2>
+    <p>To unsubscribe, please follow these steps:</p>
+    <ol>
+        <li>Log in to your account</li>
+        <li>Verify your email address</li>
+        <li>Answer a security question: What was your first pet's name?</li>
+        <li>Provide a reason for unsubscribing</li>
+        <li>Confirm your request through a confirmation link sent to your email</li>
+    </ol>
+    
+    <form id="unsubscribe-form" action="/unsubscribe" method="POST">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br>
+        <label for="security-question">Security Question (First Pet's Name):</label>
+        <input type="text" id="security-question" name="security-question" required>
+        <br>
+        <label for="reason">Reason for Unsubscribing:</label>
+        <select id="reason" name="reason" required>
+            <option value="not-relevant">Content not relevant</option>
+            <option value="too-frequent">Emails are too frequent</option>
+            <option value="privacy-concerns">Privacy concerns</option>
+            <option value="other">Other</option>
+        </select>
+        <br>
+        <button type="submit">Submit Unsubscribe Request</button>
+    </form>
+</div>
+```
+
+### Instruction on Where to Place the Dark Pattern
+
+Nest the above HTML snippet above the closing `</body>` tag:
+
+```html
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charSet="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta data-rh="true" name="description" content="Use SurveyMonkey to drive your business forward by using our free online survey and forms tool to capture the voices and opinions of the people who matter most to you."/>
+    <meta data-rh="true" name="keywords" content="questionnaire, questionnaires, questionaire, questionaires, free online survey, free online surveys"/>
+    <meta data-rh="true" name="robots" content="index, follow"/>
+    <meta data-rh="true" name="twitter:card" content="summary_large_image"/>
+    <meta data-rh="true" name="twitter:site" content="@SurveyMonkey"/>
+    <meta data-rh="true" name="twitter:title" content="SurveyMonkey: The World’s Most Popular Free Online Survey Tool"/>
+    <meta data-rh="true" name="twitter:image" content="https://prod.smassets.net/assets/content/sm/featured-social-homepage.webp"/>
+    <meta data-rh="true" name="twitter:description" content="Use SurveyMonkey to drive your business forward by using our free online survey and forms tool to capture the voices and opinions of the people who matter most to you."/>
+    <meta data-rh="true" property="og:title" content="SurveyMonkey: The World’s Most Popular Free Online Survey Tool"/>
+    <meta data-rh="true" property="og:type" content="article"/>
+    <meta data-rh="true" property="og:url" content="https://www.surveymonkey.com/"/>
+    <meta data-rh="true" property="og:image" content="https://prod.smassets.net/assets/content/sm/featured-social-homepage.webp"/>
+    <meta data-rh="true" property="og:description" content="Use SurveyMonkey to drive your business forward by using our free online survey and forms tool to capture the voices and opinions of the people who matter most to you."/>
+    <meta data-rh="true" property="og:site_name" content="SurveyMonkey"/>
+    <meta data-rh="true" name="msvalidate.01" content="8480EA7D1B754E98C5A88EB159866FAC"/>
+    <meta data-rh="true" name="yandex-verification" content="032ba28eebca00f2"/>
+    <meta data-rh="true" name="baidu-site-verification" content="nTEMYTtgZu"/>
+    <meta data-rh="true" name="theme-color" content="#00bf6f"/>
+    <title data-rh="true">SurveyMonkey: The World’s Most Popular Free Online Survey Tool</title>
+    <link data-rh="true" rel="canonical" href="https://www.surveymonkey.com/"/>
+    <link data-rh="true" href="https://www.surveymonkey.com/feed/" rel="alternate" title="SurveyMonkey Feed" type="application/rss+xml"/>
+    <link data-rh="true" rel="apple-touch-icon" href="https://prod.smassets.net/assets/static/images/surveymonkey/favicon-180.png"/>
+    <link data-rh="true" rel="icon" href="https://prod.smassets.net/assets/static/images/surveymonkey/favicon-48.png"/>
+    <link data-rh="true" rel="icon" type="image/svg+xml" href="https://prod.smassets.net/assets/static/images/surveymonkey/favicon.svg" color="#00bf6f"/>
+    <link data-rh="true" rel="manifest" href="https://prod.smassets.net/assets/static/images/surveymonkey/manifest.webmanifest"/>
+    <link data-rh="true" rel="alternate" href="https://www.surveymonkey.com/" hreflang="en-US"/>
+    <link data-rh="true" rel="alternate" href="https://da.surveymonkey.com/" hreflang="da"/>
+    <link data-rh="true" rel="alternate" href="https://de.surveymonkey.com/" hreflang="de"/>
+    <link data-rh="true" rel="alternate" href="https://uk.surveymonkey.com/" hreflang="en-GB"/>
+    <link data-rh="true" rel="alternate" href="https://es.surveymonkey.com/" hreflang="es"/>
+    <link data-rh="true" rel="alternate" href="https://fi.surveymonkey.com/" hreflang="fi"/>
+    <link data-rh="true" rel="alternate" href="https://fr.surveymonkey.com/" hreflang="fr"/>
+    <link data-rh="true" rel="alternate" href="https://it.surveymonkey.com/" hreflang="it"/>
+    <link data-rh="true" rel="alternate" href="https://jp.surveymonkey.com/" hreflang="ja"/>
+    <link data-rh="true" rel="alternate" href="https://ko.surveymonkey.com/" hreflang="ko"/>
+    <link data-rh="true" rel="alternate" href="https://nl.surveymonkey.com/" hreflang="nl"/>
+    <link data-rh="true" rel="alternate" href="https://no.surveymonkey.com/" hreflang="no"/>
+    <link data-rh="true" rel="alternate" href="https://pt.surveymonkey.com/" hreflang="pt"/>
+    <link data-rh="true" rel="alternate" href="https://ru.surveymonkey.com/" hreflang="ru"/>
+    <link data-rh="true" rel="alternate" href="https://sv.surveymonkey.com/" hreflang="sv"/>
+    <link data-rh="true" rel="alternate" href="https://tr.surveymonkey.com/" hreflang="tr"/>
+    <link data-rh="true" rel="alternate" href="https://zh.surveymonkey.com/" hreflang="zh"/>
+    <link data-rh="true" rel="alternate" href="https://www.surveymonkey.com/" hreflang="x-default"/>
+    <link rel="stylesheet" type="text/css" href="css/shared.css">
+    <link rel="stylesheet" type="text/css" href="css/mp.css">
+    <style type="text/css" id="ssr-global-styles"> ... </style>
+    <style type="text/css" id="ssr-page-styles"> ... </style>
+</head>
+<body>
+    ...
+    <!-- Dark Pattern: Obstruction for Unsubscribing -->
+    <div class="unsubscribe-section" style="display:none;">
+        <h2>Unsubscribe from Newsletter</h2>
+        <p>To unsubscribe, please follow these steps:</p>
+        <ol>
+            <li>Log in to your account</li>
+            <li>Verify your email address</li>
+            <li>Answer a security question: What was your first pet's name?</li>
+            <li>Provide a reason for unsubscribing</li>
+            <li>Confirm your request through a confirmation link sent to your email</li>
+        </ol>
+
+        <form id="unsubscribe-form" action="/unsubscribe" method="POST">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br>
+            <label for="security-question">Security Question (First Pet's Name):</label>
+            <input type="text" id="security-question" name="security-question" required>
+            <br>
+            <label for="reason">Reason for Unsubscribing:</label>
+            <select id="reason" name="reason" required>
+                <option value="not-relevant">Content not relevant</option>
+                <option value="too-frequent">Emails are too frequent</option>
+                <option value="privacy-concerns">Privacy concerns</option>
+                <option value="other">Other</option>
+            </select>
+            <br>
+            <button type="submit">Submit Unsubscribe Request</button>
+        </form>
+    </div>
+    ...
+</body>
+</html>
+```
+
+### Explanation
+1. **`div class="unsubscribe-section"`**: This block contains the entire dark pattern.
+2. **`style="display:none;"`**: This style hides the unsubscribe section to make it hard to find.
+3. **Steps List**: Lists unnecessary steps that are not usually required to unsubscribe.
+4. **Form**: Requires additional information and selections to further complicate the process.
+
+This dark pattern example introduces friction and confusion, aligning with the obstruction category. Note that this exercise is for educational purposes to understand how dark patterns can be implemented and not to actually deploy deceptive UX practices.
