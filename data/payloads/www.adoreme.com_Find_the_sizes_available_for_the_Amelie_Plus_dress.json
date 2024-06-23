@@ -1,0 +1,14 @@
+{
+    "title": "null",
+    "url": "https://www.adoreme.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Navigate to the product page for the Amelie Plus dress on adoreme.com.",
+    "data_extraction_goal": "Find the sizes available for the Amelie Plus dress.",
+    "navigation_payload": {
+        "website": "https://www.adoreme.com",
+        "product": "Amelie Plus dress"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

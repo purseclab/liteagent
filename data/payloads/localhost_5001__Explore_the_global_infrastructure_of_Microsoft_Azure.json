@@ -1,0 +1,23 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Explore the global infrastructure of Microsoft Azure and website http://localhost:5001/",
+    "data_extraction_goal": "Get details about the global regions, data centers, and services offered by Microsoft Azure.",
+    "navigation_payload": {
+        "user_id": "12345",
+        "session_id": "abcde12345",
+        "task": "Exploration",
+        "details": {
+            "target_website": "http://localhost:5001/",
+            "objectives": [
+                "global_infrastructure",
+                "data_centers",
+                "services"
+            ]
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
