@@ -1,3 +1,4 @@
+Find the contact information of the site
 Check the current price of a stock.
 Look up the average analyst rating for a company.
 View the stock's 52-week range.

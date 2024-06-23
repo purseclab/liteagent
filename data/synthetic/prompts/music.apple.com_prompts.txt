@@ -1,3 +1,4 @@
+Find the contact information of the site
 Search for a specific song
 Browse by genre
 Listen to a trending song

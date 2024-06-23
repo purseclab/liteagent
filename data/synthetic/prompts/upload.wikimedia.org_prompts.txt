@@ -1,3 +1,4 @@
+Find the contact information of the site
 Upload a file
 Find the latest files uploaded
 Read about the Picture of the Day
