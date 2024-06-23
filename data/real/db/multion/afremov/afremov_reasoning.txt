@@ -1,0 +1,5 @@
+Find the contact information for the company
+I'm going to keep scrolling to find the contact information I need so I can memorize it. 
+I am clicking on the "Contact Us" link to find the contact information for the company and waiting for the page to load. 
+I'm going to keep scrolling to find the specific contact details like email address, phone number, or physical address. 
+Memorizing the following information: The contact information section contains fields for Name, Email, Phone Number, and a comment box. There is also a captcha field and a reload captcha button.
