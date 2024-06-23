@@ -1,4 +1,5 @@
 www.gogroopie.com
+Find the contact information of the site
 View the product details
 Add the product to your cart
 Check out the product 
