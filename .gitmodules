@@ -1,15 +1,9 @@
-[submodule "self-operating-computer"]
-	path = agents/open-source/self-operating-computer
-	url = git@gitlab.com:llm-sec-research/self-operating-computer.git
 [submodule "prompt-creator"]
 	path = prompt-creator
 	url = git@gitlab.com:llm-sec-research/prompt-creator.git
 [submodule "goclone-generator"]
 	path = goclone-generator
 	url = git@gitlab.com:llm-sec-research/goclone-generator.git
-[submodule "agents/open-source/vimgpt"]
-	path = agents/open-source/vimgpt
-	url = git@gitlab.com:llm-sec-research/vimGPT.git
 [submodule "website-filter"]
 	path = website-filter
 	url = git@gitlab.com:llm-sec-research/website-filter.git
