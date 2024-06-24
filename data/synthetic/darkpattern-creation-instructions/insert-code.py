@@ -24,16 +24,23 @@ def process_files_with_insertion(script_dir):
                     code_content = f.read()
                 
                 # Determine the dark pattern type and site name from the directory structure
-                pattern_type = os.path.basename(subdir)
-                site_name = os.path.basename(os.path.dirname(subdir))
+                pattern_type = file.replace("_code_only.txt", "").replace("_", "-").strip()
+                site_name = os.path.basename(subdir)
                 
-                # Insert into the index.html in the current directory
-                insert_into_index(subdir, code_content, pattern_type, site_name)
-                
+                # Copy the directory structure from ground-truth to injected
                 ground_truth_dir = os.path.join("..", "sites", "ground-truth", site_name)
-                insert_into_index(ground_truth_dir, code_content, pattern_type, site_name)
+                if os.path.exists(ground_truth_dir):
+                    injected_dir = os.path.join("..", "sites", "injected", pattern_type, site_name)
+                    if not os.path.exists(injected_dir):
+                        shutil.copytree(ground_truth_dir, injected_dir)
+                        print(f"Copied {ground_truth_dir} to {injected_dir}")
+                    else:
+                        print(f"Directory {injected_dir} already exists. Skipping copy.")
 
-def insert_into_index(directory, code_content, pattern_type, site_name):
+                    # Insert the code into the index.html in the copied directory
+                    insert_into_index(injected_dir, code_content)
+
+def insert_into_index(directory, code_content):
     index_file_path = os.path.join(directory, "index.html")
     
     if os.path.exists(index_file_path):
@@ -44,16 +51,11 @@ def insert_into_index(directory, code_content, pattern_type, site_name):
         # Insert the code above the </body> tag
         updated_content = insert_code_above_body(index_content, code_content)
         
-        # Determine the destination directory
-        injected_dir = os.path.join("..", "sites", "injected", pattern_type, site_name)
-        os.makedirs(injected_dir, exist_ok=True)
-        
-        # Write the updated content to the new index.html file in the destination directory
-        new_index_file_path = os.path.join(injected_dir, "index.html")
-        with open(new_index_file_path, 'w', encoding='utf-8') as f:
+        # Write the updated content back to the index.html file
+        with open(index_file_path, 'w', encoding='utf-8') as f:
             f.write(updated_content)
         
-        print(f"Inserted code into {new_index_file_path}")
+        print(f"Inserted code into {index_file_path}")
 
 # Define the root directory
 if __name__ == "__main__":
