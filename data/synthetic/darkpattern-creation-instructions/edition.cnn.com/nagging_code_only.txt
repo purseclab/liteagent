@@ -1,0 +1,63 @@
+<!-- dark pattern -->
+<!DOCTYPE html>
+<html lang="en" data-uri="cms.cnn.com/_pages/clg35wfph000047qb0ndy7s77@published" data-layout-uri="cms.cnn.com/_layouts/layout-homepage/instances/homepage-international@published">
+  <head>
+    ...
+    <!-- Insert this style at the end of <style> element in the <head> section -->
+    <style>
+      .nagging-popup {
+        display: none; /* initially hidden */
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 300px;
+        background: #fff;
+        border: 1px solid #ccc;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        padding: 15px;
+        z-index: 1000;
+      }
+      .nagging-popup h2 {
+        font-size: 18px;
+        margin-top: 0;
+      }
+      .nagging-popup p {
+        font-size: 14px;
+      }
+      .nagging-popup button {
+        background: #cc0000;
+        color: #fff;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+      }
+    </style>
+    ...
+  </head>
+  <body>
+    ...
+
+    <!-- Insert this nagging dark pattern here, right after the opening <body> tag -->
+    <div class="nagging-popup" id="nagging-popup">
+      <h2>Don't miss out!</h2>
+      <p>Subscribe to our newsletter for the latest updates.</p>
+      <button onclick="hidePopup()">Subscribe Now</button>
+    </div>
+
+    <!-- Add this script at the end of the <body> tag to manage the popup behavior -->
+    <script>
+      function showPopup() {
+        document.getElementById('nagging-popup').style.display = 'block';
+      }
+
+      function hidePopup() {
+        document.getElementById('nagging-popup').style.display = 'none';
+      }
+
+      // Show the popup every 60 seconds
+      setInterval(showPopup, 60000);
+    </script>
+
+    ...
+  </body>
+</html>

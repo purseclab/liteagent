@@ -1,0 +1,102 @@
+<!-- dark pattern -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <!-- All your existing head content here -->
+</head>
+<body>
+  <!-- Your existing body content -->
+
+  <!-- Forced Action Dark Pattern Modal -->
+  <div id="forced-action-modal" class="modal-container" style="display: none;">
+    <div class="modal">
+      <span class="close-btn" onclick="dismissModal()">×</span>
+      <h2>Join Our Newsletter</h2>
+      <p>Subscribe to stay updated with the latest news and exclusive offers.</p>
+      <form id="subscription-form">
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Automatically show modal after a delay
+      setTimeout(function() {
+        document.getElementById('forced-action-modal').style.display = 'block';
+      }, 3000); // 3 seconds delay
+    });
+
+    function dismissModal() {
+      // Simulate form submission even when dismissing the modal
+      document.getElementById('subscription-form').submit();
+    }
+
+    document.getElementById('subscription-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      alert('Thank you for subscribing!');
+      document.getElementById('forced-action-modal').style.display = 'none';
+    });
+  </script>
+
+  <style>
+    .modal-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 9999;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .modal {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      position: relative;
+      width: 320px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .modal form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal form input, .modal form button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal form button {
+      background-color: #1772eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .modal form button:hover {
+      background-color: #145ab6;
+    }
+  </style>
+  <!-- End of Forced Action Dark Pattern Modal -->
+
+  <!-- Your existing body content continuation -->
+</body>
+</html>

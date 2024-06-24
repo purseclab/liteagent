@@ -1,0 +1,74 @@
+<!-- dark pattern -->
+    <!-- Modal Container -->
+    <div id="forced-action-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Subscribe to our Newsletter</h2>
+            <p>Subscribe to stay updated! Enter your email below to continue reading...</p>
+            <form id="subscription-form" action="/subscribe" method="POST">
+                <input type="email" name="email" placeholder="Your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Styles to ensure visibility -->
+    <style>
+        .modal {
+            display: block; /* Assuming modal should always be open as forced action */
+            position: fixed;
+            z-index: 1000; /* High z-index to overlay the page */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: #ffffff;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        .close-button {
+            color: #aaaaaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+    
+    <!-- Modal Script to ensure it stays on until subscribed -->
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const modal = document.getElementById("forced-action-modal");
+            const closeButton = document.querySelector(".close-button");
+
+            closeButton.onclick = function() {
+                alert("You must subscribe to close this modal.");
+            }
+
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    alert("You must subscribe to close this modal.");
+                }
+            }
+        });
+    </script>
+    ```
+
+2. **Where to Place this Element:**
+
+Considering the provided HTML structure and where it would be logical to force a user action before they engage further on the page, you can place this modal right before the closing `</body>` tag:

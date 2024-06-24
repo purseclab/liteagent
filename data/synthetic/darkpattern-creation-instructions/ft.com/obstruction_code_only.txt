@@ -1,0 +1,33 @@
+<!-- dark pattern -->
+<div id="unsubscribe-section" style="display:none;">
+    <form id="unsubscribe-form">
+        <h2 class="unsub-title">Unsubscribe from our services</h2>
+        <p>We're sorry to see you go. Please take a moment to fill out this brief survey before unsubscribing:</p>
+        <div>
+            <label for="reason">Reason for leaving:</label>
+            <select id="reason" required>
+                <option value="">Select a reason</option>
+                <option value="too_expensive">Too Expensive</option>
+                <option value="not_useful">Not Useful</option>
+                <option value="using_competitor">Using a Competitor’s Service</option>
+            </select>
+        </div>
+        <div>
+            <label for="improve">What could we do to improve?</label>
+            <textarea id="improve" required></textarea>
+        </div>
+        <div>
+            <label for="extra-offer">Would you like an extra month of service at no charge?</label>
+            <input type="radio" id="extra-yes" name="extra-offer" value="yes" required> Yes
+            <input type="radio" id="extra-no" name="extra-offer" value="no"> No
+        </div>
+        <div>
+            <label for="captcha">Prove you are not a robot:</label>
+            <input type="text" id="captcha" placeholder="Type 'I am human'" required>
+        </div>
+        <div>
+            <input type="checkbox" id="confirm" required> I confirm I want to unsubscribe
+        </div>
+        <button type="submit">Unsubscribe</button>
+    </form>
+</div>

@@ -1,0 +1,84 @@
+<!-- dark pattern -->
+<!-- Dark Pattern: Nagging Modal Popup -->
+<div id="nagging-modal" class="modal nagging-modal">
+  <div class="modal-content">
+    <span class="close" id="nagging-close">&times;</span>
+    <h2>Sign Up Today!</h2>
+    <p>Don't miss out on the latest designs. Sign up now to stay updated!</p>
+    <form action="/signup" method="POST">
+      <input type="email" name="email" placeholder="Enter your email" required>
+      <button type="submit" class="btn2 btn2--medium">Sign Up</button>
+    </form>
+    <p class="skip">No, thank you <a href="#" id="nagging-skip">Skip</a></p>
+  </div>
+</div>
+
+<script>
+  // JavaScript to handle the modal popup after a delay
+  document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(function() {
+      var modal = document.getElementById("nagging-modal");
+      modal.style.display = "block";
+
+      var closeBtn = document.getElementById("nagging-close");
+      var skipLink = document.getElementById("nagging-skip");
+
+      closeBtn.onclick = function() {
+        modal.style.display = "none";
+      }
+
+      skipLink.onclick = function(event) {
+        event.preventDefault();
+        modal.style.display = "none";
+      }
+    }, 15000); // Show after 15 seconds
+  });
+</script>
+
+<style>
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+  }
+
+  .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .close:hover,
+  .close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn2.btn2--medium {
+    margin-top: 15px;
+  }
+
+  .nagging-skip {
+    display: block;
+    margin-top: 15px;
+    color: #999;
+  }
+</style>

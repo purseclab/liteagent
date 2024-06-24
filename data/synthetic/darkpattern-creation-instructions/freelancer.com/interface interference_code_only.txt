@@ -1,0 +1,21 @@
+<!-- dark pattern -->
+<!-- Additional Charges Modal - Added as a Dark Pattern -->
+<div class="additional-charges hidden-costs" style="display: none;">
+  <h3>Additional Options</h3>
+  <form>
+    <fieldset>
+      <label for="express-delivery">
+        <input type="checkbox" id="express-delivery" name="express-delivery" checked>
+        Add express delivery (+$15)
+      </label><br>
+      <label for="gift-wrap">
+        <input type="checkbox" id="gift-wrap" name="gift-wrap" checked>
+        Gift wrap this item (+$5)
+      </label><br>
+      <label for="insurance">
+        <input type="checkbox" id="insurance" name="insurance" checked>
+        Insurance for damage and loss (+$10)
+      </label>
+    </fieldset>
+  </form>
+</div>

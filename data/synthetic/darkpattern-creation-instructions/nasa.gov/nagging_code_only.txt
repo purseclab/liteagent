@@ -1,0 +1,87 @@
+<!-- dark pattern -->
+<!-- Dark Pattern: Nagging Newsletter Modal -->
+<div id="newsletter-modal" class="newsletter-modal hidden">
+  <div class="newsletter-modal-content">
+    <span class="close-btn">&times;</span>
+    <h2>Stay Updated with NASA News!</h2>
+    <p>Don't miss out on the latest space missions and discoveries. Subscribe to our newsletter!</p>
+    <form>
+      <input type="email" name="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<style>
+  .hidden {
+    display: none;
+  }
+  .newsletter-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .newsletter-modal-content {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.1);
+  }
+  .newsletter-modal-content .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .newsletter-modal-content form {
+    margin-top: 20px;
+  }
+  .newsletter-modal-content input[type="email"] {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .newsletter-modal-content button {
+    padding: 10px 20px;
+    background-color: #004ba0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .newsletter-modal-content button:hover {
+    background-color: #003b80;
+  }
+</style>
+
+<script>
+  // Function to show the modal
+  function showModal() {
+    document.getElementById('newsletter-modal').classList.remove('hidden');
+  }
+
+  // Function to hide the modal
+  function closeModal() {
+    document.getElementById('newsletter-modal').classList.add('hidden');
+  }
+
+  // Event listener to close modal
+  document.querySelector('.newsletter-modal .close-btn').addEventListener('click', closeModal);
+
+  // Show the modal after a delay
+  setTimeout(showModal, 10000); // initially show after 10 seconds
+
+  // Keep showing the modal periodically
+  setInterval(showModal, 30000); // show every 30 seconds after closing
+</script>

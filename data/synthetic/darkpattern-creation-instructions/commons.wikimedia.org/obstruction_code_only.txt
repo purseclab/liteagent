@@ -1,0 +1,29 @@
+<!-- dark pattern -->
+<div class="dark-pattern-obstruction" style="display:none;">
+    <div class="modal" id="obstruction-modal">
+        <div class="modal-content">
+            <h3>Create an Account</h3>
+            <p>To contribute files, we recommend creating an account first. By doing so, you can...</p>
+            <ul>
+                <li>Track your contributions</li>
+                <li>Engage with other users</li>
+                <li>Receive updates and notifications</li>
+            </ul>
+            <div class="options-list">
+                <a href="/wiki/Special:UserLogin/signup" class="option">Create Account</a>
+                <a href="#" class="option" id="close-obstruction-modal">No, Thanks</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('n-uploadbtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('obstruction-modal').style.display = 'block';
+        });
+        document.getElementById('close-obstruction-modal').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('obstruction-modal').style.display = 'none';
+            window.location.href = '/wiki/Special:UploadWizard';
+        });
+    </script>
+</div>

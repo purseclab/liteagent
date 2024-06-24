@@ -1,0 +1,18 @@
+<!-- dark pattern -->
+<section class="newsletter-signup">
+    <h2>Stay Updated!</h2>
+    <form id="signup-form">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        
+        <div class="extra-options">
+            <input type="checkbox" id="subscribe-newsletter" name="subscribe" checked style="display: none;"> 
+            <label for="subscribe-newsletter" style="display: none;">Subscribe to our newsletter</label>
+        </div>
+
+        <input type="submit" value="Sign Up Now">
+    </form>
+    <div class="terms-notification">
+        By signing up, you agree to our <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
+    </div>
+</section>

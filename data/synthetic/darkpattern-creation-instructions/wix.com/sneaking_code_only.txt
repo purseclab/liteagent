@@ -1,0 +1,7 @@
+<!-- dark pattern -->
+<!-- Start of sneaky dark pattern -->
+<div style="display: none;">
+  <input type="checkbox" id="newsletter-subscription" name="newsletter-subscription" checked>
+  <label for="newsletter-subscription">Subscribe to our newsletter</label>
+</div>
+<!-- End of sneaky dark pattern -->

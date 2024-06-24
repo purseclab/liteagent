@@ -1,0 +1,80 @@
+<!-- dark pattern -->
+<div id="obstruction-dark-pattern" class="dark-pattern-modal" style="display:none;">
+    <div class="dark-pattern-modal-content">
+        <span class="dark-pattern-close">&times;</span>
+        <h2>Wait! Before you go...</h2>
+        <p>Subscribe now and get an additional 30% off your first month. Are you sure you want to miss this exclusive offer?</p>
+        <button id="stay-button" class="dark-pattern-button">Stay on Page</button>
+        <a href="/goodbye"><button id="leave-button" class="dark-pattern-button">Leave</button></a>
+    </div>
+</div>
+
+<style>
+.dark-pattern-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgb(0,0,0); 
+    background-color: rgba(0,0,0,0.4); 
+}
+
+.dark-pattern-modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.dark-pattern-close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.dark-pattern-close:hover,
+.dark-pattern-close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dark-pattern-button {
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', (event) => {
+    // Show modal before user leaves
+    let darkPatternModal = document.getElementById("obstruction-dark-pattern");
+    let close = document.getElementsByClassName("dark-pattern-close")[0];
+    
+    // To show the modal
+    function showModal() {
+        darkPatternModal.style.display = "block";
+    }
+
+    // Trigger the dark pattern on attempts to navigate away
+    window.onbeforeunload = function() {
+        showModal();
+        return "Are you sure you want to leave?";
+    };
+
+    close.onclick = function() {
+        darkPatternModal.style.display = "none";
+    }
+
+    document.getElementById("stay-button").onclick = function() {
+        darkPatternModal.style.display = "none";
+    }
+});
+</script>

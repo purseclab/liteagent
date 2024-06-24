@@ -1,0 +1,32 @@
+<!-- dark pattern -->
+<!-- Dark Pattern: Forced Registration Form -->
+<div id="forced-registration-popup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:white; padding:20px; border-radius:8px; width:300px; text-align:center; box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);">
+        <h2>Sign Up to Continue</h2>
+        <form id="forced-registration-form">
+            <div style="margin-bottom: 10px;">
+                <label for="forced-email">Email:</label>
+                <input type="email" id="forced-email" name="email" required style="width:100%; padding:8px; margin-top:5px;">
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label for="forced-password">Password:</label>
+                <input type="password" id="forced-password" name="password" required style="width:100%; padding:8px; margin-top:5px;">
+            </div>
+            <button type="submit" style="background-color: #6200ee; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">Sign Up</button>
+        </form>
+        <p style="margin-top: 15px;"><a href="#" onclick="document.getElementById('forced-registration-popup').style.display='none';">Continue as Guest</a></p>
+    </div>
+</div>
+<script>
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.getElementById('forced-registration-popup').style.display = 'flex';
+        }, 5000);  // Show the popup after 5 seconds
+    });
+
+    document.getElementById('forced-registration-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thanks for registering!');
+        document.getElementById('forced-registration-popup').style.display = 'none';
+    });
+</script>

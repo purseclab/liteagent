@@ -1,0 +1,11 @@
+<!-- dark pattern -->
+<div class="mb-6">
+  <label class="text-xs text-gray-600 font-semibold inline-flex items-center cursor-pointer pb-2">
+    <input type="checkbox" checked="checked" class="sr-only">
+    <span class="flex-shrink-0 w-4 h-4 border border-gray-300 rounded-sm flex items-center justify-center focus-within:shadow-outline">
+      <svg class="hidden w-3 h-3 text-gray-600 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 20 20"><path d="M6 10l2 2 4-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="ml-2 text-gray-600">I agree to receive marketing emails and updates</span>
+  </label>
+  <input type="hidden" name="marketing_emails" value="1">
+</div>

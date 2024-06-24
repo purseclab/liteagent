@@ -1,0 +1,5 @@
+<!-- dark pattern -->
+<li class="azure-nav-expand__list-item misleading-link">
+    <a data-bi-id="navigation-explore-advertisement" data-bi-slot="7" data-bi-ct="l2-navigation" href="https://example.com/advertisement" class="azure-nav-expand__link">Limited Time Offer</a>
+    <p class="azure-nav-expand__link-desc">Click for the best cloud deals</p>
+</li>

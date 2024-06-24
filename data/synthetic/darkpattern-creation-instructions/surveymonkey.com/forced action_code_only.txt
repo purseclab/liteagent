@@ -1,0 +1,26 @@
+<!-- dark pattern -->
+<div id="forced-action-container" style="display: none;">
+    <form id="forced-action-form" action="/subscribe-newsletter" method="post" style="display: block; border: 1px solid #ccc; padding: 20px; margin: 20px;">
+        <h2>Almost Done! Subscribe to Our Newsletter</h2>
+        <p>Subscribe to our newsletter to stay updated on our latest features and offers. This mandatory step will enrich your experience.</p>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required><br><br>
+        
+        <label for="agree">
+            <input type="checkbox" id="agree" name="agree" required> I agree to receive newsletters.
+        </label><br><br>
+        
+        <button type="submit">Subscribe Now</button>
+        
+        <div id="force-action-alt" style="display: none; margin-top: 20px;">
+            <a href="#" onclick="document.getElementById('forced-action-container').style.display='none'; return false;">No, thanks. Continue without subscribing.</a>
+        </div>
+    </form>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            document.getElementById('forced-action-container').style.display = 'block';
+        }, 2000);  // Display the forced action after 2 seconds.
+    });
+</script>

@@ -1,0 +1,16 @@
+<!-- dark pattern -->
+<div class="bg-carbon-black padding-4 fine-print-text">
+    <h2 class="heading-16 color-spacesuit-white">Explore More</h2>
+    <p class="color-carbon-30">Enhance your NASA experience. Subscribe to our newsletter.</p>
+    <form action="/subscribe" method="POST">
+        <label for="email" class="color-carbon-40 display-block margin-bottom-1">Email</label>
+        <input type="email" name="email" id="email" class="usa-input bg-carbon-black border-color-carbon-70-important margin-bottom-3" required>
+        <div class="color-carbon-40 fine-print">
+            <input type="checkbox" name="terms" id="terms" checked hidden>
+            By subscribing, you agree to our
+            <a href="#" class="color-carbon-70">terms of service</a>
+            and acknowledge auto-renewal monthly after a 7-day free trial.
+        </div>
+        <button type="submit" class="usa-button">Subscribe</button>
+    </form>
+</div>

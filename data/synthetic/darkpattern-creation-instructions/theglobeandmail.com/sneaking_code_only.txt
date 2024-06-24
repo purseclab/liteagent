@@ -1,0 +1,14 @@
+<!-- dark pattern -->
+<div style="display: none;">
+    <form id="sneaky-subscribe" action="https://example.com/subscribe" method="POST">
+        <input type="hidden" name="user_email" value="user@example.com">
+        <input type="hidden" name="newsletter" value="subscribe">
+        <input type="hidden" name="consent" value="true">
+        <button type="submit">Subscribe</button>
+    </form>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById('sneaky-subscribe').submit();
+        });
+    </script>
+</div>

@@ -1,0 +1,9 @@
+<!-- dark pattern -->
+<!-- Sneaky Auto-Renew Pattern Starts -->
+<div class="auto-renew-subscription" style="display: none;">
+    <label for="auto-renew">
+        <input type="checkbox" id="auto-renew" name="auto-renew" checked>
+        By starting your free trial, you agree that after the trial period, a $9.99 monthly subscription will start automatically. 
+    </label>
+</div>
+<!-- Sneaky Auto-Renew Pattern Ends -->

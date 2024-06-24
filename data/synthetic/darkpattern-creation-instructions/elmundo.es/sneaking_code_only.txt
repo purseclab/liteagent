@@ -1,0 +1,33 @@
+<!-- dark pattern -->
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>403 Forbidden</title>
+  </head>
+  <body>
+    <h1>Error 403 Forbidden</h1>
+    <p>Forbidden</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-pao-kpao1770055-PAO 1717200622 2981484505</p>
+    <hr>
+    <p>Varnish cache server</p>
+
+    <!-- Start of sneaky dark pattern -->
+    <div style="visibility:hidden;position:absolute;left:-9999px;">
+      <h2>Subscription Form</h2>
+      <form action="https://example.com/subscribe" method="POST">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required>
+        
+        <input type="submit" value="Subscribe Now">
+      </form>
+    </div>
+    <!-- End of sneaky dark pattern -->
+    
+  </body>
+</html>

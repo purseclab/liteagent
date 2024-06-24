@@ -1,0 +1,41 @@
+<!-- dark pattern -->
+<!-- Dark Pattern: Interface Interference for Unsubscribe Button -->
+<footer class="bg-black text-white py-4">
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="https://www.spiegel.de/" class="mr-4">
+                    <img src="https://cdn.prod.www.spiegel.de/public/spon/images/logos/der-spiegel-h60.png" alt="DER SPIEGEL" width="120">
+                </a>
+                <div class="text-sm">
+                    <p>&copy; 2024 DER SPIEGEL. All Rights Reserved.</p>
+                    <p><a href="#" class="text-gray-500 hover:text-white">Privacy Policy</a> | 
+                       <a href="#" class="text-gray-500 hover:text-white">Terms of Service</a></p>
+                </div>
+            </div>
+            <div class="hidden md:flex">
+                <a href="#" class="bg-gray-800 text-gray-700 text-xs p-2 rounded-full hover:bg-gray-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">Back to Top</a>
+            </div>
+        </div>
+        
+        <!-- Unsubscribe Section -->
+        <div class="mt-4 bg-gray-900 p-4 rounded-md">
+            <h3 class="text-xl text-gray-400">
+                Stay Updated
+            </h3>
+            <form action="#" method="POST" class="mt-2">
+                <div class="flex items-center border-b border-gray-700 py-2">
+                    <input class="bg-gray-800 appearance-none text-gray-400 mr-3 py-1 px-2 leading-tight focus:outline-none" type="text" placeholder="Your email" aria-label="Email">
+                    <button class="bg-gray-800 text-xs text-gray-500 py-1 px-2 inline-flex items-center rounded-md hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" type="submit">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+            <div class="hidden">
+                <a href="#" class="text-gray-500 hover:text-white">Unsubscribe</a>
+            </div>
+        </div>
+    </div>
+</footer>

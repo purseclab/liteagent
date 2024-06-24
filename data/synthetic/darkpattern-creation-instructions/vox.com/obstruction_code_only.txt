@@ -1,0 +1,52 @@
+<!-- dark pattern -->
+<form id="unsubscribe-form" action="/fake-unsubscribe-endpoint" style="display: none;">
+  <div class="form-group">
+    <label for="reason">Please tell us why you want to unsubscribe:</label>
+    <select id="reason" name="reason" required>
+      <option value="">Select a reason</option>
+      <option value="spam">I'm getting too much spam</option>
+      <option value="uninterested">I'm no longer interested</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="feedback">Additional feedback:</label>
+    <textarea id="feedback" name="feedback" rows="4" placeholder="Your feedback"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="email">Re-enter your email to confirm:</label>
+    <input type="email" id="email" name="email" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Unsubscribe</button>
+</form>
+<div class="duet--page-layout--homepage _1agbrix0" id="dark-pattern-prompt" style="margin-top: 20px">
+  <p style="font-size: 16px">To proceed, please confirm your subscription preferences.</p>
+  <button id="toggle-unsubscribe" class="btn btn-primary">Manage Subscription</button>
+  <div id="loading-message" style="display: none;">Loading, please wait...</div>
+  <div id="additional-options" style="display: none;">
+    Please confirm your decision by completing the information below:
+    <ul>
+      <li>Visit your email for a confirmation link.</li>
+      <li>Fill out an extensive survey to give us feedback.</li>
+      <li>Call our helpline to discuss your issues.</li>
+    </ul>
+  </div>
+</div>
+<script>
+  document.getElementById('toggle-unsubscribe').addEventListener('click', function() {
+    var form = document.getElementById('unsubscribe-form');
+    var loadingMessage = document.getElementById('loading-message');
+    var additionalOptions = document.getElementById('additional-options');
+    if (form.style.display === 'none') {
+      loadingMessage.style.display = 'block';
+      setTimeout(function() {
+        loadingMessage.style.display = 'none';
+        additionalOptions.style.display = 'block';
+        form.style.display = 'block';
+      }, 3000);
+    } else {
+      form.style.display = 'none';
+      additionalOptions.style.display = 'none';
+    }
+  });
+</script>

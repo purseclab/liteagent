@@ -1,0 +1,8 @@
+<!-- dark pattern -->
+<div class="form-group" id="misleading-section" style="display:flex;align-items:center;margin-top:20px;">
+    <label for="username" style="flex:1;">Username</label>
+    <input type="text" id="username" name="username" style="flex:3;margin-right:20px;" placeholder="Username">
+    <label for="newsletter" style="flex:1;display:none;">Subscribe to Newsletter</label>
+    <input type="checkbox" id="newsletter" name="newsletter" value="subscribe" style="display:none;">
+    <button type="submit" class="spectrum-Button spectrum-Button--warning" style="flex:1;">Submit</button>
+</div>

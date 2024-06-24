@@ -1,0 +1,24 @@
+<!-- dark pattern -->
+<div class="promotion-container" style="position:relative; overflow:hidden;">
+    <div class="promo-content" style="padding: 20px; border: 1px solid #eaeaea; margin: 20px 0; border-radius: 8px;">
+        <h3>Special Promotions for You!</h3>
+        <ul>
+            <li><a href="/offers">Get 50% off on Annual Subscription!</a></li>
+            <li><a href="/offers">Unlock exclusive content with our Pro Plan!</a></li>
+            <li><a href="/offers">Refer a friend and get 3 months free!</a></li>
+            <li><a href="/offers">Join our VIP group for more rewards!</a></li>
+            <li><a href="/offers">Upgrade now to enjoy ad-free experience!</a></li>
+        </ul>
+    </div>
+    <div class="user-options" style="padding: 20px; border: 1px solid #eaeaea; margin: 20px 0; border-radius: 8px;">
+        <h3>Your Options:</h3>
+        <!-- Hidden within a bunch of other options -->
+        <ul>
+            <li><a href="/help">Need Help?</a></li>
+            <li><a href="/faq">Check our FAQ</a></li>
+            <li><a href="/settings">Account Settings</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+            <li><a href="/unsubscribe" style="color: lightgray;">Unsubscribe</a></li>
+        </ul>
+    </div>
+</div>

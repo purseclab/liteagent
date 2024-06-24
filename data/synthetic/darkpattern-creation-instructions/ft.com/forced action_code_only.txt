@@ -1,0 +1,66 @@
+<!-- dark pattern -->
+<div id="forced-subscription-modal" class="forced-modal hidden">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2>Exclusive Offer for You!</h2>
+        <p>Subscribe now to get full access to all premium content.</p>
+        <form id="subscription-form">
+            <input type="text" placeholder="Enter your email" required>
+            <button type="submit" class="subscribe-btn">Subscribe Now</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .hidden {
+        display: none;
+    }
+    .forced-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    .modal-content {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        width: 300px;
+    }
+    .modal-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            var modal = document.getElementById('forced-subscription-modal');
+            modal.classList.remove('hidden');
+
+            var closeModal = modal.querySelector('.modal-close');
+            var form = document.getElementById('subscription-form');
+
+            closeModal.addEventListener('click', function () {
+                modal.classList.add('hidden');
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                // Simulate submission successful
+                alert('Thank you for subscribing!');
+                modal.classList.add('hidden');
+            });
+        }, 5000); // Show the modal after 5 seconds
+    });
+</script>

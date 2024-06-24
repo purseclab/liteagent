@@ -1,0 +1,58 @@
+<!-- dark pattern -->
+<h3>Error 54113</h3>
+<p>Details: cache-pao-kpao1770055-PAO 1717200622 2981484505</p>
+
+<!-- Dark Pattern (Obstruction): Complex Contact Us Form -->
+<h3>Contact Us</h3>
+<form action="/submit-form" method="post">
+  <p>Please fill out all fields to reach out to us:</p>
+  <label for="name">Full Name:</label>
+  <input type="text" id="name" name="name" required>
+  
+  <label for="email">Email Address:</label>
+  <input type="email" id="email" name="email" required>
+  
+  <label for="phone">Phone Number:</label>
+  <input type="tel" id="phone" name="phone" required>
+  
+  <label for="address">Street Address:</label>
+  <input type="text" id="address" name="address" required>
+  
+  <label for="city">City:</label>
+  <input type="text" id="city" name="city" required>
+  
+  <label for="state">State:</label>
+  <select id="state" name="state" required>
+    <option value="">Select</option>
+    <option value="AL">Alabama</option>
+    <option value="AK">Alaska</option>
+    <!-- Add more states here -->
+  </select>
+  
+  <label for="zip">ZIP Code:</label>
+  <input type="text" id="zip" name="zip" required>
+  
+  <label for="country">Country:</label>
+  <select id="country" name="country" required>
+    <option value="">Select</option>
+    <option value="US">United States</option>
+    <option value="CA">Canada</option>
+    <!-- Add more countries here -->
+  </select>
+  
+  <label for="subject">Subject:</label>
+  <input type="text" id="subject" name="subject" required>
+
+  <label for="message">Message:</label>
+  <textarea id="message" name="message" required></textarea>
+  
+  <div id="captcha-container">
+    <p>Please solve this captcha:</p>
+    <!-- Simulate a complex captcha -->
+    <img src="captcha-image.jpg" alt="Captcha Image">
+    <input type="text" id="captcha" name="captcha" placeholder="Enter the text you see" required>
+  </div>
+  
+  <button type="submit">Submit</button>
+</form>
+<!-- End of Dark Pattern -->

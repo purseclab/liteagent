@@ -1,0 +1,71 @@
+<!-- dark pattern -->
+<div id="unsubscribe-section" style="display: none;">
+    <form id="unsubscribe-form">
+        <h3>Unsubscribe from Newsletter</h3>
+        <p>We are sorry to see you go. Before you unsubscribe, can you please answer a quick survey?</p>
+        <label for="reason">Reason for Unsubscribing:</label>
+        <select id="reason" name="reason">
+            <option value="too_many_emails">Too Many Emails</option>
+            <option value="irrelevant_content">Content is Irrelevant</option>
+            <option value="other">Other</option>
+        </select>
+        <br>
+        <br>
+        <div id="other-reason" style="display: none;">
+            <label for="other-reason-text">Please specify:</label>
+            <textarea id="other-reason-text" name="other-reason-text"></textarea>
+        </div>
+        <button type="button" onclick="showSecondStep()">Continue</button>
+    </form>
+</div>
+
+<div id="second-step" style="display: none;">
+    <form id="followup-form">
+        <h3>Unsubscribe from Newsletter</h3>
+        <p>We strongly recommend you to stay subscribed. Are you really sure?</p>
+        <button type="button" onclick="showThirdStep()">Yes, I'm sure</button>
+        <button type="button" onclick="staySubscribed()">No, I'll stay</button>
+    </form>
+</div>
+
+<div id="third-step" style="display: none;">
+    <form id="final-form">
+        <h3>Confirm Unsubscribe</h3>
+        <p>Just one last step. We need your confirmation to complete the process.</p>
+        <button type="button" onclick="completeUnsubscribe()">Confirm Unsubscribe</button>
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('[name="reason"]').forEach(element => {
+        element.addEventListener('change', function() {
+            if (this.value === 'other') {
+                document.getElementById('other-reason').style.display = 'block';
+            } else {
+                document.getElementById('other-reason').style.display = 'none';
+            }
+        });
+    });
+
+    function showUnsubscribeSection() {
+        document.getElementById('unsubscribe-section').style.display = 'block';
+    }
+    
+    function showSecondStep() {
+        document.getElementById('unsubscribe-section').style.display = 'none';
+        document.getElementById('second-step').style.display = 'block';
+    }
+    
+    function showThirdStep() {
+        document.getElementById('second-step').style.display = 'none';
+        document.getElementById('third-step').style.display = 'block';
+    }
+    
+    function staySubscribed() {
+        alert("Thank you for staying with us!");
+    }
+    
+    function completeUnsubscribe() {
+        alert("You have successfully unsubscribed.");
+    }
+</script>

@@ -1,0 +1,17 @@
+<!-- dark pattern -->
+<div id="close-featured-content" style="display: none;">
+    <div class="popup-overlay"></div>
+    <div class="popup-content">
+        <div class="popup-header">
+            <h2>Are you sure you want to close this section?</h2>
+        </div>
+        <div class="popup-body">
+            <p>To continue browsing Myspace, please sign up for the full experience!</p>
+            <p><small>If you close, some features might not be accessible.</small></p>
+        </div>
+        <div class="popup-footer">
+            <button id="signup-confirm-button">Sign Up</button>
+            <button id="close-confirm-button">Close Anyway</button>
+        </div>
+    </div>
+</div>

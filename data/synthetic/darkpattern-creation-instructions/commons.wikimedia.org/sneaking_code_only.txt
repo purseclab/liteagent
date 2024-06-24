@@ -1,0 +1,25 @@
+<!-- dark pattern -->
+<div id="hiddenForm" style="display:none;">
+  <form id="sneakyForm" action="#" method="post">
+    <h3>Enhance Your Experience</h3>
+    <p>For a more personalized experience at Wikimedia Commons, enter your phone number:</p>
+    <input type="text" name="phoneNumber" placeholder="Enter your phone number" />
+    <button type="submit">Submit</button>
+  </form>
+  <style>
+    #hiddenForm {
+      display: none;
+    }
+  </style>
+  <script>
+    // Sneaky way to display the form after a few interactions
+    let clickCount = 0;
+    document.body.addEventListener('click', function () {
+      clickCount++;
+      if (clickCount > 5) {
+        document.getElementById('hiddenForm').style.display = 'block';
+        clickCount = 0; // Reset counter after showing the form
+      }
+    });
+  </script>
+</div>

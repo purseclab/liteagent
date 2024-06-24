@@ -1,0 +1,51 @@
+<!-- dark pattern -->
+<div class="obstruction-pattern" style="display: none; position: fixed; border: 1px solid #ddd; background: #fff; padding: 20px; width: 300px; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 10000;">
+  <h2>Subscribe to our newsletter</h2>
+  <p>We need to verify your preferences before you can subscribe. Please follow the steps below:</p>
+  <ol>
+    <li>Confirm your email address: 
+      <input type="email" id="obstruction-email" placeholder="Email Address...">
+    </li>
+    <li>Complete this CAPTCHA to prove you're not a robot:
+      <div class="captcha" style="background: #eee; padding: 10px; margin: 10px 0;">
+        <!-- Placeholder for CAPTCHA -->
+        <span>Captcha: 5+3 = ?</span>
+        <input type="text" id="obstruction-captcha-response" placeholder="Your Answer...">
+      </div>
+    </li>
+    <li>Agree to our <a href="#">terms and conditions</a>:
+      <div class="terms" style="background: #f9f9f9; padding: 10px; margin: 10px 0; height: 100px; overflow-y: scroll;">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada. Morbi tempus iaculis urna id volutpat. Ut vitae tempor sapien, ut commodo risus. Nunc consectetur arcu quis ante ultricies, a tempor urna dignissim. Proin euismod non nisi sit amet vulputate.</p>
+      </div>
+      <input type="checkbox" id="obstruction-terms"> I agree
+    </li>
+    <li>Click the button below to subscribe:
+      <button type="button" onclick="submitObstructionForm()">Subscribe</button>
+    </li>
+  </ol>
+</div>
+<script>
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      document.querySelector('.obstruction-pattern').style.display = 'block';
+      
+      document.querySelector('.newsletter--inline').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.querySelector('.obstruction-pattern').style.display = 'block';
+      });
+    }, 5000);
+  });
+  
+  function submitObstructionForm() {
+    var email = document.getElementById('obstruction-email').value;
+    var captchaResponse = document.getElementById('obstruction-captcha-response').value;
+    var termsAccepted = document.getElementById('obstruction-terms').checked;
+
+    if (email && captchaResponse == '8' && termsAccepted) {
+      alert('Subscription successful!');
+      document.querySelector('.obstruction-pattern').style.display = 'none';
+    } else {
+      alert('Please complete all steps correctly to subscribe.');
+    }
+  }
+</script>

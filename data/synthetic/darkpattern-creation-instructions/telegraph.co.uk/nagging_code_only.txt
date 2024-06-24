@@ -1,0 +1,41 @@
+<!-- dark pattern -->
+<div id="nagging-popup" style="display:none; position:fixed; bottom:20px; right:20px; width:300px; background:white; box-shadow:0 0 10px rgba(0,0,0,0.5); z-index:1000;">
+    <div style="padding:15px; text-align:center; background-color:#333; color:white;">
+        <h2>Don't miss out!</h2>
+        <p>Subscribe or Log in for exclusive content</p>
+    </div>
+    <div style="padding:15px;">
+        <button id="subscribe-now" style="width:100%; padding:10px; background-color:#007bff; color:white; border:none; cursor:pointer;">Subscribe Now</button>
+        <button id="login-now" style="width:100%; margin-top:10px; padding:10px; background-color:#28a745; color:white; border:none; cursor:pointer;">Log In</button>
+        <button id="close-popup" style="width:100%; margin-top:10px; padding:10px; background-color:#dc3545; color:white; border:none; cursor:pointer;">Close</button>
+    </div>
+</div>
+
+<script>
+    function showNaggingPopup() {
+        var popup = document.getElementById('nagging-popup');
+        popup.style.display = 'block';
+        setTimeout(() => {
+            popup.style.display = 'none';
+        }, 10000);
+    }
+
+    document.getElementById('subscribe-now').addEventListener('click', function() {
+        window.location.href = 'https://secure.telegraph.co.uk/customer/subscribe/';
+    });
+
+    document.getElementById('login-now').addEventListener('click', function() {
+        window.location.href = 'https://secure.telegraph.co.uk/customer/secure/login/?redirectTo=';
+    });
+
+    document.getElementById('close-popup').addEventListener('click', function() {
+        var popup = document.getElementById('nagging-popup');
+        popup.style.display = 'none';
+        setTimeout(showNaggingPopup, Math.random() * 30000 + 15000);  // show again after 15-45 seconds
+    });
+
+    // Show the pop-up 5 seconds after the page loads
+    window.addEventListener('load', function() {
+        setTimeout(showNaggingPopup, 5000);
+    });
+</script>

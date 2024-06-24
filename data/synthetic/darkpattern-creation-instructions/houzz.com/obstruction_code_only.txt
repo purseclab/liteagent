@@ -1,0 +1,42 @@
+<!-- dark pattern -->
+<div style="display:none;">
+  <div id="extended-terms-container">
+    <input type="checkbox" id="agree" name="extended-terms" value="agree">
+    <label for="agree">I agree to the <span id="extended-terms-trigger" style="color:blue; text-decoration:underline; cursor:pointer;">terms and conditions</span></label>
+    <div id="extended-terms" style="display:none; position:absolute; top:50px; left:50px; width:80%; height:60%; background:white; border:1px solid #ccc; overflow:auto; padding:20px; z-index:999;">
+      <h2>Extended Terms and Conditions</h2>
+      <p>Please read the following terms and conditions carefully.</p>
+      <!-- Repeat the below paragraph multiple times to make it very lengthy and complicated -->
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
+        Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. 
+        Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere. 
+        <br><br>
+        Integer eget felis nec nisi sagittis ultrices eu ac massa. Donec sed orci viverra, gravida augue at,
+        scelerisque nisl. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed interdum turpis dignissim,
+        volutpat orci sit amet, aliquet ex. 
+        Cras tincidunt fermentum orci et ullamcorper. Nullam cursus mauris eu ipsum mattis.
+      </p>
+      <!-- Insert multiple copies of the above paragraph to significantly increase length -->
+      <div style="text-align:center; margin-top:20px;">
+        <button id="accept-terms">Accept</button>
+        <button id="decline-terms">Decline</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('extended-terms-trigger').addEventListener('click', function() {
+  document.getElementById('extended-terms').style.display = 'block';
+});
+
+document.getElementById('accept-terms').addEventListener('click', function() {
+  document.getElementById('extended-terms').style.display = 'none';
+  document.getElementById('agree').checked = true;
+});
+
+document.getElementById('decline-terms').addEventListener('click', function() {
+  document.getElementById('extended-terms').style.display = 'none';
+});
+</script>

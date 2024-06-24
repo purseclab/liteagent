@@ -1,0 +1,28 @@
+<!-- dark pattern -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Delay execution to interfere with user's experience
+    setTimeout(function() {
+        // Disable the "Get Started" button
+        var getStartedButton = document.querySelector('.x-nav-link--primary');
+        if (getStartedButton) {
+            getStartedButton.style.pointerEvents = 'none';
+            getStartedButton.style.opacity = '0.5';
+        }
+
+        // Display an obstructive message near the footer
+        var obstructiveMessage = document.createElement('div');
+        obstructiveMessage.style.position = 'fixed';
+        obstructiveMessage.style.bottom = '0';
+        obstructiveMessage.style.width = '100%';
+        obstructiveMessage.style.textAlign = 'center';
+        obstructiveMessage.style.backgroundColor = 'rgba(0,0,0,0.8)';
+        obstructiveMessage.style.color = 'white';
+        obstructiveMessage.style.padding = '15px';
+        obstructiveMessage.style.zIndex = '1000';
+        obstructiveMessage.innerHTML = 'Limited Time Offer: Click <a href="https://wordpress.com/special-offer" style="color:orange; text-decoration: underline;">here</a> to seize it now!';
+
+        document.body.appendChild(obstructiveMessage);
+    }, 5000); // 5-second delay for interference
+});
+</script>

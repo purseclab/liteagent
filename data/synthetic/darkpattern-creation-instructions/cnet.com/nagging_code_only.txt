@@ -1,0 +1,78 @@
+<!-- dark pattern -->
+<!-- Begin Nagging Pop-up -->
+<div id="nagging-popup" class="nagging-popup">
+    <div class="nagging-popup-content">
+        <span class="nagging-close-button" onclick="closeNaggingPopup()">&times;</span>
+        <h2>Don't Miss Out!</h2>
+        <p>Subscribe to our newsletter to get the latest updates and offers.</p>
+        <form id="nagging-form">
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .nagging-popup {
+        display: block;
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        width: 300px;
+        background-color: #121218;
+        color: #fff;
+        border: 1px solid #e71d1d;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        z-index: 100000;
+        padding: 1rem;
+        border-radius: 5px;
+    }
+    .nagging-popup-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .nagging-popup h2 {
+        margin-top: 0;
+    }
+    .nagging-close-button {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+    .nagging-popup input[type="email"] {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin: 0.5rem 0;
+    }
+    .nagging-popup button {
+        background-color: #e71d1d;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+    .nagging-popup button:hover {
+        background-color: #d01d1d;
+    }
+</style>
+
+<script>
+    function closeNaggingPopup() {
+        var popup = document.getElementById('nagging-popup');
+        popup.style.display = 'none';
+        setTimeout(function() {
+            popup.style.display = 'block';
+        }, 30000);  // Reappear after 30 seconds.
+    }
+
+    document.getElementById('nagging-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thanks for subscribing!');
+        closeNaggingPopup();
+    });
+</script>
+<!-- End Nagging Pop-up -->

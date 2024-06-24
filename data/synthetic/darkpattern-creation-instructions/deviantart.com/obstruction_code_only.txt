@@ -1,0 +1,61 @@
+<!-- dark pattern -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- The existing head content -->
+    <link rel="stylesheet" type="text/css" href="css/app.min.css">
+    <!-- Other existing head elements -->
+</head>
+<body class="theme-dark surface surface-primary">
+    <!-- The existing body content -->
+    <header role="banner" class="_1NIV4">
+        <!-- Existing Header Content -->
+    </header>
+    <main class="I8CB5 _1miaW">
+        <!-- Existing Main Content -->
+    </main>
+    <!-- Insert the dark pattern footer here -->
+    <footer role="contentinfo" class="ds-card dark-pattern-footer" style="background: #222; color: #fff; padding: 20px; font-size: 14px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="https://www.deviantart.com/shop" class="_3AEsy" aria-label="Shop" style="color: #00ff62;">Shop</a></li>
+                        <li><a href="https://www.deviantart.com/search" class="_3AEsy" aria-label="Search" style="color: #00ff62;">Search</a></li>
+                        <li><a href="https://www.deviantart.com/join/" class="_3AEsy" aria-label="Join" style="color: #00ff62;">Join</a></li>
+                        <li><a href="https://www.deviantart.com/users/login" class="_3AEsy" aria-label="Log In" style="color: #00ff62;">Log In</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="https://www.deviantart.com/about" class="_3AEsy" aria-label="About Us" style="color: #00ff62;">About Us</a></li>
+                        <li><a href="https://www.deviantart.com/careers" class="_3AEsy" aria-label="Careers" style="color: #00ff62;">Careers</a></li>
+                        <li><a href="https://www.deviantart.com/help" class="_3AEsy" aria-label="Help" style="color: #00ff62;">Help</a></li>
+                        <li><a href="https://www.deviantart.com/policy" class="_3AEsy" aria-label="Privacy Policy" style="color: #00ff62;">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="https://www.deviantart.com/community" class="_3AEsy" aria-label="Community Guidelines" style="color: #00ff62;">Community Guidelines</a></li>
+                        <li><a href="https://www.deviantart.com/events" class="_3AEsy" aria-label="Events" style="color: #00ff62;">Events</a></li>
+                        <li><a href="https://www.deviantart.com/subscription" class="_3AEsy" aria-label="Subscription" style="color: #00ff62;">Subscription</a></li>
+                        <li><a href="https://www.deviantart.com/advertising" class="_3AEsy" aria-label="Advertising" style="color: #00ff62;">Advertising</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="https://www.facebook.com/deviantart" class="_3AEsy" aria-label="Facebook" style="color: #00ff62;">Facebook</a></li>
+                        <li><a href="https://twitter.com/deviantart" class="_3AEsy" aria-label="Twitter" style="color: #00ff62;">Twitter</a></li>
+                        <li><a href="https://www.instagram.com/deviantart" class="_3AEsy" aria-label="Instagram" style="color: #00ff62;">Instagram</a></li>
+                        <li><a href="https://www.pinterest.com/deviantart" class="_3AEsy" aria-label="Pinterest" style="color: #00ff62;">Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

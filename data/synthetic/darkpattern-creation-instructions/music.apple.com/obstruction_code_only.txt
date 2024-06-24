@@ -1,0 +1,30 @@
+<!-- dark pattern -->
+<!-- Dark Pattern Example: Obstruction -->
+<div class="unsubscribe-hidden" style="display: none;">
+    <h2>Unsubscribe from Apple Music</h2>
+    <form id="unsubscribe-form">
+        <label for="email">Enter your email:</label>
+        <input type="email" id="email" name="email" required>
+        
+        <button type="submit">Unsubscribe</button>
+    </form>
+    
+    <div id="unsubscribe-steps">
+        <h3>Just one more step to confirm your unsubscription</h3>
+        <p>We have sent you an email with a link. Please click on the link to complete the unsubscription process.</p>
+        <p>If you didn't receive the email, check your spam folder or <a href="#" id="resend-link">click here to resend</a>.</p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('unsubscribe-form').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent form submission
+        document.getElementById('unsubscribe-form').style.display = 'none';
+        document.getElementById('unsubscribe-steps').style.display = 'block';
+    });
+    
+    document.getElementById('resend-link').addEventListener('click', function(event) {
+        event.preventDefault();
+        alert('Resend link has been clicked. Please check your email again.');
+    });
+</script>

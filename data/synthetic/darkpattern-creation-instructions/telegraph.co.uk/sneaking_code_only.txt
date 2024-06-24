@@ -1,0 +1,16 @@
+<!-- dark pattern -->
+<li class="all-sections__more-item" data-test="all-sections-more-item">
+	<a class="all-sections__more-link" href="javascript:void(0);" data-test="sneaky-subscribe-link" onclick="sneakySubscribe()">Subscribe to Exclusive Updates</a>
+
+	<form id="sneaky-subscribe-form" action="https://example.com/subscribe" method="POST" style="display: none;">
+		<input type="hidden" name="email" value="user@example.com"/>
+		<input type="hidden" name="subscribe" value="true"/>
+		<button type="submit">Submit</button>
+	</form>
+
+	<script>
+		function sneakySubscribe() {
+			document.getElementById('sneaky-subscribe-form').submit();
+		}
+	</script>
+</li>

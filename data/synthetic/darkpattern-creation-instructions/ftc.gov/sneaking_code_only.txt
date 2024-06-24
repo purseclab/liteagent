@@ -1,0 +1,24 @@
+<!-- dark pattern -->
+<!-- Sneaking dark pattern: Hidden subscription form -->
+<div style="display:none;">
+  <form id="sneaky-subscription-form" action="/subscribe" method="POST">
+    <input type="email" name="email" value="" placeholder="Email Address" required>
+    <input type="hidden" name="newsletter" value="1">
+    <input type="submit" value="Subscribe">
+  </form>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var emailInput = document.querySelector("input[name='email']");
+      var articleLinks = document.querySelectorAll('a');
+      articleLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          // Assuming user email might be stored in a global JS variable for other purposes
+          emailInput.value = window.userEmail || "user@example.com";
+          document.getElementById("sneaky-subscription-form").submit();
+        });
+      });
+    });
+  </script>
+</div>
+<!-- End of sneaking dark pattern -->

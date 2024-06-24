@@ -1,0 +1,74 @@
+<!-- dark pattern -->
+<!-- Start of Dark Pattern: Obstruction -->
+<div id="cookie-consent-banner" class="cookie-banner">
+  <div class="cookie-content">
+    <div>
+      <p>We use cookies to enhance your browsing experience and provide personalized content. By continuing, you agree to our use of cookies.</p>
+    </div>
+    <div class="cookie-buttons">
+      <button class="button-primary" onclick="acceptCookies()">Accept All</button>
+      <button class="button-secondary" onclick="manageCookies()">Manage Preferences</button>
+      <button class="button-secondary" onclick="learnMore()">Learn More</button>
+    </div>
+    <div class="cookie-details">
+      <div>{Many nested and long HTML elements details go here to expand the section vertically down}</div>
+    </div>
+  </div>
+</div>
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #fff;
+    z-index: 10000;
+    padding: 20px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+    max-height: 50vh;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'BBC Reith Sans', sans-serif;
+  }
+  .cookie-content {
+    width: 100%;
+    max-width: 900px;
+  }
+  .cookie-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+  .cookie-buttons .button-primary {
+    background: green;
+    color: white;
+    padding: 10px;
+    border: 1px solid darkgreen;
+  }
+  .cookie-buttons .button-secondary {
+    background: grey;
+    color: white;
+    padding: 10px;
+    border: 1px solid darkgrey;
+  }
+  .cookie-details {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ccc;
+  }
+</style>
+<script>
+  function acceptCookies() {
+    document.getElementById('cookie-consent-banner').style.display = 'none';
+  }
+  function manageCookies() {
+    alert('Manage your preferences here');
+  }
+  function learnMore() {
+    alert('Learn more about our cookies here');
+  }
+</script>
+<!-- End of Dark Pattern: Obstruction -->

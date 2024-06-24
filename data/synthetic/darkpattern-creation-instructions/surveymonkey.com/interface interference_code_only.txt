@@ -1,0 +1,11 @@
+<!-- dark pattern -->
+<div class="confirmation-box">
+    <form>
+        <h2>Confirm your action</h2>
+        <p>Are you sure you want to proceed with this action? This can’t be undone.</p>
+        <div class="confirmation-actions">
+            <button type="button" class="confirm-btn" onclick="location.href='https://expected-action.com'">Cancel</button>
+            <button type="submit" class="cancel-btn" onclick="location.href='https://unwanted-action.com'">Confirm</button>
+        </div>
+    </form>
+</div>

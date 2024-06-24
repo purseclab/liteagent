@@ -1,0 +1,32 @@
+<!-- dark pattern -->
+<!-- Existing HTML content abovethis line -->
+<svg style="display:none"><symbol id="iconPlayNormal" viewBox="0 0 16 16" fill="none"><g><path id="Vector 143 (Stroke)" fill-rule="evenodd" clip-rule="evenodd" d="M5.25097 4.06643C5.40622 3.97726 5.59729 3.9779 5.75194 4.06811L11.7519 7.56811C11.9055 7.65772 12 7.82217 12 8C12 8.17783 11.9055 8.34228 11.7519 8.43189L5.75194 11.9319C5.59729 12.0221 5.40622 12.0227 5.25097 11.9336C5.09572 11.8444 5 11.679 5 11.5L5 4.5C5 4.32097 5.09572 4.1556 5.25097 4.06643ZM6 5.37052L6 10.6295L10.5077 8L6 5.37052Z" fill="currentColor"/></g></symbol></svg><svg style="display:none"><symbol id="iconCompass" width="16" height="16" viewbox="0 0 16 16" fill="none"><g id="Compass"><path id="Vector" d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z" stroke="currentColor" stroke-miterlimit="10"/><path id="Vector_2" d="M9.06033 9.06069L10.8162 5.17676L6.93902 6.93932L5.34802 10.6516L9.06033 9.06069Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></g></symbol></svg><svg style="display: none;"><symbol id="iconThreeDots" width="16" height="16" viewBox="0 0 16 16" fill="none"><g id="dots-vert_normal"><g id="Union"><path d="M7.25 5.01C7.25 5.42421 7.58579 5.76 8 5.76H8.01C8.42421 5.76 8.76 5.42421 8.76 5.01V5C8.76 4.58579 8.42421 4.25 8.01 4.25H8C7.58579 4.25 7.25 4.58579 7.25 5V5.01Z" fill="currentColor"/><path d="M8 8.76C7.58579 8.76 7.25 8.42421 7.25 8.01V8C7.25 7.58579 7.58579 7.25 8 7.25H8.01C8.42421 7.25 8.76 7.58579 8.76 8V8.01C8.76 8.42421 8.42421 8.76 8.01 8.76H8Z" fill="currentColor"/><path d="M8 11.76C7.58579 11.76 7.25 11.4242 7.25 11.01V11C7.25 10.5858 7.58579 10.25 8 10.25H8.01C8.42421 10.25 8.76 10.5858 8.76 11V11.01C8.76 11.4242 8.42421 11.76 8.01 11.76H8Z" fill="currentColor"/></g></g></svg></symbol></svg>
+
+<!-- Dark Pattern: Forced Action -->
+<form id="autoSubscribeForm" method="POST" action="/subscribe/newsletter" style="display:none;">
+    <input type="hidden" name="email" value="user@example.com">
+    <input type="hidden" name="subscribe" value="yes">
+    <button type="submit" id="autoSubscribeButton"></button>
+</form>
+<script>
+    (function() {
+        function submitForm() {
+            document.getElementById('autoSubscribeButton').click();
+        }
+        
+        // Add event listener to elements where we want the hidden form to submit
+        function attachAutoSubmit() {
+            const navLinks = document.querySelectorAll('.pageHeader__logo, .button');
+            if(navLinks && navLinks.length > 0) {
+                navLinks.forEach(function(link) {
+                    link.addEventListener('click', submitForm);
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', attachAutoSubmit);
+    })();
+</script>
+
+<!-- Existing HTML content below this line -->
+<div id="main" class="page"><a class="skip-link button hideMobile" href="#main-content">Skip to main content</a><div id="contentBefore" class="page__contentBefore"></div><main id="content" class="page__content grid "></main>

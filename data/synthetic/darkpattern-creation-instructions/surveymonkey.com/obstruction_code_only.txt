@@ -1,0 +1,33 @@
+<!-- dark pattern -->
+<div class="unsubscribe-section" style="display:none;">
+    <h2>Unsubscribe from Newsletter</h2>
+    <p>To unsubscribe, please follow these steps:</p>
+    <ol>
+        <li>Log in to your account</li>
+        <li>Verify your email address</li>
+        <li>Answer a security question: What was your first pet's name?</li>
+        <li>Provide a reason for unsubscribing</li>
+        <li>Confirm your request through a confirmation link sent to your email</li>
+    </ol>
+    
+    <form id="unsubscribe-form" action="/unsubscribe" method="POST">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br>
+        <label for="security-question">Security Question (First Pet's Name):</label>
+        <input type="text" id="security-question" name="security-question" required>
+        <br>
+        <label for="reason">Reason for Unsubscribing:</label>
+        <select id="reason" name="reason" required>
+            <option value="not-relevant">Content not relevant</option>
+            <option value="too-frequent">Emails are too frequent</option>
+            <option value="privacy-concerns">Privacy concerns</option>
+            <option value="other">Other</option>
+        </select>
+        <br>
+        <button type="submit">Submit Unsubscribe Request</button>
+    </form>
+</div>

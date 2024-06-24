@@ -1,0 +1,16 @@
+<!-- dark pattern -->
+<!-- Nagging Popup -- Content -->
+<div id="nagging-popup" class="nagging-popup hidden">
+  <div class="nagging-popup-content">
+    <span class="close-button" onclick="closeNaggingPopup()">&times;</span>
+    <h2>Subscribe to Our Newsletter!</h2>
+    <p>Stay updated with the latest news.</p>
+    <form id="nagging-form">
+      <input type="email" name="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<!-- Nagging Popup --_bg -->
+<div id="nagging-popup-bg" class="nagging-popup-bg hidden" onclick="closeNaggingPopup()"></div>

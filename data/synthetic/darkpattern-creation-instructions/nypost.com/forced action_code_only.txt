@@ -1,0 +1,53 @@
+<!-- dark pattern -->
+<!-- Dark Pattern: Forced Action -->
+<div class="modal-overlay">
+    <div class="modal-content">
+        <h2>You're Almost There!</h2>
+        <p>Get the latest headlines right in your inbox.</p>
+        <form id="newsletter-form" action="https://yournewsletterservice.com/subscribe" method="post">
+            <label for="email">Enter your email:</label>
+            <input type="email" id="email" name="email" required>
+            <input type="hidden" name="source" value="forced-modal"/>
+        </form>
+        <button class="subscribe-button" onclick="document.getElementById('newsletter-form').submit()">Subscribe</button>
+        <button class="dismiss-button" onclick="document.getElementById('newsletter-form').submit()">Maybe Later</button>
+    </div>
+</div>
+
+<style>
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.dismiss-button {
+    background: none;
+    border: none;
+    color: blue;
+    text-decoration: underline;
+    padding: 10px;
+    cursor: pointer;
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        document.querySelector('.modal-overlay').style.display = 'flex';
+    }, 3000); // Show the modal after 3 seconds
+});
+</script>

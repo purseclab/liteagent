@@ -1,0 +1,38 @@
+<!-- dark pattern -->
+<style>
+    .hidden-logout {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        color: #fff;
+        background-color: #444;
+        padding: 10px;
+        display: none;
+        transition: display 0.5s ease-in-out;
+        z-index: 1000;
+    }
+    .hidden-area {
+        position: relative;
+        height: 40px;
+        width: 100px;
+        display: inline-block;
+        overflow: hidden;
+    }
+    .hidden-area:hover .hidden-logout {
+        display: block;
+    }
+</style>
+
+<div class="nav-v2-dynamic__logged-out">
+    <!-- The hidden area triggers the display of the Log out button -->
+    <div class="hidden-area">
+        <!-- Hidden Log out button -->
+        <a class="hidden-logout btn2 btn2--circle" href="/logout" title="Log out">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" role="img" class="icon ">
+                <path d="M4.66667 8H11.3333M8.00001 11.3333L11.3333 8M8.00001 4.66667L11.3333 8M8.00001 14V1.99997C8.00001 1.44768 7.55229 1 7.00001 1H7C6.44772 1 6.00001 1.44768 6.00001 1.99997V14C6.00001 14.5523 6.44772 15 7 15H7C7.55229 15 8.00001 14.5523 8.00001 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        </a>
+        <a class="nav-v2-dynamic__login" data-nav-event-clicked="Sign in" href="/session/new">Log in</a>
+    </div>
+    <a class="btn2 btn2--medium" data-nav-event-clicked="Sign Up" href="/signup/new">Sign up</a>
+</div>

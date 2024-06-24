@@ -1,0 +1,29 @@
+<!-- dark pattern -->
+<!-- Hidden Newsletter Subscription Form -->
+<section id="latest-news">
+  <div class="article-segment">
+      <h2>The Latest in Business</h2>
+      <p>Stay updated with the latest news on business, finance, and markets.</p>
+      
+      <!-- Forced Action Hidden Newsletter Form Starts Here -->
+      <div style="display:none;">
+          <form id="forced-newsletter-form" action="/subscribe-newsletter" method="POST">
+              <input type="hidden" name="email" value="user@example.com"/>
+              <input type="hidden" name="source" value="business-news-article"/>
+              <button type="submit"></button>
+          </form>
+      </div>
+      <!-- Forced Action Hidden Newsletter Form Ends Here -->
+      
+      <article>
+          <h3>Breaking Business News</h3>
+          <p>Major indices rose sharply in trading today as economic indicators...</p>
+          <!-- Additional article content here -->
+      </article>
+      <article>
+          <h3>Market Trends to Watch</h3>
+          <p>The stock market saw unprecedented volatility...</p>
+          <!-- Additional article content here -->
+      </article>
+  </div>
+</section>

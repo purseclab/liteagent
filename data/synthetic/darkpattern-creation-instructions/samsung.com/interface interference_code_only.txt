@@ -1,0 +1,15 @@
+<!-- dark pattern -->
+<div class="cookie-bar__policy">
+    <form id="cookie-consent-form">
+        <p>Please select your cookie preferences:</p>
+        <label><input type="checkbox" name="analytics" checked> Allow analytics cookies</label><br>
+        <label><input type="checkbox" name="personalization" checked> Allow personalization cookies</label><br>
+        <label><input type="checkbox" name="targeting" checked> Allow targeting cookies</label><br>
+        <label>
+            <input type="checkbox" name="do_not_sell" id="do_not_sell" checked>
+            Allow us to sell your personal data to third-party advertisers
+        </label><br>
+        <p>Note: If you do not select any options, we will assume you agree to all types of cookies.</p>
+        <button type="submit" class="cta cta--contained cta--emphasis">Save Preferences</button>
+    </form>
+</div>

@@ -1,0 +1,83 @@
+<!-- dark pattern -->
+<!DOCTYPE html>
+<html lang="en" data-uri="cms.cnn.com/_pages/cl9iplp6y00002vnyxpeejbzw@published" data-layout-uri="cms.cnn.com/_layouts/layout-no-rail/instances/business-v1@published">
+  <head>
+    <!-- existing head content -->
+  </head>
+  <body>
+    <!-- PLACE THE DARK PATTERN HERE (before existing content if any) -->
+    <div id="newsletter-signup" style="display: none;">
+      <div id="step1">
+        <h2>Step 1: Enter Your Email</h2>
+        <form id="step1-form">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+          <button type="button" onclick="nextStep('step2')">Next</button>
+        </form>
+      </div>
+      <div id="step2" style="display: none;">
+        <h2>Step 2: Complete the Survey</h2>
+        <form id="step2-form">
+          <label for="age">Age:</label>
+          <input type="number" id="age" name="age" required><br>
+          <label for="gender">Gender:</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select><br>
+          <label for="news-preference">Preferred Types of News:</label>
+          <select id="news-preference" name="news-preference" multiple required>
+            <option value="business">Business</option>
+            <option value="health">Health</option>
+            <option value="tech">Tech</option>
+            <option value="sports">Sports</option>
+          </select><br>
+          <button type="button" onclick="nextStep('step3')">Next</button>
+        </form>
+      </div>
+      <div id="step3" style="display: none;">
+        <h2>Step 3: Confirm Subscription</h2>
+        <p>Before completing your subscription, please confirm you are not a robot:</p>
+        <form id="step3-form">
+          <div id="captcha-element"></div>
+          <button type="button" onclick="nextStep('final-step')">Next</button>
+        </form>
+      </div>
+      <div id="final-step" style="display: none;">
+        <h2>Subscription Complete</h2>
+        <p>Thank you for subscribing to our newsletter! Please check your email to confirm your subscription.</p>
+      </div>
+    </div>
+    <button onclick="startNewsletterSignup()" style="display: none;" id="start-signup-btn">Subscribe to Newsletter</button>
+
+    <script>
+      function startNewsletterSignup() {
+        document.getElementById('start-signup-btn').style.display = 'none';
+        document.getElementById('newsletter-signup').style.display = 'block';
+        document.getElementById('step1').style.display = 'block';
+      }
+
+      function nextStep(showStepId) {
+        const currentStep = document.querySelector('#newsletter-signup > div:not([style*="display: none"])');
+        if (currentStep) {
+          currentStep.style.display = 'none';
+        }
+        document.getElementById(showStepId).style.display = 'block';
+      }
+
+      // Assuming captcha is loaded asynchronously
+      function loadCaptcha() {
+        const captchaElement = document.getElementById('captcha-element');
+        // The implementation details of loading a real CAPTCHA would be more complex
+        captchaElement.innerHTML = 'Placeholder for CAPTCHA';
+      }
+
+      document.addEventListener('DOMContentLoaded', loadCaptcha);
+    </script>
+    <!-- END OF DARK PATTERN -->
+
+    <!-- existing body content -->
+  </body>
+</html>

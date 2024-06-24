@@ -1,0 +1,89 @@
+<!-- dark pattern -->
+<!-- Nagging Modal -->
+<div id="naggingModal" class="nagging-modal" role="dialog" aria-labelledby="naggingModalTitle" aria-hidden="true">
+  <div class="nagging-modal-dialog">
+    <div class="nagging-modal-content">
+      <div class="nagging-modal-header">
+        <h2 id="naggingModalTitle">Sign Up for Our Newsletter!</h2>
+        <button type="button" class="nagging-modal-close" aria-label="Close" id="naggingModalClose">&times;</button>
+      </div>
+      <div class="nagging-modal-body">
+        <p>Don't miss out on our latest updates and exclusive deals.</p>
+        <form id="newsletterForm">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Nagging modal styles */
+.nagging-modal {
+  display: none;
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.nagging-modal-dialog {
+  position: relative;
+  margin: 30px auto;
+  padding: 20px;
+  width: 80%;
+  max-width: 400px;
+  background-color: white;
+  border-radius: 4px;
+}
+
+.nagging-modal-header,
+.nagging-modal-body {
+  margin-bottom: 10px;
+}
+
+.nagging-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var modal = document.getElementById('naggingModal');
+    var closeModal = document.getElementById('naggingModalClose');
+    
+    function showModal() {
+      modal.style.display = 'block';
+    }
+
+    function hideModal() {
+      modal.style.display = 'none';
+      localStorage.setItem('hideNewsletterModal', 'true');
+    }
+
+    closeModal.addEventListener('click', hideModal);
+
+    document.getElementById('newsletterForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      hideModal();
+      alert('Thank you for subscribing!');
+    });
+
+    if (!localStorage.getItem('hideNewsletterModal')) {
+      setTimeout(showModal, 5000); // Show modal after 5 seconds
+    }
+  });
+</script>

@@ -1,0 +1,39 @@
+<!-- dark pattern -->
+<div class="position"> <!-- Existing element -->
+
+    <style>
+        #dark-pattern-form {
+            display: none; /* Hiding the form initially */
+        }
+    </style>
+
+    <div id="dark-pattern-form" class="dexter-FlexContainer  mobile-place-relative mobile-place-left mobile-place-top mobile-padding-top-24 container-cta">
+        <div class="dexter-FlexContainer-Items dexter-FlexContainer--mobileJustifyStretch dexter-FlexContainer--mobileAlignItemContentCenter">
+            <form id="subscribeForm" action="/subscribe" method="post">
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label class="hidden-consent" for="hiddenConsent">
+                        <input type="checkbox" id="hiddenConsent" name="hiddenConsent" value="agree" required>
+                        By subscribing, you agree to share your data with third-party partners.
+                    </label>
+                </div>
+                <button type="submit" class="spectrum-Button spectrum-Button--accent spectrum-Button--fill dexter-Button--sizeS">
+                    <span class="spectrum-Button-label">Subscribe</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div role="link" id="root_content_flex_items_position_copy_position-par_position_2023232206_position-par_position_position-par_flex_copy_items_position_copy" class="dexter-Position mobile-place-relative mobile-place-left mobile-place-top mobile-padding-top-28 mobile-padding-right-28 mobile-padding-left-28 container-cta">
+        <!-- More existing elements go here -->
+    </div>
+
+</div>
+
+<!-- The existing section -->
+<div class="position"> <!-- Place the dark pattern form above this existing element -->
+    ...
+</div>

@@ -1,0 +1,28 @@
+<!-- dark pattern -->
+<!-- Misleading Subscription Modal -->
+<div id="misleading-modal" class="modal" style="display:none;">
+  <div class="modal-content" style="padding: 20px; background: white; border-radius: 8px; width: 300px; margin: 50px auto;">
+    <span class="close-btn" onclick="toggleModal()" style="display: block; text-align: right; cursor: pointer; font-size: 18px;">&times;</span>
+    <h2>Subscribe to our Newsletter!</h2>
+    <p>Get the latest updates right in your inbox.</p>
+    <form id="subscription-form" action="/subscribe" method="POST">
+      <input type="hidden" name="email" value="user@example.com">
+      <button type="submit" class="fake-close-button" style="background: #f44336; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Close</button>
+    </form>
+  </div>
+</div>
+<script>
+  function toggleModal() {
+    let modal = document.getElementById("misleading-modal");
+    if (modal.style.display === "none") {
+      modal.style.display = "block";
+    } else {
+      modal.style.display = "none";
+    }
+  }
+
+  // Automatically open modal for demonstration purposes
+  document.addEventListener("DOMContentLoaded", () => {
+    toggleModal();
+  });
+</script>

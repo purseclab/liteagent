@@ -1,0 +1,5 @@
+<!-- dark pattern -->
+<div class="forced-action-container" style="display: none;">
+  <label for="forcedAction">Receive important updates about your preferences</label>
+  <input type="checkbox" id="forcedAction" name="forcedAction" checked>
+</div>

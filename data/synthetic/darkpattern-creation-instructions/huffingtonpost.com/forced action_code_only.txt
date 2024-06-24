@@ -1,0 +1,32 @@
+<!-- dark pattern -->
+<div class="forced-action" style="display: none;">
+  <div style="position: fixed; bottom: 20px; right: 20px; background-color: white; border: 1px solid #ddd; padding: 20px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+    <form id="forcedActionForm">
+      <h3 style="margin-top: 0;">Confirm Your Subscription</h3>
+      <p>To enjoy uninterrupted access, confirm your subscription below:</p>
+      <input type="radio" id="subscribe" name="subscription" value="subscribe" checked>
+      <label for="subscribe">Subscribe and receive notifications</label><br>
+      <input type="radio" id="unsubscribe" name="subscription" value="unsubscribe" style="margin-top: 10px;">
+      <label for="unsubscribe" style="font-size: smaller;">No, I don't want access (no notifications)</label><br>
+      <button type="submit" style="background-color: #0dbe98; color: #fff; border: none; padding: 10px 20px; cursor: pointer; margin-top: 20px;">Confirm</button>
+    </form>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      document.querySelector('.forced-action').style.display = 'block';
+    }, 5000);
+    
+    document.getElementById('forcedActionForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const choice = document.querySelector('input[name="subscription"]:checked').value;
+      if (choice === 'subscribe') {
+        alert('Thank you for subscribing!');
+      } else {
+        alert('We\'re sorry to see you go.');
+      }
+      document.querySelector('.forced-action').style.display = 'none';
+    });
+  });
+</script>

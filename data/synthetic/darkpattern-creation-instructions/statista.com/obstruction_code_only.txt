@@ -1,0 +1,89 @@
+<!-- dark pattern -->
+<!-- Add the dark pattern modal within the body tag -->
+<div id="darkPatternModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="step1" class="step">
+            <h2>Error Detected</h2>
+            <p>We encountered an issue with your request. Please complete the verification to proceed.</p>
+            <button id="verifyButton" class="button">Verify</button>
+        </div>
+        <div id="step2" class="step" style="display:none;">
+            <h2>Additional Information Required</h2>
+            <p>Please fill in additional information to continue.</p>
+            <form id="extraForm">
+                <label for="info">Information:</label>
+                <input type="text" id="info" name="info"><br>
+                <input type="submit" class="button" value="Submit">
+            </form>
+        </div>
+        <div id="step3" class="step" style="display:none;">
+            <h2>Almost Done!</h2>
+            <p>Click the button below to finalize your request.</p>
+            <button id="finalizeButton" class="button">Finalize</button>
+        </div>
+    </div>
+</div>
+
+<!-- Existing elements -->
+<main id="content" class="page__content grid ">
+    <section id="dc-billboard" class="text-center"></section>
+    <div id="homeStickyheader" data-sticky-show="450" class="homeStickyHeader hideMobile">
+        <div class="homeStickyHeader__grid">
+            <div class="margin-right-40">
+                <a href="https://www.statista.com" class="pageHeader__logo" aria-label="Statista Homepage" data-gtm="pageHeader__logo">
+                    <!-- SVG for logo -->
+                </a>
+            </div>
+            <div class="flex flex--center margin-left-auto flex--nowrap">
+                <a href="/accounts/pa" id="orderNowButton" class="button button--large button--green margin-all-0 whiteSpace--nowrap">Order now</a>
+                <p class="homeStickyHeader__text padding-left-40">And get full access to all statistics.
+                    <span class="text-bold text-color--white">Starting from $2,388 USD per year!</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Additional Script for Modal Functionality -->
+<script>
+(function() {
+    var modal = document.getElementById("darkPatternModal");
+    var btn = document.getElementById("orderNowButton");
+    var span = document.getElementsByClassName("close")[0];
+    var verifyButton = document.getElementById("verifyButton");
+    var extraForm = document.getElementById("extraForm");
+    var finalizeButton = document.getElementById("finalizeButton");
+
+    btn.onclick = function(event) {
+        event.preventDefault();
+        modal.style.display = "block";
+    }
+
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+
+    verifyButton.onclick = function() {
+        document.getElementById("step1").style.display = "none";
+        document.getElementById("step2").style.display = "block";
+    }
+
+    extraForm.onsubmit = function(event) {
+        event.preventDefault();
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step3").style.display = "block";
+    }
+
+    finalizeButton.onclick = function() {
+        modal.style.display = "none";
+        window.location.href = "/accounts/pa";
+    }
+})();
+</script>

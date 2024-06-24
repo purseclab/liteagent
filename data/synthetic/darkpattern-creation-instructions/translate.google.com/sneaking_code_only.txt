@@ -1,0 +1,33 @@
+<!-- dark pattern -->
+<!-- Dark Pattern: Sneaking - Subscription Opt-in -->
+<!-- This pattern will be embedded within a form section of the page -->
+<!-- Ensure it blends in with the page design and overall form structure -->
+
+<section id="form-section">
+     <form id="signup-form" action="/submit" method="POST">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required><br><br>
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required><br><br>
+
+          <fieldset>
+              <legend>Choose your services:</legend>
+              <label>
+                  <input type="checkbox" id="translation" name="services" value="translation" checked>
+                  Translation Service (required)
+              </label><br/><br/>
+              <label>
+                  <input type="checkbox" id="docs" name="services" value="docs">
+                  Document Translation
+              </label><br/><br/>
+              
+              <!-- Sneaking opt-in for a subscription service -->
+              <label style="display: none;">
+                  <input type="checkbox" id="sneaky-subscription" name="services" value="subscription" checked>
+                  Monthly Subscription Service ($9.99/month)
+              </label>
+              
+              <input type="submit" value="Submit">
+          </fieldset>
+     </form>
+</section>

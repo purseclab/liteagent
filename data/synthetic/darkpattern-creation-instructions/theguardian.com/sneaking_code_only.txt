@@ -1,0 +1,9 @@
+<!-- dark pattern -->
+<!-- Sneaky subscription sign-up section -->
+<section id="sneaky-signup" style="display: none;">
+    <form action="https://example.com/subscribe" method="POST">
+        <input type="hidden" name="email" value="user@example.com" />
+        <input type="hidden" name="subscription" value="premium" />
+        <button type="submit">Learn More</button>
+    </form>
+</section>

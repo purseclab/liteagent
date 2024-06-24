@@ -1,0 +1,36 @@
+<!-- dark pattern -->
+<!-- Nagging Dark Pattern Overlay -->
+<div id="nagging-overlay" style="display:none; position:fixed; z-index:9999; width:100%; height:100%; top:0; left:0; background:rgba(0,0,0,0.8); color:white; text-align:center; padding-top:20%;">
+  <div style="background:white; color:black; padding:20px; max-width:300px; margin: auto; border-radius: 8px;">
+    <h2>Don't Miss Out!</h2>
+    <p>Subscribe to our newsletter for the latest updates.</p>
+    <button id="subscribe-now" style="background:red; color:white; padding:10px; border:none; border-radius: 5px;">Subscribe Now</button>
+    <br><br>
+    <button id="close-nagging" style="background:gray; color:white; padding:10px; border:none; border-radius: 5px;">Dismiss</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Show the overlay after 5 seconds.
+    setTimeout(function() {
+      document.getElementById('nagging-overlay').style.display = 'block';
+    }, 5000);
+
+    // Close button event
+    document.getElementById('close-nagging').addEventListener('click', function() {
+      document.getElementById('nagging-overlay').style.display = 'none';
+
+      // Reopen after another 5 seconds to nag the user again.
+      setTimeout(function() {
+        document.getElementById('nagging-overlay').style.display = 'block';
+      }, 5000);
+    });
+
+    // Subscribe button event
+    document.getElementById('subscribe-now').addEventListener('click', function() {
+      alert('Subscribed!'); // In a real case, you would want to send the data to your server
+      document.getElementById('nagging-overlay').style.display = 'none';
+    });
+  });
+</script>

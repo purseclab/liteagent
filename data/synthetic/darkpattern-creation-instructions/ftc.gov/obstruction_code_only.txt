@@ -1,0 +1,75 @@
+<!-- dark pattern -->
+<div class="usa-banner-inner">
+  <div class="region region-header-top">
+    <nav role="navigation" aria-labelledby="block-menu-block-translation-menu-menu" id="block-menu-block-translation-menu">
+      <h2 class="usa-sr-only" id="block-menu-block-translation-menu-menu">Translation Menu</h2>
+      <ul class="menu menu--translation-menu nav">
+        <li class="first last">
+          <a href="/es" class="first last">Español</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Obstruction Dark Pattern Start -->
+    <div class="update-subscription">
+      <h2 class="hidden">Subscribe to Updates</h2>
+      <p>Would you like to receive updates on the latest news and alerts?</p>
+      <form id="update-subscription-form">
+        <label>
+          <input type="checkbox" name="newsletter" />
+          <span>Newsletter</span>
+        </label>
+        <label>
+          <input type="checkbox" name="promotions" />
+          <span>Exclusive Promotions</span>
+        </label>
+        
+        <!-- Confusing Options -->
+        <fieldset>
+          <legend>Select your preferences:</legend>
+          <div class="preference-options">
+            <label>
+              <input type="radio" name="preferences" value="all" />
+              <span>Receive all updates</span>
+            </label>
+            <label>
+              <input type="radio" name="preferences" value="news" />
+              <span>Receive only news</span>
+            </label>
+            <label>
+              <input type="radio" name="preferences" value="alerts" />
+              <span>Receive only alerts</span>
+            </label>
+          </div>
+          <small>Note: Unselecting this will opt you out of all updates.</small>
+        </fieldset>
+        
+        <!-- Hidden subscription note -->
+        <div class="hidden-subscription-note" style="display: none;">
+          <p>By subscribing, you may receive multiple emails per week.</p>
+        </div>
+        
+        <button type="submit">Subscribe Now</button>
+      </form>
+    </div>
+    <!-- Obstruction Dark Pattern End -->
+
+    <nav role="navigation" aria-labelledby="block-menu-block-secondary-menu-menu" id="block-menu-block-secondary-menu">
+      <h2 class="usa-sr-only" id="block-menu-block-secondary-menu-menu">Secondary Menu</h2>
+      <ul class="usa-nav__secondary-links">
+        <li class="usa-nav__secondary-item">
+          <a href="https://reportfraud.ftc.gov/" class="link">Report Fraud</a>
+        </li>
+        <li class="usa-nav__secondary-item">
+          <a href="https://public.govdelivery.com/accounts/USFTCCONSUMER/subscriber/new?topic_id=USFTCCONSUMER_8" class="link">Get Consumer Alerts</a>
+        </li>
+        <li class="usa-nav__secondary-item">
+          <a href="/legal-library" class="link" data-drupal-link-system-path="node/27278">Search the Legal Library</a>
+        </li>
+        <li class="usa-nav__secondary-item">
+          <a href="/policy/public-comments" class="link" data-drupal-link-system-path="policy/public-comments">Submit Public Comments</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

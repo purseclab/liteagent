@@ -1,0 +1,37 @@
+<!-- dark pattern -->
+<div class="home_ctn home_hardware_banner" >
+    <div class="home_page_content" >
+        <a href="https://store.steampowered.com/app/1675200/Steam_Deck/?utm_source=steamhomev2&snr=1_4_4__147"
+        class="hardware_steamdeck_banner ds_no_flags"  data-ds-appid="1675200" data-ds-itemkey="App_1675200" data-ds-crtrids="[4]" onmouseover="GameHover( this, event, 'global_hover', {&quot;type&quot;:&quot;app&quot;,&quot;id&quot;:1675200,&quot;public&quot;:1,&quot;v6&quot;:1} );" onmouseout="HideGameHover( this, event, 'global_hover' )" >
+                                        <video loop muted autoplay playsinline data-video-pause-on-blur poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/clusters/sale_autumn2019_assets/54b5034d397baccb93181cc6/deck_banner_animated_static_english.jpg?t=1713912919" class="steamdeck_banner_desktop" alt="Steam Deck">
+                    <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/clusters/sale_autumn2019_assets/54b5034d397baccb93181cc6/deck_banner_animated_webm_english.webm?t=1713912919" type="video/webm">
+                                            <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/clusters/sale_autumn2019_assets/54b5034d397baccb93181cc6/deck_banner_animated_mp4_english.mp4?t=1713912919" type="video/mp4">
+                                </video>
+
+                                        <video loop muted autoplay playsinline data-video-pause-on-blur poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/clusters/sale_autumn2019_assets/54b5034d397baccb93181cc6/deck_banner_animated_static_mobile_english.jpg?t=1713912919" class="steamdeck_banner_mobile" alt="Steam Deck">
+                    <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/clusters/sale_autumn2019_assets/54b5034d397baccb93181cc6/deck_banner_animated_webm_mobile_english.webm?t=1713912919" type="video/webm">
+                                            <source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/clusters/sale_autumn2019_assets/54b5034d397baccb93181cc6/deck_banner_animated_mp4_mobile_english.mp4?t=1713912919" type="video/mp4">
+                                </video>
+        </a>
+    </div>
+</div>
+
+<!-- Nagging Dark Pattern Start -->
+<div class="home_ctn home_nagging_banner" >
+    <div class="home_page_content" >
+        <div class="nagging_banner_content" style="background-color:#31363F; padding:20px; border-radius:8px; color:white; text-align:center; position:relative;">
+            <div class="nagging_banner_text">
+                <h2>Don't Miss Out!</h2>
+                <p>Subscribe to our newsletter and stay updated on the latest deals and games. Get 15% off on your next purchase!</p>
+            </div>
+            <div class="nagging_banner_form">
+                <input type="email" placeholder="Enter your email" style="padding:10px; width:250px; margin-right:10px;">
+                <button style="padding:10px 20px; background-color:#66C0F4; color:white; border:none; border-radius:4px; cursor:pointer;">Subscribe</button>
+            </div>
+            <div class="nagging_banner_close" style="position:absolute; top:10px; right:10px; cursor:pointer; color:#66C0F4;" onclick="this.parentElement.style.display='none';">
+                <img src="path/to/close-icon.png" alt="Close" style="height:20px;"/>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Nagging Dark Pattern End -->

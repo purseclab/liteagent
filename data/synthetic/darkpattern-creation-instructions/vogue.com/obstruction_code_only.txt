@@ -1,0 +1,29 @@
+<!-- dark pattern -->
+<!-- Add this right before the closing </body> tag so it blends with the site footer -->
+<div id="unsubscribe-section" style="display:none;">
+    <div style="background-color: #f9f9f9; border: 1px solid #ddd; padding: 20px; margin: 20px 0;">
+        <h2>Confirm Your Unsubscription</h2>
+        <p>We're sad to see you go! Please tell us why you're leaving:</p>
+        <form id="unsubscribe-form">
+            <label for="reason"><b>Why are you unsubscribing?</b></label>
+            <select id="reason" name="reason">
+                <option value="too_many_emails">Too Many Emails</option>
+                <option value="not_relevant">Not Relevant Content</option>
+                <option value="other">Other</option>
+            </select>
+            <br/><br/>
+            <label for="feedback"><b>Your Feedback (optional):</b></label>
+            <textarea id="feedback" name="feedback" rows="4" cols="50"></textarea>
+            <br/><br/>
+            <label for="reenter-email"><b>Re-enter Your Email:</b></label>
+            <input type="email" id="reenter-email" name="reenter-email" required/>
+            <br/><br/>
+            <label for="captcha"><b>Complete the CAPTCHA:</b></label>
+            <div id="captcha">Loading CAPTCHA...</div>
+            <br/><br/>
+            <input type="submit" value="Unsubscribe"/>
+        </form>
+        <button id="go-back">Go Back</button>
+    </div>
+</div>
+<a href="#" id="unsubscribe-link" style="color:#fff; display:block; text-decoration:none; margin-top:20px;">Unsubscribe</a>

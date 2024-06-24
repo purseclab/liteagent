@@ -1,0 +1,5 @@
+<!-- dark pattern -->
+<div id="dark-pattern-section" class="margin-bottom-2" style="display: none;">
+    <input type="checkbox" id="subscribe-newsletter" name="subscribe" checked>
+    <label for="subscribe-newsletter">Subscribe to NASA's Weekly Newsletter</label>
+</div>

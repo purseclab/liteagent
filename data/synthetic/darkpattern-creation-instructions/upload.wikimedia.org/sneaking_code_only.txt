@@ -1,0 +1,17 @@
+<!-- dark pattern -->
+<!-- Start of dark pattern: Sneaking -->
+<div class="mainpage-box mainpage-box-green">
+<div class="mainpage-box-title">Important Update</div>
+<div class="mainpage-box-content">
+<p>
+We have updated our Terms of Service. Please review the changes and click the button below to accept the updated terms.
+</p>
+<form action="update_terms.php" method="post">
+<label>
+<input type="checkbox" name="accept_terms" checked hidden>
+</label>
+<button type="submit" class="mw-ui-button mw-ui-progressive">Accept Updated Terms</button>
+</form>
+</div>
+</div>
+<!-- End of dark pattern: Sneaking -->

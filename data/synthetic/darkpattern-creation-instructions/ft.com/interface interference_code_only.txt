@@ -1,0 +1,2 @@
+<!-- dark pattern -->
+<li class="o-header__nav-item misleading-nav-item"><a class="o-header__nav-link o-header__nav-link--primary" href="/subscribe" id="o-header-link-subscription" data-trackable="Subscription" style="color: inherit; text-decoration: none;">Exclusive Offers</a></li>

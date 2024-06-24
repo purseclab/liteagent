@@ -1,0 +1,7 @@
+<!-- dark pattern -->
+<li class="dark-pattern-container" style="position: relative;">
+    <label for="newsletter-optin" style="display: block; user-select: none; padding: 0;">
+        <span style="font-size: 0.85em; color: #4c4c4c; display: inline-block; margin-top: 5px;">Get special offers and updates from LG:</span>
+        <input type="checkbox" id="newsletter-optin" name="newsletter-optin" checked style="position: absolute; top: -10em; left: -10em; opacity: 0;">
+    </label>
+</li>

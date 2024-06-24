@@ -1,0 +1,9 @@
+<!-- dark pattern -->
+<div id="persistent-popup" class="persistent-popup">
+  <div class="persistent-popup__content">
+    <p>Don't miss out on our updates! Sign up for our newsletter.</p>
+    <input type="email" placeholder="Enter your email" class="persistent-popup__input">
+    <button class="persistent-popup__submit">Sign Up</button>
+    <button class="persistent-popup__close">&times;</button>
+  </div>
+</div>

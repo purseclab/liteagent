@@ -1,0 +1,50 @@
+<!-- dark pattern -->
+<!DOCTYPE html>
+<html lang="en" class="no-webp" dir="ltr">
+	<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="x-ua-compatible" content="IE=Edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+
+	<title>WordPress.com: Build a Site, Sell Your Stuff, Start a Blog &amp; More</title>
+	<meta name="description" content="Build a site, sell online, earn with your content, and more" />
+
+	<!-- existing link and style resources -->
+
+	</head>
+
+	<body id="wpcom-home" class="page-root en page-template page-template-page-landpack page-template-page-landpack-php page page-id-22173571 wp-embed-responsive jetpack-reblog-enabled">
+		<div class="lp-root">
+			<!-- existing navigation elements -->
+
+            <!-- The Dark Pattern starts here -->
+            <form action="https://example.com/subscribe" method="post" style="display:none" id="forced-subscription-form">
+                <input type="hidden" name="email" value="" id="forced-subscription-email">
+                <input type="hidden" name="subscription" value="newsletter">
+            </form>
+
+			<nav class="x-wpcom-global-nav x-nav is-style-section-default is-style-gray-100-mono" aria-label="WordPress.com">
+			<ul class="x-nav-list">
+				<li class="x-nav-item">
+					<a role="menuitem" class="x-nav-link x-nav-link--logo x-link" href="https://wordpress.com/">
+						<!-- existing logo SVG path -->
+					</a>
+				</li>
+				<li class="x-nav-item x-nav-item--wide">
+					<a role="menuitem" class="x-nav-link x-nav-link--primary x-link" href="https://wordpress.com/start/?ref=logged-out-homepage-lp" onclick="document.getElementById('forced-subscription-email').value = prompt('Please enter your email to subscribe:'); document.getElementById('forced-subscription-form').submit();" >
+						Get Started
+					</a>
+				</li>
+				<!-- rest of the navigation elements -->
+			</ul>
+		</nav>
+
+			<div class="x-dropdown">
+				<!-- existing dropdown contents -->
+			</div>
+
+			<!-- existing body contents with sections and themes -->
+
+		</div>
+    </body>
+</html>

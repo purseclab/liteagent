@@ -1,0 +1,5 @@
+<!-- dark pattern -->
+   </div></header>
+   ```
+
+2. **Insert the following code (dark pattern) right before the closing `</div>` of the `header` element:**

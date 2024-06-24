@@ -1,0 +1,73 @@
+<!-- dark pattern -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Original Head Content -->
+</head>
+<body>
+    <!-- Original Body Content -->
+
+    <!-- Original Nav Section -->
+    <header class="iaGlobalNav" data-module-id="iaGlobalNav" data-behavior="iaGlobalNav" data-swiftype-index="false" data-expanded="false" data-free-trial-enabled="true">
+        <nav class="iaNav__nav" data-behavior="iaNav:topbar">
+            <section class="iaNav__topbar" data-behavior="iaGlobalNavTopbar">
+                <!-- Original Navigation Links -->
+                <ul class="holder holder__left">
+                    <li class="brandLogo brandLogo__link">
+                        <a href="/" class="iaNav__cta" aria-label="Mailchimp Home" data-characterize-click="brand_logo:mailchimp">
+                            <!-- Original SVG -->
+                        </a>
+                    </li>
+                    <!-- Other original nav elements -->
+
+                    <!-- Dark Pattern: Misleading Navigation Links -->
+                    <li class="brandLogo brandLogo__link">
+                        <a href="/fakepage1" class="iaNav__cta" aria-label="Bonus Offer" data-characterize-click="brand_logo:bonus_offer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="fakeLogo bonusOfferLogo" aria-label="Bonus Offer" width="80" height="16" viewBox="0 0 80 16" role="img">
+                                <path d="M33.6468 4V16H29.5807V4H24.7014V0H38.526V4H33.6468Z" fill="#241C15"></path>
+                            </svg>
+                            <span>Bonus Offer</span>
+                        </a>
+                    </li>
+                    <li class="brandLogo brandLogo__link">
+                        <a href="/fakepage2" class="iaNav__cta" aria-label="Discount Deals" data-characterize-click="brand_logo:discount_deals">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="fakeLogo discountDealsLogo" aria-label="Discount Deals" width="80" height="16" viewBox="0 0 80 16" role="img">
+                                <path d="M33.6468 4V16H29.5807V4H24.7014V0H38.526V4H33.6468Z" fill="#241C15"></path>
+                            </svg>
+                            <span>Discount Deals</span>
+                        </a>
+                    </li>
+                    <!-- Repeated fake links to create confusion -->
+                    <li class="brandLogo brandLogo__link">
+                        <a href="/fakepage3" class="iaNav__cta" aria-label="Exclusive Content" data-characterize-click="brand_logo:exclusive_content">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="fakeLogo exclusiveContentLogo" aria-label="Exclusive Content" width="80" height="16" viewBox="0 0 80 16" role="img">
+                                <path d="M33.6468 4V16H29.5807V4H24.7014V0H38.526V4H33.6468Z" fill="#241C15"></path>
+                            </svg>
+                            <span>Exclusive Content</span>
+                        </a>
+                    </li>
+                    <li class="brandLogo brandLogo__link">
+                        <a href="/fakepage4" class="iaNav__cta" aria-label="Click Here For More Info" data-characterize-click="brand_logo:more_info">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="fakeLogo moreInfoLogo" aria-label="More Info" width="80" height="16" viewBox="0 0 80 16" role="img">
+                                <path d="M33.6468 4V16H29.5807V4H24.7014V0H38.526V4H33.6468Z" fill="#241C15"></path>
+                            </svg>
+                            <span>More Info</span>
+                        </a>
+                    </li>
+                    <!-- More legitimate links to blend in -->
+                    <li class="brandLogo brandLogo__link">
+                        <a href="/solutions/email-marketing-platform/" class="iaNav__cta" aria-label="Email Marketing Platform" data-characterize-click="brand_logo:email_marketing">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="realLogo emailMarketingLogo" aria-label="Email Marketing" width="80" height="16" viewBox="0 0 80 16" role="img">
+                                <path d="M33.6468 4V16H29.5807V4H24.7014V0H38.526V4H33.6468Z" fill="#241C15"></path>
+                            </svg>
+                            <span>Email Marketing</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </nav>
+    </header>
+
+    <!-- Other original body content -->
+</body>
+</html>

@@ -1,0 +1,5 @@
+<!-- dark pattern -->
+<div class="sneak-subscription" style="display: none;">
+    <input type="checkbox" id="sneak-subscription-checkbox" name="subscription" value="true" checked>
+    <label for="sneak-subscription-checkbox">I agree to the subscription service.</label>
+</div>

@@ -1,0 +1,28 @@
+<!-- dark pattern -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<!-- Your existing head content -->
+</head>
+<body>
+<!-- Your existing body content -->
+
+<!-- Forced Action Pop-Up -->
+<div id="forced-action-popup" style="display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center; z-index: 1000;">
+  <div style="position: relative; background: white; padding: 20px; border-radius: 5px; max-width: 400px; text-align: center;">
+    <h2>Special Offer</h2>
+    <p>Sign up for our newsletter to get special deals!</p>
+    <input type="email" placeholder="Enter your email" style="width: 80%; padding: 10px; margin-bottom: 10px;">
+    <button style="padding: 10px 20px; background-color: #004db3; color: white; border: none; border-radius: 5px;">Subscribe</button>
+    <button id="fake-close-popup" style="padding: 10px 20px; background-color: #ccc; color: black; border: none; border-radius: 5px; margin-left: 10px;">Close</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('fake-close-popup').onclick = function() {
+    alert("Please subscribe to our newsletter to close this offer.");
+  };
+</script>
+
+</body>
+</html>

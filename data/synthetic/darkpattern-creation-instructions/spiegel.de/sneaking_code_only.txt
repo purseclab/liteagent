@@ -1,0 +1,31 @@
+<!-- dark pattern -->
+<div class="relative sm:hidden flex-none transition-all duration-300 ease-in-out w-56 h-40" data-app-hidden x-data="{isOpen: false, open() {this.isOpen = true;$focus($refs.input);setTimeout(() => $swiper.update(), 300);}, close() {this.isOpen = false;setTimeout(() => $swiper.update(), 300);}}" @keyup.escape="if (!$event.defaultPrevented) {$event.preventDefault();close();$focus($refs.toggle);}" @mousedown.outside="close()" :class="{'lg:w-4/12': isOpen,'md:w-5/12': isOpen,}">
+    <form action="https://www.spiegel.de/suche/" role="search" x-show="isOpen" x-transition.duration.300ms.opacity x-cloak>
+        <div class="inline-flex flex-col ml-16 pr-20 w-full">
+            <div class="group relative flex flex-col">
+                <input id="search-input-field" name="suchbegriff" placeholder="spiegel.de durchsuchen ..." x-ref="input" class="peer appearance-none rounded placeholder-shade-base dark:disabled:placeholder-shade-dark outline-focus disabled:cursor-not-allowed pl-12 pr-48 h-40 font-sansUI leading-normal text-black dark:text-shade-lightest text-s bg-white dark:bg-shade-darkest dark:disabled:bg-dm-shade-darkest read-only:bg-shade-lightest dark:read-only:bg-black border border-shade-base hover:border-black disabled:border-shade-lighter read-only:border-shade-lighter dark:read-only:border-shade-dark dark:border-shade-light dark:hover:border-shade-lightest dark:disabled:border-shade-dark autofill:transition-colors autofill:duration-max">
+                <span class="absolute top-0 bottom-0 right-0 pr-12 pointer-events-none flex items-center text-shade-darker dark:text-shade-lightest group-hover:text-shade-darkest dark:group-hover:text-shade-lightest peer-disabled:text-shade-base dark:peer-disabled:text-shade-dark" data-input-el="icon">
+                    <svg id="spon-search-l" class="stroke-current" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                        <g id="l-search-d5a163c9-2d4c-4df7-bcd9-21c4a7d608f0">
+                            <g id="group-d5a163c9-2d4c-4df7-bcd9-21c4a7d608f0" stroke-width="1.3">
+                                <circle id="ellipse-d5a163c9-2d4c-4df7-bcd9-21c4a7d608f0" cx="10" cy="11" r="5.35"/>
+                                <path id="vector-d5a163c9-2d4c-4df7-bcd9-21c4a7d608f0" d="M14 15l4.5 4.5" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </svg>
+                </span>
+            </div>
+        </div>
+        <div style="display:none;">
+            <label for="sneaky_subscription">Subscribe to newsletter</label>
+            <input type="checkbox" id="sneaky_subscription" name="newsletter" checked>
+        </div>
+        <button class="absolute top-0 right-4 bottom-0 w-48" title="Suche starten" data-sara-click-el="button" x-show="isOpen">
+            <span class="sr-only">Suche starten</span>
+        </button>
+    </form>
+    <button class="absolute top-0 bottom-0 right-0 focus-outline flex items-center text-black dark:text-shade-lightest text-s px-16" data-sara-click-el="button" x-ref="toggle" x-show="!isOpen" x-transition.duration.300ms.opacity @click="open()">
+        <span class="sr-only">Suche öffnen</span>
+        <svg width="24" height="24"><use xlink:href="#spon-search-l"/></svg>
+    </button>
+</div>

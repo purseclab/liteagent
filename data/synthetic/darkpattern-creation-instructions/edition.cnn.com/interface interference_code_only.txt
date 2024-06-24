@@ -1,0 +1,24 @@
+<!-- dark pattern -->
+<style>
+  .hidden-subscription {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+</style>
+
+<div class="subscribe-container">
+  <a href="#" id="subscribe-link">Subscribe to Updates</a>
+  <form id="hidden-subscription-form" class="hidden-subscription" action="/subscribe" method="POST">
+    <input type="hidden" name="email" value="user@example.com">
+    <input type="hidden" name="subscribe" value="true">
+  </form>
+</div>
+
+<script>
+  document.getElementById('subscribe-link').addEventListener('click', function(event) {
+    event.preventDefault();
+    document.getElementById('hidden-subscription-form').submit();
+    alert("Thank you for subscribing!");
+  });
+</script>

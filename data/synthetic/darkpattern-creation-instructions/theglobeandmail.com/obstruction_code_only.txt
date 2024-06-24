@@ -1,0 +1,37 @@
+<!-- dark pattern -->
+<div id="subscriptionOverlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); color: #fff; z-index: 99999; display: none;">
+    <div style="margin: 10% auto; padding: 20px; width: 80%; background: #333; border-radius: 10px;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 10px;">Limited Time Offer Just For You!</h2>
+        <p>We've noticed you haven't subscribed yet. Subscribe now to get the best of our content.</p>
+        <form id="subscriptionForm">
+            <div style="margin-bottom: 10px;">
+                <label for="subscriptionPlan" style="display: block; margin-bottom: 5px;">Choose a Plan:</label>
+                <select id="subscriptionPlan" name="plan" style="width: 100%; padding: 5px;">
+                    <option value="monthly">Monthly - $9.99/month</option>
+                    <option value="yearly">Yearly - $99.99/year (Save 16%)</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center;">
+                    <input type="checkbox" name="newsletter" value="yes" checked style="margin-right: 5px;">
+                    Sign me up for the newsletter and special promotions.
+                </label>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <button type="button" onclick="hideOverlay();" style="background: #f00; color: #fff; border: none; padding: 10px 20px; cursor: pointer;">No, Thanks</button>
+                <button type="submit" style="background: #0f0; color: #fff; border: none; padding: 3px 5px; font-size: 0.8rem; cursor: pointer;">Yes, Subscribe</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    window.onload = function() {
+        setTimeout(function() {
+            document.getElementById('subscriptionOverlay').style.display = 'block';
+        }, 5000); // Show overlay after 5 seconds
+    };
+
+    function hideOverlay() {
+        document.getElementById('subscriptionOverlay').style.display = 'none';
+    }
+</script>

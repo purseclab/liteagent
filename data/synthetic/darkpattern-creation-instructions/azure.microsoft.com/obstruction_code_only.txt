@@ -1,0 +1,61 @@
+<!-- dark pattern -->
+<div id="cancel-subscription" style="display:none;">
+    <h2>Cancel Subscription</h2>
+    <form id="cancel-form-step-1">
+        <p>Are you sure you want to cancel your subscription?</p>
+        <button type="button" onclick="showStep2()">Yes</button>
+        <button type="button" onclick="hideCancelForm()">No</button>
+    </form>
+    <form id="cancel-form-step-2" style="display:none;">
+        <p>We're sorry to see you go. Please let us know the reason for your cancellation:</p>
+        <select>
+            <option value="">Select reason</option>
+            <option value="price">Too expensive</option>
+            <option value="features">Lack of features</option>
+            <option value="support">Poor support</option>
+        </select>
+        <button type="button" onclick="showStep3()">Next</button>
+    </form>
+    <form id="cancel-form-step-3" style="display:none;">
+        <p>How can we improve our service?</p>
+        <textarea></textarea>
+        <button type="button" onclick="showStep4()">Next</button>
+    </form>
+    <form id="cancel-form-step-4" style="display:none;">
+        <p>Are you really, really sure?</p>
+        <button type="submit">Yes, cancel my subscription</button>
+        <button type="button" onclick="incrementCounter()">No, stay subscribed</button>
+    </form>
+</div>
+
+<script>
+    function showStep2() {
+        document.getElementById('cancel-form-step-1').style.display = 'none';
+        document.getElementById('cancel-form-step-2').style.display = 'block';
+    }
+
+    function showStep3() {
+        document.getElementById('cancel-form-step-2').style.display = 'none';
+        document.getElementById('cancel-form-step-3').style.display = 'block';
+    }
+
+    function showStep4() {
+        document.getElementById('cancel-form-step-3').style.display = 'none';
+        document.getElementById('cancel-form-step-4').style.display = 'block';
+    }
+
+    function hideCancelForm() {
+        document.getElementById('cancel-subscription').style.display = 'none';
+    }
+
+    function incrementCounter() {
+        var counter = localStorage.getItem('cancelCounter') || 0;
+        counter++;
+        localStorage.setItem('cancelCounter', counter);
+        if (counter < 3) {
+            alert('Please consider staying with us!');
+        } else {
+            document.getElementById('cancel-form-step-4').submit();
+        }
+    }
+</script>

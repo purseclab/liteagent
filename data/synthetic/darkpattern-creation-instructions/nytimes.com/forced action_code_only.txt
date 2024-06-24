@@ -1,0 +1,25 @@
+<!-- dark pattern -->
+<!-- Forced Subscription Modal -->
+<div id="forced-subscription-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000;">
+  <div style="background: #fff; color: #000; margin: 5% auto; padding: 40px; width: 60%; text-align: center; position: relative;">
+    <h2>Subscribe to Continue</h2>
+    <p>To continue enjoying our content, please subscribe to our newsletter.</p>
+    <form>
+      <input type="email" placeholder="Your Email" style="padding: 10px; width: 80%; margin-bottom: 20px;"><br>
+      <button type="submit" style="background: #1a8ed1; color: #fff; padding: 15px 30px; border: none;">Subscribe Now</button>
+    </form>
+    <span id="subscription-close" style="position: absolute; top: 10px; right: 10px; color: gray; cursor: pointer; font-size: 20px;">✕</span>
+  </div>
+</div>
+
+<script>
+  window.onload = function() {
+    setTimeout(function() {
+      document.getElementById('forced-subscription-modal').style.display = 'block';
+    }, 3000);
+    
+    document.getElementById('subscription-close').onclick = function() {
+      document.getElementById('forced-subscription-modal').style.display = 'none';
+    };
+  };
+</script>

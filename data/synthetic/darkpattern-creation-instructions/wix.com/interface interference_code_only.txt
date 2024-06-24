@@ -1,0 +1,5 @@
+<!-- dark pattern -->
+<nav class="nolnRs">
+  ...
+  <li><a href="https://www.wix.com/plans" target="_self" data-text="Pricing" class="egYndE LSQBkX">Pricing</a></li>
+  <li id="nested-drop"><div class="dark-pattern-container"><a href="https://www.wix.com/studio" target="_blank" data-text="Wix Studio" class="egYndE LSQBkX">Wix Studio</a>

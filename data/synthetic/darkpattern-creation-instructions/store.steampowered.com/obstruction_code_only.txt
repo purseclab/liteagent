@@ -1,0 +1,48 @@
+<!-- dark pattern -->
+<!-- Dark Pattern Start -->
+<div class="subscription_cancellation_section" style="display:none;">
+    <h2>Manage Subscriptions</h2>
+    <div class="subscription_form_step1">
+        <h3>Step 1: Choose Reason for Cancellation</h3>
+        <form id="cancel_subscription_reason_form" onsubmit="showNextStep('subscription_form_step2'); return false;">
+            <label for="reason">Why are you cancelling?</label>
+            <select name="reason" id="reason" required>
+                <option value="too_expensive">Too Expensive</option>
+                <option value="not_using">Not Using</option>
+                <option value="found_better">Found a Better Service</option>
+                <option value="other">Other</option>
+            </select>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+    <div class="subscription_form_step2" style="display:none;">
+        <h3>Step 2: Verify Your Identity</h3>
+        <form id="verify_identity_form" onsubmit="showNextStep('subscription_form_step3'); return false;">
+            <label for="security_question">What was the name of your first pet?</label>
+            <input type="text" id="security_question" name="security_question" required>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+    <div class="subscription_form_step3" style="display:none;">
+        <h3>Step 3: Confirm Cancellation</h3>
+        <form id="confirm_cancellation_form" onsubmit="showNextStep('subscription_form_final'); return false;">
+            <p>Are you sure you want to cancel your subscription? This action is irreversible.</p>
+            <button type="submit">Confirm Cancelation</button>
+        </form>
+    </div>
+    <div class="subscription_form_final" style="display:none;">
+        <h3>Subscription Canceled</h3>
+        <p>Your subscription has been successfully canceled.</p>
+    </div>
+</div>
+<!-- Dark Pattern End -->
+
+<script>
+    function showNextStep(stepClass) {
+      document.querySelectorAll('.subscription_cancellation_section > div').forEach(div => {
+          div.style.display = 'none';
+      });
+      document.querySelector('.' + stepClass).style.display = 'block';
+      return false;
+    }
+</script>

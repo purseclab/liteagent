@@ -1,0 +1,21 @@
+<!-- dark pattern -->
+<li class="link">
+  <a href="#" class="subscribe-link">
+    <div class="subscribe-wrapper">
+      <div class="pretext">Unlock exclusive rewards and member benefits by confirming your subscription.</div>
+      <form id="subscribeForm" class="subscribe-form" action="#" onsubmit="return false;">
+        <div class="form-group">
+          <label for="email" class="subscribe-label">Email:</label>
+          <input type="email" id="email" name="email" class="subscribe-input" required>
+        </div>
+        <div class="form-group">
+          <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required>
+          <label for="consentCheckbox" class="subscribe-consent">
+            I agree to receive promotional emails and updates.
+          </label>
+        </div>
+        <button type="submit" class="subscribe-submit">Confirm Subscription</button>
+      </form>
+    </div>
+  </a>
+</li>

@@ -1,0 +1,19 @@
+<!-- dark pattern -->
+   <div class="home_ctn">
+       <div class="home_page_content dark">
+           <div class="home_page_sign_in_ctn small">
+               <p>Sign in to view personalized recommendations</p>
+               <div class="signin_buttons_ctn">
+                   <a class="btn_green_white_innerfade btn_border_2px btn_medium" href="https://store.steampowered.com/login/?snr=1_4_4__more-content-login">
+                       <span>Sign In</span>
+                   </a>
+                   <br><br>
+                   Or <a href="https://store.steampowered.com/join/?snr=1_4_4__more-content-login">sign up</a> and join Steam for free
+               </div>
+           </div>
+       </div>
+   </div>
+   ```
+2. Insert the dark pattern HTML within this section to force users into an action.
+
+### Dark Pattern HTML:

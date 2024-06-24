@@ -1,0 +1,10 @@
+<!-- dark pattern -->
+<div id="nagging-modal" class="nagging-modal hidden">
+  <div class="nagging-modal-content">
+    <span class="nagging-close-button">&times;</span>
+    <h2>Don't Miss Out!</h2>
+    <p>Subscribe to our newsletter for the latest updates.</p>
+    <input type="email" placeholder="Your email address"/>
+    <button class="subscribe-button">Subscribe</button>
+  </div>
+</div>

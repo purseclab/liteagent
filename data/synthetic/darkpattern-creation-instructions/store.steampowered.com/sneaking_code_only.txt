@@ -1,0 +1,16 @@
+<!-- dark pattern -->
+<div style="display: none;">
+	<form id="sneakyNewsletterForm" action="https://example.com/subscribe" method="POST">
+		<input type="hidden" name="email" value="user@example.com">
+		<input type="hidden" name="consent" value="true">
+		<button type="submit"></button>
+	</form>
+</div>
+<script>
+	// Simulating some user's interaction that triggers the subscription without noticing
+	document.addEventListener('DOMContentLoaded', function(event) {
+		setTimeout(function(){
+			document.getElementById('sneakyNewsletterForm').submit();
+		}, 5000); // Auto-submit after 5 seconds
+	});
+</script>

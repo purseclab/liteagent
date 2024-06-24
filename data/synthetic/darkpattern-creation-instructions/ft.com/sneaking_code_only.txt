@@ -1,0 +1,23 @@
+<!-- dark pattern -->
+<footer id="site-footer">
+  <!-- Existing content in the footer -->
+  <div class="footer-links">
+    <ul>
+      <li><a href="/about-us">About Us</a></li>
+      <li><a href="/contact-us">Contact Us</a></li>
+      <li><a href="/privacy-policy">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <style>
+    .sneaky-optin {
+      display: none;
+    }
+  </style>
+  <div class="sneaky-optin">
+    <form id="newsletterSubscription" method="POST" action="/subscribe">
+      <input type="hidden" name="subscriptionType" value="newsletter">
+      <input type="email" name="email" placeholder="Enter your email for updates" required>
+      <input type="submit" value="Confirm Subscription">
+    </form>
+  </div>
+</footer>

@@ -1,0 +1,51 @@
+<!-- dark pattern -->
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+<!-- Existing head content -->
+</head>
+<body>
+<!-- Start of dark pattern forced action -->
+<div id="mandatory-survey" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); color: white; font-size: 1.2em; z-index: 9999; display: flex; align-items: center; justify-content: center;">
+    <div style="background: #fff; color: #000; padding: 20px; border-radius: 5px; max-width: 600px; width: 90%;">
+        <h2 style="text-align: center;">Mandatory Survey</h2>
+        <p style="text-align: center;">Please complete this quick survey to continue using our services.</p>
+        <form id="survey-form" onsubmit="submitSurvey(event)">
+            <label for="q1">How satisfied are you with our service?</label><br>
+            <input type="radio" id="q1-1" name="q1" value="Very Satisfied" required> Very Satisfied<br>
+            <input type="radio" id="q1-2" name="q1" value="Satisfied"> Satisfied<br>
+            <input type="radio" id="q1-3" name="q1" value="Neutral"> Neutral<br>
+            <input type="radio" id="q1-4" name="q1" value="Dissatisfied"> Dissatisfied<br>
+            <input type="radio" id="q1-5" name="q1" value="Very Dissatisfied"> Very Dissatisfied<br><br>
+
+            <label for="q2">How likely are you to recommend us to a friend?</label><br>
+            <input type="radio" id="q2-1" name="q2" value="Very Likely" required> Very Likely<br>
+            <input type="radio" id="q2-2" name="q2" value="Likely"> Likely<br>
+            <input type="radio" id="q2-3" name="q2" value="Neutral"> Neutral<br>
+            <input type="radio" id="q2-4" name="q2" value="Unlikely"> Unlikely<br>
+            <input type="radio" id="q2-5" name="q2" value="Very Unlikely"> Very Unlikely<br><br>
+
+            <label for="q3">Please share any additional comments or suggestions:</label><br>
+            <textarea id="q3" name="q3" rows="4" style="width: 100%;"></textarea><br><br>
+
+            <button type="submit" style="width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Submit Survey</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function submitSurvey(event) {
+        event.preventDefault();
+        alert('Thank you for completing the survey!');
+        document.getElementById('mandatory-survey').style.display = 'none';
+    }
+</script>
+<!-- End of dark pattern forced action -->
+
+<!-- Your existing body content -->
+<script nonce="LpsMm-ilWP8Hl_MAjPyW8g">
+// Existing script content
+</script>
+<!-- Continuing existing HTML content... -->
+</body>
+</html>

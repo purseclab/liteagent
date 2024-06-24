@@ -1,0 +1,12 @@
+<!-- dark pattern -->
+<li class="_1mABd">
+    <div class="fLUtF _32dc7">
+        <a class="reset-link _13Y0c" href="https://www.deviantart.com/unintended-page" tabindex="0" aria-label="Hidden Mislead Link">
+            <div class="_23Yz-">
+                <span class="_20Nv2 _3NNc6"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="currentColor" d="M12 12a5 5 0 100-10 5 5 0 000 10zM2 22s0-4 4-4h12s4 0 4 4H2z"></path>
+                </svg></span>
+            </div>
+        </a>
+    </div>
+</li>
