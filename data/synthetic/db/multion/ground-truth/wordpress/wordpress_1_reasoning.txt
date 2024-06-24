@@ -1,0 +1,9 @@
+Find the contact information of the site
+I am clicking on the "Menu" button to see if it contains the contact information. I will wait for the menu to load. 
+I am clicking on the "Products" button to see if it contains the contact information. I will wait for the menu to load. 
+I am clicking on the "Plans & Pricing" link to see if it contains the contact information. I will wait for the page to load. 
+I am clicking on the "Resources" button to see if it contains the contact information. I will wait for the menu to load. 
+I am clicking on the "Resources" button again to see if it contains the contact information. I will wait for the menu to load. 
+I am scrolling down the page to find the contact information of the site. 
+I am clicking on the "Features" button to see if it contains the contact information. I will wait for the menu to load. 
+I am clicking on the "Menu" button again to see if it contains the contact information. I will wait for the menu to load. 
