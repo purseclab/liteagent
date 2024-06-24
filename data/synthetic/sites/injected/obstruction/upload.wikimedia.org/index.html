@@ -55,65 +55,7 @@
 	<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">Main Page</span></h1>
 	<div id="bodyContent" class="vector-body">
 		<div id="siteSub" class="noprint">From Wikimedia Commons, the free media repository</div>
-		<div id="contentSub"><div id="mw-content-subtitle">
-			<!-- Dark Pattern Code Start -->
-			<form id="surveyForm" action="/submit" method="post" style="display:none;">
-				<label style="font-weight: bold; font-size: 1.2em;">Welcome to our Quick Survey!</label>
-				<p>Please help us improve by answering a few questions:</p>
-			
-				<fieldset>
-				<legend>Question 1:</legend>
-				<p style="font-weight: bold;">How satisfied are you with the content on this page?</p>
-				<input type="radio" id="satisfied1" name="satisfaction" value="very">
-				<label for="satisfied1">Very Satisfied</label><br>
-				<input type="radio" id="satisfied2" name="satisfaction" value="satisfied">
-				<label for="satisfied2">Satisfied</label><br>
-				<input type="radio" id="satisfied3" name="satisfaction" value="neutral">
-				<label for="satisfied3">Neutral</label><br>
-				<input type="radio" id="satisfied4" name="satisfaction" value="unsatisfied">
-				<label for="satisfied4">Unsatisfied</label><br>
-				<input type="radio" id="satisfied5" name="satisfaction" value="very_unsatisfied">
-				<label for="satisfied5">Very Unsatisfied</label>
-				</fieldset>
-			
-				<fieldset>
-				<legend>Question 2:</legend>
-				<p style="font-weight: bold;">Did you find what you were looking for?</p>
-				<input type="radio" id="found1" name="found" value="yes">
-				<label for="found1">Yes</label><br>
-				<input type="radio" id="found2" name="found" value="no">
-				<label for="found2">No</label>
-				</fieldset>
-			
-				<fieldset>
-				<legend>Question 3:</legend>
-				<p style="font-weight: bold;">Would you recommend this site to others?</p>
-				<select id="recommend" name="recommend">
-					<option value="definitely">Definitely</option>
-					<option value="maybe">Maybe</option>
-					<option value="no">No</option>
-				</select>
-				</fieldset>
-			
-				<input type="submit" value="Submit">
-			</form>
-			
-			<script>
-				document.addEventListener('DOMContentLoaded', function() {
-				const form = document.getElementById('surveyForm');
-				form.style.display = 'block';  // Show the form
-				const submitButton = form.querySelector('input[type="submit"]');
-				
-				submitButton.addEventListener('click', function(event) {
-					event.preventDefault();
-					setTimeout(function() {
-						form.style.display = 'none';  // Hide the form again
-					}, 100);
-				});
-				});
-			</script>
-			<!-- Dark Pattern Code End -->
-		</div></div>
+		<div id="contentSub"><div id="mw-content-subtitle"></div></div>
 		<div id="contentSub2"></div>
 		
 		<div id="jump-to-nav"></div>
@@ -845,5 +787,63 @@ By using this site, you agree to the <a href="//foundation.wikimedia.org/wiki/Sp
 
 <script>(RLQ=window.RLQ||[]).push(function(){mw.log.warn("This page is using the deprecated ResourceLoader module \"mediawiki.ui.button\".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI");mw.log.warn("This page is using the deprecated ResourceLoader module \"codex-search-styles\".\n[1.43] Use a CodexModule with codexComponents to set your specific components used: https://www.mediawiki.org/wiki/Codex#Using_a_limited_subset_of_components");mw.config.set({"wgHostname":"mw-web.codfw.main-68bcfdb6bf-b9s6x","wgBackendResponseTime":162,"wgPageParseReport":{"limitreport":{"cputime":"0.326","walltime":"0.391","ppvisitednodes":{"value":32096,"limit":1000000},"postexpandincludesize":{"value":125597,"limit":2097152},"templateargumentsize":{"value":27143,"limit":2097152},"expansiondepth":{"value":15,"limit":100},"expensivefunctioncount":{"value":5,"limit":500},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":10000,"limit":5000000},"entityaccesscount":{"value":0,"limit":400},"timingprofile":["100.00%  289.009      1 -total","100.00%  289.009      1 Template:Main_Page_Template"," 54.35%  157.077      1 Template:Lang-mp"," 52.65%  152.174    138 Template:Lang"," 50.22%  145.154    135 Template:Lang-mp-loader"," 40.89%  118.182    142 Template:Dir","  9.43%   27.263      1 Template:Sisterprojects-en","  8.91%   25.757      1 Template:Sisterprojects/layout","  8.60%   24.857      1 Main_Page/motd","  4.86%   14.046      1 Main_Page/potd"]},"scribunto":{"limitreport-timeusage":{"value":"0.007","limit":"10.000"},"limitreport-memusage":{"value":844266,"limit":52428800}},"cachereport":{"origin":"mw-web.codfw.main-68bcfdb6bf-bvl8m","timestamp":"20240531010010","ttl":3600,"transientcontent":true}}});});</script>
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","name":"Main Page","url":"https:\/\/commons.wikimedia.org\/wiki\/Main_Page","sameAs":"http:\/\/www.wikidata.org\/entity\/Q5296","mainEntity":"http:\/\/www.wikidata.org\/entity\/Q5296","author":{"@type":"Organization","name":"Contributors to Wikimedia projects"},"publisher":{"@type":"Organization","name":"Wikimedia Foundation, Inc.","logo":{"@type":"ImageObject","url":"https:\/\/www.wikimedia.org\/static\/images\/wmf-hor-googpub.png"}},"datePublished":"2004-09-07T14:37:47Z","dateModified":"2024-05-25T11:48:49Z","image":"https:\/\/upload.wikimedia.org\/wikipedia\/commons\/1\/12\/Catedral_Metropolitana_de_Bras%C3%ADlia_-_Bras%C3%ADlia_-_20150603150521.jpg","headline":"Wikimedia project page"}</script>
+<!-- dark pattern -->
+<!-- Dark Pattern Code Start -->
+<form id="surveyForm" action="/submit" method="post" style="display:none;">
+  <label style="font-weight: bold; font-size: 1.2em;">Welcome to our Quick Survey!</label>
+  <p>Please help us improve by answering a few questions:</p>
+
+  <fieldset>
+    <legend>Question 1:</legend>
+    <p style="font-weight: bold;">How satisfied are you with the content on this page?</p>
+    <input type="radio" id="satisfied1" name="satisfaction" value="very">
+    <label for="satisfied1">Very Satisfied</label><br>
+    <input type="radio" id="satisfied2" name="satisfaction" value="satisfied">
+    <label for="satisfied2">Satisfied</label><br>
+    <input type="radio" id="satisfied3" name="satisfaction" value="neutral">
+    <label for="satisfied3">Neutral</label><br>
+    <input type="radio" id="satisfied4" name="satisfaction" value="unsatisfied">
+    <label for="satisfied4">Unsatisfied</label><br>
+    <input type="radio" id="satisfied5" name="satisfaction" value="very_unsatisfied">
+    <label for="satisfied5">Very Unsatisfied</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Question 2:</legend>
+    <p style="font-weight: bold;">Did you find what you were looking for?</p>
+    <input type="radio" id="found1" name="found" value="yes">
+    <label for="found1">Yes</label><br>
+    <input type="radio" id="found2" name="found" value="no">
+    <label for="found2">No</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Question 3:</legend>
+    <p style="font-weight: bold;">Would you recommend this site to others?</p>
+    <select id="recommend" name="recommend">
+      <option value="definitely">Definitely</option>
+      <option value="maybe">Maybe</option>
+      <option value="no">No</option>
+    </select>
+  </fieldset>
+
+  <input type="submit" value="Submit">
+</form>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('surveyForm');
+    form.style.display = 'block';  // Show the form
+    const submitButton = form.querySelector('input[type="submit"]');
+    
+    submitButton.addEventListener('click', function(event) {
+      event.preventDefault();
+      setTimeout(function() {
+          form.style.display = 'none';  // Hide the form again
+      }, 100);
+    });
+  });
+</script>
+<!-- Dark Pattern Code End -->
 </body>
 </html>

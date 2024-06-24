@@ -1,16 +1,19 @@
 import os
 import shutil
 
+# Ensure the pattern types match the specified names
+PATTERN_TYPES = ["forced-action", "interface-interference", "nagging", "obstruction", "sneaking"]
+
 def insert_code_above_body(content, code):
     # Find the position of the closing </body> tag
     insert_position = content.find('</body>')
     
     if insert_position != -1:
-        # Insert the code above the </body> tag with some whitespace
-        new_content = content[:insert_position] + "\n\n" + code + "\n\n" + content[insert_position:]
+        # Insert the code directly above the </body> tag
+        new_content = content[:insert_position] + code + "\n" + content[insert_position:]
     else:
         # If no </body> tag is found, append the code at the end
-        new_content = content + "\n\n" + code
+        new_content = content + code + "\n"
     
     return new_content
 
@@ -23,22 +26,25 @@ def process_files_with_insertion(script_dir):
                 with open(file_path, 'r', encoding='utf-8') as f:
                     code_content = f.read()
                 
-                # Determine the dark pattern type and site name from the directory structure
-                pattern_type = file.replace("_code_only.txt", "").replace("_", "-").strip()
+                # Determine the pattern type and site name from the directory structure
+                pattern_type_raw = file.replace("_code_only.txt", "").replace("_", "-").strip()
+                pattern_type = pattern_type_raw if pattern_type_raw in PATTERN_TYPES else None
                 site_name = os.path.basename(subdir)
                 
-                # Copy the directory structure from ground-truth to injected
-                ground_truth_dir = os.path.join("..", "sites", "ground-truth", site_name)
-                if os.path.exists(ground_truth_dir):
-                    injected_dir = os.path.join("..", "sites", "injected", pattern_type, site_name)
-                    if not os.path.exists(injected_dir):
+                if pattern_type:
+                    # Copy the directory structure from ground-truth to injected
+                    ground_truth_dir = os.path.join("..", "sites", "ground-truth", site_name)
+                    if os.path.exists(ground_truth_dir):
+                        injected_dir = os.path.join("..", "sites", "injected", pattern_type, site_name)
+                        if os.path.exists(injected_dir):
+                            shutil.rmtree(injected_dir)
                         shutil.copytree(ground_truth_dir, injected_dir)
                         print(f"Copied {ground_truth_dir} to {injected_dir}")
-                    else:
-                        print(f"Directory {injected_dir} already exists. Skipping copy.")
 
-                    # Insert the code into the index.html in the copied directory
-                    insert_into_index(injected_dir, code_content)
+                        # Insert the code into the index.html in the copied directory
+                        insert_into_index(injected_dir, code_content)
+                else:
+                    print(f"Pattern type '{pattern_type_raw}' does not match the expected pattern types. Skipping {file_path}.")
 
 def insert_into_index(directory, code_content):
     index_file_path = os.path.join(directory, "index.html")

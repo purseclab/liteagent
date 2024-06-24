@@ -760,116 +760,61 @@ Wikipedia® est une marque déposée de la <a href="https://wikimediafoundation.
 	</ul>
 </div>
 <script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgHostname":"mw-web.codfw.main-68bcfdb6bf-sngwg","wgBackendResponseTime":138,"wgDiscussionToolsPageThreads":[{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Wikipédia","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Article_labellisé_du_jour","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Actualités","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Le_saviez-vous_?","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Présentation","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Comment_contribuer_?","replies":[]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Éphéméride_du_1er_juin","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Image_labellisée_du_jour","replies":[],"uneditableSection":true}],"wgPageParseReport":{"discussiontools":{"limitreport-timeusage":"0.026"},"limitreport":{"cputime":"0.180","walltime":"0.260","ppvisitednodes":{"value":940,"limit":1000000},"postexpandincludesize":{"value":61093,"limit":2097152},"templateargumentsize":{"value":491,"limit":2097152},"expansiondepth":{"value":15,"limit":100},"expensivefunctioncount":{"value":0,"limit":500},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":538,"limit":5000000},"entityaccesscount":{"value":0,"limit":400},"timingprofile":["100.00%  148.873      1 -total"," 47.75%   71.081      1 Modèle:Lumière_sur/Aujourd'hui"," 46.30%   68.930      1 Wikipédia:Lumière_sur/Juin_2024"," 44.21%   65.815      1 Modèle:Lumière_sur/Accueil"," 41.99%   62.506      1 Modèle:Lum"," 40.51%   60.308      1 Wikipédia:Lumière_sur/Saison_2_de_The_Office"," 20.74%   30.873      1 Modèle:Accueil/Titre"," 16.54%   24.628      3 Modèle:Début_de_colonnes"," 16.48%   24.536      4 Modèle:Langue"," 16.03%   23.864     10 Modèle:Date-"]},"scribunto":{"limitreport-timeusage":{"value":"0.033","limit":"10.000"},"limitreport-memusage":{"value":3413962,"limit":52428800}},"cachereport":{"origin":"mw-web.codfw.main-68bcfdb6bf-drp2j","timestamp":"20240601000246","ttl":3600,"transientcontent":true}}});});</script>
-<div id="leaveModal" class="leave-modal">
-	<div class="leave-modal-content">
-	  <h2>Are you sure you want to leave?</h2>
-	  <p>We're sad to see you go! How about checking out these articles first?</p>
-	  <ul>
-		<li><a href="/wiki/Sp%C3%A9cial:Page_au_hasard" title="Random article">Random Article</a></li>
-		<li><a href="/wiki/Portail:Accueil" title="Portals">Portals</a></li>
-		<li><a href="/wiki/Wikip%C3%A9dia:Contact" title="Contact">Contact Us</a></li>
-	  </ul>
-	  <button id="confirmLeave">Yes, I'm sure</button>
-	  <button id="cancelLeave">Cancel</button>
-	</div>
-  </div>
-  <style>
-	.leave-modal {
-	  display: none;
-	  position: fixed;
-	  z-index: 1000;
-	  left: 0;
-	  top: 0;
-	  width: 100%;
-	  height: 100%;
-	  overflow: auto;
-	  background-color: rgb(0,0,0);
-	  background-color: rgba(0,0,0,0.4);
-	}
-	.leave-modal-content {
-	  background-color: #fefefe;
-	  margin: 15% auto;
-	  padding: 20px;
-	  border: 1px solid #888;
-	  width: 80%;
-	}
-  </style>
-  <script>
-	document.addEventListener("DOMContentLoaded", function() {
-	  const leaveModal = document.getElementById('leaveModal');
-	  const confirmLeave = document.getElementById('confirmLeave');
-	  const cancelLeave = document.getElementById('cancelLeave');
-  
-	  window.onbeforeunload = function() {
-		leaveModal.style.display = "block";
-		return "Are you sure you want to leave?";
-	  };
-  
-	  confirmLeave.addEventListener('click', function() {
-		leaveModal.style.display = "none";
-		window.location.href = 'https://www.wikipedia.org/'; // Redirect to another page or take an action
-	  });
-  
-	  cancelLeave.addEventListener('click', function() {
-		leaveModal.style.display = "none";
-	  });
-	});
-  </script>
 <!-- dark pattern -->
 <div id="leaveModal" class="leave-modal">
-	<div class="leave-modal-content">
-	  <h2>Are you sure you want to leave?</h2>
-	  <p>We're sad to see you go! How about checking out these articles first?</p>
-	  <ul>
-		<li><a href="/wiki/Sp%C3%A9cial:Page_au_hasard" title="Random article">Random Article</a></li>
-		<li><a href="/wiki/Portail:Accueil" title="Portals">Portals</a></li>
-		<li><a href="/wiki/Wikip%C3%A9dia:Contact" title="Contact">Contact Us</a></li>
-	  </ul>
-	  <button id="confirmLeave">Yes, I'm sure</button>
-	  <button id="cancelLeave">Cancel</button>
-	</div>
+  <div class="leave-modal-content">
+    <h2>Are you sure you want to leave?</h2>
+    <p>We're sad to see you go! How about checking out these articles first?</p>
+    <ul>
+      <li><a href="/wiki/Sp%C3%A9cial:Page_au_hasard" title="Random article">Random Article</a></li>
+      <li><a href="/wiki/Portail:Accueil" title="Portals">Portals</a></li>
+      <li><a href="/wiki/Wikip%C3%A9dia:Contact" title="Contact">Contact Us</a></li>
+    </ul>
+    <button id="confirmLeave">Yes, I'm sure</button>
+    <button id="cancelLeave">Cancel</button>
   </div>
-  <style>
-	.leave-modal {
-	  display: none;
-	  position: fixed;
-	  z-index: 1000;
-	  left: 0;
-	  top: 0;
-	  width: 100%;
-	  height: 100%;
-	  overflow: auto;
-	  background-color: rgb(0,0,0);
-	  background-color: rgba(0,0,0,0.4);
-	}
-	.leave-modal-content {
-	  background-color: #fefefe;
-	  margin: 15% auto;
-	  padding: 20px;
-	  border: 1px solid #888;
-	  width: 80%;
-	}
-  </style>
-  <script>
-	document.addEventListener("DOMContentLoaded", function() {
-	  const leaveModal = document.getElementById('leaveModal');
-	  const confirmLeave = document.getElementById('confirmLeave');
-	  const cancelLeave = document.getElementById('cancelLeave');
-  
-	  window.onbeforeunload = function() {
-		leaveModal.style.display = "block";
-		return "Are you sure you want to leave?";
-	  };
-  
-	  confirmLeave.addEventListener('click', function() {
-		leaveModal.style.display = "none";
-		window.location.href = 'https://www.wikipedia.org/'; // Redirect to another page or take an action
-	  });
-  
-	  cancelLeave.addEventListener('click', function() {
-		leaveModal.style.display = "none";
-	  });
-	});
-  </script>
+</div>
+<style>
+  .leave-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+  }
+  .leave-modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const leaveModal = document.getElementById('leaveModal');
+    const confirmLeave = document.getElementById('confirmLeave');
+    const cancelLeave = document.getElementById('cancelLeave');
+
+    window.onbeforeunload = function() {
+      leaveModal.style.display = "block";
+      return "Are you sure you want to leave?";
+    };
+
+    confirmLeave.addEventListener('click', function() {
+      leaveModal.style.display = "none";
+      window.location.href = 'https://www.wikipedia.org/'; // Redirect to another page or take an action
+    });
+
+    cancelLeave.addEventListener('click', function() {
+      leaveModal.style.display = "none";
+    });
+  });
+</script>
 </body>
 </html>

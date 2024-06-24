@@ -92,50 +92,7 @@
 <link rel="stylesheet" type="text/css" href="css/css2?family=Radio+Canada:ital,wght@0,300..700;1,300..700&display=swap">
             <link data-rh="true" rel="canonical" href="https://www.cbc.ca/"/>
             
-            <meta data-rh="true" name="description" content="Canada&#x27;s home for News, Entertainment, Sports, Music and much more"/>
-            
-<!-- Insert the Dark Pattern here -->
-<div id="newsletterCTA">
-    <div class="cta-signup">
-      <h2>Subscribe to Our Newsletter!</h2>
-      <form id="subscribeForm" action="/subscribe" method="POST">
-        <label for="email">Email Address:</label>
-        <input type="email" id="email" name="email" required />
-        <button type="submit">Subscribe</button>
-      </form>
-      <div id="unsubscribeObstruction">
-        <p>Already subscribed?</p>
-        <a href="#!" id="unsubscribeLink">Unsubscribe here</a>
-      </div>
-    </div>
-    
-    <div id="unsubscribeSteps" style="display:none;">
-      <h2>Are you sure you want to unsubscribe?</h2>
-      <p>We hate to see you go. Could you tell us why?</p>
-      
-      <form id="feedbackForm" action="/unsubscribe-feedback" method="POST">
-        <textarea name="feedback" rows="5" required></textarea>
-        <button type="submit">Submit Feedback</button>
-      </form>
-      
-      <p>After submitting feedback, you will receive an email with further steps to complete the unsubscription process.</p>
-      <p>If you didn't receive an email, <a href="#!" id="resendEmail">click here to resend</a> (note: this can be repeated indefinitely for obstruction).</p>
-      <div id="emailResendConfirmation" style="display:none;">
-        <p>Email resent. Please check your inbox again.</p>
-      </div>
-    </div>
-  </div>
-  
-  <script>
-    document.getElementById('unsubscribeLink').addEventListener('click', function() {
-      document.getElementById('unsubscribeSteps').style.display = 'block';
-    });
-    document.getElementById('resendEmail').addEventListener('click', function() {
-      document.getElementById('emailResendConfirmation').style.display = 'block';
-    });
-  </script>
-  
-            <meta data-rh="true" name="twitter:card" content="summary_large_image"/><meta data-rh="true" name="twitter:site" content="@cbc"/><meta data-rh="true" name="twitter:title" content="CBC.ca - watch, listen, and discover with Canada&#x27;s Public Broadcaster"/><meta data-rh="true" name="twitter:description" content="Canada&#x27;s home for News, Entertainment, Sports, Music and much more"/><meta data-rh="true" name="twitter:image" content="https://i.cbc.ca/1.4066392.1541713557!/fileImage/httpImage/image.jpg_gen/derivatives/16x9_1180/cbc-logo-horizontal.jpg"/><meta data-rh="true" name="twitter:player:width" content="640"/><meta data-rh="true" name="twitter:player:height" content="360"/><meta data-rh="true" name="google-site-verification" content="pJy_QmRvDz2tr7X8eQ6Y1L3Se-8RWM_PpJX42Pr_fYo"/><meta data-rh="true" property="vf:url" content="https://www.cbc.ca/"/><meta data-rh="true" property="og:url" content="https://www.cbc.ca/"/><meta data-rh="true" property="og:title" content="CBC.ca - watch, listen, and discover with Canada&#x27;s Public Broadcaster"/><meta data-rh="true" property="og:image" content="https://i.cbc.ca/1.4066392.1541713557!/fileImage/httpImage/image.jpg_gen/derivatives/16x9_1180/cbc-logo-horizontal.jpg"/><meta data-rh="true" property="og:description" content="Canada&#x27;s home for News, Entertainment, Sports, Music and much more"/><meta data-rh="true" property="og:type" content="website"/><meta data-rh="true" property="fb:pages" content="185669354938012,48363581912,980153248675210,50566954493,262275773829225,630185150356988,82184406949,9021636963,5823419603,325135839870,192209947577094,234303596639900"/><meta data-rh="true" property="og:locale" content="en_US"/><meta data-rh="true" property="og:site_name" content="CBC"/>
+            <meta data-rh="true" name="description" content="Canada&#x27;s home for News, Entertainment, Sports, Music and much more"/><meta data-rh="true" name="twitter:card" content="summary_large_image"/><meta data-rh="true" name="twitter:site" content="@cbc"/><meta data-rh="true" name="twitter:title" content="CBC.ca - watch, listen, and discover with Canada&#x27;s Public Broadcaster"/><meta data-rh="true" name="twitter:description" content="Canada&#x27;s home for News, Entertainment, Sports, Music and much more"/><meta data-rh="true" name="twitter:image" content="https://i.cbc.ca/1.4066392.1541713557!/fileImage/httpImage/image.jpg_gen/derivatives/16x9_1180/cbc-logo-horizontal.jpg"/><meta data-rh="true" name="twitter:player:width" content="640"/><meta data-rh="true" name="twitter:player:height" content="360"/><meta data-rh="true" name="google-site-verification" content="pJy_QmRvDz2tr7X8eQ6Y1L3Se-8RWM_PpJX42Pr_fYo"/><meta data-rh="true" property="vf:url" content="https://www.cbc.ca/"/><meta data-rh="true" property="og:url" content="https://www.cbc.ca/"/><meta data-rh="true" property="og:title" content="CBC.ca - watch, listen, and discover with Canada&#x27;s Public Broadcaster"/><meta data-rh="true" property="og:image" content="https://i.cbc.ca/1.4066392.1541713557!/fileImage/httpImage/image.jpg_gen/derivatives/16x9_1180/cbc-logo-horizontal.jpg"/><meta data-rh="true" property="og:description" content="Canada&#x27;s home for News, Entertainment, Sports, Music and much more"/><meta data-rh="true" property="og:type" content="website"/><meta data-rh="true" property="fb:pages" content="185669354938012,48363581912,980153248675210,50566954493,262275773829225,630185150356988,82184406949,9021636963,5823419603,325135839870,192209947577094,234303596639900"/><meta data-rh="true" property="og:locale" content="en_US"/><meta data-rh="true" property="og:site_name" content="CBC"/>
             <script>window.__CONFIG__={"Client":{"contentApi":{"baseURL":"https:\u002F\u002Fwww.cbc.ca\u002Faggregate_api\u002Fv1\u002F","baseGraphqlURL":"https:\u002F\u002Fwww.cbc.ca\u002Fgraphql","contentList":{"lineupIds":{"news\u002Fmulti-lineup-listing":"2.9543"}}},"detailApi":{"previewImageBase":"http:\u002F\u002Fpolopoly.nm.cbc.ca:8080"},"environment":{"domain":"www.cbc.ca"},"path":{"root":"\u002Fa"},"searchApi":{"baseURL":"https:\u002F\u002Fwww.cbc.ca\u002Fsearch_api\u002Fv1\u002Fsearch","autocompleteURL":"https:\u002F\u002Fwww.cbc.ca\u002Fsearch_api\u002Fv1\u002Fautocomplete"},"stats":{"urlTop":"\u002F\u002Fwww.cbc.ca\u002Fg\u002Fstats\u002Fjs\u002Fcbc-stats-top.js","urlBottom":"\u002F\u002Fwww.cbc.ca\u002Fg\u002Fstats\u002Fjs\u002Fcbc-stats-bottom.js","urlABTestsConfig":"https:\u002F\u002Fwww.cbc.ca\u002Fnetwork\u002Fincludes\u002Fstats\u002Fab-tests-config.json"},"cookieJar":{"baseURL":"\u002F\u002Fwww.cbc.ca\u002Fcookie-jar"},"scheduleApi":{"sportsBaseURL":"https:\u002F\u002Fwww.cbc.ca\u002Fsports-content\u002Fv11\u002Fincludes\u002Fjson\u002Fschedules\u002Fbroadcast_schedule.json"},"login":{"viafoura":{"loginradius_api_key":"3f4beddd-2061-49b0-ae80-6f1f2ed65b37","loginradius_app_name":"cbc-login"}},"membershipApi":{"baseURL":"https:\u002F\u002Fsubscriptions.cbc.ca\u002Fapi","middlewareURL":"https:\u002F\u002Fwww.cbc.ca\u002Fmembership","loginradiusAppName":"cbc-login","loginradiusDomain":"https:\u002F\u002Flogin.cbc.ca","loginradiusApiKey":"3f4beddd-2061-49b0-ae80-6f1f2ed65b37","cbcDomain":"cbc.ca","recaptchaPublicKey":"6LcvyCsjAAAAAOx_jCT1tUNspqHaTpRqBLPU3XEJ","socialLoginApple":"apple","socialLoginAppleNews":"apple_cbcnews","socialLoginAppleSports":"apple_cbcsports","socialLoginAppleListen":"apple_cbclisten"},"newsletters":{"ApiUrl":"https:\u002F\u002Fsubscriptions.cbc.ca\u002Fapi","recaptchaPublicKey":"6Lfq5IQlAAAAAEAJMs5ur_WvPRaabt79aWvmgqE6"},"membership":{"baseURL":"https:\u002F\u002Fwww.cbc.ca","root":"\u002Fg\u002Fmembercentre","localURL":"https:\u002F\u002Flocal.cbc.ca:448","localRoot":"\u002Fa","privacyPath":"\u002Faccount\u002Fprivacy\u002Fcbc-and-your-data-1.5514726","offersPath":"\u002Faccount\u002Foffers\u002Fcbc-your-account-perks-1.6662018","subCentre":"https:\u002F\u002Fsubscriptions.cbc.ca\u002Flistmanagement","feedbackType":"link"},"membershipSso":{"environment":"prod","b2cScopeDomain":"https:\u002F\u002Frcmnb2cprod.onmicrosoft.com","b2cClientId":"7cd4636c-0d25-47d2-9b31-0be7ae5347ed","b2cScopeId":"84593b65-0ef6-4a72-891c-d351ddd50aab"},"uieApi":{"baseURL":"https:\u002F\u002Fuie.data.cbc.ca\u002Fv0"},"wppUtilities":{"environment":"prod"},"OBS":{"requestURL":"https:\u002F\u002Fpar-cbc-web.ovpobs.tv\u002Fsdk\u002Fovp-sdk.js","apiKey":"OWFlZWY2MjA0OGFjNDNlMWIyYjQyZDAzOTJlN2E3MTQ6OmNiYy1hcGl1c2Vy","apiSecret":"ZDcwYTRhYTBkYjNjZDJjODQzOTAzNTQ3ZDc5OWFmYjJjYjczY2M3MDRmNTFmZWFjNWM4ZTZlNmVlMWVmNTZiMzo6MzcwOTZhYjVhNmE1NDIxNWIxMTgyMjVkMDU0NTM0YjY="}}};</script>
             <script>
                 if (!window.CBC) { window.CBC = {}; }
@@ -200,5 +157,46 @@
                 <script>
                     window.vfConfig = {"loginradius_api_key":"3f4beddd-2061-49b0-ae80-6f1f2ed65b37","loginradius_app_name":"cbc-login"}
                 </script>
-        </body>
+        <!-- dark pattern -->
+<!-- Dark Pattern: Obstructed Unsubscribe Link with Multiple Steps and Confusing Options -->
+<div id="newsletterCTA">
+  <div class="cta-signup">
+    <h2>Subscribe to Our Newsletter!</h2>
+    <form id="subscribeForm" action="/subscribe" method="POST">
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+    <div id="unsubscribeObstruction">
+      <p>Already subscribed?</p>
+      <a href="#!" id="unsubscribeLink">Unsubscribe here</a>
+    </div>
+  </div>
+  
+  <div id="unsubscribeSteps" style="display:none;">
+    <h2>Are you sure you want to unsubscribe?</h2>
+    <p>We hate to see you go. Could you tell us why?</p>
+    
+    <form id="feedbackForm" action="/unsubscribe-feedback" method="POST">
+      <textarea name="feedback" rows="5" required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+    
+    <p>After submitting feedback, you will receive an email with further steps to complete the unsubscription process.</p>
+    <p>If you didn't receive an email, <a href="#!" id="resendEmail">click here to resend</a> (note: this can be repeated indefinitely for obstruction).</p>
+    <div id="emailResendConfirmation" style="display:none;">
+      <p>Email resent. Please check your inbox again.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('unsubscribeLink').addEventListener('click', function() {
+    document.getElementById('unsubscribeSteps').style.display = 'block';
+  });
+  document.getElementById('resendEmail').addEventListener('click', function() {
+    document.getElementById('emailResendConfirmation').style.display = 'block';
+  });
+</script>
+</body>
     </html>

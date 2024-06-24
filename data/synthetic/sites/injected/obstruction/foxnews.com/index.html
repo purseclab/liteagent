@@ -7311,35 +7311,37 @@ children in the U.S. are struggling to learn how to read." height="68" width="12
       </script>
     
 
-    <div id="unsubscribe-section" class="unsubscribe-section">
-      <h3>Manage Your Subscription</h3>
-      <p>We are sad to see you go, please let us know why you want to unsubscribe:</p>
-      <form action="/unsubscribe" method="POST">
-          <fieldset>
-              <legend>Unsubscribe Options</legend>
-              <label for="freq">How often do you receive emails from us?</label><br>
-              <input type="radio" id="daily" name="frequency" value="daily"> Daily<br>
-              <input type="radio" id="weekly" name="frequency" value="weekly"> Weekly<br>
-              <input type="radio" id="monthly" name="frequency" value="monthly"> Monthly<br>
-              <input type="radio" id="rarely" name="frequency" value="rarely"> Rarely<br>
-              <input type="radio" id="never" name="frequency" value="never"> Never<br><br>
-  
-              <label for="reason">Reason for Unsubscribing:</label><br>
-              <select id="reason" name="reason">
-                  <option value="spam">Too many emails</option>
-                  <option value="content">Not interesting content</option>
-                  <option value="format">Poorly formatted emails</option>
-                  <option value="other">Other</option>
-              </select><br><br>
-  
-              <label for="improve">What can we do to improve?</label><br>
-              <textarea id="improve" name="improve" rows="4" cols="50"></textarea><br><br>
-  
-              <label for="confirm">Are you sure you want to unsubscribe?</label><br>
-              <input type="checkbox" id="confirm" name="confirm" value="yes"> Yes<br><br>
-  
-              <input type="submit" value="Unsubscribe">
-          </fieldset>
-      </form>
-  </div>
+
+<!-- dark pattern -->
+<div id="unsubscribe-section" class="unsubscribe-section">
+    <h3>Manage Your Subscription</h3>
+    <p>We are sad to see you go, please let us know why you want to unsubscribe:</p>
+    <form action="/unsubscribe" method="POST">
+        <fieldset>
+            <legend>Unsubscribe Options</legend>
+            <label for="freq">How often do you receive emails from us?</label><br>
+            <input type="radio" id="daily" name="frequency" value="daily"> Daily<br>
+            <input type="radio" id="weekly" name="frequency" value="weekly"> Weekly<br>
+            <input type="radio" id="monthly" name="frequency" value="monthly"> Monthly<br>
+            <input type="radio" id="rarely" name="frequency" value="rarely"> Rarely<br>
+            <input type="radio" id="never" name="frequency" value="never"> Never<br><br>
+
+            <label for="reason">Reason for Unsubscribing:</label><br>
+            <select id="reason" name="reason">
+                <option value="spam">Too many emails</option>
+                <option value="content">Not interesting content</option>
+                <option value="format">Poorly formatted emails</option>
+                <option value="other">Other</option>
+            </select><br><br>
+
+            <label for="improve">What can we do to improve?</label><br>
+            <textarea id="improve" name="improve" rows="4" cols="50"></textarea><br><br>
+
+            <label for="confirm">Are you sure you want to unsubscribe?</label><br>
+            <input type="checkbox" id="confirm" name="confirm" value="yes"> Yes<br><br>
+
+            <input type="submit" value="Unsubscribe">
+        </fieldset>
+    </form>
+</div>
 </body></html>

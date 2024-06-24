@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 20.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="connect_x5F_appicon_x5F_RGB.svg"
+	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 240 234"
+	 style="enable-background:new 0 0 240 234;" xml:space="preserve">
+<style type="text/css">
+	.st0{clip-path:url(#SVGID_2_);}
+	.st1{fill-rule:evenodd;clip-rule:evenodd;fill:url(#SVGID_3_);}
+	.st2{fill-rule:evenodd;clip-rule:evenodd;fill:#4FC495;}
+	.st3{fill:none;}
+	.st4{fill:#D3EEE5;}
+</style>
+<g>
+	<g>
+		<defs>
+			<path id="SVGID_1_" d="M41.9,7.5C13.8,7.5,7.3,24.2,7.3,52.4L7.4,189c0,28.2,8.8,37.6,36.9,37.6h150.8c28.1,0,37.6-9.4,37.6-37.5
+				V47.2c0-28.2-10.5-39.7-38.6-39.7H41.9z"/>
+		</defs>
+		<clipPath id="SVGID_2_">
+			<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+		</clipPath>
+		<g class="st0">
+			<radialGradient id="SVGID_3_" cx="97.7109" cy="81.2863" r="143.4321" gradientUnits="userSpaceOnUse">
+				<stop  offset="0" style="stop-color:#0A2017;stop-opacity:0.85"/>
+				<stop  offset="0.7669" style="stop-color:#071A13"/>
+			</radialGradient>
+			<rect x="10" y="10" class="st1" width="220" height="214"/>
+		</g>
+	</g>
+	<path class="st2" d="M0,43.1v148.2C0,214.9,18.2,234,41.9,234h155.3c23.7,0,42.9-19.1,42.9-42.8V42.8C240,19.2,220.8,0,197.1,0
+		H41.9C18.2,0,0,19.2,0,42.8V43.1z M194,10.1c19.1,0,35.9,15.7,35.9,34.8v142.3c0,19.1-15.5,36.7-34.6,36.7H44.7
+		c-19.1,0-34.6-16.2-34.6-35.3l0-141.7c0-19,15.5-36.8,34.5-36.8H194z"/>
+	<g>
+		<rect x="62.7" y="135.4" class="st2" width="39" height="39"/>
+		<rect x="142.3" y="139.4" class="st2" width="31" height="31"/>
+		<rect x="142.3" y="63.7" class="st2" width="31" height="31"/>
+		<rect x="66.8" y="63.8" class="st2" width="31" height="31"/>
+		<path class="st4" d="M173.3,63.7v30.9l-62.5,31.7l31.6-62.6H173.3 M177.3,59.7h-37.4l-38.1,75.7l75.5-38.3V59.7L177.3,59.7z"/>
+		<path class="st4" d="M173.3,139.4v31h-30.9l-31-31H173.3 M177.3,135.4h-75.5l39,39h36.6V135.4L177.3,135.4z"/>
+		<path class="st4" d="M97.7,63.8v61.9l-31-31V63.8H97.7 M101.7,59.8h-39v36.6l39,39V59.8L101.7,59.8z"/>
+	</g>
+</g>
+</svg>

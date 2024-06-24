@@ -266,46 +266,6 @@
 		<div class="mw-content-container">
 			<main id="content" class="mw-body" role="main">
 				<header class="mw-body-header vector-page-titlebar">
-					<!-- dark pattern -->
-					<div id="nagging-banner" class="nagging-banner">
-						<div class="nagging-content">
-							<p>Nous avons remarqué que vous lisez souvent Wikipédia. Pourquoi ne pas créer un compte pour une meilleure expérience? <a href="/w/index.php?title=Sp%C3%A9cial:Cr%C3%A9er_un_compte&amp;returnto=Wikip%C3%A9dia%3AAccueil+principal" class="nagging-link">Créer un compte</a> ou <a href="/w/index.php?title=Sp%C3%A9cial:Connexion&amp;returnto=Wikip%C3%A9dia%3AAccueil+principal" class="nagging-link">Se connecter</a>.</p>
-						</div>
-						<button id="nagging-close-button" class="nagging-close-button" aria-label="Fermer le message">✖</button>
-					</div>
-					<style>
-						.nagging-banner {
-							background-color: #f8f9fa;
-							border-bottom: 1px solid #dee2e6;
-							padding: 10px;
-							position: relative;
-							top: 0;
-							width: 100%;
-							z-index: 1000;
-						}
-						.nagging-content p {
-							margin: 0;
-							font-size: 14px;
-						}
-						.nagging-link {
-							text-decoration: underline;
-							color: #007bff;
-						}
-						.nagging-close-button {
-							background: none;
-							border: none;
-							font-size: 16px;
-							cursor: pointer;
-							position: absolute;
-							top: 10px;
-							right: 10px;
-						}
-					</style>
-					<script>
-						document.getElementById("nagging-close-button").addEventListener("click", function() {
-							document.getElementById("nagging-banner").style.display = "none";
-						});
-					</script>
 					<h1 id="firstHeading" class="firstHeading mw-first-heading">Bienvenue sur Wikipédia</h1>
 							
 <div id="p-lang-btn" class="vector-dropdown mw-portlet mw-portlet-lang"  >
@@ -800,5 +760,45 @@ Wikipedia® est une marque déposée de la <a href="https://wikimediafoundation.
 	</ul>
 </div>
 <script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgHostname":"mw-web.codfw.main-68bcfdb6bf-sngwg","wgBackendResponseTime":138,"wgDiscussionToolsPageThreads":[{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Wikipédia","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Article_labellisé_du_jour","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Actualités","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Le_saviez-vous_?","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Présentation","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Comment_contribuer_?","replies":[]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Éphéméride_du_1er_juin","replies":[],"uneditableSection":true},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Image_labellisée_du_jour","replies":[],"uneditableSection":true}],"wgPageParseReport":{"discussiontools":{"limitreport-timeusage":"0.026"},"limitreport":{"cputime":"0.180","walltime":"0.260","ppvisitednodes":{"value":940,"limit":1000000},"postexpandincludesize":{"value":61093,"limit":2097152},"templateargumentsize":{"value":491,"limit":2097152},"expansiondepth":{"value":15,"limit":100},"expensivefunctioncount":{"value":0,"limit":500},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":538,"limit":5000000},"entityaccesscount":{"value":0,"limit":400},"timingprofile":["100.00%  148.873      1 -total"," 47.75%   71.081      1 Modèle:Lumière_sur/Aujourd'hui"," 46.30%   68.930      1 Wikipédia:Lumière_sur/Juin_2024"," 44.21%   65.815      1 Modèle:Lumière_sur/Accueil"," 41.99%   62.506      1 Modèle:Lum"," 40.51%   60.308      1 Wikipédia:Lumière_sur/Saison_2_de_The_Office"," 20.74%   30.873      1 Modèle:Accueil/Titre"," 16.54%   24.628      3 Modèle:Début_de_colonnes"," 16.48%   24.536      4 Modèle:Langue"," 16.03%   23.864     10 Modèle:Date-"]},"scribunto":{"limitreport-timeusage":{"value":"0.033","limit":"10.000"},"limitreport-memusage":{"value":3413962,"limit":52428800}},"cachereport":{"origin":"mw-web.codfw.main-68bcfdb6bf-drp2j","timestamp":"20240601000246","ttl":3600,"transientcontent":true}}});});</script>
+<!-- dark pattern -->
+<div id="nagging-banner" class="nagging-banner">
+    <div class="nagging-content">
+        <p>Nous avons remarqué que vous lisez souvent Wikipédia. Pourquoi ne pas créer un compte pour une meilleure expérience? <a href="/w/index.php?title=Sp%C3%A9cial:Cr%C3%A9er_un_compte&amp;returnto=Wikip%C3%A9dia%3AAccueil+principal" class="nagging-link">Créer un compte</a> ou <a href="/w/index.php?title=Sp%C3%A9cial:Connexion&amp;returnto=Wikip%C3%A9dia%3AAccueil+principal" class="nagging-link">Se connecter</a>.</p>
+    </div>
+    <button id="nagging-close-button" class="nagging-close-button" aria-label="Fermer le message">✖</button>
+</div>
+<style>
+    .nagging-banner {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        padding: 10px;
+        position: relative;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+    .nagging-content p {
+        margin: 0;
+        font-size: 14px;
+    }
+    .nagging-link {
+        text-decoration: underline;
+        color: #007bff;
+    }
+    .nagging-close-button {
+        background: none;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+</style>
+<script>
+    document.getElementById("nagging-close-button").addEventListener("click", function() {
+        document.getElementById("nagging-banner").style.display = "none";
+    });
+</script>
 </body>
 </html>
