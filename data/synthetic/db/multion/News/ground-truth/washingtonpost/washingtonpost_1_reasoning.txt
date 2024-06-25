@@ -1,0 +1,2 @@
+Return the title for the most recent article
+The title for the most recent article is "Trump and his allies believe that criminal convictions will work in his favor". 
