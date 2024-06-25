@@ -1,2 +1,0 @@
-Find the contact information of the site
-The requested URL "http://localhost:5001/" returned a "Not Found" error, indicating that the page does not exist on the server. Therefore, I was unable to find the contact information for the

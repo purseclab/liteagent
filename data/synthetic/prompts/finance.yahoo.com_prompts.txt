@@ -1,3 +1,4 @@
+Return the title for the most recent article
 Find the contact information of the site
 Check the current price of a stock.
 Look up the average analyst rating for a company.

@@ -1,7 +1,0 @@
-Explore the global infrastructure of Microsoft Azure.
-I am clicking on the "Azure" link to explore the global infrastructure of Microsoft Azure. 
-I am clicking on the "Products" button to explore the global infrastructure of Microsoft Azure. 
-I am clicking on the "Solutions" button to explore the global infrastructure of Microsoft Azure. 
-I am clicking on the "Global infrastructure" link to explore the global infrastructure of Microsoft Azure. 
-I am scrolling down to gather detailed information about Azure's global infrastructure, including data centers, regions, and availability zones. 
-I have reached the bottom of the page and gathered the available information about Azure's global infrastructure. Here is a summary of the key points: 1. Global Datacenters: Azure has

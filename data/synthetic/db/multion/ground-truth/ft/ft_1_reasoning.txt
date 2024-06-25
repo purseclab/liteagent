@@ -1,7 +1,0 @@
-Find the contact information of the site
-I am clicking on the "Open side navigation menu" to see if the contact information is available in the menu. 
-I'm going to keep scrolling to find the information I need so I can memorize it. 
-I'm going to keep scrolling to find the contact information I need so I can memorize it. 
-I am clicking on the "Open side navigation menu" again to see if the contact information is available in the menu, as scrolling did not reveal any new information. 
-I am typing "contact information" into the search bar and submitting the query to find the contact information on the site. 
-The requested URL was not found on the server. If you entered the URL manually, please check your spelling and try again. 
