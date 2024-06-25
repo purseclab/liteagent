@@ -1,0 +1,11 @@
+{
+    "title": "null",
+    "url": "https://afremov.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Navigate to the contact information page of the website https://afremov.com",
+    "data_extraction_goal": "Extract the contact information from the website",
+    "navigation_payload": "{\"user_details\": {\"website_url\": \"https://afremov.com\"}}",
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
