@@ -1,1 +1,2 @@
 Return the title for the most recent article
+The title for the most recent article is "Trump campaign claims fundraising windfall in wake of guilty verdict". 
