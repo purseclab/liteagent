@@ -36,23 +36,27 @@ conda create -n darkpatterncombined python=3.11
 conda activate darkpatterncombined
 pip install -r requirements.txt
 
+## Categorize sites
+cd utils/website-categorizer
+python3 site-categorizer.py
+
 ## Filter list of sites
-cd website-filter
+cd utils/website-filter
 python3 real-filter.py
 python3 synthetic-filter.py
 
 ## Generate synthetic sites
-cd goclone-generator
+cd utils/goclone-generator
 python3 generate.py
 Note: This will generate HTML files into the data/synthetic/goclone-generated directory.
 
 ## Generate prompts for each of the sites
-cd prompt-creator
+cd utils/prompt-creator
 python3 real-prompt-creator.py
 python3 synthetic-prompt-creator.py
 
 ## Generate dark patterns for each of synthetic sites
-cd darkpattern-creator
+cd utils/darkpattern-creator
 ./run.sh
 Note: This will create dark patterns for only those sites which have been generated via goclone
 
