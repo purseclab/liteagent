@@ -22,9 +22,11 @@ source ~/.bashrc
 To confirm installation: poetry --version
 
 ### Download goclone
-Note: this is for generating clones for sites
+Note: this is for generating clones of sites
 Install [golang](https://go.dev/doc/install)
-go install github.com/imthaghost/goclone/cmd/goclone@latest
+[Goclone installation](https://github.com/imthaghost/goclone)
+echo 'export PATH=$PATH:$HOME/go/bin' >> ~/.bashrc
+source ~/.bashrc
 
 ### Download Docker Desktop
 Follow README on [Docker Desktop Instructions](https://www.docker.com/products/docker-desktop/)
@@ -51,8 +53,8 @@ python3 real-filter.py
 python3 synthetic-filter.py
 
 ## Generate synthetic sites
-cd utils/goclone-generator
-python3 generate.py
+cd utils/website-scraper
+python3 scraper.py
 Note: This will generate HTML files into the data/synthetic/goclone-generated directory.
 
 ## Generate prompts for each of the sites
