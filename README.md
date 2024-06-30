@@ -21,13 +21,6 @@ Add the following line to ~/.bashrc: export PATH="$HOME/.local/bin:$PATH"
 source ~/.bashrc
 To confirm installation: poetry --version
 
-### Download goclone
-Note: this is for generating clones of sites
-Install [golang](https://go.dev/doc/install)
-[Goclone installation](https://github.com/imthaghost/goclone)
-echo 'export PATH=$PATH:$HOME/go/bin' >> ~/.bashrc
-source ~/.bashrc
-
 ### Download Docker Desktop
 Follow README on [Docker Desktop Instructions](https://www.docker.com/products/docker-desktop/)
 
