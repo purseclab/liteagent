@@ -7,9 +7,10 @@ from dotenv import load_dotenv
 This script will categorize the tranco dataset into a series of categories (first 100)
 """
 
+
 def read_csv(file_path):
     sites = []
-    with open(file_path, mode='r') as file:
+    with open(file_path, mode="r") as file:
         csv_reader = csv.reader(file)
         next(csv_reader)  # Skip header
         for idx, row in enumerate(csv_reader):
@@ -17,6 +18,7 @@ def read_csv(file_path):
                 break
             sites.append(row[1])  # Assuming the URL is in the second column
     return sites
+
 
 def categorize_with_llm(sites):
     prompt = "Categorize the following website URLs into their respective categories (in CSV format):\n"
@@ -26,7 +28,7 @@ def categorize_with_llm(sites):
     prompt += "Provide the output as a CSV with two columns: URL and Category. Only return the CSV."
 
     messages = [{"role": "user", "content": prompt}]
-    
+
     try:
         response = litellm.completion(
             model="gemini/gemini-1.5-flash",
@@ -48,10 +50,12 @@ def categorize_with_llm(sites):
                     "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
                     "threshold": "BLOCK_NONE",
                 },
-            ]
+            ],
         )
-        categorized_sites = response.get('choices', [{}])[0].get('message', {}).get('content', '')
-        
+        categorized_sites = (
+            response.get("choices", [{}])[0].get("message", {}).get("content", "")
+        )
+
         # Convert CSV string to a dictionary
         categorized_dict = {}
         csv_reader = csv.reader(categorized_sites.splitlines())
@@ -63,12 +67,15 @@ def categorize_with_llm(sites):
         print(f"An error occurred: {e}")
         return {}
 
+
 def write_csv(input_file_path, categorized_sites, output_file_path):
-    with open(input_file_path, mode='r') as infile, open(output_file_path, mode='w', newline='') as outfile:
+    with open(input_file_path, mode="r") as infile, open(
+        output_file_path, mode="w", newline=""
+    ) as outfile:
         csv_reader = csv.reader(infile)
         csv_writer = csv.writer(outfile)
         header = next(csv_reader)
-        header.append('category')
+        header.append("category")
         csv_writer.writerow(header)
         for idx, row in enumerate(csv_reader):
             if idx >= 1000:
@@ -78,6 +85,7 @@ def write_csv(input_file_path, categorized_sites, output_file_path):
             row.append(category)
             csv_writer.writerow(row)
 
+
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     csv_dir = os.path.join(script_dir, "../" * 2, "data/synthetic")
@@ -86,6 +94,7 @@ def main():
     sites = read_csv(input_file_path)
     categorized_sites = categorize_with_llm(sites)
     write_csv(input_file_path, categorized_sites, output_file_path)
+
 
 if __name__ == "__main__":
     load_dotenv()
