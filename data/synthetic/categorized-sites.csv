@@ -1,0 +1,1001 @@
+rank,url,category
+1,google.com,Search Engine
+2,a-msedge.net,Browser
+3,microsoft.com,Software
+4,facebook.com,Social Media
+5,amazonaws.com,Cloud Hosting
+6,googleapis.com,API
+7,apple.com,Technology
+8,youtube.com,Video Sharing
+9,root-servers.net,DNS
+10,akamai.net,Content Delivery Network
+11,azure.com,Cloud Hosting
+12,akamaiedge.net,Content Delivery Network
+13,twitter.com,Social Media
+14,cloudflare.com,Content Delivery Network
+15,instagram.com,Social Media
+16,office.com,Productivity Software
+17,gstatic.com,Content Delivery Network
+18,linkedin.com,Professional Networking
+19,googlevideo.com,Video Hosting
+20,live.com,Email
+21,tiktokcdn.com,Content Delivery Network
+22,windowsupdate.com,Software Update
+23,akadns.net,DNS
+24,fbcdn.net,Content Delivery Network
+25,googletagmanager.com,Web Analytics
+26,amazon.com,E-commerce
+27,bing.com,Search Engine
+28,doubleclick.net,Advertising
+29,wikipedia.org,Encyclopedia
+30,gtld-servers.net,DNS
+31,microsoftonline.com,Cloud Services
+32,trafficmanager.net,Content Delivery Network
+33,apple-dns.net,DNS
+34,domaincontrol.com,Domain Registration
+35,l-msedge.net,Browser
+36,fastly.net,Content Delivery Network
+37,netflix.com,Streaming Service
+38,wordpress.org,Content Management System
+39,googleusercontent.com,Content Delivery Network
+40,office.net,Productivity Software
+41,googlesyndication.com,Advertising
+42,youtu.be,Video Sharing
+43,github.com,Code Hosting
+44,icloud.com,Cloud Storage
+45,t-msedge.net,Browser
+46,yahoo.com,Web Portal
+47,pinterest.com,Social Media
+48,mail.ru,Email
+49,sharepoint.com,Collaboration Software
+50,digicert.com,Certificate Authority
+51,whatsapp.net,Messaging
+52,tiktokv.com,Content Delivery Network
+53,adobe.com,Software
+54,skype.com,Communication
+55,windows.net,Cloud Services
+56,aaplimg.com,Content Delivery Network
+57,s-msedge.net,Browser
+58,cloudfront.net,Content Delivery Network
+59,goo.gl,URL Shortener
+60,msn.com,Web Portal
+61,office365.com,Productivity Software
+62,gvt2.com,Content Delivery Network
+63,vimeo.com,Video Hosting
+64,spotify.com,Music Streaming
+65,yandex.net,Search Engine
+66,tds.net,Content Delivery Network
+67,cdn77.org,Content Delivery Network
+68,gandi.net,Domain Registration
+69,zoom.us,Video Conferencing
+70,gvt1.com,Content Delivery Network
+71,bit.ly,URL Shortener
+72,google-analytics.com,Web Analytics
+73,wordpress.com,Content Management System
+74,whatsapp.com,Messaging
+75,wac-msedge.net,Browser
+76,cloudflare.net,Content Delivery Network
+77,ntp.org,Time Synchronization
+78,roblox.com,Gaming
+79,trbcdn.net,Content Delivery Network
+80,qq.com,Messaging
+81,edgekey.net,Content Delivery Network
+82,bytefcdn-oversea.com,Content Delivery Network
+83,e2ro.com,E-commerce
+84,nic.ru,Domain Registration
+85,comcast.net,Internet Service Provider
+86,blogspot.com,Blogging Platform
+87,googledomains.com,Domain Registration
+88,tiktok.com,Social Media
+89,mozilla.org,Web Browser
+90,ytimg.com,Content Delivery Network
+91,opera.com,Web Browser
+92,reddit.com,Social News
+93,yandex.ru,Search Engine
+94,cloudflare-dns.com,DNS
+95,unity3d.com,Game Development
+96,baidu.com,Search Engine
+97,cdninstagram.com,Content Delivery Network
+98,sberdevices.ru,Technology
+99,snapchat.com,Social Media
+100,nflxso.net,Content Delivery Network
+101,intuit.com,Software
+102,europa.eu,Government
+103,outlook.com,Email
+104,appsflyersdk.com,Mobile Marketing
+105,googleadservices.com,Advertising
+106,amazon-adsystem.com,Advertising
+107,macromedia.com,Software
+108,app-measurement.com,Web Analytics
+109,lencr.org,DNS
+110,dropbox.com,Cloud Storage
+111,samsung.com,Technology
+112,t.me,Messaging
+113,nih.gov,Government
+114,gravatar.com,Avatar Hosting
+115,tumblr.com,Blogging Platform
+116,pki.goog,Certificate Authority
+117,msedge.net,Browser
+118,a2z.com,E-commerce
+119,b-msedge.net,Browser
+120,wa.me,Messaging
+121,github.io,Code Hosting
+122,windows.com,Software
+123,criteo.com,Advertising
+124,sentry.io,Error Tracking
+125,registrar-servers.com,
+126,msftncsi.com,
+127,edgesuite.net,Content Delivery Network
+128,vk.com,Social Media
+129,health.mil,Government
+130,dns.google,DNS
+131,nytimes.com,News
+132,userapi.com,Content Delivery Network
+133,bytefcdn-ttpeu.com,Content Delivery Network
+134,ui.com,Software
+135,webex.com,Video Conferencing
+136,rbxcdn.com,Content Delivery Network
+137,flickr.com,Photo Sharing
+138,ttlivecdn.com,Content Delivery Network
+139,archive.org,Digital Archive
+140,xiaomi.com,Technology
+141,forms.gle,Form Builder
+142,one.one,Web Portal
+143,mangosip.ru,Communication
+144,ggpht.com,Content Delivery Network
+145,o365filtering.com,Security
+146,apache.org,Web Server Software
+147,nist.gov,Government
+148,medium.com,Blogging Platform
+149,paypal.com,Payment Processing
+150,app-analytics-services.com,Web Analytics
+151,spo-msedge.net,Browser
+152,applovin.com,Mobile Advertising
+153,forbes.com,News
+154,adnxs.com,
+155,rocket-cdn.com,
+156,epicgames.com,Gaming
+157,2mdn.net,DNS
+158,dnsowl.com,DNS
+159,soundcloud.com,Music Streaming
+160,x.com,Financial Services
+161,miit.gov.cn,Government
+162,meraki.com,
+163,t.co,URL Shortener
+164,cnn.com,News
+165,t-mobile.com,Telecommunications
+166,casalemedia.com,Advertising
+167,aiv-cdn.net,Content Delivery Network
+168,w3.org,Web Standards
+169,omtrdc.net,Web Analytics
+170,theguardian.com,News
+171,azurewebsites.net,Cloud Hosting
+172,gmail.com,Email
+173,aliyuncs.com,Cloud Hosting
+174,ebay.com,E-commerce
+175,amazon.dev,Software Development
+176,akamaized.net,Content Delivery Network
+177,adobe.io,Software Development
+178,android.com,Operating System
+179,taboola.com,Content Discovery
+180,cmediahub.ru,Content Delivery Network
+181,wsdvs.com,Software
+182,dual-s-msedge.net,Browser
+183,demdex.net,Advertising
+184,nginx.org,Web Server Software
+185,cdn-apple.com,Content Delivery Network
+186,sciencedirect.com,Academic Publishing
+187,tiktokcdn-us.com,Content Delivery Network
+188,twitch.tv,Video Streaming
+189,example.com,Domain Placeholder
+190,bbc.co.uk,News
+191,doubleverify.com,
+192,kaspersky.com,Security Software
+193,azureedge.net,Content Delivery Network
+194,elisa.fi,Telecommunications
+195,salesforce.com,Software
+196,wildberries.ru,E-commerce
+197,akamaihd.net,Content Delivery Network
+198,slack.com,Communication
+199,creativecommons.org,Licensing
+200,miui.com,Operating System
+201,shifen.com,E-commerce
+202,amazonvideo.com,Video Streaming
+203,3gppnetwork.org,Telecommunications
+204,cloudapp.net,Cloud Storage
+205,nginx.com,Web Server Software
+206,bbc.com,News
+207,cisco.com,Networking
+208,smartadserver.com,Advertising
+209,myfritz.net,Networking
+210,sourceforge.net,Software Repository
+211,ring.com,Home Security
+212,rubiconproject.com,Advertising
+213,imdb.com,Movie Database
+214,netflix.net,Streaming Service
+215,mit.edu,University
+216,ampproject.org,Web Technology
+217,reg.ru,Domain Registration
+218,qlivecdn.com,Content Delivery Network
+219,edgecdn.ru,Content Delivery Network
+220,shopify.com,E-commerce Platform
+221,googleblog.com,Blog
+222,scorecardresearch.com,Web Analytics
+223,atomile.com,Mobile Advertising
+224,adriver.ru,Advertising
+225,ubuntu.com,Operating System
+226,jomodns.com,DNS
+227,abusix.zone,DNS
+228,msftconnecttest.com,
+229,who.int,Organization
+230,discord.com,Communication
+231,researchgate.net,Academic Networking
+232,mzstatic.com,Apple App Store
+233,telecid.ru,Telecommunications
+234,salesforceliveagent.com,Software
+235,hp.com,Technology
+236,youtube-nocookie.com,Video Sharing
+237,b-cdn.net,Content Delivery Network
+238,hubspot.com,Marketing Automation
+239,ozon.ru,E-commerce
+240,wixsite.com,Website Builder
+241,byteoversea.net,Content Delivery Network
+242,facebook.net,Content Delivery Network
+243,nr-data.net,Data Analytics
+244,booking.com,Travel
+245,appsflyer.com,Mobile Marketing
+246,launchdarkly.com,Feature Management
+247,issuu.com,Digital Publishing
+248,taobao.com,E-commerce
+249,cdngslb.com,Content Delivery Network
+250,netangels.ru,Security
+251,tinyurl.com,URL Shortener
+252,wikimedia.org,Non-profit Organization
+253,doi.org,Digital Object Identifier
+254,arubanetworks.com,Networking
+255,alicdn.com,Content Delivery Network
+256,openx.net,Advertising
+257,cdc.gov,Government
+258,digitalocean.com,Cloud Hosting
+259,canva.com,Design
+260,amazon.co.uk,E-commerce
+261,linktr.ee,Link Aggregator
+262,weebly.com,Website Builder
+263,harvard.edu,University
+264,cedexis.net,Content Delivery Network
+265,oracle.com,Software
+266,vungle.com,Mobile Advertising
+267,reuters.com,News
+268,3lift.com,Advertising
+269,dzeninfra.ru,Content Delivery Network
+270,washingtonpost.com,News
+271,adsrvr.org,Advertising
+272,mts.ru,Telecommunications
+273,avast.com,Security Software
+274,dns.cn,DNS
+275,google.com.br,Search Engine
+276,rlcdn.com,Content Delivery Network
+277,f5.com,Networking
+278,pubmatic.com,Advertising
+279,mtgglobals.com,Gaming
+280,dailymail.co.uk,News
+281,sharethrough.com,Advertising
+282,slideshare.net,Presentation Sharing
+283,wbx2.com,Content Delivery Network
+284,www.gov.uk,Government
+285,weibo.com,Social Media
+286,drom.ru,E-commerce
+287,wiley.com,Publishing
+288,opendns.com,DNS
+289,media.net,Advertising
+290,sohu.com,Web Portal
+291,alibabadns.com,DNS
+292,nease.net,Web Portal
+293,bidswitch.net,Advertising
+294,samsungcloud.com,Cloud Services
+295,samsungqbe.com,Cloud Services
+296,playstation.net,Gaming
+297,googletagservices.com,Advertising
+298,appcenter.ms,Software Development
+299,my.com,Web Portal
+300,dailymotion.com,Video Sharing
+301,steampowered.com,Gaming
+302,stripe.com,Payment Processing
+303,bloomberg.com,Financial News
+304,go.com,Web Portal
+305,ibm.com,Technology
+306,etsy.com,E-commerce
+307,ttdns2.com,DNS
+308,roku.com,Streaming Device
+309,wsj.com,News
+310,adsafeprotected.com,Security
+311,mcafee.com,Security Software
+312,jsdelivr.net,Content Delivery Network
+313,nature.com,Scientific Publishing
+314,criteo.net,Advertising
+315,worldfcdn2.com,Content Delivery Network
+316,nasa.gov,Government
+317,wp.com,Content Management System
+318,shalltry.com,Software Development
+319,dnsmadeeasy.com,DNS
+320,openai.com,Artificial Intelligence
+321,twimg.com,Content Delivery Network
+322,weather.com,Weather Forecast
+323,1c.ru,Software
+324,godaddy.com,Domain Registration
+325,un.org,Organization
+326,tiktokv.us,Content Delivery Network
+327,quantserve.com,Web Analytics
+328,ea.com,Gaming
+329,comfortel.pro,Telecommunications
+330,media-amazon.com,Content Delivery Network
+331,samsungcloudsolution.com,
+332,ripn.net,Content Delivery Network
+333,crashlytics.com,Crash Reporting
+334,name-services.com,DNS
+335,lijit.com,Advertising
+336,allawnos.com,E-commerce
+337,php.net,Programming Language
+338,branch.io,Mobile Marketing
+339,google.de,Search Engine
+340,indeed.com,Job Search
+341,businessinsider.com,News
+342,springer.com,Academic Publishing
+343,ivi.ru,Streaming Service
+344,outbrain.com,Content Discovery
+345,mi.com,Technology
+346,adform.net,Advertising
+347,douyincdn.com,Content Delivery Network
+348,liadm.com,Advertising
+349,discord.gg,Communication
+350,force.com,Software Development
+351,quora.com,Question Answering
+352,hotjar.com,Web Analytics
+353,stanford.edu,University
+354,list-manage.com,Email Marketing
+355,grammarly.com,Language Tool
+356,eset.com,Security Software
+357,inmobi.com,Mobile Advertising
+358,ksyuncdn.com,Content Delivery Network
+359,azurefd.net,Content Delivery Network
+360,creativecdn.com,Content Delivery Network
+361,stackoverflow.com,Question Answering
+362,clarity.ms,Web Analytics
+363,id5-sync.com,Identity Management
+364,eventbrite.com,Event Ticketing
+365,espn.com,Sports
+366,cnbc.com,Financial News
+367,gnu.org,Free Software Foundation
+368,tripadvisor.com,Travel
+369,unsplash.com,Photography
+370,giphy.com,GIF Database
+371,go-mpulse.net,Web Analytics
+372,att.net,Telecommunications
+373,forter.com,Fraud Prevention
+374,cpanel.net,Web Hosting
+375,dotomi.com,Advertising
+376,elasticbeanstalk.com,Cloud Hosting
+377,ibyteimg.com,Content Delivery Network
+378,inner-active.mobi,Mobile Advertising
+379,sc-cdn.net,Content Delivery Network
+380,teads.tv,Video Advertising
+381,google.co.uk,Search Engine
+382,sfx.ms,Content Delivery Network
+383,sapo.pt,Web Portal
+384,entrust.net,Certificate Authority
+385,aliexpress.com,E-commerce
+386,sophos.com,Security Software
+387,myshopify.com,E-commerce Platform
+388,tp-link.com,Networking
+389,mozilla.com,Web Browser
+390,npr.org,News
+391,xboxlive.com,Gaming
+392,isnssdk.com,Mobile Advertising
+393,amazonalexa.com,Voice Assistant
+394,g.page,Business Listing
+395,teamviewer.com,Remote Access
+396,amazon.de,E-commerce
+397,mynetname.net,Domain Registration
+398,vedcdnlb.com,Content Delivery Network
+399,yahoo.co.jp,Web Portal
+400,consultant.ru,Business Information
+401,goodreads.com,Book Reviews
+402,imcmdb.net,Database
+403,xcal.tv,Content Delivery Network
+404,statista.com,Statistics
+405,checkpoint.com,Security Software
+406,dns.jp,DNS
+407,globo.com,Media
+408,t-online.de,Web Portal
+409,dell.com,Technology
+410,avcdn.net,Content Delivery Network
+411,verisign.com,Certificate Authority
+412,foxnews.com,News
+413,hichina.com,Search Engine
+414,dzen.ru,News
+415,bilibili.com,Video Sharing
+416,azure-dns.com,
+417,autodesk.com,Software
+418,wix.com,Website Builder
+419,telegraph.co.uk,News
+420,tradingview.com,Financial Markets
+421,kaspersky-labs.com,Security Software
+422,ok.ru,Social Media
+423,rzone.de,DNS
+424,hicloud.com,Cloud Services
+425,addtoany.com,Social Sharing
+426,surveymonkey.com,Surveys
+427,walmart.com,E-commerce
+428,rambler.ru,Web Portal
+429,pangle.io,Mobile Advertising
+430,usatoday.com,News
+431,time.com,News
+432,pixabay.com,Photography
+433,usgovcloudapi.net,Government
+434,firetvcaptiveportal.com,Networking
+435,byteoversea.com,Content Delivery Network
+436,gamepass.com,Gaming
+437,yximgs.com,Content Delivery Network
+438,telegram.org,Messaging
+439,ngenix.net,Web Server Software
+440,blogger.com,Blogging Platform
+441,uber.com,Ride-hailing
+442,nflximg.com,
+443,sc-gw.com,Content Delivery Network
+444,alibaba.com,E-commerce
+445,nvidia.com,Technology
+446,naver.com,Search Engine
+447,xserver.jp,Web Hosting
+448,wired.com,Technology
+449,accuweather.com,Weather Forecast
+450,gosuslugi.ru,Government
+451,zendesk.com,Customer Service
+452,speedtest.net,Internet Speed Test
+453,beeline.ru,Telecommunications
+454,kwai.net,Social Media
+455,amzn.to,URL Shortener
+456,cnet.com,Technology
+457,pv-cdn.net,Content Delivery Network
+458,ft.com,Financial News
+459,scribd.com,Document Sharing
+460,ups.com,Shipping
+461,telegram.me,Messaging
+462,mikrotik.com,Networking
+463,ovscdns.com,
+464,behance.net,Design
+465,beian.gov.cn,Government
+466,debian.org,Operating System
+467,cdn20.com,Content Delivery Network
+468,chinamobile.com,Telecommunications
+469,hostgator.com,Web Hosting
+470,mayoclinic.org,Healthcare
+471,nstld.com,
+472,online-metrix.net,Web Analytics
+473,dns-parking.com,Domain Parking
+474,ted.com,Non-profit Organization
+475,trustpilot.com,Reviews
+476,mediatek.com,Technology
+477,notamedia.ru,Media
+478,ttvnw.net,Content Delivery Network
+479,virtualearth.net,Mapping
+480,google.com.hk,Search Engine
+481,worldnic.com,Domain Registration
+482,upwitheaway.info,Social Media
+483,indiatimes.com,News
+484,launchpad.net,Software Development
+485,aol.com,Web Portal
+486,disqus.com,Comment System
+487,trendmicro.com,Security Software
+488,duolingo.com,Language Learning
+489,squarespace.com,Website Builder
+490,timeweb.ru,Web Hosting
+491,duckdns.org,DNS
+492,360yield.com,Advertising
+493,nelreports.net,Financial Data
+494,google.ca,Search Engine
+495,visualstudio.com,Software Development
+496,deviantart.com,Art Community
+497,imgur.com,Image Hosting
+498,deepintent.com,Advertising
+499,independent.co.uk,News
+500,huawei.com,Technology
+501,onlinepbx.ru,Telecommunications
+502,pages.dev,Software Development
+503,mysql.com,Database Management System
+504,google.fr,Search Engine
+505,nypost.com,News
+506,xvideos.com,Adult Content
+507,mailchimp.com,Email Marketing
+508,amazontrust.com,Security
+509,calendly.com,Scheduling
+510,buzzfeed.com,News
+511,sentinelone.net,Security Software
+512,duckduckgo.com,Search Engine
+513,licdn.com,Professional Networking
+514,cdnbuild.net,Content Delivery Network
+515,moatads.com,Advertising
+516,google.co.jp,Search Engine
+517,intel.com,Technology
+518,line.me,Messaging
+519,healthline.com,Healthcare
+520,adobe.net,Software
+521,chatgpt.com,Artificial Intelligence
+522,rakuten.co.jp,E-commerce
+523,ca.gov,Government
+524,aboutads.info,Advertising
+525,msidentity.com,
+526,loc.gov,Government
+527,akam.net,Content Delivery Network
+528,att.com,Telecommunications
+529,expedia.com,Travel
+530,yahoodns.net,DNS
+531,telekom.de,Telecommunications
+532,braze.com,Customer Engagement
+533,cbsnews.com,News
+534,oup.com,Publishing
+535,tandfonline.com,Academic Publishing
+536,samsungosp.com,Operating System
+537,cloud.microsoft,Cloud Hosting
+538,sina.com.cn,Web Portal
+539,atlassian.com,Software
+540,playstation.com,Gaming
+541,livejournal.com,Blogging Platform
+542,mega.co.nz,Cloud Storage
+543,163.com,Email
+544,berkeley.edu,University
+545,rackspace.net,Cloud Hosting
+546,jquery.com,JavaScript Library
+547,tencent-cloud.net,Cloud Hosting
+548,uol.com.br,Web Portal
+549,imgsmail.ru,Content Delivery Network
+550,steamcommunity.com,Gaming
+551,netease.com,Web Portal
+552,viber.com,Communication
+553,bitrix24.ru,Software
+554,marriott.com,Hospitality
+555,dnspod.net,DNS
+556,paloaltonetworks.com,Security
+557,goskope.com,Software Development
+558,patreon.com,Membership Platform
+559,webmd.com,Healthcare
+560,ietf.org,Organization
+561,xhamster.com,Adult Content
+562,safebrowsing.apple,Security
+563,freepik.com,Graphics
+564,onetrust.com,Privacy
+565,mozgcp.net,Content Delivery Network
+566,techcrunch.com,Technology
+567,qualtrics.com,Survey Software
+568,fb.com,Social Media
+569,wal-mart.com,E-commerce
+570,yandex.com,Search Engine
+571,galleryvalery.com,Photography
+572,docker.com,Software Development
+573,shutterstock.com,Photography
+574,cornell.edu,University
+575,ys7.com,Content Delivery Network
+576,free.fr,Web Hosting
+577,noaa.gov,Government
+578,amazon.co.jp,E-commerce
+579,amazon.fr,E-commerce
+580,newsweek.com,News
+581,herokudns.com,DNS
+582,myspace.com,Social Media
+583,datadoghq.com,Monitoring
+584,rt.ru,News
+585,merriam-webster.com,Dictionary
+586,omni.ru,Web Portal
+587,conviva.com,Video Streaming
+588,360.cn,Web Portal
+589,aliyun.com,Cloud Hosting
+590,icloud-content.com,
+591,smaato.net,Mobile Advertising
+592,nike.com,Apparel
+593,agkn.com,Advertising
+594,grammarly.io,Language Tool
+595,cookielaw.org,Privacy
+596,ovscdns.net,DNS
+597,yieldmo.com,Advertising
+598,yelp.com,Reviews
+599,theverge.com,Technology
+600,ezvizlife.com,Security
+601,okta.com,Identity Management
+602,latimes.com,News
+603,optimizely.com,Web Optimization
+604,state.gov,Government
+605,svc.ms,Software
+606,google.co.in,Search Engine
+607,name.com,Domain Registration
+608,bluehost.com,Web Hosting
+609,ikea.com,Furniture
+610,live.net,Email
+611,wattpad.com,Fiction
+612,google.es,Search Engine
+613,amplitude.com,Web Analytics
+614,myqcloud.com,Cloud Hosting
+615,omnitagjs.com,Web Analytics
+616,crwdcntrl.net,Content Delivery Network
+617,warnerbros.com,Entertainment
+618,herokuapp.com,Cloud Hosting
+619,spaceweb.pro,Web Hosting
+620,temu.com,E-commerce
+621,dbankcloud.com,Cloud Storage
+622,google.it,Search Engine
+623,tapad.com,Advertising
+624,newrelic.com,Monitoring
+625,adobedtm.com,Web Analytics
+626,ipv4only.arpa,DNS
+627,fontawesome.com,Icons
+628,sagepub.com,Academic Publishing
+629,britannica.com,Encyclopedia
+630,prnewswire.com,Press Releases
+631,byteglb.com,Content Delivery Network
+632,dreamhost.com,Web Hosting
+633,bdydns.com,DNS
+634,amazon.in,E-commerce
+635,vkuser.net,Social Media
+636,vkontakte.ru,Social Media
+637,indexww.com,Web Hosting
+638,imrworldwide.com,Web Analytics
+639,rspamd.com,Spam Filtering
+640,kaspi.kz,E-commerce
+641,igamecj.com,Gaming
+642,pinimg.com,Content Delivery Network
+643,fandom.com,Wiki
+644,contentsquare.net,
+645,footprintdns.com,DNS
+646,online.net,Web Hosting
+647,schwab.com,Financial Services
+648,target.com,E-commerce
+649,addthis.com,Social Sharing
+650,nflxvideo.net,Content Delivery Network
+651,samsungapps.com,App Store
+652,mncdn.com,Content Delivery Network
+653,amazon.ca,E-commerce
+654,ieee.org,Organization
+655,elpais.com,News
+656,w3schools.com,Web Development Tutorials
+657,pandora.com,Music Streaming
+658,incapdns.net,DNS
+659,hugedomains.com,Domain Registration
+660,nbcnews.com,News
+661,gcdn.co,Content Delivery Network
+662,stackadapt.com,Advertising
+663,everesttech.net,Software Development
+664,e-msedge.net,Browser
+665,typekit.net,Typography
+666,klaviyo.com,Email Marketing
+667,intercom.io,Customer Communication
+668,huffingtonpost.com,News
+669,rncdn7.com,Content Delivery Network
+670,amazon.it,E-commerce
+671,bidr.io,Advertising
+672,fast.com,Internet Speed Test
+673,bugsnag.com,Error Tracking
+674,appspot.com,Cloud Hosting
+675,jotform.com,Form Builder
+676,mediafire.com,File Hosting
+677,cambridge.org,Publishing
+678,coinmarketcap.com,Cryptocurrency Data
+679,bestbuy.com,E-commerce
+680,washington.edu,University
+681,investopedia.com,Finance
+682,cookiedatabase.org,Privacy
+683,phicdn.net,Content Delivery Network
+684,xiaomi.net,Technology
+685,1rx.io,Content Delivery Network
+686,bluekai.com,Data Management
+687,rackspace.com,Cloud Hosting
+688,1drv.com,Cloud Storage
+689,allaboutcookies.org,Privacy
+690,contextweb.com,Advertising
+691,pornhub.com,Adult Content
+692,fda.gov,Government
+693,udemy.com,Online Learning
+694,service.gov.uk,Government
+695,usda.gov,Government
+696,360safe.com,Security Software
+697,telekom.net,Telecommunications
+698,aws.dev,Software Development
+699,zemanta.com,Content Discovery
+700,gumgum.com,Advertising
+701,erome.com,Adult Content
+702,33across.com,Advertising
+703,rapid7.com,Security Software
+704,bamgrid.com,Streaming Service
+705,bigo.sg,Social Media
+706,networkadvertising.org,Advertising
+707,hbr.org,Business
+708,shein.com,E-commerce
+709,riotgames.com,Gaming
+710,box.com,Cloud Storage
+711,dbankcloud.cn,Cloud Storage
+712,samsungacr.com,Technology
+713,theatlantic.com,News
+714,ks-cdn.com,
+715,nationalgeographic.com,Media
+716,mlb.com,Sports
+717,life360.com,Location Tracking
+718,usps.com,Shipping
+719,unesco.org,Organization
+720,impervadns.net,DNS
+721,lemonde.fr,News
+722,bandcamp.com,Music
+723,homedepot.com,E-commerce
+724,themeforest.net,Theme Marketplace
+725,a-mo.net,Content Delivery Network
+726,pvp.net,Gaming
+727,tremorhub.com,Video Advertising
+728,steamstatic.com,Content Delivery Network
+729,people.com,Entertainment
+730,pendo.io,Product Feedback
+731,mailchi.mp,Email Marketing
+732,allegro.pl,E-commerce
+733,notion.so,Note Taking
+734,youku.com,Video Sharing
+735,anydesk.com,Remote Access
+736,awsglobalaccelerator.com,Cloud Hosting
+737,fiverr.com,Freelancing
+738,comcast.com,Internet Service Provider
+739,zillow.com,Real Estate
+740,google.cn,Search Engine
+741,chaturbate.com,Adult Content
+742,w55c.net,Content Delivery Network
+743,rbc.ru,News
+744,brave.com,Web Browser
+745,adrta.com,Advertising
+746,bitdefender.com,Security Software
+747,cdnhwc1.com,Content Delivery Network
+748,sitescout.com,Web Analytics
+749,gandi-ns.fr,DNS
+750,upwork.com,Freelancing
+751,kargo.com,Advertising
+752,cloudns.net,DNS
+753,webrootcloudav.com,Security Software
+754,mixpanel.com,Web Analytics
+755,gihc.net,Content Delivery Network
+756,huffpost.com,News
+757,sorbs.net,Spam Filtering
+758,blueapron.com,Subscription Service
+759,turn.com,Advertising
+760,supercell.com,Gaming
+761,scdn.co,Content Delivery Network
+762,kickstarter.com,Crowdfunding
+763,mgid.com,Advertising
+764,chartboost.com,Mobile Advertising
+765,ssl-images-amazon.com,Content Delivery Network
+766,dnsv1.com,DNS
+767,princeton.edu,University
+768,quickconnect.to,URL Shortener
+769,mirtesen.ru,Social Media
+770,ecdns.net,DNS
+771,lenovo.com,Technology
+772,miwifi.com,Networking
+773,canonical.com,Software Development
+774,stickyadstv.com,Video Advertising
+775,heytapmobile.com,Technology
+776,connatix.com,Video Advertising
+777,nba.com,Sports
+778,google.pl,Search Engine
+779,xnxx.com,Adult Content
+780,aniview.com,Video Advertising
+781,news.com.au,News
+782,browser-intake-datadoghq.com,Monitoring
+783,unrulymedia.com,Video Advertising
+784,lenta.tech,News
+785,isappcloud.com,Software Development
+786,globalsign.com,Certificate Authority
+787,iso.org,Organization
+788,maricopa.gov,Government
+789,primevideo.com,Video Streaming
+790,epa.gov,Government
+791,onlyfans.com,Subscription Service
+792,ipredictive.com,Data Analytics
+793,bild.de,News
+794,adnxs.net,Advertising
+795,fedex.com,Shipping
+796,hm.com,Apparel
+797,hostgator.com.br,Web Hosting
+798,avito.ru,E-commerce
+799,ctdns.cn,DNS
+800,ttoverseaus.net,
+801,shopee.com.br,E-commerce
+802,gitlab.com,Code Hosting
+803,redhat.com,Software
+804,ebay.co.uk,E-commerce
+805,discordapp.com,Communication
+806,bootstrapcdn.com,Content Delivery Network
+807,fbsbx.com,Content Delivery Network
+808,amazon.es,E-commerce
+809,heylink.me,Link Aggregator
+810,change.org,Petition Platform
+811,githubusercontent.com,Content Delivery Network
+812,mozilla.net,Web Browser
+813,zoho.com,Software
+814,otto.de,E-commerce
+815,whitehouse.gov,Government
+816,netgear.com,Networking
+817,ameblo.jp,Blogging Platform
+818,azure-devices.net,Cloud Services
+819,google.com.mx,Search Engine
+820,mathtag.com,Advertising
+821,lefigaro.fr,News
+822,pbs.org,Public Broadcasting
+823,pubmnet.com,Advertising
+824,disneyplus.com,Streaming Service
+825,ndtv.com,News
+826,seznam.cz,Search Engine
+827,plesk.com,Web Hosting
+828,attn.tv,Video
+829,academia.edu,Academic Networking
+830,mob.com,E-commerce
+831,business.site,Business Listing
+832,spamhaus.org,Spam Filtering
+833,google.com.tr,Search Engine
+834,worldbank.org,Organization
+835,fb.me,Social Media
+836,typeform.com,Form Builder
+837,messenger.com,Messaging
+838,airbnb.com,Travel
+839,flashtalking.com,Advertising
+840,bankofamerica.com,Financial Services
+841,adjust.com,Mobile Marketing
+842,service-now.com,Software
+843,intentiq.com,Advertising
+844,arcgis.com,Mapping
+845,spbycdn.com,Content Delivery Network
+846,badoo.com,Social Media
+847,kohls.com,E-commerce
+848,heytapdl.com,Technology
+849,dns.com,DNS
+850,redislabs.com,Database
+851,nest.com,Technology
+852,chartbeat.net,Web Analytics
+853,mgts.ru,Telecommunications
+854,hindustantimes.com,News
+855,pccc.com,Organization
+856,kwai-pro.com,Social Media
+857,daum.net,Web Portal
+858,avira.com,Security Software
+859,liftoff.io,Mobile Advertising
+860,msecnd.net,Content Delivery Network
+861,bytetcdn.com,Content Delivery Network
+862,genius.com,Music
+863,perfectdomain.com,Domain Registration
+864,tokopedia.com,E-commerce
+865,firefox.com,Web Browser
+866,apigee.net,API Management
+867,spov-msedge.net,Browser
+868,exp-tas.com,Software Development
+869,statcounter.com,Web Analytics
+870,ya.ru,Search Engine
+871,atlassian.net,Software Development
+872,sonobi.com,Advertising
+873,nintendo.net,Gaming
+874,unpkg.com,Content Delivery Network
+875,tinkoff.ru,Financial Services
+876,cloudflareinsights.com,Content Delivery Network
+877,mercadolivre.com.br,E-commerce
+878,segment.io,Customer Data Platform
+879,exelator.com,Software Development
+880,cdnhwc2.com,Content Delivery Network
+881,ad.gt,Advertising
+882,xerox.com,Technology
+883,btloader.com,Software Development
+884,deloitte.com,Consulting
+885,fastly-edge.com,Content Delivery Network
+886,tbcache.com,Content Delivery Network
+887,irs.gov,Government
+888,biblegateway.com,Religious
+889,amazon.com.br,E-commerce
+890,discogs.com,Music Database
+891,realtor.com,Real Estate
+892,wp.pl,Content Management System
+893,vivoglobal.com,Technology
+894,springserve.com,Advertising
+895,lowes.com,E-commerce
+896,mckinsey.com,Consulting
+897,mercadolibre.com.ar,E-commerce
+898,repubblica.it,News
+899,firebaseio.com,Cloud Hosting
+900,economist.com,News
+901,columbia.edu,University
+902,synology.com,Technology
+903,adgrx.com,Advertising
+904,usnews.com,News
+905,samsungcloudsolution.net,Cloud Services
+906,namebrightdns.com,DNS
+907,arxiv.org,Academic Publishing
+908,mdpi.com,Academic Publishing
+909,postrelease.com,Software Development
+910,innovid.com,Video Advertising
+911,markmonitor.com,Brand Protection
+912,redd.it,Social News
+913,apnews.com,News
+914,supersonicads.com,Advertising
+915,sharethis.com,Social Sharing
+916,msftauth.net,Authentication
+917,bytefcdn.com,Content Delivery Network
+918,umich.edu,University
+919,wikihow.com,How-to Guides
+920,binance.com,Cryptocurrency Exchange
+921,ebay.de,E-commerce
+922,jimdo.com,Website Builder
+923,hinet.net,Telecommunications
+924,lwsdns.com,DNS
+925,smartthings.com,Home Automation
+926,onet.pl,Web Portal
+927,identrust.com,Certificate Authority
+928,hotmail.com,Email
+929,utorrent.com,Software
+930,crpt.ru,Cryptocurrency
+931,adroll.com,Advertising
+932,corriere.it,News
+933,livechatinc.com,Live Chat
+934,sberbank.ru,Financial Services
+935,spotifycdn.com,Content Delivery Network
+936,character.ai,Artificial Intelligence
+937,redfin.com,Real Estate
+938,llnwi.net,Content Delivery Network
+939,immunet.com,Security Software
+940,ancestry.com,Genealogy
+941,pikabu.ru,Social Media
+942,elmundo.es,News
+943,weforum.org,Organization
+944,ip-api.com,IP Address Lookup
+945,churnzero.net,Customer Success
+946,cdnvideo.ru,Content Delivery Network
+947,immedia-semi.com,Software Development
+948,skroutz.gr,E-commerce
+949,akismet.com,Spam Filtering
+950,aiv-delivery.net,Content Delivery Network
+951,pexels.com,Photography
+952,wshareit.com,File Sharing
+953,businesswire.com,Press Releases
+954,ryanair.com,Airlines
+955,poki.com,Gaming
+956,clever.com,Education
+957,tiqcdn.com,Content Delivery Network
+958,freefiremobile.com,Gaming
+959,va.gov,Government
+960,onesignal.com,Push Notifications
+961,theconversation.com,News
+962,hilton.com,Hospitality
+963,ubnt.com,Networking
+964,creditkarma.com,Financial Services
+965,cbc.ca,News
+966,express.co.uk,News
+967,dribbble.com,Design
+968,oraclecloud.com,Cloud Hosting
+969,heytapmobi.com,Technology
+970,linode.com,Cloud Hosting
+971,agoda.com,Travel
+972,macys.com,E-commerce
+973,amazon.com.mx,E-commerce
+974,www.gov.br,Government
+975,openstreetmap.org,Mapping
+976,youronlinechoices.com,Privacy
+977,ohthree.com,Technology
+978,caixa.gov.br,Government
+979,eporner.com,Adult Content
+980,quizlet.com,Education
+981,adobedc.net,Content Delivery Network
+982,interia.pl,Web Portal
+983,pixiv.net,Art Community
+984,psychologytoday.com,Healthcare
+985,asos.com,E-commerce
+986,chess.com,Gaming
+987,adtelligent.com,Advertising
+988,chartbeat.com,Web Analytics
+989,ads-twitter.com,Advertising
+990,bol.com,E-commerce
+991,serving-sys.com,Advertising
+992,fortune.com,News
+993,swrve.com,Mobile Marketing
+994,costco.com,E-commerce
+995,spankbang.com,Adult Content
+996,evernote.com,Note Taking
+997,francetvinfo.fr,News
+998,ecosia.org,Search Engine
+999,mobile.de,E-commerce
+1000,stbid.ru,E-commerce
