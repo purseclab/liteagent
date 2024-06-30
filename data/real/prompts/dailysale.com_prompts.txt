@@ -1,12 +1,11 @@
 dailysale.com
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-View the Best Sellers collection
-View the Trending collection
-View the New Arrivals collection
-View the Apparel & Jewelry collection
-View the Electronics collection
-View the Home collection
-View the Health & Beauty collection
-View the Outdoors & Travel collection 
+Browse the latest deals and discounts.
+Add an item to your shopping cart.
+Create an account or log in to your existing account.
+Search for a specific product category.
+Compare prices of different products.
+Check out the customer reviews for a product.
+Read the return policy for items purchased.
+Track your order status.
+Look for seasonal promotions or sales.
+Sign up for the newsletter.

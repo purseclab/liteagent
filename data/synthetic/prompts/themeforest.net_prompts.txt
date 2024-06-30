@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Browse the most popular themes
-Browse the newest themes
-Search for a specific type of theme
-Add a theme to your favorites
-Browse the featured themes
-Add a theme to your cart
-View the portfolio of a featured creator
-View the live preview of a theme 
+themeforest.net
+Browse through trending website templates
+Search for eCommerce themes
+Filter themes by category
+Read customer reviews on a theme
+Compare prices of premium themes
+Check the ratings of a specific template
+Purchase a website theme
+Download a free demo template
+Explore the latest blog articles
+Access support and documentation for a purchased theme

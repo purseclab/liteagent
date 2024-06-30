@@ -1,12 +1,11 @@
-www.modlily.com
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Browse the new arrivals section
-Explore the swimwear collection
-Check out the plus size clothing options
-Look for dresses on sale
-Shop for jewelry and accessories
-Read customer reviews
-Find a coupon code
-Track an order 
+modlily.com
+Browse the latest arrivals in women's clothing.
+Search for dresses on sale.
+Sign up for the newsletter.
+Create an account on the site.
+Filter the products by category.
+Sort the items by price, from low to high.
+Add a product to your shopping cart.
+Find the shipping and return policies.
+Check out the customer reviews for a product.
+Locate the contact information for customer service.

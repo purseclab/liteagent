@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Read the latest news headlines
-Check the weather
-Listen to BBC Sounds
-Watch BBC iPlayer trailers
-Explore BBC Earth
-Learn about the latest in culture and music
-Find food and recipe ideas
-Get into the revision zone with BBC Bitesize
-Check the latest National Lottery draws
-Read the Modern Slavery Statement 
+bbc.co.uk
+Read the latest news headlines.
+Watch a live news broadcast.
+Check the weather forecast.
+Listen to a live radio station.
+Find a specific news article.
+Explore different news categories.
+Watch a featured video.
+Find information on current events.
+Browse the sports section.
+Read opinion pieces or editorials.

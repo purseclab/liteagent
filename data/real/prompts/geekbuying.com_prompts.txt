@@ -1,12 +1,11 @@
-www.geekbuying.com
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Browse the "New For You" section
-Browse the "Best Sellers" section
-View the "Popular Brands" section
-Browse the "Deal of the Day" section
-Check out the "Ride into Summer Adventures" trending category 
-Check out the "Sunlit Creations. Summer Spark" trending category
-Check out the "Smart Living. Sun-Kissed Bliss" trending category
-Add an item to your shopping cart 
+geekbuying.com
+Search for the latest tech deals.
+Browse through the available categories of products.
+Add an item to your shopping cart.
+Check the shipping and delivery options.
+Compare products based on user reviews.
+Sign up for an account.
+Subscribe to the newsletter.
+Look for discount codes or coupons.
+Read the return and refund policy.
+Track your order status.

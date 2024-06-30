@@ -1,12 +1,11 @@
-www.canvaschamp.com
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Browse the canvas prints selection
-Explore the shaped canvas prints
-Check out the mini canvas prints 
-View the large canvas prints
-Discover the panoramic canvas prints
-Browse the canvas wall displays
-Check out the hexagon canvas prints
-Learn about the split canvas prints 
+canvaschamp.com
+Browse available products.
+Upload a photo for a custom print.
+Create an account.
+Sign in to your account.
+Customize a canvas print.
+View pricing options.
+Check out customer reviews.
+Add items to your cart.
+Proceed to checkout.
+Track your order status.

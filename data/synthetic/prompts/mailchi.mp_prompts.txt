@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the free trial
-Read the blog post "ChatGPT: What to Know About This AI Content Writing Tool"
-Download the Mailchimp app
-Explore marketing automation
-Explore audience management
-Explore content creation
-Explore analytics & reporting
-Learn more about personalized onboarding
-See what's new with Mailchimp 
+mailchi.mp
+Sign up for the newsletter.
+Explore available templates.
+Learn about email marketing.
+Start a free trial.
+Create an account.
+Customize an email template.
+Check the pricing plans.
+Read customer testimonials.
+Visit the FAQ section.
+Contact customer support.

@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Watch the DeviantArt Team 
-Give a deviant a Llama badge
-Browse and give a heart to a deviation
-Join the Community group
-Give feedback or request a new feature
-Explore Creative Challenges
-Join a group
-Upgrade to Core Membership 
+deviantart.com
+Create a DeviantArt account.
+Upload your artwork or photos.
+Browse and favorite other users' art.
+Leave comments on artwork you like.
+Join a group related to your interests.
+Participate in a group contest or challenge.
+Download and use DeviantArt resources.
+Follow your favorite artists.
+Share an art piece on social media.
+Customize your DeviantArt profile.

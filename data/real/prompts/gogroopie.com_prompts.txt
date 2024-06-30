@@ -1,12 +1,11 @@
-www.gogroopie.com
-Find the contact information of the site
-View the product details
-Add the product to your cart
-Check out the product 
-View similar products
-Read product reviews
-Share the product with friends
-Contact customer support
-Check shipping options
-See the return policy
-Read the product description 
+gogroopie.com
+Visit the homepage
+Browse the latest deals
+Search for a specific product
+Add a product to the cart
+Check the product details and specifications
+Read customer reviews
+Compare prices of similar products
+Sign up for an account
+Proceed to checkout
+View the return policy

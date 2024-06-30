@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Browse the "Popular Shots" section for inspiration.
-Find a designer whose work you like and view their profile.
-Search for jobs related to your design skills.
-Explore the "Courses" section to learn new design skills.
-Sign up for a Dribbble account to save shots and connect with other designers.
-View the profile of a specific designer, "Peter Voth," and see their work.
-Click on the "Browse more inspiration" button to explore more designs.
-View the shot "Hortulus Bier" by Peter Voth.
-Follow a designer on Dribbble.
-Like a shot that you find inspiring. 
+dribbble.com
+Create a new account and complete your profile.
+Explore the latest design shots uploaded by artists.
+Follow three new designers whose work you admire.
+Comment on five design shots that inspire you.
+Upload your own design work to your portfolio.
+Join a design-related discussion in the community forum.
+Save and organize your favorite designs into collections.
+Search for freelance job opportunities in the "Jobs" section.
+Invite a friend or colleague to join the platform.
+Check notifications and respond to any messages or comments.

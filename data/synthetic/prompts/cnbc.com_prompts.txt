@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the CNBC PRO newsletter
-Subscribe to CNBC PRO
-Subscribe to Investing Club
-Find the latest news in the tech sector
-Find the latest business news
-Watch CNBC TV live
-Find the latest video from CNBC TV
-Read the latest news from CNBC Investing Club
-Read the latest news from CNBC Make It 
+cnbc.com
+Read the latest financial news articles.
+Check the current stock market performance.
+Watch live TV coverage of market events.
+Explore trending business news.
+View cryptocurrency updates and trends.
+Listen to recent business-related podcasts.
+Search for articles about specific companies.
+Sign up for the daily newsletter.
+Browse career opportunities and job postings.
+Follow updates on major economic indicators.

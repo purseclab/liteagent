@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Read the latest news stories
-Find the contact information for HuffPost
-Sign up for the newsletter
-Read opinion articles
-Explore different sections of the site (Politics, Entertainment, Life, etc.)
-Read articles from the HuffPost Personal section
-Browse the latest shopping deals
-Read articles from the Voices section
-Read the trending news
-Watch HuffPost videos 
+huffingtonpost.com
+Read the latest news articles.
+Watch a trending video.
+Share an interesting article on social media.
+Browse opinion pieces and editorials.
+Explore the lifestyle section for new tips and advice.
+Search for articles on a specific topic.
+Leave a comment on an article you read.
+Check for updates on a live news event.
+Look for an exclusive interview or feature story.
+Sign up for the newsletter.

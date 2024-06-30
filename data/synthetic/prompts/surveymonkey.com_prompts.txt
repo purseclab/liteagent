@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Create a free account
-Get pricing details
-Explore the product overview
-Learn more about integrations
-Read about market research solutions
-View all templates
-See all toolkits for industry leaders
-Visit the Help Center
-Read Success Stories
-See Curiosity at Work Blog 
+surveymonkey.com
+Create a new survey.
+Sign in to your account.
+Browse through available survey templates.
+Customize a survey template for your needs.
+Add new questions to an existing survey.
+Distribute your survey via email.
+Share your survey on social media.
+Analyze the results of your survey.
+Export survey data to a spreadsheet.
+Find customer support options.

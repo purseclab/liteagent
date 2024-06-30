@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find a song by a particular artist.
-Search for a profile by a specific name.
-Discover the featured articles.
-Explore videos by a specific artist.
-Create a music mix.
-Listen to music radio.
-Connect to an artist or band.
-Sign up for a Myspace account.
-Search for specific people.
-Explore the latest news about music and culture. 
+myspace.com
+Sign up for a new user account.
+Customize your profile with a unique layout and theme.
+Add a profile picture and cover photo.
+Connect and follow friends or other users.
+Post a status update or blog entry.
+Share a music playlist or favorite songs.
+Browse and join interest-based groups.
+Send a message or comment to a friend.
+Explore trending topics and popular profiles.
+Upload photos or videos to your profile.

@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company.
-Sign up for the newsletter.
-Read an article about Spanish politics.
-Read an article about the economy.
-Watch a video about sports.
-Read an article about culture.
-Read an article about science and health.
-Read an article about technology.
-Find an article about travel.
-Find an article about cars. 
+elmundo.es
+Read the latest headlines.
+Check the weather forecast.
+Look for sports news updates.
+Search for trending topics.
+Find opinion articles.
+Browse the entertainment section.
+Read international news.
+Look up financial market trends.
+View photo galleries or videos.
+Find out about upcoming events.

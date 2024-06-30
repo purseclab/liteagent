@@ -1,12 +1,20 @@
-www.ottega.com
-Find the contact information of the site
-Find the contact information for the company
-View the company's social media pages
-Read the "About Us" page
-Browse the "Watches" collection
-Add a watch to your cart
-Read the product description for a watch
-Read customer reviews
-Subscribe to the newsletter
-Track your order
-Check out with a watch 
+ottega.com
+View the details of "The Immaculate" watch.
+
+Check the available variants for "The Immaculate" watch.
+
+Read customer reviews for "The Immaculate" watch.
+
+Add "The Immaculate" watch to your cart.
+
+Check the return policy for watches.
+
+Browse through the collection of watches.
+
+Compare "The Immaculate" watch with other watches.
+
+Find information on shipping options.
+
+Look for any ongoing promotions or discounts.
+
+Sign up for the company's newsletter.

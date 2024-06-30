@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Search for statistics on a specific topic
-Explore market insights
-View a trending statistic
-Read a popular report
-Explore consumer insights
-Explore company insights
-Explore eCommerce insights
-Order a Statista account 
+statista.com
+Sign up for a Statista account.
+Search for key statistics on a specific industry.
+Download a report or dataset.
+Compare data between two countries or regions.
+Explore insights and trends from an industry report.
+Bookmark a relevant research article or infographic.
+Request a custom research service.
+Access the Statista database for market forecasts.
+Review the methodology behind a specific statistic.
+Save and organize favorite statistics for future use.

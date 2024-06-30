@@ -1,12 +1,11 @@
-www.mightydeals.com
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Browse the "Newest Deals" section
-Browse the "Sale Deals" section
-Add a product to your cart
-Checkout with a product in your cart
-Browse the "Popular" section
-Find a product and click the "Select options" button
-Browse the "Featured" section
-Browse the "Bundles" section 
+mightydeals.com
+Explore the latest deals and discounts available on the homepage.
+Search for a specific type of product or service using the search bar.
+Browse through different categories to find interesting deals.
+Compare prices of similar products from different deals.
+Read customer reviews and ratings for a particular deal.
+Add your favorite deals to the wishlist for future reference.
+Sign up for the newsletter to receive updates on new deals.
+Check the return or refund policy before making a purchase.
+Create an account or log in to track your orders and preferences.
+Share a deal on social media or with a friend via email.

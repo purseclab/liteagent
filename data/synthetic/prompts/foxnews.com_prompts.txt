@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Watch the Fox News Channel Live
-Find the contact information for the company
-Read the latest news headlines
-Find the programming schedule
-Read opinion articles
-Read articles on Personal Freedoms
-Read articles about the Economy
-Search for a specific news story
-Sign up for the newsletter
-Play games on the site 
+foxnews.com
+Read the top news headlines of the day.
+Watch a video on the latest news story.
+Check the weather forecast for your area.
+Explore the opinion section for editorial pieces.
+Share an interesting article on social media.
+Look up sports scores and news.
+Search for a specific news topic or event.
+Browse the lifestyle section for health and wellness tips.
+Sign up for news alerts or notifications.
+Listen to a podcast featured on the site.

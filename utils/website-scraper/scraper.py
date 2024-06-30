@@ -9,6 +9,10 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 import urllib3
 
+"""
+Scrape the first page of the site, including full HTML, CSS, and JS content.
+"""
+
 # Suppress only the single InsecureRequestWarning from urllib3 needed
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -113,7 +117,7 @@ def generate_sites(file_path, output_dir):
 
         with ProcessPoolExecutor() as executor:
             future_to_site = {
-                executor.submit(scrape_website, row[1], os.path.join(output_dir, os.path.basename(urlparse(row[1]).netloc))): row[1]
+                executor.submit(scrape_website, row[-1], os.path.join(output_dir, os.path.basename(urlparse(row[1]).netloc))): row[1]
                 for row in reader
             }
 

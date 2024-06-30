@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Watch the live stream of CBS News.
-Find the latest news headlines on CBS News.
-Read an article about the latest political news.
-Read an article about the latest health news.
-Read an article about the latest business news.
-Read an article about the latest entertainment news.
-Read an article about the latest crime news.
-Watch a video about the latest news.
-Download the CBS News app.
-Sign up for the CBS News newsletter. 
+cbsnews.com
+Read the latest news articles.
+Watch featured videos.
+Check the weather forecast for your area.
+Explore the top stories in politics.
+Browse the latest in entertainment news.
+Sign up for news alerts.
+Listen to CBS News radio.
+Look up trending topics.
+Read opinion editorials.
+Share a news article on social media.

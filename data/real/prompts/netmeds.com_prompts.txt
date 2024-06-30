@@ -1,12 +1,11 @@
-www.netmeds.com
-Find the contact information of the site
-Find the contact information for the company
-Sign up for the newsletter
-Add the product to the cart
-View the product's details
-Read the product's FAQs
-Check the product's side effects
-Explore other products in the Allergies category
-See the product's synopsis
-View the product's images
-Read about how the product works 
+netmeds.com
+Search for a specific medication.
+Compare prices of different medications.
+Read reviews and ratings for a medication.
+Check the availability of a medication in your area.
+View detailed product information for a medication.
+Add items to your shopping cart.
+Proceed to checkout and make a purchase.
+Sign up for an account on the website.
+Look for discounts and special offers.
+Contact customer support for assistance.

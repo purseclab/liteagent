@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company
-Read the latest news from the US
-Browse the archives for old articles
-Sign up for the daily newsletter
-Read the latest Page Six stories
-Browse the horoscopes
-Read the latest sports articles
-Browse the classifieds
-Read the latest videos
-Browse the photos 
+nypost.com
+Check the latest news headlines.
+Read an opinion piece.
+Find an article about technology.
+Subscribe to the newsletter.
+Look for upcoming events or entertainment news.
+Browse the sports section.
+Search for breaking news.
+Watch a video related to current events.
+Comment on an article.
+Share an article on social media.

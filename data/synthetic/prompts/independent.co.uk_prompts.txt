@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Read the latest news from the US
-Read the latest news from the UK
-Read the latest news from around the world
-Read about sports from the US
-Read about sports from the UK
-Read about the US election 2024
-Read about culture in the US
-Read about culture in the UK
-Read about travel in the US
-Sign up for The Independent's newsletter 
+independent.co.uk
+Read the latest news articles.
+Search for a specific news topic.
+Browse the opinion section.
+Watch trending videos.
+Check the weather forecast.
+Follow live coverage of breaking news.
+Look up entertainment news.
+Find information on a recent sports event.
+Read the latest lifestyle articles.
+Check the stock market updates.

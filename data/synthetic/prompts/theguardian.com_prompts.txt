@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Read an article about the US election.
-Read an article about the climate crisis.
-Read an article about a shark attack.
-Read an article about a wildfire in California.
-Read a review of the movie "Bad Boys: Ride or Die".
-Read an article about the most popular sneakers for men.
-Read an article about the most popular podcasts.
-Read an article about a recent news story.
-Read an article about a recent opinion piece.
-Read an article about a recent story from the global editions. 
+theguardian.com
+Read the latest news headlines.
+Explore articles on international affairs.
+Check the sports section for recent updates.
+Browse the opinion pieces and editorials.
+Look for articles on climate change and environment.
+Find reviews for recent movies or books.
+Search for live updates on a significant ongoing event.
+Listen to podcasts available on the site.
+Check out the most popular or trending articles.
+Sign up for the newsletter.

@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Read the latest news from the US
-Find articles about the 2024 elections
-Read articles about the Israel-Hamas war
-Find articles about the Russia-Ukraine war
-Read about the Royal Family
-Explore the Sports section
-Browse the Opinion section
-Find travel inspiration in the Travel section
-Read about health and wellness in the Health section
-Subscribe to The Telegraph
+telegraph.co.uk
+Read the latest news articles.
+Check the weather updates.
+Explore opinion pieces.
+Search for job opportunities.
+Sign up for the newsletter.
+Watch related videos or interviews.
+Browse the top stories in specific sections.
+Find subscription options.
+Share an interesting article on social media.
+Look for upcoming events or webinars.

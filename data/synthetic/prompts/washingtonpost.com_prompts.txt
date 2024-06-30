@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Read the latest news stories
-Read the most read stories
-Listen to the latest podcasts
-Find a recipe
-Sign up for a newsletter
-Read an opinion piece
-Watch a video
-Read an article about climate change
-Read an article about health
-Read an article about technology 
+washingtonpost.com
+Create an account on The Washington Post.
+Log in to your existing Washington Post account.
+Read the top headlines on the homepage.
+Search for an article on a specific topic.
+Subscribe to The Washington Post's digital edition.
+Bookmark an article for later reading.
+Share an interesting article on social media.
+Comment on a news article.
+Watch a video featured on the site.
+Check the weather forecast on The Washington Post.

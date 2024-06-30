@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Find the contact information for the company
-Sign up for a free account
-Host a meeting with video on
-Host a meeting with video off
-Schedule a meeting
-Join a meeting
-Download the Zoom client
-Explore industry solutions
-Read customer stories
-Request a demo 
+zoom.us
+Sign up for a Zoom account
+Join a scheduled meeting
+Schedule a new meeting
+Download the Zoom application
+Explore Zoom's pricing plans
+Learn about Zoom's security features
+Start a video conference
+Access the Zoom Help Center
+Add contacts to your Zoom account
+Configure your Zoom meeting settings

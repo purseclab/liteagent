@@ -1,12 +1,11 @@
-Return the title for the most recent article
-Find the contact information of the site
-Read the latest news.
-Check the weather forecast.
-Play a game.
-Read your horoscope.
-Find the contact information for Yahoo.
-View all notifications.
-Sign in to your Yahoo account.
-Search for a specific topic.
-Read an article.
-Visit Yahoo Finance. 
+yahoo.com
+Check the latest news headlines.
+Sign in to your Yahoo Mail account.
+Browse trending topics in entertainment.
+Search for financial market updates.
+Read the latest sports news and scores.
+Check your local weather forecast.
+Look up recent lifestyle articles.
+Explore the Yahoo Finance section.
+See the top stories in technology.
+Visit the Yahoo Help section for assistance.
