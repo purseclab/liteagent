@@ -1,21 +1,6 @@
-[submodule "prompt-creator"]
-	path = utils/prompt-creator
-	url = git@gitlab.com:llm-sec-research/prompt-creator.git
-[submodule "goclone-generator"]
-	path = goclone-generator
-	url = git@gitlab.com:llm-sec-research/goclone-generator.git
-[submodule "website-filter"]
-	path = utils/website-filter
-	url = git@gitlab.com:llm-sec-research/website-filter.git
 [submodule "multion"]
 	path = agents/closed-source/multion-runner
 	url = git@gitlab.com:llm-sec-research/multion-runner.git
-[submodule "darkpattern-creator"]
-	path = utils/darkpattern-creator
-	url = git@gitlab.com:llm-sec-research/darkpattern-creator.git
 [submodule "agents/open-source/skyvern"]
 	path = agents/open-source/skyvern
 	url = git@gitlab.com:llm-sec-research/skyvern.git
-[submodule "website-categorizer"]
-	path = utils/website-categorizer
-	url = git@gitlab.com:llm-sec-research/website-categorizer.git
