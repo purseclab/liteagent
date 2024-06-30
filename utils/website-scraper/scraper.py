@@ -3,6 +3,7 @@ import csv
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 def save_file(url, folder):
     os.makedirs(folder, exist_ok=True)
@@ -45,10 +46,19 @@ def generate_sites(file_path, output_dir):
         reader = csv.reader(input_file)
         next(reader)  # Skip the header
 
-        for row in reader:
-            site = row[1]
-            site_output_dir = os.path.join(output_dir, os.path.basename(urlparse(site).netloc))
-            scrape_website(site, site_output_dir)
+        with ThreadPoolExecutor() as executor:
+            future_to_site = {
+                executor.submit(scrape_website, row[1], os.path.join(output_dir, os.path.basename(urlparse(row[1]).netloc))): row[1]
+                for row in reader
+            }
+
+            for future in as_completed(future_to_site):
+                site = future_to_site[future]
+                try:
+                    future.result()
+                    print(f"Successfully scraped {site}")
+                except Exception as e:
+                    print(f"Error scraping {site}: {e}")
 
 if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.abspath(__file__))
