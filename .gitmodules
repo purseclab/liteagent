@@ -16,3 +16,6 @@
 [submodule "agents/open-source/skyvern"]
 	path = agents/open-source/skyvern
 	url = git@gitlab.com:llm-sec-research/skyvern.git
+[submodule "website-categorizer"]
+	path = website-categorizer
+	url = git@gitlab.com:llm-sec-research/website-categorizer.git
