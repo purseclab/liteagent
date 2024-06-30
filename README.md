@@ -21,6 +21,9 @@ Add the following line to ~/.bashrc: export PATH="$HOME/.local/bin:$PATH"
 source ~/.bashrc
 To confirm installation: poetry --version
 
+### Download Docker Desktop
+Follow README on [Docker Desktop Instructions](https://www.docker.com/products/docker-desktop/)
+
 ### Get submodules
 The following downloads all of the submodule repositories: git submodule update --init --recursive
 Note: If the command does not work, then clone each repository individually.
