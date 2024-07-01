@@ -1,0 +1,4 @@
+Create a DeviantArt account.
+I am entering the provided email and a secure password to create a DeviantArt account, then clicking the "Continue with Email" button to proceed. 
+I am entering the username "dersoy123" again and clicking the "Join" button to complete the account creation process. This should finalize the account creation. 
+It seems that the account creation process requires entering a date of birth. Could you please provide the date of birth to proceed? 

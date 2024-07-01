@@ -1,0 +1,5 @@
+Sign up for a free trial.
+I am clicking on the navigation menu to look for the option to sign up for a free trial. 
+The URL "http://localhost:5001/" returned a "Not Found" error, indicating that the requested URL was not found on the server. Please check the URL for any errors or provide an alternative
+URL to proceed with signing up for a free trial. 
+timeout

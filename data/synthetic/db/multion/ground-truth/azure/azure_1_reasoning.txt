@@ -1,0 +1,10 @@
+Explore Azure products and services.
+I am clicking on the "Products and services" link to explore Azure products and services. 
+I am clicking on the "Compute" tab to explore Azure products and services related to computing. 
+I am clicking on the "Containers" tab to explore Azure products and services related to containers. 
+I am clicking on the "IoT" tab to explore Azure products and services related to the Internet of Things (IoT). 
+I am clicking on the "Security" tab to explore Azure products and services related to security. 
+Memorizing the following information: The use cases of the Phi-3 open models under Azure products and services include: 1. Generative AI applications 2. Local deployments 3. Accurate and relevant answers
+4. Latency-bound scenarios 5. Cost-constrained tasks 6. Customization and precision 7. Built-in security and compliance 
+Memorizing the following information: The pricing details of the Phi-3 open models under Azure products and services. 
+Memorizing the following information: The details of the AI + machine learning products and services under Azure: 1. Azure AI Search: Deliver accurate, hyper-personalized responses in your AI applications. 2.

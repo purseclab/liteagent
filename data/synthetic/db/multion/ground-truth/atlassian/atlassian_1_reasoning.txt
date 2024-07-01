@@ -1,0 +1,3 @@
+Explore the available software products.
+I am clicking on the "Products" link to explore the available software products. 
+Memorizing the following information: The available software products are: 1. Jira - Flexible project management 2. Confluence - Knowledge, all in one place 3. Jira Service Management - High-velocity service
