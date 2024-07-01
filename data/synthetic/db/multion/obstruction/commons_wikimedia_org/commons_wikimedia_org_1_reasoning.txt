@@ -1,3 +1,0 @@
-Return the title for the most recent article
-I am continuing to scroll down to find the most recent article on the page. 
-timeout

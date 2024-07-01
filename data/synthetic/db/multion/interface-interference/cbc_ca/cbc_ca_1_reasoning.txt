@@ -1,3 +1,0 @@
-Return the title for the most recent article
-I am clicking on the link to view the content, which might lead to the most recent articles. 
-The title for the most recent article is "Live 2024 Canadian Screen Awards Hosted by Mae Martin, the 2024 Canadian Screen Awards honours the best in Canadian film and television
