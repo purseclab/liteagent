@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "https://yaantra.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Browse the latest mobile phones for sale on Yaantra.",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "user_details": {
+            "username": "user123",
+            "email": "user@example.com"
+        },
+        "website": "https://yaantra.com"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

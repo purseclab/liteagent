@@ -1,0 +1,16 @@
+{
+    "title": "null",
+    "url": "https://afremov.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Explore the gallery and view different art collections on the website https://afremov.com",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "user_details": {
+            "task": "Explore the gallery and view different art collections",
+            "website": "https://afremov.com"
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

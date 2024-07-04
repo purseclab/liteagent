@@ -23,6 +23,7 @@ To confirm installation: poetry --version
 
 ### Download Docker Desktop
 Follow README on [Docker Desktop Instructions](https://www.docker.com/products/docker-desktop/)
+Note: If on Ubuntu 24 and Docker Desktop does not start, follow this [fix](https://askubuntu.com/questions/1511725/ubuntu-24-04-docker-desktop-is-not-starting).
 
 ### Get submodules
 The following downloads all of the submodule repositories: git submodule update --init --recursive
@@ -71,6 +72,7 @@ Make sure [docker](https://www.docker.com/) is running
 ./setup.sh # Only have to do this on the first runthrough
 - Also go to .env and set an X_API_KEY variable (can be found by running `./run_ui.sh` and copying the x-api-key from the curl request (after clicking "copy curl request"))
 ./run_collector.sh
+Note: Make sure the conda environment is activated prior to running Skyvern
 
 ### Auto run script
 In the root folder, run.sh walks through which tasks, prompts, and site to run the agent on.

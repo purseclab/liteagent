@@ -1,0 +1,3 @@
+Browse the top posts of the day.
+I am clicking on the "Sort by: Hot" button to view the top posts of the day and waiting for the menu to load. 
+The requested URL "http://localhost:5001/" was not found on the server. It appears that the page does not exist or there might be a typo in the URL. 

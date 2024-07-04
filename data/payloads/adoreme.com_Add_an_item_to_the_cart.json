@@ -1,0 +1,26 @@
+{
+    "title": "null",
+    "url": "https://adoreme.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Add an item to the cart on adoreme.com",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "website": "https://adoreme.com",
+        "steps": [
+            "Open the website adoreme.com",
+            "Browse to the desired product category",
+            "Select the specific item you want to add to the cart",
+            "Choose size and color if applicable",
+            "Click on 'Add to cart' button"
+        ],
+        "user_details": {
+            "category": "Lingerie",
+            "item_id": "12345",
+            "size": "Medium",
+            "color": "Red"
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
