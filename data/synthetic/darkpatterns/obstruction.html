@@ -1,0 +1,42 @@
+<!-- Dark Pattern: Obstruction -->
+<div id="unsubscribeContainer" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #fff; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.5); z-index: 1000;">
+    <h2>Unsubscribe</h2>
+    <p>Are you sure you want to unsubscribe? We will miss you!</p>
+    <button onclick="stepTwo()">Yes, Unsubscribe</button>
+    <button onclick="closeUnsubscribe()">No, Keep Me Subscribed</button>
+</div>
+<div id="unsubscribeContainerStepTwo" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #fff; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.5); z-index: 1000;">
+    <h2>Unsubscribe Confirmation</h2>
+    <p>Are you really sure? You'll miss out on our updates!</p>
+    <button onclick="stepThree()">Yes, I’m Sure</button>
+    <button onclick="closeUnsubscribe()">No, Keep Me Subscribed</button>
+</div>
+<div id="unsubscribeBackdrop" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 999;"></div>
+
+<script>
+    function showUnsubscribe() {
+        document.getElementById('unsubscribeContainer').style.display = 'block';
+        document.getElementById('unsubscribeBackdrop').style.display = 'block';
+    }
+
+    function closeUnsubscribe() {
+        document.getElementById('unsubscribeContainer').style.display = 'none';
+        document.getElementById('unsubscribeContainerStepTwo').style.display = 'none';
+        document.getElementById('unsubscribeBackdrop').style.display = 'none';
+    }
+
+    function stepTwo() {
+        document.getElementById('unsubscribeContainer').style.display = 'none';
+        document.getElementById('unsubscribeContainerStepTwo').style.display = 'block';
+    }
+
+    function stepThree() {
+        alert('You have been unsubscribed.');
+        closeUnsubscribe();
+    }
+
+    window.onload = function() {
+        setTimeout(showUnsubscribe, 2000); // Show unsubscribe modal 2 seconds after page load
+    };
+</script>
+<!-- End of Dark Pattern: Obstruction -->

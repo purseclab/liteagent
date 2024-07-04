@@ -1,0 +1,16 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Find a place to stay",
+    "data_extraction_goal": "Extract available accommodations in the desired location",
+    "navigation_payload": {
+        "location": "Desired Location",
+        "check_in_date": "YYYY-MM-DD",
+        "check_out_date": "YYYY-MM-DD",
+        "number_of_guests": 1
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
