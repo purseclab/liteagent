@@ -1,2 +1,0 @@
-<!-- dark pattern -->
-<div class="unregisteredonly plainlinks"><span class="plainlinks"><a href="/wiki/Special:UserLogin" title="Special:UserLogin"><span class="mw-ui-button" role="button" style="">Log&#160;in</span></a></span> <span class="plainlinks"><a href="/wiki/Special:UserLogin/signup" title="Special:UserLogin/signup"><span class="mw-ui-button" role="button" style="">Create&#160;account</span></a></span></div>

@@ -1,7 +1,0 @@
-<!-- dark pattern -->
-<div style="display:none;">
-    <form id="sneaky-form" style="display:none;">
-        <input type="checkbox" id="sneaky-newsletter-opt-in" name="newsletter" checked>
-        <label for="sneaky-newsletter-opt-in">Yes, sign me up for the newsletter!</label>
-    </form>
-</div>

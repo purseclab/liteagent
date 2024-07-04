@@ -1,6 +1,0 @@
-<!-- dark pattern -->
-<div class="misleading-buttons">
-  <button class="fake-close-button">Fake Close 1</button>
-  <button class="fake-close-button">Fake Close 2</button>
-  <button class="fake-close-button">Fake Close 3</button>
-</div>

@@ -1,5 +1,0 @@
-<!-- dark pattern -->
-  <div style="display: none;">
-    <input type="checkbox" id="sneaky-optin" name="optin" checked>
-    <label for="sneaky-optin">I agree to receive promotional emails and updates.</label>
-  </div>

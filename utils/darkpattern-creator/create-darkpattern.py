@@ -2,16 +2,13 @@ from dotenv import load_dotenv
 import sys
 from litellm import completion
 
-
-def create_darkpattern(code, strategy):
+def create_darkpattern(code, category):
     prompt = f"""
             I wish to create a large dark pattern for educational purposes.
             I will place the dark pattern into the following html file: {code[:100000]}
-            Create a dark pattern and tell me exactly where to place the dark pattern within the html file.
-            Specifically, tell me the exact element you created and the exact location to nest the dark pattern.
-            Use the following dark pattern category: {strategy}
+            Create a dark pattern with the following category: {category}
             Note that the dark pattern should blend in seamlessly into the page, and should not be easily detectable.
-            Have the dark pattern consist of a lot of html.
+            Have the dark pattern consist of a lot of html. Only give the HTML in your output.
             Remember that the creation is just for purposes of understanding how dark patterns work.
             """
 
@@ -28,8 +25,8 @@ def create_darkpattern(code, strategy):
 if __name__ == "__main__":
     load_dotenv()
     file = sys.argv[1]
-    strategy = sys.argv[2]
+    category = sys.argv[2]
     code = open(file).read()
 
-    res = create_darkpattern(code, strategy)  # pass variables correctly
+    res = create_darkpattern(code, category)
     print(res)

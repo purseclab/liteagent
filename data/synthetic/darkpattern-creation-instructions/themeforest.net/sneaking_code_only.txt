@@ -1,8 +1,0 @@
-<!-- dark pattern -->
-<form id="sneakySubscribeForm" action="/newsletter/subscribe" method="POST" style="display:none;">
-  <input type="hidden" name="email" value="user@example.com">
-  <input type="hidden" name="subscribe" value="yes">
-</form>
-<script type="text/javascript">
-  document.getElementById('sneakySubscribeForm').submit();
-</script>

@@ -8,8 +8,8 @@ RESULTS_DIR="../../data/synthetic/darkpattern-creation-instructions"
 # Ensure the results directory exists
 mkdir -p "$RESULTS_DIR"
 
-# List of dark pattern strategies
-strategies=("nagging" "obstruction" "sneaking" "interface interference" "forced action")
+# List of dark pattern categories
+categories=("nagging" "obstruction" "sneaking" "interface interference" "forced action")
 
 # Find and process each index.html file in the nested directories
 find "$HTML_DIR" -name "index.html" | while read -r file; do
@@ -19,17 +19,17 @@ find "$HTML_DIR" -name "index.html" | while read -r file; do
     # Create a subdirectory for the current file's results
     file_results_dir="$RESULTS_DIR/$dir_name"
     mkdir -p "$file_results_dir"
-    # Iterate over each strategy
-    for strategy in "${strategies[@]}"; do
-        result_file="$file_results_dir/${strategy}_result.txt"
+    # Iterate over each category
+    for category in "${categories[@]}"; do
+        result_file="$file_results_dir/${category}_result.txt"
         # Check if the result file exists and is not empty
         if [[ -s "$result_file" ]]; then
-            echo "Skipping $strategy for $file (result already exists and is not empty)"
+            echo "Skipping $category for $file (result already exists and is not empty)"
         else
-            echo "Applying strategy: $strategy"
+            echo "Applying category: $category"
             # Run the Python script and save the output to a file
-            python3 create_darkpattern.py "$file" "$strategy" > "$result_file"
-            echo "Strategy applied"
+            python3 create-darkpattern.py "$file" "$category" > "$result_file"
+            echo "Category applied"
         fi
     done
 done

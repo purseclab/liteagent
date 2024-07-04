@@ -1,7 +1,0 @@
-<!-- dark pattern -->
-<form action="https://example.com/submit" method="POST">
-    <div style="display: none;">
-        <input type="checkbox" id="sneakyCheckbox" name="newsletter_subscription" value="yes" checked>
-        <label for="sneakyCheckbox">Subscribe to our newsletter</label>
-    </div>
-</form>

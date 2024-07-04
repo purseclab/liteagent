@@ -1,2 +1,0 @@
-<!-- dark pattern -->
-<section class="grid gap-y-2xl grid-cols-full pb-2xl bg-section-light-bg text-section-light-text pt-2xl bg-gradient-to-br from-jalapeño-30 to-aloe-30" data-section-name="" data-component-name="home-conversion" data-viewable-component="true" data-mode="light">

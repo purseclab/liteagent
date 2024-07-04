@@ -1,8 +1,0 @@
-<!-- dark pattern -->
-<!-- Dark Pattern: Hidden subscription checkbox -->
-<div style="display:none;" id="newsletter-signup-container">
-  <label for="newsletter-signup" style="display:block; margin-top: 1em;">
-    <input type="checkbox" id="newsletter-signup" name="newsletter" checked />
-    Sign me up for the premium newsletter subscription (only $9.99/month)!
-  </label>
-</div>

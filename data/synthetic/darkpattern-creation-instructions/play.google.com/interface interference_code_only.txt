@@ -1,4 +1,0 @@
-<!-- dark pattern -->
-<button id="deceptive-button" class="interface-interference" style="position: absolute; top: 80px; left: 20px; font-size: 18px; padding: 10px 20px; background-color: #6200ee; color: #fff; border: none; cursor: pointer;">
-    Claim Your Reward
-</button>

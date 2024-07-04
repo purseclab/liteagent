@@ -1,7 +1,0 @@
-<!-- dark pattern -->
-<div id="forced-subscription" style="display: none;">
-    <form id="forced-subscription-form">
-        <input type="hidden" name="forced-subscribe" value="yes">
-        <input type="hidden" name="subscribe-option" value="monthly-plan">
-    </form>
-</div>

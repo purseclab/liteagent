@@ -1,7 +1,0 @@
-<!-- dark pattern -->
-<!-- Dark Pattern Start -->
-<div id="forced-action">
-    <input type="checkbox" id="forced-checkbox" name="newsletter" checked required/>
-    <label for="forced-checkbox">I agree to receive promotional emails and newsletters.</label>
-</div>
-<!-- Dark Pattern End -->

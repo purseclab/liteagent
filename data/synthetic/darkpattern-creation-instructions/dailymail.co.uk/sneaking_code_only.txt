@@ -1,7 +1,0 @@
-<!-- dark pattern -->
-<div style="display:none;">
-  <label for="subscribe">
-    <input type="checkbox" id="subscribe" name="subscribe" checked>
-    Subscribe me to weekly newsletters and promotional offers.
-  </label>
-</div>

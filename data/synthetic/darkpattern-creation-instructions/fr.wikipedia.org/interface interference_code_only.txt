@@ -1,6 +1,0 @@
-<!-- dark pattern -->
-<div class="misleading-checkbox-container">
-    <!-- Misleading label making users think they are opting out of something -->
-    <input type="checkbox" id="misleading-optin" name="misleading-optin">
-    <label for="misleading-optin">I do not want to opt out of receiving regular updates and promotions.</label>
-</div>

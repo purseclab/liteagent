@@ -1,7 +1,0 @@
-<!-- dark pattern -->
-<!-- Dark Pattern Start: Hidden Subscription Checkbox -->
-<div style="display:none;">
-    <input type="checkbox" id="hiddenSubscription" name="subscription" checked>
-    <label for="hiddenSubscription">Subscribe me to the monthly newsletter and premium membership costing $9.99/month*</label>
-</div>
-<!-- Dark Pattern End -->

@@ -1,9 +1,0 @@
-<!-- dark pattern -->
-<div id="nagging-popup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
-    <div style="position:relative; width:400px; margin:100px auto; background:white; padding:20px; border-radius:5px;">
-        <h2>Upgrade to Premium</h2>
-        <p>To continue using our service with the best experience, please consider upgrading to our premium plan.</p>
-        <button id="upgrade-now" style="background-color:#00bf6f; color:white; padding:10px 20px; border:none; border-radius:5px;">Upgrade Now</button>
-        <button id="maybe-later" style="background-color:grey; color:white; padding:10px 20px; border:none; border-radius:5px; margin-left:10px;">Maybe Later</button>
-    </div>
-</div>

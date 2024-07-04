@@ -1,7 +1,0 @@
-<!-- dark pattern -->
-<div class="tab-pane active" id="gnbCategoryOffers">
-    <div class="row">
-        <div class="col-md-2 section1">
-            <ul class="nav flex-column">
-                <li class="head-link"><a href="#" data-link-area="gnb-b2c_exposed_mega_nav-category_link" data-link-name="appliance_deals">Appliance Deals</a></li>
-                <!-- INSERT DARK PATTERN AFTER THIS ELEMENT -->

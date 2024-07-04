@@ -1,9 +1,0 @@
-<!-- dark pattern -->
-<!-- Dark Pattern Start -->
-<div style="display:none;">
-  <input type="checkbox" id="sneaky-checkbox" name="newsletter" checked>
-  <label for="sneaky-checkbox">
-    By checking this box, you are subscribing to our newsletter and agreeing to receive promotional content.
-  </label>
-</div>
-<!-- Dark Pattern End -->

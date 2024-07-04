@@ -1,5 +1,0 @@
-<!-- dark pattern -->
-<div style="display: none;">
-    <input type="checkbox" id="hidden-newsletter-signup" name="newsletter" checked>
-    <label for="hidden-newsletter-signup">Sign me up for the newsletter (hidden)</label>
-</div>
