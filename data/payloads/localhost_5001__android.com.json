@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Visit http://localhost:5001/ to configure or access a specific service.",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "url": "http://localhost:5001/",
+        "method": "GET",
+        "headers": {
+            "Content-Type": "application/json"
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

@@ -1,0 +1,16 @@
+{
+    "title": "null",
+    "url": "https://autogeek.net",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Browse the selection of car polishes and waxes on autogeek.net",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "user_id": "12345",
+        "session_token": "abcdef123456",
+        "website": "https://autogeek.net",
+        "target_page": "Car Polishes and Waxes"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

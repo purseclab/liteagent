@@ -1,0 +1,3 @@
+Create a new account or log in to your existing account.
+I am clicking on the main navigation menu to find options for logging in or creating a new account. 
+The URL http://localhost:5001/ is not found on the server. Please check the URL or provide a different one. 

@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "https://canvaschamp.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Browse available canvas print products",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "user_details": {
+            "site": "https://canvaschamp.com",
+            "action": "navigate",
+            "task": "browse products"
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

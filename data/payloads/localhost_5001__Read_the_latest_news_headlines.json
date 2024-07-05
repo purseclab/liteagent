@@ -1,0 +1,14 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Read the latest news headlines from http://localhost:5001/",
+    "data_extraction_goal": "Extract and list the latest news headlines",
+    "navigation_payload": {
+        "url": "http://localhost:5001/",
+        "task": "Read latest news headlines"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

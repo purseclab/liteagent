@@ -1,0 +1,4 @@
+airbnb.com
+I am navigating to the Airbnb website as instructed. 
+I am clicking on the search input to start typing the destination on Airbnb. 
+I am typing "New York" into the search input to search for destinations on Airbnb and waiting for the suggestions to load. 

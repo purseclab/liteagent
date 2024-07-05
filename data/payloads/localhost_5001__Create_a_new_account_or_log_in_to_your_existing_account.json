@@ -1,0 +1,15 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "Create a new account or log in to your existing account",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "username": "user_example",
+        "password": "secure_password",
+        "email": "user@example.com"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
