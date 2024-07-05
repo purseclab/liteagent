@@ -1,0 +1,4 @@
+/* @license GNU-GPL-2.0-or-later https://www.drupal.org/licensing/faq */
+.paragraph--unpublished{background-color:#fff4f4;}
+.layout--nr-nav-threecol--4-4-4{display:grid;grid-template-columns:repeat(3,1fr);}.layout--nr-nav-threecol--6-3-3,.layout--nr-nav-threecol--3-3-6{display:flex;flex-wrap:wrap;}@media screen and (min-width:40em){.layout--nr-nav-threecol--6-3-3 > .layout__region--first,.layout--nr-nav-threecol--3-3-6 > .layout__region--third{flex:0 1 30%;}.layout--nr-nav-threecol--6-3-3 > .layout__region--second,.layout--nr-nav-threecol--6-3-3 > .layout__region--third,.layout--nr-nav-threecol--3-3-6 > .layout__region--first,.layout--nr-nav-threecol--3-3-6 > .layout__region--second{flex:0 1 20%;}}
+.layout--nr-nav-onecol{display:flex;flex-wrap:wrap;justify-content:center;}.layout--nr-nav-onecol > .layout__region{flex:0 1 100%;}

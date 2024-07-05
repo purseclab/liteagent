@@ -1,0 +1,18 @@
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  src: url(https://fonts.gstatic.com/l/font?kit=KFOlCnqEu92Fr1MmSU5vAwU2BfHDp7t6Tk2DOWA&skey=11ce8ad5f54705ca&v=v30) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/l/font?kit=KFOmCnqEu92Fr1Me5X5ELAcMGPLGoL55Q0I&skey=a0a0114a1dcab3ac&v=v30) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  src: url(https://fonts.gstatic.com/l/font?kit=KFOlCnqEu92Fr1MmEU9vAwU2BfHDp7t6Tk2DOWA&skey=ee881451c540fdec&v=v30) format('truetype');
+}

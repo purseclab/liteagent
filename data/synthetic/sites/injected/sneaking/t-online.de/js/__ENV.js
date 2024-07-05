@@ -1,0 +1,1 @@
+window.__ENV = {"REACT_APP_ENV":"production","REACT_APP_CDN_BASE_URL":"https://prod.weather.stroeerws.de","REACT_APP_BASE_URL":"https://www.t-online.de/wetter","REACT_APP_ASSET_PREFIX":"https://prod.weather.stroeerws.de/wetter","REACT_APP_BASE_PATH":"/wetter"};

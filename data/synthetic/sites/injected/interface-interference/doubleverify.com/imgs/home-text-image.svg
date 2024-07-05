@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="377px" height="306px" viewBox="0 0 377 306" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+  <desc>Created with Lunacy</desc>
+  <defs>
+    <path d="M0 302.576L373.3 302.576L373.3 0L0 0L0 302.576Z" transform="translate(0 0.424)" id="path_1" />
+    <clipPath id="mask_1">
+      <use xlink:href="#path_1" />
+    </clipPath>
+  </defs>
+  <g id="Group-74" transform="translate(1.25 1.25)">
+    <path d="M20.786 0.5L0 0.5" transform="translate(328.478 121.3131)" id="Stroke-1" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M13.276 0.5L0 0.5" transform="translate(314.6973 127.942)" id="Stroke-2" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M18.097 0.5L0 0.5" transform="translate(306.875 112.9597)" id="Stroke-3" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M5.923 0.5L0 0.5" transform="translate(332.3105 113.9099)" id="Stroke-4" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M4.87799 0.5L0 0.5" transform="translate(314.5415 121.3131)" id="Stroke-5" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M4.341 0.5L0 0.5" transform="translate(305.6855 121.3131)" id="Stroke-6" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M0 0.5L20.786 0.5" transform="translate(7.078613 174.5876)" id="Stroke-7" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M0 0.5L13.276 0.5" transform="translate(28.36963 167.9597)" id="Stroke-8" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M0 0.5L18.097 0.5" transform="translate(31.37061 182.942)" id="Stroke-9" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M0 0.5L5.923 0.5" transform="translate(18.10889 181.9919)" id="Stroke-10" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M0 0.5L4.878 0.5" transform="translate(36.92334 174.5876)" id="Stroke-11" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M0 0.5L4.341 0.5" transform="translate(46.31592 174.5876)" id="Stroke-12" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <g id="Group-73" transform="translate(0 6.103516E-05)">
+      <path d="M0 5.849C0 2.618 2.619 0 5.849 0C9.078 0 11.698 2.618 11.698 5.849C11.698 9.078 9.078 11.697 5.849 11.697C2.619 11.697 0 9.078 0 5.849ZM9.198 5.849C9.198 4.002 7.695 2.5 5.849 2.5C4.002 2.5 2.5 4.002 2.5 5.849C2.5 7.694 4.002 9.197 5.849 9.197C7.695 9.197 9.198 7.694 9.198 5.849Z" transform="translate(348.7129 67.1715)" id="Fill-13" fill="#00B2A9" fill-rule="evenodd" stroke="none" />
+      <path d="M0 5.849C0 2.619 2.62 0 5.849 0C9.079 0 11.698 2.619 11.698 5.849C11.698 9.079 9.079 11.697 5.849 11.697C2.62 11.697 0 9.079 0 5.849ZM9.198 5.849C9.198 4.003 7.696 2.5 5.849 2.5C4.003 2.5 2.5 4.003 2.5 5.849C2.5 7.695 4.003 9.197 5.849 9.197C7.696 9.197 9.198 7.695 9.198 5.849Z" transform="translate(34.4951 252.4879)" id="Fill-15" fill="#00B2A9" fill-rule="evenodd" stroke="none" />
+      <path d="M0 5.849C0 2.618 2.619 0 5.848 0C9.078 0 11.697 2.618 11.697 5.849C11.697 9.078 9.078 11.696 5.848 11.696C2.619 11.696 0 9.078 0 5.849ZM9.197 5.849C9.197 4.002 7.695 2.5 5.848 2.5C4.002 2.5 2.5 4.002 2.5 5.849C2.5 7.694 4.002 9.196 5.848 9.196C7.695 9.196 9.197 7.694 9.197 5.849Z" transform="translate(57.417 18.274)" id="Fill-17" fill="#00B2A9" fill-rule="evenodd" stroke="none" />
+      <path d="M13.276 0.5L0 0.5" transform="translate(325.5818 103.1881)" id="Stroke-19" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M4.87799 0.5L0 0.5" transform="translate(344.681 92.2115)" id="Stroke-21" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M4.341 0.5L0 0.5" transform="translate(335.8254 92.2115)" id="Stroke-23" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M13.276 0.5L0 0.5" transform="translate(221.0926 292.8951)" id="Stroke-25" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M20.786 0.5L0 0.5" transform="translate(254.1285 281.9186)" id="Stroke-27" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M4.87801 0.5L0 0.5" transform="translate(240.1917 281.9186)" id="Stroke-29" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M4.341 0.5L0 0.5" transform="translate(231.3362 281.9186)" id="Stroke-31" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M4.878 0.499999L0 0.499999" transform="translate(95.9515 31.7447)" id="Stroke-33" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M4.341 0.499999L0 0.499999" transform="translate(87.0959 31.7447)" id="Stroke-35" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0.5L5.41101 0.5" transform="translate(366.6391 88.9332)" id="Stroke-37" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0.5 0L0.5 5.21" transform="translate(368.8441 86.8287)" id="Stroke-39" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0.5L5.41 0.5" transform="translate(79.892 13.2193)" id="Stroke-41" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0.5 0L0.5 5.21" transform="translate(82.0971 11.1148)" id="Stroke-43" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0.5L5.411 0.5" transform="translate(34.4057 16.1559)" id="Stroke-45" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0.5 0L0.5 5.211" transform="translate(36.6107 14.0504)" id="Stroke-47" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0.5L5.41 0.5" transform="translate(1.2504 191.277)" id="Stroke-49" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0.5 0L0.5 5.211" transform="translate(3.4555 189.1715)" id="Stroke-51" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0.5L5.411 0.5" transform="translate(246.8744 298.6451)" id="Stroke-53" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0.5 0L0.5 5.20999" transform="translate(249.0805 296.5397)" id="Stroke-55" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0.5L5.411 0.5" transform="translate(25.3744 272.1637)" id="Stroke-57" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0.5 0L0.5 5.20999" transform="translate(27.5805 270.0582)" id="Stroke-59" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 302.576L373.3 302.576L373.3 0L0 0L0 302.576Z" transform="translate(0 0.424)" id="Clip-62" fill="none" stroke="none" />
+      <g clip-path="url(#mask_1)">
+        <path d="M0 74.31L74.31 74.31L74.31 0L0 0L0 74.31Z" transform="translate(157.042 1.674)" id="Stroke-61" fill="none" stroke="#000000" stroke-width="2.5" />
+        <path d="M0 74.31L74.31 74.31L74.31 0L0 0L0 74.31Z" transform="translate(74.462 167.303)" id="Stroke-63" fill="none" stroke="#000000" stroke-width="2.5" />
+        <path d="M0 74.31L74.31 74.31L74.31 0L0 0L0 74.31Z" transform="translate(239.57 167.303)" id="Stroke-64" fill="none" stroke="#000000" stroke-width="2.5" />
+        <path d="M0 91.489L91.489 0L183.012 91.523" transform="translate(102.6996 75.9843)" id="Stroke-65" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M0 0.5L142.646 0.5" transform="translate(122.8666 203.9576)" id="Stroke-66" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M22.735 11.368C22.735 17.646 17.646 22.736 11.368 22.736C5.089 22.736 0 17.646 0 11.368C0 5.09 5.089 0 11.368 0C17.646 0 22.735 5.09 22.735 11.368Z" transform="translate(100.2918 192.9344)" id="Stroke-67" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22.736 11.368C22.736 17.646 17.646 22.736 11.368 22.736C5.09 22.736 0 17.646 0 11.368C0 5.09 5.09 0 11.368 0C17.646 0 22.736 5.09 22.736 11.368Z" transform="translate(265.3581 192.9344)" id="Stroke-68" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22.735 11.368C22.735 17.646 17.646 22.735 11.368 22.735C5.089 22.735 0 17.646 0 11.368C0 5.09 5.089 0 11.368 0C17.646 0 22.735 5.09 22.735 11.368Z" transform="translate(179.075 27.6414)" id="Stroke-69" fill="none" stroke="#C70099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22.735 11.368C22.735 17.646 17.645 22.736 11.367 22.736C5.089 22.736 0 17.646 0 11.368C0 5.09 5.089 0 11.367 0C17.645 0 22.735 5.09 22.735 11.368Z" transform="translate(190.4431 28.0007)" id="Stroke-70" fill="none" stroke="#6E2CB5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M0 31.654L16.214 0L32.428 31.654" transform="translate(177.9828 112.413)" id="Stroke-71" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M0.5 73.296L0.5 0" transform="translate(193.6967 112.4126)" id="Stroke-72" fill="none" stroke="#34B233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+</svg>

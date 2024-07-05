@@ -1,0 +1,1197 @@
+
+
+/* --- Popup --- */
+
+.popup {
+	position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+	z-index: 100;
+	opacity: 0;
+	visibility: hidden;
+}
+
+.popup .overlay {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	top: 0;
+	background-color: rgba(40, 35, 35, .8);
+}
+.popup.show{
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-wraper,
+.popup-wraper-wide{
+    border-radius: 10px;
+    background-color: #fff;
+    position: relative;
+    top: 10%;
+    left: 50%;
+    -webkit-transform: translateX(-50%) scale(0);
+    transform: translateX(-50%) scale(0);
+    -webkit-transition: all .3s;
+    -webkit-transition: all .05s ease-out;
+    transition: all .05s ease-out;
+    max-width: 700px;
+    min-width: 500px;
+}
+
+/* promo popup */
+.popup-promo .popup-wraper {
+	max-width: 900px;
+	background-color: #ededed;
+}
+
+.popup-promo .card-radio-wrap {
+	font-size: 0.8em;
+	margin-bottom: 30px;
+}
+
+.popup-promo .card-radio-wrap .showTooltip {
+	margin-left: 10px;
+}
+
+.popup.popup-promo .flex-3-col .col {
+	align-items: center;
+}
+
+.popup-dns-plan-periods .popup-wraper {
+	max-width: 500px;
+}
+
+.popup-dns-plan-periods .card-radio-wrap {
+	margin-bottom: 20px;
+	padding: 0 69px;
+	justify-content: center;
+}
+
+.popup-dns-plan-periods .card-radio-wrap label {
+	height: 30px;
+	font-size: 0.8em;
+}
+
+.popup-dns-plan-periods .card-radio-wrap .radiobutton, .popup-dns-plan-periods .card-radio-wrap .card-checkbox {
+	left: 40px;
+}
+
+.popup-wraper-wide {
+	max-width: none;
+	min-width: auto;
+}
+
+.popup.show .popup-wraper,
+.popup.show .popup-wraper-wide{
+    -webkit-transform: translateX(-50%) scale(1);
+    transform: translateX(-50%) scale(1);
+}
+
+.close-popup {
+	border-radius: 50%;
+	background-color: #fff;
+	width: 35px;
+	height: 35px;
+	position: absolute;
+	top: -15px;
+	right: -15px;
+    cursor: pointer;
+	box-shadow: -1px 1px 2px 0 #a79f9e;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-ms-flex-align: center;
+	align-items: center;
+}
+
+.close-btn svg{
+    width: 21px;
+	position: relative;
+}
+
+.close-btn svg:not(*:root) {
+	position: absolute;
+}
+
+.close-x{
+	stroke: #8a8a8a;
+	fill: transparent;
+	stroke-width: 5px;
+	stroke-linecap: round;
+	-webkit-transition: all .1s ease;
+	transition: all .1s ease;
+}
+
+.close-popup:hover .close-x{
+    stroke: #ff6016;
+}
+
+.popup-content {
+	border-radius: 10px;
+	padding: 30px;
+	overflow: hidden;
+}
+
+.popup-buttons {
+	border-radius: 10px;
+	padding: 0 30px 30px 30px;
+	overflow: hidden;
+}
+
+.popup-content-tabs {
+    padding: 0;
+}
+
+.popup h2{
+    margin: 0 auto 30px;
+}
+
+.popup .mb-0 {
+    margin: 0;
+}
+
+.popup hr{
+    margin: 15px 0;
+}
+
+.popup .d-b{
+    padding: 30px 0;
+}
+
+.msg{
+    color: #fff;
+    padding: 10px;
+}
+
+.msg.msg-ok{
+    background-color: #00a714;
+}
+
+.msg.msg-no{
+    background-color: #ef4c4c;
+}
+
+
+/* popup forms*/
+
+.popup-form-wraper li {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	-webkit-box-align: baseline;
+	-ms-flex-align: baseline;
+	align-items: baseline;
+    margin-bottom: 20px;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.popup-form-wraper li label:not(.label-right) {
+	-webkit-box-flex: 1;
+	-ms-flex: 1 0 120px;
+	flex: 1 0 120px;
+	max-width: 220px;
+	margin: 0 20px 0 0;
+    min-width: 220px;
+}
+
+.popup-form-wraper.long-label li label:not(.label-right) {
+	max-width: 230px;
+	min-width: 230px;
+}
+
+.importZoneFileContainer .popup-form-wraper li label:not(.label-right) {
+	margin-right: 50px;
+}
+
+.popup-form-wraper.csr-form li label.ssl-change-verification-method-label:not(.ssl-mail-label) {
+	-webkit-box-flex: 1;
+	-ms-flex: 1 0 120px;
+	flex: 1 0 120px;
+	max-width: auto;
+	margin: 0 0 0 30px;
+    min-width: auto;
+}
+
+.label-right {
+	margin: 0 0 0 270px;
+}
+
+.popup-form-wraper li label.label-auto {
+	max-width: none;
+	min-width: auto;
+	-ms-flex-preferred-size: auto;
+	flex-basis: auto;
+	-webkit-box-flex: 0;
+	-ms-flex-positive: 0;
+	flex-grow: 0;
+}
+
+.popup-form-wraper .label-top {
+	max-width: none !important;
+	-ms-flex-preferred-size: auto !important;
+	flex-basis: auto !important;
+	width: 100%;
+}
+
+.popup-form-wraper li > label + *,
+.label-right{
+	-webkit-box-flex: 1;
+	-ms-flex: 1 0 220px;
+	flex: 1 0 220px;
+}
+
+.popup-form-wraper .flex-2-col label {
+	min-width: 100% !important;
+	margin-bottom: 5px !important;
+}
+
+.popup-form-wraper .add-info{
+    margin-top: 5px;
+    color: #777;
+    font-style: italic;
+    width: 100%;
+}
+
+.popup-form-wraper input:not(button),
+.popup-form-wraper textarea,
+.popup-form-wraper select{
+    max-width: 100%;
+}
+
+.popup-form-wraper input.file-input-width,
+.popup-form-wraper textarea.file-input-width {
+	width: 100%;
+}
+
+.popup-form-wraper textarea.file-input-width {
+	height: 150px;
+}
+
+.popup .flex-3-col .col {
+	-webkit-box-align: end;
+	-ms-flex-align: end;
+	align-items: flex-end;
+}
+
+.row-content-mb10{
+    margin-bottom: 10px;
+}
+
+.column-content {
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	-webkit-box-align: start !important;
+	-ms-flex-align: start !important;
+	align-items: flex-start !important;
+}
+
+.column-content > * {
+	-ms-flex-preferred-size: auto !important;
+	flex-basis: auto !important;
+	margin-bottom: 10px !important;
+}
+
+.column-content .strech{
+    -ms-flex-item-align: stretch;
+    align-self: stretch;
+}
+
+/* -- Domain name chech -- */
+
+.popup-domain-names-check .popup-content {
+	width: 700px;
+}
+
+.domain-check-input{
+    width: 260px;
+}
+
+.domain-check-result .result-wraper{
+    padding: 30px;
+}
+
+/*
+.domain-check-result .result-wraper span{
+    padding-right: 30px;
+}
+*/
+
+.domain-check-result .msg i{
+    font-style: italic;
+    font-weight: bold;
+}
+.domain-names-input{
+    margin-bottom: 30px;
+}
+
+.domain-names-input .s-t{
+    padding-left: 15px;
+}
+
+.single-domain-check{
+    visibility: hidden;
+    opacity: 0;
+    -webkit-transition: all .3s ease-out;
+    transition: all .3s ease-out;
+}
+
+.bulk-domain-check{
+    height: 1px;
+    opacity: 0;
+    -webkit-transition: all .3s ease-out;
+    transition: all .3s ease-out;
+    overflow: hidden;
+}
+
+.single-domain-check.focus,
+.bulk-domain-check.focus{
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+    height: auto;
+}
+
+.domain-check-results{
+    border-top: 1px solid #ddd;
+}
+
+
+/* -- Sign in / Sign up popup -- */
+
+.popup-login .popup-wraper{
+    max-width: 500px;
+}
+
+.popup .register-form {
+	margin: 0 40px;
+}
+
+.popup .register-form input{
+    display: block;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.popup .register-form .links{
+    margin-top: 30px;
+}
+.popup .register-form label{
+    margin: 30px 0 30px 30px;
+    display: block;
+    width: auto;
+}
+
+/* -- Registrant-info Popup -- */
+
+.popup .registrant-info table td:first-child,
+.popup .contacts table td:first-child {
+	width: 35%;
+	padding-right: 5%;
+}
+
+.popup .registrant-info table td:last-child,
+.popup .contacts table td:last-child {
+	width: 60%;
+}
+
+.popup .registrant-info table td,
+.popup .contacts table td {
+	padding: 5px 0;
+}
+
+.popup .registrant-info table td:first-child label, 
+.popup .contacts table td:first-child label {
+    margin: 0;
+}
+
+.popup .registrant-info table input[type="text"],
+.popup .registrant-info table input[type="email"],
+.popup .registrant-info table select,
+.popup .contacts table input[type="text"],
+.popup .contacts table input[type="email"],
+.popup .contacts table select {
+	width: 100%;
+}
+
+.popup .registrant-info .phone-code,
+.popup .contacts .phone-code {
+   width: 30% !important;
+}
+
+.popup .registrant-info .phone-number,
+.popup .contacts .phone-number {
+	width: 67% !important;
+}
+
+.popup .contacts td.password input {
+	width: 100%;
+}
+
+/* -- Expandable - block -- */
+
+.expand-block{
+    border-bottom: 1px solid #ccc;
+    background-size: 7px 7px, 7px 7px;
+    background-position: calc(100% - 30px) 22px, calc(100% - 23px) 22px;
+    -webkit-transition: all .3s ease-out;
+    transition: all .3s ease-out;
+}
+
+.expand-block:hover{
+    border-bottom: 1px solid #ff6016;
+background-image: linear-gradient(45deg, transparent 50%, #ff6016 50%), linear-gradient(135deg, #ff6016 50%, transparent 50%);
+}
+
+.expand-block.expand{
+    -webkit-appearance: none;
+  -moz-appearance: none;
+    background-image:
+    linear-gradient(135deg, transparent 50%, gray 50%),
+    linear-gradient(45deg, gray 50%, transparent 50%);
+}
+
+.expand-block.expand:hover{
+    border-bottom: 1px solid #ccc;
+}
+
+.expand-head {
+	padding-top: 15px;
+    cursor: pointer;
+}
+
+.expand-head p{
+    padding-bottom: 15px;
+}
+
+.expand-content{
+    height: 0px;
+    overflow: hidden;
+    -webkit-transition: all .3s ease-out;
+    transition: all .3s ease-out;
+}
+
+.expand .expand-content{
+    height: auto;
+    padding-top: 5px;
+}
+
+.expand-content label,
+.domain-names-input + p + div > label{
+	width: 14%;
+	display: inline-block;
+	margin: 0 0px 15px 30px;
+	max-height: 19px;
+}
+
+.expand-content .tld-name {
+	width: 95%;
+	display: inline-block;
+	overflow: hidden;
+}
+
+.expand-block .select-all{
+    visibility: hidden;
+    opacity: 0;
+    margin: 0 30px 0 60px;
+    -webkit-transition: all .5s;
+    transition: all .5s;
+}
+
+.expand-block.expand .select-all{
+    visibility: visible;
+    opacity: 1;
+    margin: 0 30px 0 40px;
+}
+
+.domain-check-results li {
+	display: flex;
+	max-width: 700px;
+	padding: 6px 30px;
+	margin-bottom: 10px;
+	-webkit-transition: all .3s;
+	transition: all .3s;
+	justify-content: space-between;
+}
+
+.domain-check-results li:hover{
+    background-color: rgba(255,255,255,.8);
+}
+
+.domain-check-results form {
+	margin-left: 10px;
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+}
+
+.domain-check-results form button {
+	transform: translateY(0) !important;
+	margin-left: 10px;
+}
+
+.domain-check-results span {
+	flex-grow: 1;
+	flex-wrap: wrap;
+	word-break: break-all;
+}
+
+/* New Zone popup */
+
+.popup-content .newZoneButtonsContainer {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	-ms-flex-pack: distribute;
+	justify-content: space-around;
+}
+
+.popup-content .newZoneBox.card-gradient {
+	background-color: #e0e0e0;
+	border: none;
+	padding: 10px;
+	width: 200px;
+	-webkit-box-shadow: 0 2px 0px 0 rgba(72,62,52,.3);
+	box-shadow: 0 2px 0px 0 rgba(72,62,52,.3);
+	border-radius: 8px;
+	cursor: pointer;
+	text-align: left;
+	color: #333;
+	font-family: 'Nunito', sans-serif;
+	display: inline-flex;
+	flex-direction: column;
+	flex-grow: 1;
+	margin: 0 10px 20px;
+}
+
+.lang-bg .popup-content .newZoneBox.card-gradient,
+.lang-ru .popup-content .newZoneBox.card-gradient,
+.lang-ua .popup-content .newZoneBox.card-gradient {
+	font-family: 'Rubik', sans-serif;
+}
+
+.popup-content .newZoneBox.card-gradient b {
+	font-size: 1.15em;
+}
+
+.popup-content .newZoneBox.card-gradient p,
+.popup-content .newZoneBox.card-gradient span {
+	margin: 5px 0 0 0 !important;
+	font-size: 1.05em;
+}
+
+.popup-content .newZoneBox.card-gradient:hover {
+     -webkit-box-shadow: 0 0 0 2px #ff6921 !Important;
+     box-shadow: 0 0 0 2px #ff6921 !Important;
+}
+
+.popup-content .importButtonsContainer .card-gradient {
+	margin-bottom: 0;
+}
+
+.popup-content .newZoneBox p,
+.popup-content .newZoneBox span {
+	padding-bottom: 0;
+}
+
+.popup-form-wraper li.v-t {
+	display: inline;
+	vertical-align: top;
+}
+
+/*only for Safari*/
+@supports (background: -webkit-named-image(i)) {
+	.popup-form-wraper li.v-t {
+		display: inline-block;
+		vertical-align: top;
+	}
+}
+
+.popup-form-wraper li.v-t label.title {
+	vertical-align: top;
+	display: table-cell;
+}
+
+.popup-form-wraper li.v-t div {
+	vertical-align: top;
+	display: table-cell;
+}
+
+
+.popup-form-wraper li label.import-records {
+	min-width: 120px;
+	padding-left: 43px;
+	max-height: 27px;
+}
+.popup-form-wraper li label.import-records span.checkbox {
+	left: 20px;
+}
+
+.check-all-box {
+	min-width: 120px;
+	padding-left: 43px;
+	max-height: 27px;
+}
+
+.check-all-box span.checkbox {
+	left: 20px;
+}
+
+.select-input-type {
+	
+}
+/* cloudPage and cloudMessage */
+
+.popup-message { z-index: 500; }
+.popup-message .popup-content {background-color: #ededed;}
+.popup-message .popup-wraper {max-width: 600px;}
+
+.popup-confirmation { z-index: 1000; }
+
+/* General */
+
+.popup-700,
+.popup-message .popup-wraper.popup-700{
+	max-width: none;
+	min-width: auto;
+	width: 700px;
+}
+
+.popup-message .popup-button {
+	margin-top: 25px;
+}
+
+/* Locking thextareas from resizing */
+.popup-content textarea {
+	max-width: 99.3%;
+}
+
+/* cloud domains */
+.popup-content .cloudDomainsPage {
+	float:left;
+	width:100%;
+}
+.popup-content .cloudDomainsPageh1 {
+	margin:0;
+	padding:0;
+}
+.popup-content .cloudDomainsPage h3 {
+	margin: 20px 0 0 0;
+	padding: 0;
+	font-size: 18.7167px;
+	font-weight: bold;
+}
+.popup-content .cloudDomainsPage form {
+	margin: 20px 0 10px 0;
+}
+.popup-content .cloudDomainsPage form p {
+	padding:0;
+	margin: 5px 0 5px 0;
+}
+.popup-content .cloudDomainsPage #cloudDomainsContainer,
+.popup-content .cloudDomainsPage #apiSubUserZones,
+.popup-content .cloudDomainsPage #apiSubUserRegisteredDomains {
+	width:96%;
+	margin: 5px 0 10px 0;
+	-webkit-box-sizing: content-box;
+	box-sizing: content-box;
+}
+.popup-content .cloudDomainsPage #bulkDomains {
+	width:98%;
+	height:100px;
+	margin:5px 0 5px 0;
+}
+
+.popup-content .cloudDomainsColumn {
+	width: 49%;
+}
+
+/* Notes popup */
+.popup .popup-form-wraper .textarea {
+	width: 99%;
+	height: 200px !important;
+}
+
+/* Transfer popup (more / checkout buttons) */
+.twoButtons a:first-child {
+	margin-right: .5em;
+}
+.twoButtons a:last-child {
+	margin-left: .5em;
+}
+
+/* Fixing the bigger font size */
+.popup .dashboard-table thead tr th:nth-child(2) {
+	font-size: 1em;
+}
+
+/* Bulk domain register */
+.popup-content .bulk-domain-textarea {
+	width: 310px !important;
+	height: 179px;
+}
+
+.importAXFRContainer tfoot td + td label {
+	margin-left: 0;
+}
+
+.ns-server {
+	width: 35%;
+	height: 30px;
+}
+
+.add-edit-forwards .grid {
+	grid-column-gap: 10px;
+	/*grid-template-columns: 2fr auto 1fr 1fr;*/
+    grid-template-columns: 40% 20px 20% 32%;
+}
+
+.grid label{
+    margin: 0;
+}
+
+.add-edit-forwards .grid .box-1-2,
+.add-edit-forwards .grid .box-2-2,
+.add-edit-forwards .grid .box-3-2,
+.add-edit-forwards .grid span{
+	grid-row: 2;
+}
+
+.add-edit-forwards .grid span {
+    -ms-flex-item-align: center;
+    align-self: center;
+}
+
+.add-edit-forwards .grid .box-2 {
+	grid-column: 3;
+}
+    
+.add-edit-forwards .grid .long-domain {
+	grid-row: 3;
+	grid-column: 1/5;
+	margin-top: 10px;
+}
+
+.popup-form-wraper .flex-line {
+	flex-wrap: nowrap;
+}
+
+.col.flex-line input {
+	width: auto;
+	flex: 1 0 auto;
+	min-width: auto;
+	max-width: 20%;
+}
+
+.col.flex-line .fo-span{
+	flex: 0;
+}
+
+.col.flex-line .fo-domain{
+	max-width: 100%;
+}
+
+.col.flex-line .fo-port{
+	max-width: 60px;
+}
+
+.ssl-popup-textarea {
+	min-height: 300px;
+}
+
+.ml-30 {
+	margin-left: 30px;
+}
+
+.panel-features {
+	width: 43%;
+	margin: 0 25px 0 10px;
+}
+
+.google-workspace-renew-form {
+	width: 50%;
+}
+
+.google-workspace-users-form {
+	width: 70%;
+}
+.google-workspace-renew-form label:first-child {
+	margin-left: 0;
+}
+
+.popup-form-wraper.google-workspace-admin-form .transfer {
+	margin-bottom: 10px;
+}
+
+.google-workspace-admin-form .transfer.no-border {
+	margin-left: 30px;
+}
+
+.google-workspace-admin-form .hide-transfer {
+	display: none;
+}
+
+.google-workspace-admin-form .phone-code {
+	width: 10% !important;
+	flex: 0 1 auto;
+	float: left;
+	-webkit-box-flex: 0;
+	-ms-flex: 0 1 auto;
+}
+
+.google-workspace-admin-form .phone-number {
+	width: 50% !important;
+	margin-left: 2%;
+}
+
+.google-workspace-admin-form .country-filed {
+	width: 50%;
+}
+
+form.ssl-change-verification-method label:not(.label-right) {
+	margin-left: 30px;
+}
+
+form.ssl-change-verification-method label.ssl-mail-label {
+	margin-left: 0;
+}
+
+.popup-message-background {
+	background-color: #ededed;
+}
+
+.popup-form-wraper li label.state-label {
+	max-width: 150px;
+	min-width: 150px;
+}
+
+.popup-form-wraper.group-rename-popup ul {
+	margin: 0 50px;
+}
+
+.popup-form-wraper li label:not(.label-right).monitoring-custom-header {
+	margin-left: 30px;
+}
+
+.popup-form-wraper li label.w-100 {
+	width: 100%;
+}
+
+/* Mobile/Responsive popups */
+
+@media only screen and (max-width: 1400px) {
+	/* cloud domains */
+	.popup-content .cloudDomainsColumn {
+		width: 100%;
+	}
+}
+
+@media only screen and (max-width: 870px) {
+    .flex-2-col{
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+        flex-direction: row;
+    }
+    
+    .flex-2-col .col {
+        width: 49%;
+    }
+    
+}
+
+@media only screen and (max-width: 750px) {
+    .popup-wraper,
+    .popup-wraper-wide {
+        min-width: 100%;
+        border-radius: 0;
+        top: 0;
+    }
+    .popup .register-form {
+        margin: 0 10px;
+    }
+    .popup .register-form .links {
+        margin-top: 30px;
+        white-space: normal;
+    }
+
+    .close-popup {
+        right: 10px;
+        top: 0px;
+        -webkit-box-shadow: none;
+        box-shadow: none;
+        font-size: 1.4em;
+        color: #c2c2c2;
+	background-color: transparent;
+    }
+    
+    /* Chech domain names popup */
+    
+    .popup-content-tabs .tabs + .viewport .overview > div {
+        width: 50%;
+        /*min-width: 360px;*/
+    }
+    
+    .popup-content-tabs .tabs + .viewport .overview{
+        width: 200%;
+    }
+    
+    .popup-content-tabs .tabs ul{
+        height: 4em;
+    }
+
+    .popup-form-wraper input.file-input-width,
+    .popup-form-wraper textarea.file-input-width {
+	    width: 100%;
+    }
+	
+	/* failover add/edit */
+	span.fo-info {
+		display: none;
+	}
+    
+    
+    /* DNS Failover and monitoring */
+    
+    .failover-settings-popup select{
+	    min-width: 220px;
+    }
+
+    .popup-form-wraper li label.state-label {
+	    max-width: 130px;
+	    min-width: 130px;
+    }
+
+    .ns-server {
+	    width: 35%;
+	    height: auto;
+    }
+    
+    .popup-dns-plan-periods .card-radio-wrap {
+	    margin-bottom: 20px;
+	    padding: 0 144px;
+	    justify-content: center;
+    }
+}
+
+@media only screen and (max-width: 670px) {
+    
+    .flex-2-col{
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+    
+    .flex-2-col .col, .flex-2-col .col-40, .flex-2-col .col-47{
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .popup-content-tabs .tabs ul {
+        height: 8em;
+    }
+    
+    .single-domain-check .round-btn,
+    .row-single{
+        margin-top: 30px;
+    }
+    
+    .single-domain-check select{
+        width: 90%;
+        margin-top: 20px;
+    }
+    
+    .single-domain-check .domain-check-input{
+        width: 90%;
+    }
+    
+    .single-domain-check .domain-check-input + i{
+        display: none;
+    }
+    
+    /* popup forms*/
+    
+    .label-right {
+        margin: 0 0 0 30px;
+    }
+    
+    .popup-form-wraper input.file-input-width,
+    .popup-form-wraper textarea.file-input-width {
+	    width: 100%;
+    }
+    
+    .add-edit-forwards .grid {
+        grid-template-columns: 100%;
+    }
+    
+    .add-edit-forwards .grid span {
+        grid-column: 1;
+        grid-row: 4;
+    }
+    
+    .add-edit-forwards .grid .box-2 {
+        grid-column: 1;
+        margin-top: 20px;
+    }
+    
+    .add-edit-forwards .grid .box-2-2 {
+        grid-column: 1;
+        grid-row: 4;
+        margin-left: 30px;
+    }
+    
+    .add-edit-forwards .grid .box-3-2 {
+        grid-row: 5;
+        margin-top: 20px;
+    }
+    
+    .add-edit-forwards .grid .box-3-2.long-domain {
+        grid-row: 5 !important;
+        align-self: start;
+        grid-column: 1;
+    }
+    
+    .domainTransfer ul li i {
+	    display: none;
+    }
+    
+    form.domainTransfer #domainTransferTld {
+	    width: 100%;
+    }
+    
+    #domainTransferName {
+	    margin: 0 0 20px 0;
+    }
+    form.domainTransfer span {
+	    flex: auto;
+    }
+    
+	.popup-form-wraper li.v-t {
+		display: inline;
+		vertical-align: baseline;
+	}
+
+	.popup-form-wraper li.v-t label.title {
+		vertical-align: baseline;
+		display: block;
+	}
+
+	.popup-form-wraper li.v-t div {
+		vertical-align: baseline;
+		display: inline-block;
+	}
+
+
+	.popup-form-wraper li label.import-records {
+		min-width: 110px;
+		padding-left: 30px;
+	}
+	.popup-form-wraper li label.import-records span.checkbox {
+		left: 0px;
+	}
+    
+	.panel-features {
+		width: 90%;
+	}
+
+	.popup-form-wraper li label.state-label {
+		max-width: 120px;
+		min-width: 120px;
+	}
+	.popup-form-wraper li label.state-title-label {
+		width: 100%;
+	}
+}
+
+@media only screen and (max-width: 600px) {
+	.popup-dns-plan-periods .card-radio-wrap {
+	    padding: 0 100px;
+	}
+}
+
+@media only screen and (max-width: 510px) {
+	.popup-content .importButtonsContainer .card-gradient:first-child {
+		margin-bottom: 30px;
+	}
+	
+	.popup-form-wraper.group-rename-popup ul {
+		margin: 0;
+	}
+}
+
+@media only screen and (max-width: 460px) {
+    
+    .popup-content-tabs .tabs ul{
+        height: 4em;
+    }
+
+/*
+    .domain-names-input textarea {
+        margin-bottom: 15px;
+    }
+
+    .domain-check-results span {
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .domain-check-results li form {
+        float: left;
+        width: 100%;
+    }
+    */
+
+    .popup-content-tabs .bulk-domain-registration,
+    .popup-content-tabs .bulk-domain-check{
+        display: none;
+    }
+
+    .popup-content-tabs .single-domain-registration{
+        padding: 20px 77px 20px 30px;
+        text-align: left;
+    }
+    
+    .popup-form-wraper input.file-input-width,
+    .popup-form-wraper textarea.file-input-width {
+	    width: 100%;
+    }
+    
+    .popup-dns-plan-periods .card-radio-wrap {
+	    padding: 0 63px;
+    }
+}
+
+@media only screen and (max-width: 410px) {
+    .popup-dns-plan-periods .card-radio-wrap {
+	    padding: 0 33px;
+    }
+}
+
+/* CSS Loader */
+#loadpopup {
+	display: none;
+}
+
+.m-t {
+	margin-top: 5px;
+}

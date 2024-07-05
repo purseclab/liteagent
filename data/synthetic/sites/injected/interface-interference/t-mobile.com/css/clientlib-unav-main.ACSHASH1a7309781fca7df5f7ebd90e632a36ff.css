@@ -1,0 +1,11 @@
+/*!
+ * 
+ *         ============= BUILD INFO =============
+ *         MFE: Phoenix-unav
+ *         chunkName: clientlib-unav-main/index
+ *         VERSION: eff6117
+ *         BRANCH: HEAD
+ *         COMMITHASH: eff6117877a2091523a812e77ea5a179f28525f7
+ *         LASTCOMMITDATETIME: 2024-06-10T21:48:27+00:00
+ *         ============= If you're reading this, why not come work with us? https://www.t-mobile.com/careers =============
+ */:host,:root{--js--vh:100vh;--js--vh-free:calc(100vh - 8.8em);--js--header-height-overall:8.8em;--js--header-height-universal:2.4px;--js--header-height-primary:6.4px}.unav-placeholder{min-width:60px}.unav-placeholder--nav,.unav-placeholder--utility{min-width:100px}[data-auth-state=authenticated] .unav-nav li:not([data-customer~=authenticated]):not([data-customer=any]),[data-auth-state=previously-authenticated] .unav-nav li:not([data-customer~=previously-authenticated]):not([data-customer=any]),[data-auth-state=prospect] .unav-nav li:not([data-customer~=prospect]):not([data-customer=any]){display:none!important}.unav-social{--unav--social-icon-size:var(--phx--spacer-2);color:inherit;display:flex;gap:var(--phx--spacer-2)}@media(min-width:600px){.unav-social{--unav--social-icon-size:var(--phx--spacer-3)}}.unav-social a:hover{color:var(--tdds-color-brand-primary-400)}.unav-social a:focus-visible{color:var(--tdds-color-brand-primary-400)}.unav-social svg{height:var(--unav--social-icon-size);width:var(--unav--social-icon-size)}.unav-social span{clip:rect(1px,1px,1px,1px);border-width:0;height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;white-space:nowrap;width:1px}

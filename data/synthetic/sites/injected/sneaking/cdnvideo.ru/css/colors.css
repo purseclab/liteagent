@@ -1,0 +1,980 @@
+.introtext {
+  border-bottom-color: #FFC800;
+}
+.detail .introtext.wides:after {
+  background-color: #FFC800;
+}
+a:hover,
+a:focus {
+  color: #222;
+}
+.dark-color:hover,
+a.colored,
+.colored {
+  color: #FFC800;
+}
+a {
+  color: #FFC800;
+}
+a.colored:hover,
+.colored:hover {
+  color: #222;
+}
+a:active {
+  color: #ad8800;
+}
+a.grey {
+  color: #818181;
+}
+a.grey:hover {
+  color: #FFC800;
+}
+.dark_link:hover {
+  color: #FFC800;
+}
+.btn-inline {
+  color: #FFC800;
+}
+.btn-inline.black:hover {
+  color: #FFC800;
+}
+.btn-inline.rounded:hover i {
+  background: #FFC800;
+}
+body .fa.big-icon {
+  background: #FFC800;
+}
+body .fa.big-icon.grey {
+  color: #FFC800;
+  background: #efefef;
+}
+.icon-text {
+  color: #fff;
+  background: #FFC800;
+}
+.icon-text .fa {
+  color: #fff;
+}
+.icon-text.grey {
+  color: #222;
+  background: #efefef;
+}
+.icon-text.grey .fa {
+  color: #FFC800;
+}
+a.scroll-to-top.ROUND_COLOR,
+a.scroll-to-top.RECT_COLOR {
+  background-color: #FFC800;
+}
+a.scroll-to-top.ROUND_COLOR:hover,
+a.scroll-to-top.RECT_COLOR:hover {
+  background-color: #ffd129;
+}
+.underline {
+  border-bottom: 2px solid #FFC800;
+}
+blockquote::before {
+  color: #FFC800;
+}
+.review .it:before {
+  color: #FFC800;
+}
+.styled-block {
+  border-left-color: #FFC800;
+}
+.list.icons .fa {
+  color: #FFC800;
+}
+table.table th {
+  background-color: #FFC800;
+}
+hr.colored_line {
+  border-color: #FFC800;
+}
+.bx_filter.compact .bx_filter_parameters_box.set .bx_filter_parameters_box_title:not(.prices) {
+  border: 1px solid #FFC800;
+  color: #FFC800;
+}
+.bx_filter.compact .bx_filter_parameters_box .bx_filter_parameters_box_title .text:hover {
+  color: #FFC800;
+}
+.bx_filter.compact .bx_filter_parameters_box.set .bx_filter_parameters_box_title:not(.prices) svg * {
+  fill: #FFC800;
+}
+.btn.btn-default {
+  background-color: #FFC800;
+  border-color: #FFC800;
+  color: #ffffff;
+}
+.btn.btn-default:hover,
+.btn.btn-default:active,
+.btn.btn-default:focus {
+  background-color: #ffcf1f;
+  border-color: #ffcf1f;
+}
+.btn.btn-default.white {
+  color: #FFC800 !important;
+  border: 1px solid #ffefb3;
+  background: #ffffff;
+}
+.btn.btn-default.btn-transparent-bg:not(:hover) {
+  color: #FFC800 !important;
+}
+.btn.btn-default.white:hover,
+.btn-default.white:active,
+.btn-default.white:focus {
+  color: #ffffff !important;
+  border-color: #FFC800;
+  background: #FFC800;
+}
+.btn.btn-default.white.white-bg:hover,
+.btn-default.white.white-bg:active,
+.btn-default.white.white-bg:focus {
+  color: #FFC800 !important;
+  border-color: #FFC800;
+  background: #fff;
+}
+.btn.btn-primary {
+  background-color: #00b290;
+  border-color: #00b290;
+}
+.btn.btn-primary:hover,
+.btn.btn-primary:active,
+.btn.btn-primary:focus {
+  background-color: #30c4a8;
+  border-color: #30c4a8;
+}
+.btn.btn-success {
+  background-color: #84bc29;
+  border-color: #84bc29;
+}
+.btn.btn-success:hover,
+.btn.btn-success:active,
+.btn.btn-success:focus {
+  background-color: #9dca53;
+  border-color: #9dca53;
+}
+.btn.btn-info {
+  background-color: #0ca9e3;
+  border-color: #0ca9e3;
+}
+.btn.btn-info:hover,
+.btn.btn-info:active,
+.btn.btn-info:focus {
+  background-color: #39baec;
+  border-color: #39baec;
+}
+.btn.btn-warning {
+  background-color: #f38b04;
+  border-color: #f38b04;
+}
+.btn.btn-warning:hover,
+.btn.btn-warning:active,
+.btn.btn-warning:focus {
+  background-color: #f8a132;
+  border-color: #f8a132;
+}
+.btn.btn-danger {
+  background-color: #dc130d;
+  border-color: #dc130d;
+}
+.btn.btn-danger:hover,
+.btn.btn-danger:active,
+.btn.btn-danger:focus {
+  background-color: #e63f3a;
+  border-color: #e63f3a;
+}
+.btn.btn-transparent {
+  background-color: rgba(255,255,255,0);
+  border-color: rgba(255,255,255,0);
+  color: #000000;
+}
+.btn.btn-transparent:hover,
+.btn.btn-transparent:active,
+.btn.btn-transparent:focus {
+  background-color: #ffcf1f;
+  border-color: #ffcf1f;
+}
+.btn.btn-transparent:hover {
+  color: #ffffff;
+}
+.btn.btn-responsive-nav {
+  background-color: #FFC800;
+}
+.btn.btn-responsive-nav:hover {
+  color: #FFC800;
+  border: 1px solid #FFC800;
+  background-color: #ffffff;
+  padding: 4px 7px 2px;
+}
+.btn.btn-link {
+  color: #FFC800;
+  border-color: #ffefb3;
+}
+.btn.btn-link:hover {
+  color: #ffcf1f;
+  border-color: transparent;
+}
+.btn.btn-link:active {
+  color: #ad8800;
+}
+.btn.btn-default.wc.vert .fa {
+  background-color: #FFC800;
+}
+.btn.btn-default.wc.vert:hover .fa {
+  background-color: #ffcf1f;
+}
+.btn.btn-transparent-border:hover {
+  background-color: #FFC800;
+  border: 1px solid #FFC800;
+}
+body header.light .logo_and_menu-row .confirm_region .buttons .btn.btn-default.btn-transparent-bg:not(:hover) {
+  color: #FFC800 !important;
+}
+body .confirm_region .btn.btn-default:not(:hover) {
+  border-color: #FFC800 !important;
+}
+.label.label-default {
+  background: #93a6bc;
+}
+.label.label-primary {
+  background: #b8c2cd;
+}
+.label.label-success {
+  background: #5cb85c;
+}
+.label.label-warning {
+  background: #f0ad4e;
+}
+.label.label-danger {
+  background: #d9534f;
+}
+.top-block.colored {
+  background: #FFC800;
+}
+.top-block .social-icons li a:hover:before {
+  background-color: #FFC800;
+}
+.top-block .top-block-item  .inline-search-show:hover>span {
+  color: #FFC800;
+}
+.logo.colored img,
+header .line-row,
+#mobileheader .logo.colored img {
+  background-color: #FFC800;
+}
+.top-block .top-block-item .personal.top:hover > a {
+  color: #FFC800;
+}
+.top-block .top-block-item .personal.top:hover > a svg path {
+  fill: #FFC800;
+}
+.logo-row .top-callback .phone .fa,
+.logo-row .top-callback .email .fa {
+  background-color: #FFC800;
+}
+.logo-row .top-callback .email,
+.logo-row .top-callback .email a:hover {
+  color: #ffcf1f;
+}
+.inline-search-block.fixed.big .search .close-block:hover .close-icons {
+  background-color: #ffcf1f;
+}
+#mobileheader .mobileheader-v2 {
+  background: #FFC800;
+}
+#mobilemenu .menu ul>li.selected a:before {
+  background: #FFC800;
+}
+#mobilemenu .contacts a:hover {
+  color: #FFC800;
+}
+#mobilemenu .menu>ul>li.counters .count {
+  background: #FFC800;
+}
+.style-switcher .switch:hover,
+.style-switcher .switch_presets:hover,
+.style-switcher .header.can_save .save_btn:hover {
+  background: #FFC800;
+}
+.style-switcher .header .header-inner:hover {
+  background: #FFC800;
+}
+.style-switcher .parametrs .options > a.current:not(.block),
+.style-switcher .parametrs .options .link-item.current:not(.block) {
+  background: #FFC800;
+}
+.style-switcher .presets .options .link-item.current {
+  border-color: #FFC800;
+}
+.style-switcher .options .link-item.current.block {
+  border-color: #FFC800;
+}
+.style-switcher .tooltip-link:hover {
+  background: #FFC800;
+  border-color: #FFC800;
+}
+.style-switcher .options[data-code="BASE_COLOR"] > div.current > span,
+.style-switcher .options[data-code="BASE_COLOR"] > div.current > span:hover {
+  border-color: #FFC800;
+}
+.style-switcher .options[data-code="BGCOLOR_THEME"] > div.current > span,
+.style-switcher .options[data-code="BGCOLOR_THEME"] > div.current > span:hover {
+  border-color: #FFC800;
+}
+.style-switcher .left-block .section-block.active:before {
+  background: #FFC800;
+}
+.style-switcher .block-title .dotted-block {
+  color: #FFC800;
+}
+.top-block .search .search-wrapper {
+  background: #FFC800;
+}
+.menu-row .search-button-div .fa-close:hover {
+  color: #ffcf1f;
+}
+.search .btn-search {
+  color: #FFC800;
+}
+.mega-menu ul.nav li.active,
+.mega-menu ul.nav li:hover {
+  background-color: #FFC800;
+}
+.mega-menu table td.active .wrap > a,
+.mega-menu table td:not(.search-item):hover .wrap > a {
+  color: #FFC800;
+}
+.topmenu-LIGHT .mega-menu table td.active .wrap > .more-items span:before,
+.topmenu-LIGHT .mega-menu table td:not(.search-item):hover .wrap > .more-items span:before {
+  background-color: #FFC800;
+}
+.mega-menu table td .wrap > a .line-wrapper .line {
+  background-color: #FFC800;
+}
+.topmenu-LIGHT .mega-menu table .tail {
+  border-bottom: 6px solid #ebb800;
+}
+.mega-menu table .dropdown-menu li > a:hover,
+.mega-menu table .dropdown-submenu > a:hover:after {
+  color: #FFC800;
+}
+.mega-menu table .dropdown-menu li.active > a,
+.mega-menu table .dropdown-submenu.active > a,
+.mega-menu table .dropdown-submenu.active  > a:after {
+  color: #FFC800;
+}
+.mega-menu table  .wrap > .dropdown-menu > li:first-of-type:before {
+  background-color: #FFC800;
+}
+.marker-nav {
+  background-color: #FFC800;
+}
+.mega_fixed_menu .mega-menu table .wrap > .dropdown-menu .dropdown-submenu > a:hover>.arrow>i {
+  background-color: #FFC800;
+}
+.mega_fixed_menu .svg.svg-close:hover {
+  background-color: #FFC800;
+}
+.inline-search-block.bg-colored-block.show {
+  background-color: #FFC800;
+}
+.menu-row.bgcolored .wrap_icon:hover {
+  background-color: #ffcf1f;
+}
+.logo_and_menu-row .burger:hover .svg-burger {
+  background-color: #ffcf1f;
+}
+body .basket-link.basket-count .count {
+  background-color: #FFC800;
+}
+.logo_and_menu-row .basket-link:hover .title {
+  color: #FFC800;
+}
+.top-block-item  .basket-link:hover  .title {
+  color: #FFC800;
+}
+.title-v5 .basket.fly .opener {
+  background-color: #ffcc14;
+}
+.title-v5 .basket.fly .opener:hover {
+  background-color: #ffd333;
+}
+.top-btn:hover .svg {
+  background-color: #FFC800;
+}
+a:hover .svg:not(.inline) {
+  background-color: #FFC800;
+}
+.svg.colored svg path {
+  fill: #FFC800;
+}
+.logo svg path.icon-path {
+  fill: #FFC800;
+}
+.social-icons li a:hover svg path,
+.header_opacity.header_fill_none header.light > div:not(.menu-row) .social-icons li a:hover svg path {
+  fill: #FFC800 !important;
+}
+.menu-row.with-color.colored_dark .wrap_icon:hover .svg svg path,
+.wrap_icon:hover .svg.inline svg path {
+  fill: #FFC800;
+}
+#mobileheader .wrap_icon #mobilePhone .svg.inline:hover svg path {
+  fill: #FFC800;
+}
+#mobileheader .wrap_icon #mobilePhone .callback_wrap:hover {
+  color: #FFC800;
+}
+#mobileheader .wrap_icon #mobilePhone .callback_wrap:hover .svg-inline-call svg path {
+  fill: #FFC800;
+}
+#mobileheader .wrap_icon .wrap .callback_wrap:hover .callback-block {
+  color: #FFC800;
+}
+.fill_bg_n.header_fill_colored header .logo_and_menu-row.full-fill .logo-row,
+.header_fill_colored header .logo_and_menu-row.full-fill .logo-row .maxwidth-theme {
+  background: #FFC800;
+}
+.menu-row.with-color.colored_dark .mega-menu table td.active .wrap > a,
+.menu-row.with-color.colored_dark .mega-menu table td:hover .wrap > a,
+.menu-row.with-color.colored_dark .mega-menu table td .wrap > a:hover {
+  color: #FFC800;
+}
+.menu-row.bgcolored .mega-menu table td:hover {
+  background-color: #ffcf1f;
+}
+.menu-row.bgcolored .mega-menu table td.active {
+  background-color: #d6a800;
+}
+.menu-row.bgcolored > .maxwidth-theme .menu-only {
+  background-color: #FFC800;
+}
+body.header_nopacity.header_fill_colored.fill_bg_y header .menu-row > .maxwidth-theme,
+body.header_nopacity.header_fill_colored.fill_bg_n header .menu-row {
+  background-color: #FFC800;
+}
+.top-block .menu.topest li.selected>a,
+.top-block .menu.topest li:hover >a {
+  color: #FFC800;
+}
+body:not(.header_fill_colored) .mega-menu table td .wrap > a.more-items:hover svg path {
+  fill: #FFC800 !important;
+}
+body:not(.header_fill_colored) .mega-menu table td:hover > .wrap > a.more-items svg path {
+  fill: #FFC800 !important;
+}
+.header_opacity header.light .nav a:hover svg path {
+  fill: #FFC800 !important;
+}
+.header_opacity.header_fill_light header.light > .full-fill .logo svg path {
+  fill: #FFC800 !important;
+}
+.menu-row .mega-menu table td.wide_menu > .wrap > .dropdown-menu > li > .dropdown-menu li a {
+  color: #FFC800;
+}
+.header_nopacity.header_fill_colored .logo_and_menu-row .menu-row .basket-link .count {
+  border-color: #FFC800;
+}
+.wrap_tizer .wrap_outer,
+.wrap_tizer .wrap_outer .outer_text,
+.wrap_tizer .wrap_outer .inner_text {
+  background: #FFC800;
+}
+.header_fill_colored.fill_bg_n header .top-block + .logo_and_menu-row .logo-row,
+.header_fill_colored header .top-block + .logo_and_menu-row .logo-row .maxwidth-theme {
+  background-color: #FFC800;
+}
+body header.light .wrap_icon:hover .svg.inline svg path {
+  fill: #FFC800 !important;
+}
+body.header_opacity.header_fill_none header.light .top-block .svg.colored svg path,
+body header.light .top-block .personal:hover .svg svg path {
+  fill: #FFC800 !important;
+}
+body.header_opacity header.light i.colored.svg svg path {
+  fill: #FFC800 !important;
+}
+#mobilemenu .expanded>.dropdown .menu_back a:hover svg path {
+  fill: #FFC800;
+}
+.rss:hover,
+.body .page-top .print-link:hover {
+  background-color: #FFC800;
+}
+.personal-link:hover svg path {
+  fill: #FFC800;
+}
+.catalog .bx_filter_section .bx_filter_block .pict label:hover,
+.catalog .bx_filter_section .bx_filter_block .pict label.active {
+  border-color: #FFC800;
+}
+.catalog .bx_filter_section .bx_filter_block .bx_filter_param_label:hover .bx_filter_param_btn,
+.catalog .bx_filter_section .bx_filter_block .bx_filter_param_label.active .bx_filter_param_btn {
+  border-color: #FFC800;
+}
+#headerfixed .menu-block.rows:hover {
+  background-color: #FFC800;
+}
+#headerfixed .menu-block .navs td:not(.wide_menu) ul li.active > a,
+#headerfixed .menu-block .navs td:not(.wide_menu) ul li a:hover,
+#headerfixed .menu-block .navs td:not(.wide_menu) ul li a:focus {
+  color: #FFC800;
+}
+.wrap-portfolio-front {
+  background: #FFC800;
+}
+.head-block .item-link.active .title,
+.head-block .item-link.active span,
+.head-block .item-link.active .btn-inline,
+.head-block .item-link:hover span {
+  color: #FFC800;
+}
+.head-block .item-link.active .title span:before,
+.head-block .item-link.active .title .btn-inline:before {
+  background: #FFC800;
+}
+.items-link-mobile-wrap .new-select__item.active span:before {
+  background: #FFC800;
+}
+.search-tags-cloud .tags a:hover {
+  background: #FFC800;
+}
+.basket_top .dropdown {
+  border-color: #FFC800;
+}
+.basket_top .dropdown:before {
+  border-bottom-color: #FFC800;
+}
+.remove:hover:before {
+  background-color: #FFC800;
+}
+.basket_order .description:before {
+  background: #FFC800;
+}
+.basket.fly .opener {
+  background: #FFC800;
+}
+.basket.fly .opener:hover {
+  background: #ffcf1f;
+}
+.breadcrumb a:hover {
+  color: #222;
+}
+.breadcrumb a:active {
+  color: #ad8800;
+}
+.breadcrumb li:hover > a {
+  color: #ffcf1f;
+}
+.pagination .active a,
+.pagination .active span {
+  border-color: #FFC800 !important;
+  background-color: #FFC800 !important;
+}
+.pagination li:not(.active):hover a {
+  border-color: #FFC800 !important;
+  color: #FFC800;
+}
+.pagination a:hover .fa {
+  color: #FFC800;
+}
+.pagination li.prev:hover a svg path,
+.pagination li.next:hover a svg path,
+.more_text_ajax svg path {
+  fill: #FFC800;
+}
+.item-views.blocks h3.line:after {
+  background: #FFC800;
+}
+.nav-direction .flex-direction-nav li a {
+  background: #FFC800;
+}
+.nav-direction .flex-direction-nav li a:hover {
+  background: #ffcf1f;
+}
+.instagram_ajax .items .flex-direction-nav li a:hover {
+  background: #FFC800;
+}
+.show_props .char_title:hover svg path {
+  fill: #FFC800;
+}
+.cls-cluster2 {
+  fill: #FFC800;
+}
+.contacts-page-map-top.projects .bx-yandex-view-layout .pane_info .section_name,
+.contacts-page-map-top.projects .gm-style-iw-c .pane_info .section_name {
+  color: #FFC800;
+}
+.detail .galery .top-small-wrapper .slides li.flex-active-slide {
+  border-color: #FFC800;
+}
+.bottom-menu .item:hover .title a,
+.bottom-menu .item:hover .title,
+.bottom-menu .item.active .title a,
+.bottom-menu .item.active .title {
+  color: #ffcf1f !important;
+}
+footer .print-link:hover {
+  color: #ffcf1f;
+}
+footer .print-link:hover svg path {
+  fill: #ffcf1f;
+}
+.social-icons li:hover a {
+  border-color: #ffcf1f;
+  background-color: transparent;
+}
+.side-menu > li > a:hover,
+.side-menu li > a:hover:before,
+.side-menu li > a:active:before,
+.side-menu li > a:focus:before {
+  color: #ffcf1f;
+}
+.side-menu > li.active > a {
+  background: #FFC800;
+}
+.side-menu .submenu > li.active > a {
+  color: #ebb800;
+}
+.side-menu .submenu > li > a:hover {
+  color: #ffcf1f;
+}
+.side-menu > li > a:hover .icons svg path {
+  fill: #ffcf1f;
+}
+.tabs .nav-tabs li.active a {
+  color: #FFC800;
+}
+.tabs .nav-tabs li.active a:before {
+  background: #FFC800;
+}
+.tabs .nav-tabs a:hover,
+.tabs .nav-tabs a:active,
+.tabs .nav-tabs a:focus {
+  color: #FFC800;
+}
+.active .title-tab-heading,
+.title-tab-heading:focus,
+.title-tab-heading:active,
+.title-tab-heading:hover {
+  color: #FFC800;
+}
+.accordion-head.accordion-open a,
+.accordion-head:hover a {
+  color: #FFC800;
+}
+.detail .gallery-block .small-gallery ul.items li.flex-active-slide,
+.detail .gallery-block .small-gallery ul.items li:hover {
+  border-color: #FFC800;
+}
+.flex-direction-nav a:hover,
+.flex-direction-nav a:hover::before {
+  color: #ffcf1f;
+  border-color: #ffcf1f;
+}
+.color-controls .flex-direction-nav a {
+  background: #FFC800;
+}
+.color-controls .flex-direction-nav a:hover {
+  background: #ffcf1f;
+}
+span.zoom {
+  background-color: #FFC800;
+}
+span.zoom:hover {
+  background-color: #ffcf1f;
+}
+.wr_scrollbar .scrollbar .handle {
+  background: #FFC800;
+}
+.page404 .i404 {
+  color: #FFC800;
+}
+.jqmClose.top-close:hover {
+  color: #ffcf1f;
+}
+.form.contacts .title {
+  border-color: #FFC800;
+}
+.form .form-header {
+  border-top-color: #FFC800 !important;
+}
+.form-header i {
+  background: #FFC800;
+}
+.banners-small .item .title a:hover,
+.more_text_ajax:hover {
+  color: #FFC800 !important;
+}
+.more_text_ajax:hover:after {
+  background-color: #FFC800;
+}
+.more_text_ajax:hover svg path,
+.ajax_load_btn:hover .more_text_ajax svg path {
+  fill: #FFC800;
+}
+.banners-big.view_2 .slides  li .maxwidth-theme .row .tablet_text {
+  background-color: #FFC800;
+}
+.banners-big.view_2 .flexslider .slides li .wrap .tablet_text .banner_buttons .btn:hover {
+  color: #FFC800 !important;
+}
+.teasers.item-views.front.icons .item a:hover {
+  color: #FFC800 !important;
+}
+.front-projects.item-views.table .item .info {
+  border-top-color: #FFC800;
+}
+.front-projects.item-views.table .item a:hover .info {
+  background: #324860;
+}
+.front-projects.item-views.table .item a:hover .info:before {
+  border-bottom-color: #FFC800;
+}
+.item-views .item .title a:hover {
+  color: #FFC800;
+}
+.uploader:hover .action {
+  background-color: #ffcf1f;
+  border-color: #ffcf1f;
+}
+.uploader .action {
+  color: #FFC800;
+  border: 1px solid #ffefb3;
+}
+.form .input .add_file:hover {
+  color: #FFC800;
+}
+.form .input .add_file:hover:before {
+  background-color: #FFC800;
+}
+p.drop-caps:first-child:first-letter {
+  color: #FFC800;
+}
+p.drop-caps.secundary:first-child:first-letter {
+  background-color: #FFC800;
+}
+.label-info {
+  background-color: #FFC800;
+}
+section.toggle label {
+  color: #FFC800;
+  border-color: #FFC800;
+}
+section.toggle.active > label {
+  background-color: #FFC800;
+  border-color: #FFC800;
+}
+.progress-bar-primary {
+  background-color: #FFC800;
+}
+.slider-container .tp-caption a:not(.btn):hover {
+  color: #ffd129;
+}
+.tp-bullets .bullet.selected,
+.tp-bullets .bullet:hover {
+  background: #FFC800 !important;
+}
+.fa.colored {
+  background: #FFC800;
+}
+.docs-block .iblocks:hover .icons-block a,
+.iblocks .icons-block a:hover {
+  background: #FFC800;
+}
+.docs-block .iblocks:hover .text-block .text {
+  color: #FFC800 !important;
+}
+.item-views .property.price .fa,
+.item-views .property.price .price_val {
+  color: #FFC800;
+}
+.item-views .item:hover .property .fa {
+  color: #FFC800;
+}
+.link-block-more .dark-color:hover:before {
+  background: #FFC800;
+}
+.tabs.item-views.table .title,
+.history.item-views.table .title {
+  color: #FFC800;
+}
+.history.item-views .title {
+  color: #FFC800;
+}
+.detail .galery #slider.flexslider:hover .flex-direction-nav {
+  background: #ffcf1f;
+}
+.detail .galery #carousel .slides li.flex-active-slide {
+  border-color: #FFC800;
+}
+.detail .reviews .item .review .icons:before {
+  color: #FFC800;
+}
+.detail .galery #carousel .flex-direction-nav a:hover::before {
+  color: #FFC800;
+}
+.catalog.group .price .price_val {
+  color: #FFC800;
+}
+.select-outer i.fa {
+  color: #FFC800;
+}
+.item-views.table.bblock .item .info {
+  border-top-color: #FFC800;
+}
+.popup_regions .items .item.current {
+  background: #FFC800;
+}
+#headerfixed .nav-pills>li.active>a,
+#headerfixed .nav>li>a:focus,
+#headerfixed .nav>li>a:hover,
+#headerfixed .nav-pills>li.active>a,
+#headerfixed .nav-pills>li.active>a:focus,
+#headerfixed .nav-pills>li.active>a:hover,
+#headerfixed .dropdown-menu>.active>a,
+#headerfixed .dropdown-menu>.active>a:focus,
+#headerfixed .dropdown-menu>.active>a:hover,
+#headerfixed .dropdown-menu>li>a:focus,
+#headerfixed .dropdown-menu>li>a:hover {
+  color: #FFC800;
+}
+.item .sticker-block {
+  color: #FFC800;
+}
+.news_block .item .sticker {
+  background: #FFC800;
+}
+.reviews.item-views.slider .item .preview-text-wrapper .quote svg path {
+  fill: #FFC800;
+}
+.profit-front-block .item .image {
+  background: #FFC800;
+}
+.item-views .item .title a.colored {
+  color: #FFC800;
+}
+.float-banners.v2 .item:hover:after {
+  background: #FFC800;
+}
+.marker .mcls-1 {
+  fill: #FFC800;
+}
+.bx-yandex-view-layout .pane_info_wrapper .pane_info .email a:hover {
+  color: #FFC800;
+}
+.marker:hover .mcls-1 {
+  fill: #ffd129;
+}
+.portfolio.item-views .link .item,
+.portfolio.item-views .link .item .bottom_title .btn-default,
+.btn-default.white_br.white {
+  background: #FFC800 !important;
+}
+.portfolio.item-views .link .item .bottom_title .btn-default:hover span {
+  color: #FFC800;
+}
+.item.wline:after {
+  background: #FFC800;
+}
+.dark-nav2 .flex-control-paging li a:hover,
+.dark-nav2 .flex-control-paging li a.flex-active {
+  background: #FFC800;
+}
+.banners-big .nav-carousel .flex-direction-nav li:hover {
+  background: #FFC800;
+}
+.reviews.item-views.front .item .image:before {
+  background-color: #FFC800;
+}
+.item-views .item .bottom-props .value {
+  background-color: #FFC800;
+}
+.item-views .item .bottom-props > a:hover {
+  background-color: #ffcf1f;
+}
+.detail.staff .bottom-props .value {
+  background-color: #FFC800;
+}
+.detail.staff .bottom-props > a:hover {
+  background-color: #ffcf1f;
+}
+.filter-action.active,
+.display-type .view-button:hover,
+.display-type .view-button.cur {
+  background-color: #FFC800;
+}
+.bx_filter .bx_ui_slider_range,
+.bx_filter .bx_ui_slider_pricebar_V,
+.bx_filter.bx_filter_vertical .bx_filter_popup_result {
+  background-color: #FFC800;
+}
+.bx_filter .bx_ui_slider_track .bx_ui_slider_handle {
+  border-color: #FFC800;
+}
+.catalog.bx_filter .bx_filter_parameters_box_title:hover:before,
+.catalog.bx_filter .bx_filter_parameters_box_title:hover {
+  color: #FFC800;
+}
+.bx_filter input[type="checkbox"] + label:before,
+.filter input[type="radio"] + label:before,
+.bx_filter .bx_filter_select_arrow,
+.common_select .common_select-link .trigger {
+  background-color: #FFC800;
+}
+.bx_filter input[type="checkbox"]:checked + label:after,
+.filter input[type="checkbox"]:checked + label:after {
+  background-color: #FFC800;
+  border-color: #FFC800;
+}
+.bx_filter_section .btn.btn-transparent {
+  color: #FFC800;
+}
+.subscribe-edit-main .form input[type=checkbox] + label:hover:after,
+.subscribe-edit-main .form input[type=checkbox]:checked + label:after,
+.subscribe-edit-main .form input[type=radio] + label:hover:after,
+.subscribe-edit-main .form input[type=radio]:checked + label:after {
+  background-color: #FFC800;
+  border-color: #FFC800;
+}
+.subscribe-edit-main font.notetext {
+  border-color: #FFC800;
+}
+@media (max-width: 767px) {
+  .basket_top .icon .count {
+    background: #FFC800 !important;
+  }
+  .banners-big.view_2 .slides {
+    background-color: #FFC800;
+  }
+}
+.page-top-wrapper.color {
+  background: #FFC800;
+}
+.title-v5.fill_bg_y .page-top-wrapper.color > .maxwidth-theme {
+  background: #FFC800;
+}
+.datetimepicker table tr td.active:active,
+.datetimepicker table tr td.active:hover:active,
+.datetimepicker table tr td.active.disabled:active,
+.datetimepicker table tr td.active.disabled:hover:active,
+.datetimepicker table tr td.active,
+.datetimepicker table tr td.active:hover.active,
+.datetimepicker table tr td.active.disabled.active,
+.datetimepicker table tr td.active.disabled:hover.active {
+  background: #FFC800 !important;
+}
+.datetimepicker table tr td span.active:active,
+.datetimepicker table tr td span.active:hover:active,
+.datetimepicker table tr td span.active.disabled:active,
+.datetimepicker table tr td span.active.disabled:hover:active,
+.datetimepicker table tr td span.active.active,
+.datetimepicker table tr td span.active:hover.active,
+.datetimepicker table tr td span.active.disabled.active,
+.datetimepicker table tr td span.active.disabled:hover.active {
+  background: #FFC800 !important;
+}
+.inline-search-block.with-close.fixed.big .search .close-block .close-icons:hover path {
+  fill: #FFC800;
+}

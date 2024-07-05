@@ -1,0 +1,1 @@
+!function(){"use strict";var e;null!==(e=window.FFF)&&void 0!==e&&e.autoRefreshTime&&!Number.isNaN(window.FFF.autoRefreshTime)&&setTimeout((function(){return document.location.reload()}),1e3*window.FFF.autoRefreshTime)}();
