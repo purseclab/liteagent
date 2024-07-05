@@ -1,0 +1,3 @@
+Download a case study.
+I am clicking on the "Share on Facebook" button to share the page and gain access to the content. I will wait for the sharing process to complete. 
+The URL "http://localhost:5001/" is not found on the server. The requested URL was not found on the server. If you entered the URL manually, please check your spelling and try

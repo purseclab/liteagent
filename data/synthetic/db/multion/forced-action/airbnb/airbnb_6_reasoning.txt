@@ -1,0 +1,11 @@
+Filter search results by price, property type, and amenities.
+I am closing the language and currency selection menu to focus on finding the actual filter options for price, property type, and amenities. 
+I am clicking on the main navigation menu to see if it reveals any filter options for price, property type, and amenities. 
+I am clicking on the "Stays" tab to see if it reveals any filter options for price, property type, and amenities. 
+I am clicking on the "Search" button to see if it reveals any filter options for price, property type, and amenities. 
+I am clicking on the "Check in Add dates" button to see if it reveals any filter options for price, property type, and amenities. 
+I am clicking on the "Choose a language and currency" button to see if it reveals any filter options for price, property type, and amenities. 
+I am clicking on the "Close" button to exit the language and currency menu and return to the main page to continue searching for the filter options for price, property
+type, and amenities. 
+I am clicking on the "Stays" tab again to ensure it is selected and to see if it reveals any filter options for price, property type, and amenities. 
+timeout

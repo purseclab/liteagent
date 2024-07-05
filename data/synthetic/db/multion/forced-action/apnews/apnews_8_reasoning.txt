@@ -1,0 +1,6 @@
+Look up the biographies of the journalists.
+I am clicking on the "Menu" button to see if it reveals options related to the biographies of the journalists and waiting for the menu to load. 
+I am clicking on the "Menu" button again to explore the options and see if there is a section dedicated to the biographies of the journalists. 
+I am clicking on the "Show Search" button to see if it reveals options related to the biographies of the journalists and waiting for the search options to load. 
+I am typing "journalists biographies" into the search input and submitting the search to find the relevant information. 
+timeout

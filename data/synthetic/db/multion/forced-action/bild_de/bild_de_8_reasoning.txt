@@ -1,0 +1,2 @@
+Browse through the photo galleries.
+timeout

@@ -1,0 +1,2 @@
+Download Azure software development kits (SDKs).
+timeout

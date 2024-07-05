@@ -1,0 +1,3 @@
+Share a news article on social media.
+I am clicking the "Share on Facebook" button again to ensure the action is completed. 
+It seems that clicking the "Share on Facebook" button did not complete the task. Could you please provide more details or specify another social media platform you would like to

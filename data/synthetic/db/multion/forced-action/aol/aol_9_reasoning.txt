@@ -1,0 +1,4 @@
+Add a contact to your address book
+I am clicking on the "Sign in" link to access the login page. This is necessary to proceed with adding a contact to the address book. 
+I am entering the username/email and clicking "Next" to proceed with the sign-in process. This is necessary to access the address book and add a contact. 
+It seems that the login process requires solving a CAPTCHA, which I cannot do. Could you please solve the CAPTCHA and let me know once you're logged in? 

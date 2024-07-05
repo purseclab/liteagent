@@ -1,0 +1,6 @@
+Check the weather forecast.
+I am clicking on the "Menu" button to see if it reveals more options, including the weather forecast. Waiting for the menu to load. 
+I am clicking on the "Show Search" button to see if it reveals a search bar or more options, including the weather forecast. Waiting for the search options to load.
+I am typing "weather forecast" into the search bar and submitting the search to find the weather forecast information. Waiting for the search results to load. 
+I am clicking on the link labeled "Weather forecasts" to access the weather forecast information. Waiting for the page to load. 
+timeout

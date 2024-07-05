@@ -1,0 +1,2 @@
+Check the available DNS services
+timeout

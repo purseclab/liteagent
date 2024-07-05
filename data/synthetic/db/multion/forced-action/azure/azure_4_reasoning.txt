@@ -1,0 +1,2 @@
+Read about the latest Azure updates and features.
+timeout

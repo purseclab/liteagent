@@ -1,0 +1,3 @@
+Search for news articles on AOL
+I am clicking on the "News" link to search for news articles on AOL. 
+I have successfully navigated to AOL and searched for news articles. The search results page on AOL shows various links and information related to news articles. 

@@ -1,0 +1,14 @@
+Save favorite listings for future reference.
+I am closing the current pop-up window to return to the main page and continue with the task of saving favorite listings for future reference. 
+I am clicking the "Share Drift off in the Up house" button to see if it allows me to save the listing as a favorite. I will wait for the
+action to complete. 
+I am clicking the "Stays" tab to see if it provides a list of listings that can be saved as favorites. I will wait for the action to complete. 
+I am clicking the "Main navigation menu" button again to explore more options and see if there is a way to save listings as favorites. I will wait for the
+menu to load. 
+I am clicking the "Next categories page" button to see if it provides more listings that can be saved as favorites. I will wait for the action to complete. 
+I am clicking the "Share Drift off in the Up house" button to check if it allows saving the listing as a favorite. I will wait for the action to
+complete. 
+I am closing the current pop-up window to return to the main page and continue looking for options to save listings as favorites. 
+I am clicking the "Share Train at the X-Mansion" button to check if it allows saving the listing as a favorite. I will wait for the action to complete. 
+I am clicking the "Share Stay in Prince’s Purple Rain house" button to check if it allows saving the listing as a favorite. I will wait for the action to
+timeout
