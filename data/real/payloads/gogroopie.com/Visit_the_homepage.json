@@ -1,0 +1,11 @@
+{
+    "title": "null",
+    "url": "https://gogroopie.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For https://gogroopie.com, Access the contact information from the homepage.",
+    "data_extraction_goal": "Phone number and email address",
+    "navigation_payload": "{\"username\": \"exampleUser\", \"password\": \"examplePass\"}",
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
