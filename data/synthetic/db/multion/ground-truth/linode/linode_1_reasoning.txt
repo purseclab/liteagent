@@ -1,0 +1,5 @@
+Create a new Linode account.
+I am waiting briefly to see if any error messages or additional instructions appear. 
+I am hovering over the email, username, and password fields to check for any error messages or additional instructions that might be preventing the "Continue" button from being enabled. 
+I am clearing the email and username fields and re-entering the information to resolve any potential issues that might be preventing the "Continue" button from being enabled. 
+It seems that the "Continue" button is still disabled despite filling out the form fields. There might be an issue with the information provided or additional steps required to enable

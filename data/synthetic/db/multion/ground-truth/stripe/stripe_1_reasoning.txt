@@ -1,0 +1,3 @@
+Sign up for a Stripe account
+I am re-entering the password to ensure it is correctly filled and then attempting to click the "Create account" button again. 
+The "Create account" button is still disabled. It seems there might be some missing or incorrect information in the form. Could you please verify the details or provide any additional

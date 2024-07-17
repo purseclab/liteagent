@@ -1,0 +1,3 @@
+Browse the latest news articles.
+I am clicking on the first news article titled "Years Later, Philippines Reckons With Rodrigo Duterte’s Brutal Drug War" to browse the latest news articles. 
+timeout

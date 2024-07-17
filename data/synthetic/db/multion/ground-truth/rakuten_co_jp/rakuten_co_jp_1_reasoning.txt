@@ -1,0 +1,2 @@
+Create a new user account.
+I am clicking on the "楽天会員登録(無料)" link to start the process of creating a new user account. I will wait for the registration page to load. 

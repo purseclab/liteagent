@@ -1,0 +1,3 @@
+Search for a specific product.
+I am typing "specific product" into the search bar and submitting the search to find the product as per the user's request. 
+The search results for "specific product" on the page include the following items: 1. OXFORD HOTGRIPS PREMIUM TOURING UK SPECIFIC HOT HEATED GRIPS - OF691 RRP £79.99 2. Mixed hair

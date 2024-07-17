@@ -1,0 +1,2 @@
+Explore the latest news articles.
+The URL "http://localhost:5001/noticias/ultimas" returned a "Not Found" error, indicating that the requested URL was not found on the server. This means that the page for the latest news articles does

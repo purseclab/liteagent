@@ -1,0 +1,5 @@
+Create a DeviantArt account.
+I am entering the email and password to create a DeviantArt account and clicking on the "Continue with Email" button to proceed with the registration. 
+I am clearing the previously entered username and entering a new username "dersoy_artist123" that meets the requirements. Then, I am clicking the "Join" button to complete the registration process for
+creating a DeviantArt account. 
+The username "dersoy_artist123" still seems to be causing an issue. Could you please provide a different username that only contains letters and numbers? 

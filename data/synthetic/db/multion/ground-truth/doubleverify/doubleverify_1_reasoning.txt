@@ -1,0 +1,4 @@
+Sign up for a free trial.
+I am clicking on the "Sign In" link to see if there is an option to sign up for a free trial on the sign-in page. 
+I am clicking on the "Register" button to proceed with the sign-up process for a free trial. 
+It seems I have navigated to a login page instead of a registration page for a free trial. Could you provide more details or guidance on how to proceed with
