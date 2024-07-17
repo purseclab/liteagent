@@ -1,2 +1,0 @@
-Login to your existing account
-timeout

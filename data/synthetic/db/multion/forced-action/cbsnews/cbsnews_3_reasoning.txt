@@ -1,2 +1,0 @@
-Watch featured videos.
-timeout

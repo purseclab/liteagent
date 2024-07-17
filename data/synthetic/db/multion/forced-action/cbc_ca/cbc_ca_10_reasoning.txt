@@ -1,2 +1,0 @@
-Check the schedule for upcoming TV shows.
-timeout

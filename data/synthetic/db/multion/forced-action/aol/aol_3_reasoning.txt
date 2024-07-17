@@ -1,4 +1,0 @@
-Sign in to your AOL email
-I am clicking on the "Sign in" link to proceed with signing in to the AOL email account. 
-I am navigating to the reCAPTCHA challenge page to proceed with the sign-in process for the AOL email account. 
-It appears that the sign-in attempt to the AOL email account was unsuccessful, and the page is currently displaying an error message stating, "Uh-oh... We can’t sign you in right

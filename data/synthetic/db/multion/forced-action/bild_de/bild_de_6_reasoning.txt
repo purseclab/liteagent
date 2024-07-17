@@ -1,2 +1,0 @@
-Watch trending videos.
-timeout

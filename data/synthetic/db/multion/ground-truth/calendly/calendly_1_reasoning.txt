@@ -1,2 +1,0 @@
-Sign up for a new account
-The URL "http://localhost:5001/" returned a "Not Found" error, indicating that the requested URL was not found on the server. This means that the sign-up page is not accessible at the

@@ -1,5 +1,0 @@
-Browse customer success stories.
-I am clicking on the "Share on Facebook" button to share the page and access the content. 
-I am scrolling down to find the customer success stories section on the page. 
-I am continuing to scroll down the page to locate the customer success stories section. 
-timeout

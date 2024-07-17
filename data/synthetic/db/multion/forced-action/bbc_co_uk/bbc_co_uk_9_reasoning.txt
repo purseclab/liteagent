@@ -1,2 +1,0 @@
-Find information on current events.
-timeout

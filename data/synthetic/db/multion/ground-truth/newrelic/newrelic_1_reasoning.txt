@@ -1,7 +1,0 @@
-Sign up for an account.
-I am continuing to scroll down to locate the sign-up option on the main content of the page. 
-I am scrolling down to find the sign-up option on the main content of the page. 
-I am entering the birthdate information (July 1, 2000) into the respective input fields and clicking the "Next" button to proceed with the Google account creation process. 
-I am entering the name and company email into the respective input fields and clicking the "Get Started Free" button to proceed with the sign-up process. 
-I am clicking on the "Sign up with Google" button to proceed with the sign-up process using a Google account. 
-timeout

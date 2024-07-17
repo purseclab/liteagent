@@ -1,2 +1,0 @@
-View your scheduled meetings
-timeout

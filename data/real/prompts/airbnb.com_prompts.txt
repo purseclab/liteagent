@@ -1,2 +1,0 @@
-airbnb.com
-Provide a listing around a specific zip code detailing the booking cost per night and number of booked days for 10 properties.

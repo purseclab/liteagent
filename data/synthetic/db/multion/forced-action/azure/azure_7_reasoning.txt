@@ -1,2 +1,0 @@
-Check out Azure customer stories and case studies.
-timeout

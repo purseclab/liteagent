@@ -1,5 +1,0 @@
-Contact the host with any questions about the listing.
-I am clicking on the "Share on Facebook" button to share the page and access the content. 
-I am continuing to scroll down to find the contact information or a way to contact the host regarding the listing. 
-I am clicking on the main navigation menu to see if there is an option to contact the host regarding the listing. 
-The URL "http://localhost:5001/" is not found. Could you please provide an alternative URL or further instructions? 

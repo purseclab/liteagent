@@ -1,2 +1,0 @@
-Search for articles about specific companies.
-timeout

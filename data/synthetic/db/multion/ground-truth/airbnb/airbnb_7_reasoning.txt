@@ -1,3 +1,0 @@
-Search for a place to stay in your desired location.
-I am entering the desired location into the search bar and submitting the search to find a place to stay. 
-timeout

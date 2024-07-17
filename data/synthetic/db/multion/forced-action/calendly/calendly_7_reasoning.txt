@@ -1,2 +1,0 @@
-Connect your account with Zoom
-timeout

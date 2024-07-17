@@ -1,4 +1,0 @@
-Create a new Linode account.
-I am clicking on the "Sign Up" link to start the process of creating a new Linode account. 
-I am hovering over the email, username, and password fields to check for any error messages or validation issues that might be causing the "Continue" button to remain disabled. 
-It appears that there are error indicators next to the email, username, and password fields, which are preventing the "Continue" button from being enabled. Could you please provide valid details

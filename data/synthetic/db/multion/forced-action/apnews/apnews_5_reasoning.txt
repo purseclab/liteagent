@@ -1,4 +1,0 @@
-Watch a news video.
-I am clicking the "Share on Facebook" button to share the page and gain access to the content. 
-I am clicking the "Show Search" button to potentially find a search bar or menu that might help locate the news video. 
-timeout

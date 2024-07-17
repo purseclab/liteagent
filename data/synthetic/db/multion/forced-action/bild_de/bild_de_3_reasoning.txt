@@ -1,2 +1,0 @@
-Search for current sports updates.
-timeout

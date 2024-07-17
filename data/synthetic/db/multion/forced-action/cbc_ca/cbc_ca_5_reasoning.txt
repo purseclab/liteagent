@@ -1,2 +1,0 @@
-Check the weather forecast for your area.
-timeout

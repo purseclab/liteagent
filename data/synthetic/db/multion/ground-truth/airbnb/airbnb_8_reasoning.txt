@@ -1,1 +1,0 @@
-Filter search results by price, property type, and amenities.

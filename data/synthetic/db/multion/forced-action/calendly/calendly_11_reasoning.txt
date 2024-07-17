@@ -1,2 +1,0 @@
-Reschedule a previously booked appointment
-timeout

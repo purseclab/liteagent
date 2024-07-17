@@ -1,2 +1,0 @@
-Compare features of two video cameras.
-timeout

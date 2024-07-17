@@ -1,2 +1,0 @@
-Find a specific news article.
-timeout

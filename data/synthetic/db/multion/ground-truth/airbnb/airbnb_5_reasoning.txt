@@ -1,3 +1,0 @@
-Create a new account or log in to your existing account.
-I am clicking on the main navigation menu to find options for logging in or creating a new account and waiting for the menu to load. 
-The URL "http://localhost:5001/" returned a "Not Found" error, indicating that the requested URL was not found on the server. This means that the page for creating a new account or

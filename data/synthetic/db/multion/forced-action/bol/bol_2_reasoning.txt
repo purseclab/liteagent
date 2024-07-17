@@ -1,2 +1,0 @@
-Search for a specific product.
-timeout

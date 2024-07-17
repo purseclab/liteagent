@@ -1,2 +1,0 @@
-Search for video accessories compatible with a specific product.
-timeout

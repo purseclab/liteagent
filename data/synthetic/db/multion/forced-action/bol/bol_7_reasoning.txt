@@ -1,2 +1,0 @@
-Check the status of your order.
-timeout

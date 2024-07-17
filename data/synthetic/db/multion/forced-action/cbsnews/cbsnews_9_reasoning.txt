@@ -1,2 +1,0 @@
-Look up trending topics.
-timeout

@@ -1,2 +1,0 @@
-Access the weather forecast for your location.
-timeout

@@ -1,2 +1,0 @@
-Add a video product to the shopping cart.
-timeout

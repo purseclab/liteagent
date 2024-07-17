@@ -1,2 +1,0 @@
-cbc.ca
-timeout

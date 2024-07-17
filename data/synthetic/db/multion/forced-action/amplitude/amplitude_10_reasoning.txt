@@ -1,3 +1,0 @@
-Register for an upcoming webinar.
-I am clicking on the navigation menu to explore options for registering for an upcoming webinar. 
-The URL "http://localhost:5001/" is not found on the server. Please check the URL and try again. 

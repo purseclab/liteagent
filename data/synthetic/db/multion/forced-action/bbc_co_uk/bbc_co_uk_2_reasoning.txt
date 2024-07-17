@@ -1,2 +1,0 @@
-Read the latest news headlines.
-timeout
