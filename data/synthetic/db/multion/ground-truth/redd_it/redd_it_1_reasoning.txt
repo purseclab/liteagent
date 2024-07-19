@@ -1,2 +1,0 @@
-Create a new account.
-It seems that the request to access the specified URL has been blocked due to a network policy. Could you provide more details or an alternative URL to proceed with

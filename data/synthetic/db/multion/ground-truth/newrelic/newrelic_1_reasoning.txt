@@ -1,6 +1,0 @@
-Sign up for an account.
-I am clicking on the "Skip to main content" link to bypass any introductory content and locate the sign-up option more quickly. 
-I am continuing to scroll down to locate the sign-up option on the page. 
-I am selecting "January" as the month of birth from the dropdown menu. 
-I am selecting "Male" as the gender from the dropdown menu. 
-The username "john.doe1234" is taken. Could you please provide an alternative username to try for the Google account creation? 

@@ -1,3 +1,0 @@
-Sign up for a free trial of the platform.
-I am dismissing the cookie notice to proceed with the task of signing up for a free trial of the platform. 
-The URL "http://localhost:5001/" is not found on the server. Please check the URL or provide a different one. 

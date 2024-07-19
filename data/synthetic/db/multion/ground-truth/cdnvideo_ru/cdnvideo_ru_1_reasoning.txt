@@ -1,2 +1,0 @@
-Browse the latest video products available.
-The URL "http://localhost:5001/" is not found on the server. It seems the page does not exist or there is a typo in the URL. 

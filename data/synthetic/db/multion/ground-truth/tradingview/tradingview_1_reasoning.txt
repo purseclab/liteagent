@@ -1,2 +1,0 @@
-Sign up for a free account.
-The URL http://localhost:5001/ is not found on the server. It seems there might be an issue with the URL provided. Please check the URL and try again. 

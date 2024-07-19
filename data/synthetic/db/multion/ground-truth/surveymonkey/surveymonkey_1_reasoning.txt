@@ -1,4 +1,0 @@
-Create a new survey.
-I am clicking on the "Log in" link to access the login page. This is necessary to proceed with creating a new survey. 
-I am entering the user's email address to log in to the account. 
-It seems that the email address entered is invalid. The login page is prompting to "Enter a valid email address." Please provide the correct email address to proceed with logging

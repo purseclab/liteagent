@@ -1,4 +1,0 @@
-Sign up for a new user account.
-I am clicking on the "Sign up" button to start the process of creating a new user account. 
-The URL http://localhost:5001/ is not found on the server. It seems the page does not exist or there is a typo in the URL. 
-timeout

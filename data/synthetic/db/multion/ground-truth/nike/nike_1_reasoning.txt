@@ -1,9 +1,0 @@
-Search for the latest footwear collection
-I am clicking on the "New & Featured" link to find the latest footwear collection. 
-I am scrolling down to find the latest footwear collection under the "New Arrivals" section. 
-I am scrolling up to recheck the "New Arrivals" section for the latest footwear collection since scrolling down did not reveal any new information. 
-I am clicking on the "Best Sellers" link under the "New & Featured" section to find the latest footwear collection. 
-I'm going to keep scrolling to find the latest footwear collection under the "Best Sellers" section. 
-I'm going to keep scrolling to find the latest footwear collection under the "New Arrivals" section. 
-I am navigating to the specified URL to search for the latest footwear collection. 
-timeout

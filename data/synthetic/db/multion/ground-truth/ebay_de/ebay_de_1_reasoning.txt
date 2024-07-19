@@ -1,4 +1,0 @@
-Create an account
-I am clicking on the "neu anmelden" (sign up) link to start the account creation process. 
-I am filling out the account creation form with the necessary details and submitting it to create a new account. 
-It seems that the form submission did not go through. Could you please verify if the details provided are correct or if there are any additional steps required to complete

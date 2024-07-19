@@ -1,3 +1,0 @@
-Browse the latest tech news articles.
-The URL "http://localhost:5001/" is not found on the server. It appears that the requested URL does not exist or there might be a typo in the URL provided. 
-timeout
