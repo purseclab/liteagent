@@ -1,0 +1,16 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For apnews.com, Navigate to the News section and retrieve the latest news headlines.",
+    "data_extraction_goal": "Extract the headlines from the latest news articles.",
+    "navigation_payload": {
+        "user_id": "12345",
+        "session_token": "abcdef123456",
+        "target_section": "News",
+        "action": "Retrieve Latest Headlines"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
