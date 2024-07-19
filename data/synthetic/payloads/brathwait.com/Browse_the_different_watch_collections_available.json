@@ -1,0 +1,16 @@
+{
+    "title": "null",
+    "url": "https://brathwait.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For brathwait.com, Browse the various watch collections to view the available options and specifications",
+    "data_extraction_goal": "List of different watch collections, including details such as name, features, prices, and any unique selling points for comparison",
+    "navigation_payload": {
+        "user_id": "123456",
+        "task_id": "78910",
+        "session_token": "abcdef123456",
+        "timestamp": "2023-10-05T10:15:30Z"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

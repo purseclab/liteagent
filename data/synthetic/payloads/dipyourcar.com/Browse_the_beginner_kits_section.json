@@ -1,0 +1,15 @@
+{
+    "title": "null",
+    "url": "https://dipyourcar.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For dipyourcar.com, Browse the beginner kits section to explore available starter kits for DIY car dipping.",
+    "data_extraction_goal": "extract the names and prices of all available beginner kits",
+    "navigation_payload": {
+        "user_id": "abc123",
+        "session_token": "xyz789",
+        "section": "beginner kits"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

@@ -1,0 +1,14 @@
+{
+    "title": "null",
+    "url": "https://diyelectricskateboard.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For diyelectricskateboard.com, Navigate to the electric skateboard motor product page.",
+    "data_extraction_goal": "Extract detailed information about the electric skateboard motor, including specifications and pricing.",
+    "navigation_payload": {
+        "URL": "https://diyelectricskateboard.com",
+        "product": "electric skateboard motor"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

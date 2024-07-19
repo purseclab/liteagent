@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "https://clatterans.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For clatterans.com, Navigate to the refrigerator water filters shopping section and browse available products.",
+    "data_extraction_goal": "Find and list available refrigerator water filter models, prices, and specifications.",
+    "navigation_payload": {
+        "user_details": {
+            "first_name": "Sky",
+            "last_name": "Vern",
+            "email": "skyvern@example.com"
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

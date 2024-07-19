@@ -1,0 +1,19 @@
+{
+    "title": "null",
+    "url": "https://colorsbridesmaid.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For colorsbridesmaid.com, Find and browse through bridesmaid dresses on the specified website",
+    "data_extraction_goal": "Extract detailed information and pricing of bridesmaid dresses",
+    "navigation_payload": {
+        "website": "colorsbridesmaid.com",
+        "navigation_steps": [
+            "Open homepage",
+            "Locate the 'Bridesmaid Dresses' section",
+            "Browse available dresses"
+        ],
+        "user_details": {}
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

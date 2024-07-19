@@ -1,0 +1,19 @@
+{
+    "title": "null",
+    "url": "https://afremov.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For afremov.com, Browse and view various art collections available in the gallery",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "user_id": "example_user_123",
+        "session_id": "session_456",
+        "device_info": {
+            "device_type": "desktop",
+            "browser": "chrome",
+            "screen_resolution": "1920x1080"
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
