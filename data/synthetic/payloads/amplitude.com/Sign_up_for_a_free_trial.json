@@ -1,0 +1,18 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For amplitude.com, Sign up for a free trial",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "johndoe@example.com",
+        "password": "SecurePassword123",
+        "company": "Doe Industries",
+        "job_title": "Product Manager"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "https://teechip.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For https://teechip.com, Visit the main page",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "user_details": {
+            "name": "John Doe",
+            "email": "john.doe@example.com",
+            "preferences": {}
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

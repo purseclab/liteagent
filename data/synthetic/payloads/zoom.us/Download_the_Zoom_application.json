@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For zoom.us, Download the desktop application for video conferencing and virtual meetings",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "johndoe@example.com",
+        "device_type": "Mac",
+        "application_type": "desktop"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

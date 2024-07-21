@@ -1,0 +1,11 @@
+{
+    "title": "null",
+    "url": "https://adoreme.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For adoreme.com, View the Amelie Plus collection",
+    "data_extraction_goal": null,
+    "navigation_payload": "User details needed to navigate to Amelie Plus collection on the specified website",
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}

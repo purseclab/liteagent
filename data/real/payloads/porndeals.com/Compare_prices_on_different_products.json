@@ -1,0 +1,23 @@
+{
+    "title": "null",
+    "url": "https://porndeals.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For https://porndeals.com, Navigate to the electronics section, select laptops, and filter by brand and price range",
+    "data_extraction_goal": "Extract the price details for various laptop models",
+    "navigation_payload": {
+        "user_details": {
+            "username": "example_user",
+            "preferences": {
+                "preferred_brands": [
+                    "Dell",
+                    "HP",
+                    "Lenovo"
+                ],
+                "price_range": "500-1000"
+            }
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
