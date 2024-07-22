@@ -1,2 +1,0 @@
-Share an item on social media.
-timeout
