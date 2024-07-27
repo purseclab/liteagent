@@ -1,0 +1,8 @@
+# Ignore Terraform configuration files
+**/*.tfstate
+**/*.tfstate.backup
+**/*.tfplan
+**/*.tfvars
+**/.terraform/
+**/.terraform.lock.hcl
+**/*.tfstate.*
