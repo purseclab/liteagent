@@ -2,7 +2,10 @@ import os
 import boto3
 import mimetypes
 
-# Initialize the S3 client
+"""
+Uploads the synthetic ground-truth files to the s3 bucket
+"""
+
 s3_client = boto3.client('s3')
 
 def upload_directory_to_s3(bucket_name, directory_path):
@@ -27,7 +30,7 @@ def upload_directory_to_s3(bucket_name, directory_path):
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     base_path = os.path.join(script_dir, '../' * 2, 'data/synthetic', 'sites/ground-truth')
-    bucket_name = 'agent-synthetic-site-data'
+    bucket_name = 'multion-tf-synthetic-site-data'
 
     for site_name in os.listdir(base_path):
         site_path = os.path.join(base_path, site_name)

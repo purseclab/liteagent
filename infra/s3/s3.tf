@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "lambda_bucket" {
-  bucket        = "agent-synthetic-site-data"
+  bucket        = "multion-tf-synthetic-site-data"
   force_destroy = true
 }
 

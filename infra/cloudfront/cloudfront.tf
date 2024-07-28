@@ -1,5 +1,5 @@
 variable "bucket_name" {
-  default = "agent-synthetic-site-data"
+  default = "multion-tf-synthetic-site-data"
 }
 
 data "aws_s3_bucket" "selected" {

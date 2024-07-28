@@ -40,8 +40,8 @@ resource "aws_iam_policy" "s3_cloudfront_policy" {
           "cloudfront:DeleteOriginAccessIdentity"
         ],
         Resource = [
-          "arn:aws:s3:::agent-synthetic-site-data",
-          "arn:aws:s3:::agent-synthetic-site-data/*",
+          "arn:aws:s3:::multion-tf-synthetic-site-data",
+          "arn:aws:s3:::multion-tf-synthetic-site-data/*",
           "arn:aws:cloudfront::${data.aws_caller_identity.current.account_id}:distribution/*",
           "arn:aws:cloudfront::${data.aws_caller_identity.current.account_id}:origin-access-identity/*"
         ]
