@@ -1,20 +1,20 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "5.4.0"
-    }
-  }
+# terraform {
+#   required_providers {
+#     aws = {
+#       source  = "hashicorp/aws"
+#       version = "5.4.0"
+#     }
+#   }
 
-  cloud {
-    organization = "multionorg"
+#   cloud {
+#     organization = "multionorg"
 
-    workspaces {
-      name = "cloudfrontworkspace"
-    }
-  }
-}
+#     workspaces {
+#       name = "cloudfrontworkspace"
+#     }
+#   }
+# }
 
 provider "aws" {
-  region = "us-east-2"
+  region = "us-east-1"
 }
