@@ -2,18 +2,9 @@ variable "bucket_name" {
   default = "multion-tf-synthetic-site-data"
 }
 
-data "aws_s3_bucket" "selected" {
-  bucket = var.bucket_name
-}
-
-data "aws_s3_objects" "all" {
-  bucket = data.aws_s3_bucket.selected.id
-}
-
 locals {
-  # Extract the top-level directories
-  all_keys = data.aws_s3_objects.all.keys
-  top_level_directories = distinct([for key in local.all_keys : split("/", key)[0]])
+  top_level_directories_file = "top_level_directories.json"
+  top_level_directories = jsondecode(file(local.top_level_directories_file))
 }
 
 resource "aws_cloudfront_origin_access_identity" "origin_access_identity" {
@@ -26,8 +17,6 @@ resource "aws_cloudfront_distribution" "site_distribution" {
   origin {
     domain_name = "${var.bucket_name}.s3.amazonaws.com"
     origin_id   = "S3-${var.bucket_name}-${each.key}"
-
-    # Ensure the origin path correctly points to the directory within the bucket
     origin_path = "/${each.key}"
 
     s3_origin_config {
@@ -68,6 +57,11 @@ resource "aws_cloudfront_distribution" "site_distribution" {
   viewer_certificate {
     cloudfront_default_certificate = true
   }
+
+  tags = {
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
 }
 
 output "cloudfront_distribution_ids" {
@@ -76,8 +70,4 @@ output "cloudfront_distribution_ids" {
 
 output "top_level_directories" {
   value = local.top_level_directories
-}
-
-output "all_s3_keys" {
-  value = local.all_keys
 }
