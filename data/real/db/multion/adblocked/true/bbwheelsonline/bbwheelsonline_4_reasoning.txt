@@ -1,0 +1,6 @@
+Use the tire and wheel fitment guide.
+I am clicking on the "Finder" section which may lead to the tire and wheel fitment guide on the website.
+I am waiting for the page to finish loading to see if the tire and wheel fitment guide or related options become available.
+I am scrolling down the page to check if the tire and wheel fitment guide or related options have become available after the page finished loading.
+I am scrolling up to explore the content that is currently loaded on the page to locate the tire and wheel fitment guide or any related options.
+timeout

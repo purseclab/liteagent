@@ -1,0 +1,3 @@
+Filter cases by phone model.
+I am clicking on the "Apple Cases" link to filter the cases by phone model, starting with Apple as an example.
+YES

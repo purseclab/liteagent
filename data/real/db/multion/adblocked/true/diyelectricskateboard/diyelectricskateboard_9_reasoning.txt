@@ -1,0 +1,3 @@
+Find the contact information for customer support.
+I am clicking on the "CONTACT" link to find the customer support contact information as requested by the user.
+YES

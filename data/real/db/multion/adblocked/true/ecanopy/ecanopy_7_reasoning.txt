@@ -1,0 +1,5 @@
+Browse different types of canopies.
+I am navigating to ecanopy.com to create an account or log in to an existing account as per the user's request.
+I am clicking on the "My Account" link to navigate to the account management section where I can either log in or create a new account as per the user's request.
+YES
+I'm having trouble accessing the account management section. Could you please check if there's a visible 'Login' or 'Create Account' button on the current page, or if there are any pop-ups or overlays that I might not be detecting?

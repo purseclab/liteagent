@@ -1,1 +1,2 @@
-Check the size guide.
+Compare different items within the collection.
+timeout

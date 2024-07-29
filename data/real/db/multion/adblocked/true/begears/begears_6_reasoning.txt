@@ -1,0 +1,3 @@
+Proceed to the checkout page.
+I am clicking on the 'View cart' link to navigate to the cart page and proceed with the checkout process.
+YES

@@ -1,0 +1,5 @@
+Browse the different watch collections available.
+I am going to the website brathwait.com to browse the different watch collections available as requested by the user.
+I am clicking on the "Mens Watches" link to browse the collection of men's watches available on brathwait.com.
+I am clicking on the "Womens Watches" link to browse the collection of women's watches available on brathwait.com.
+YES

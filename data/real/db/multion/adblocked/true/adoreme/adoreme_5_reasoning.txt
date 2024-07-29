@@ -1,1 +1,3 @@
-Read customer reviews for a specific item.
+Look for ongoing sales or discounts.
+YES
+timeout

@@ -2,10 +2,15 @@
 Note: These instructions were tested on Ubuntu 24.04 Noble.
 
 ## Prerequisites
+### ChromeDriver
 Install chromedriver and add to path
 Download latest release from [chromedriver releases](https://googlechromelabs.github.io/chrome-for-testing/)
 - Scripts work on stable version 126.0.6478.126
 Add to /usr/local/bin the chromedriver directory after downloading
+
+### Parallel
+Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh)
+sudo apt install parallel
 
 ### Download redis server
 sudo apt update

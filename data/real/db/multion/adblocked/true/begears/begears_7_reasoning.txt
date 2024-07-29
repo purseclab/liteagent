@@ -1,0 +1,2 @@
+Check the price of the item.
+I am navigating to begears.com to check the price of an item as requested by the user.

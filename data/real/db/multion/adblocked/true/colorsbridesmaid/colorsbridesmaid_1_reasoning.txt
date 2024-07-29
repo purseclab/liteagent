@@ -1,0 +1,3 @@
+Check available sizes for a specific dress.
+Could you please provide the name or description of the specific dress you are interested in so I can check the available sizes for you?
+timeout

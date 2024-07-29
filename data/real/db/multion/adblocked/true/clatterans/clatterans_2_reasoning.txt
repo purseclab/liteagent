@@ -1,0 +1,4 @@
+Read customer reviews for different products
+I am clicking on the "Customer Reviews" section to read reviews for different products as per the user's request.
+I am attempting to click on the "Customer Reviews" section again to access and read the reviews for different products as per the user's request.
+I'm having trouble accessing the customer reviews. Could you please provide guidance on how to find and read customer reviews for different products on this website?

@@ -1,0 +1,5 @@
+Read customer reviews for a specific product.
+I am searching for "canopies" to find a product and then read its customer reviews.
+I am submitting the search for "canopies" to find a product and then read its customer reviews.
+I am attempting to submit the search for "canopies" again to proceed with finding a product and reading its customer reviews.
+It seems there is an issue with the website's search functionality or how the browser is interacting with it, as I am unable to view the search results for "canopies" to proceed with reading customer reviews for a specific product. Could you please manually navigate to a product page on eCanopy.com and provide me with the URL of a specific product so I can proceed to read its customer reviews?

@@ -1,0 +1,4 @@
+Read customer reviews on a product.
+I am clicking on the "Apple Cases" category to find a product and read its customer reviews.
+I am attempting to click on the "Apple Cases" category again to find a product and read its customer reviews, as the previous click did not result in a page change.
+I'm having trouble accessing the Apple Cases category. The link doesn't seem to be working. Could you please provide an alternative way to find a product with customer reviews on this website?

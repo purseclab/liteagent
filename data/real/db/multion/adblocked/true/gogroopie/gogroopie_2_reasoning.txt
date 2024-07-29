@@ -1,0 +1,3 @@
+Read customer reviews
+I am clicking the 'Continue' button to close the subscription modal and proceed to the main content of the website where I can find customer reviews.
+timeout

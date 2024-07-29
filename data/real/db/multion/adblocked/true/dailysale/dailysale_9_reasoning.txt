@@ -1,0 +1,4 @@
+Compare prices of different products.
+I am going to the website dailysale.com to compare prices of different products as requested by the user.
+I am waiting for the "My account" page to load to check for an order tracking option.
+YES

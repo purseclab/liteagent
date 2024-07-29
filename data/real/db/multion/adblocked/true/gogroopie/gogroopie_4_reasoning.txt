@@ -1,0 +1,3 @@
+Check the product details and specifications
+I am navigating to gogroopie.com to check the product details and specifications as requested by the user.
+timeout

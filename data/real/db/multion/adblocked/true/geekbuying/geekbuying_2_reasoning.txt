@@ -1,0 +1,2 @@
+Browse through the available categories of products.
+I am navigating to geekbuying.com to browse through the available categories of products as requested by the user.

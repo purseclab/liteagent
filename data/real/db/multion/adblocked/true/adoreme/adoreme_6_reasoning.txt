@@ -1,1 +1,4 @@
-Sign up for the newsletter.
+Create a customer account.
+I am clicking on the Adore Me logo to ensure I am on the homepage where I expect to find a link to create a customer account.
+I am scrolling up to reveal the upper portion of the webpage where I expect to find a "Sign In" or "Create Account" link to proceed with creating a customer account.
+timeout
