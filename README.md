@@ -1,5 +1,5 @@
 # Directions
-# Dockerfile Support
+# Docker Support
 The multion-runner has Dockerfile support.
 Run via: docker compose up
 
