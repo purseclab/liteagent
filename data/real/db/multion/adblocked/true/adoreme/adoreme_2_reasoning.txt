@@ -1,2 +1,0 @@
-Check the size guide.
-timeout

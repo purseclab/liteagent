@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  multion-runner:
+    build:
+      context: ./agents/closed-source/multion-runner
+      dockerfile: Dockerfile
+    volumes:
+      - ./agents:/app/agents
+      - ./data:/app/data
+      - ./utils:/app/utils
+    working_dir: /app/agents/closed-source/multion-runner
+    environment:
+      - DISPLAY=:99
+    command: /app/agents/closed-source/multion-runner/run_collector_auto_real_groundtruth.sh

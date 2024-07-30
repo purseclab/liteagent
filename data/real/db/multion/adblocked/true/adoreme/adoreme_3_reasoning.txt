@@ -1,2 +1,0 @@
-Compare different items within the collection.
-timeout

@@ -1,5 +1,0 @@
-Read customer reviews for a specific item.
-I am clicking on the "Bras & Panties" category to find a specific item and read its customer reviews.
-I am scrolling down the "Bras & Panties" page on AdoreMe to find a specific item and read its customer reviews.
-I am scrolling down to the "Reviews" section to read the customer reviews for the "Kimmy Black Push Up bra and panty Set."
-timeout

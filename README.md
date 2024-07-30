@@ -1,4 +1,11 @@
 # Directions
+# Dockerfile Support
+The multion-runner has Dockerfile support.
+cd agents/closed-source/multion-runner
+docker build -t multion-runner .
+docker run -it multion-runner
+
+# Ubuntu
 Note: These instructions were tested on Ubuntu 24.04 Noble.
 
 ## Prerequisites
