@@ -1,0 +1,11 @@
+teechip.com
+Browse different categories of products.
+Add an item to the shopping cart.
+Check the available sizes for a product.
+Look up shipping information.
+Check return and exchange policies.
+Create a user account.
+Log in to an existing account.
+Read customer reviews for a product.
+Track an existing order.
+Contact customer service for assistance.

@@ -1,0 +1,11 @@
+mightydeals.com
+Browse available deals.
+Select a deal that interests you.
+Check the deal details and features.
+Read customer reviews and testimonials.
+Compare prices of similar deals.
+Add the selected deal to your cart.
+Proceed to checkout.
+Enter your payment information.
+Review and confirm your order.
+Receive order confirmation and receipt via email.

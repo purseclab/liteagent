@@ -1,0 +1,11 @@
+thevectorlab.com
+Browse the homepage for featured products.
+Navigate to the shop section to view product categories.
+Select a product to view detailed information and images.
+Add a desired product to the shopping cart.
+Proceed to checkout and review the shopping cart contents.
+Fill in shipping information and select a shipping method.
+Provide payment information and confirm the purchase.
+Sign up for an account to save order history and details.
+Use the search bar to find a specific product or category.
+Explore the blog section for product guides and tips.

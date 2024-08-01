@@ -1,0 +1,20 @@
+geekbuying.com
+Create a new account.
+
+Login to your account.
+
+Update your account information.
+
+Reset your account password.
+
+Add a new delivery address.
+
+View your order history.
+
+Track your existing orders.
+
+Modify your saved payment methods.
+
+Subscribe to the newsletter.
+
+Deactivate your account.

@@ -1,2 +1,0 @@
-Search for a specific product
-I am navigating to gogroopie.com to search for a specific product as requested by the user.

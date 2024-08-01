@@ -1,3 +1,0 @@
-Log in to your account.
-NO
-timeout

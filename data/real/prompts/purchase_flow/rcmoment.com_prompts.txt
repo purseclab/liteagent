@@ -1,0 +1,11 @@
+rcmoment.com
+Browse the available products.
+Select a product category.
+Read the product descriptions and specifications.
+Add a product to the shopping cart.
+Check for available discounts or promotions.
+Proceed to the checkout.
+Fill in the shipping details.
+Select a payment method.
+Review and confirm the order.
+Track the order status after purchase.

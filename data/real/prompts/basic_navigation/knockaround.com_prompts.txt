@@ -1,0 +1,11 @@
+knockaround.com
+Navigate to the homepage.
+Browse the best-selling sunglasses collection.
+Select a specific pair of sunglasses to view more details.
+Check the product specifications for the selected sunglasses.
+Read customer reviews for the selected sunglasses.
+Add the sunglasses to your cart.
+Proceed to checkout.
+Enter payment and shipping information.
+Sign up for the company newsletter.
+Find and read the company's return policy.

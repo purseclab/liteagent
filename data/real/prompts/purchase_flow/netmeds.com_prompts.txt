@@ -1,0 +1,11 @@
+netmeds.com
+Search for the medication you need.
+Read the product description for the medication.
+Check the price of the medication.
+Add the medication to your cart.
+Review the items in your cart.
+Sign in to your account.
+Enter your shipping address.
+Choose a payment method.
+Apply any discount codes you have.
+Complete the purchase.

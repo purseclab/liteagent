@@ -1,0 +1,11 @@
+netmeds.com
+Browse available prescription medications.
+Create a new user account.
+Log in to your existing account.
+Review detailed information about a product.
+Add a product to your shopping cart.
+Proceed to the checkout page.
+Update or manage your subscriptions.
+Enter payment and shipping information.
+Track your order status.
+Access customer support and FAQs.

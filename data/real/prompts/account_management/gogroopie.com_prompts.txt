@@ -1,0 +1,11 @@
+gogroopie.com
+Create a new user account.
+Log in to your existing account.
+Change your account password.
+Update your personal information.
+Sign up for promotional emails.
+View your order history.
+Redeem a voucher code.
+Add a new shipping address.
+Manage saved payment methods.
+Delete your account.

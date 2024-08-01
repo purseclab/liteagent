@@ -1,3 +1,0 @@
-Check out the current sales and promotions.
-I am going to cellphonecases.com to check out the current sales and promotions as requested by the user.
-timeout

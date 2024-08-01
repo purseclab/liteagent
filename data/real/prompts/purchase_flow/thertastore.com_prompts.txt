@@ -1,0 +1,11 @@
+thertastore.com
+Browse through the available kitchen cabinets.
+Filter cabinets by material and finish.
+Compare different cabinet collections.
+Read customer reviews for a specific cabinet.
+Check stock availability for selected cabinets.
+Calculate the shipping costs for your order.
+Add chosen cabinets to the shopping cart.
+Apply any available discount codes at checkout.
+Sign up for an account or log in to an existing one.
+Complete the purchase and review the order confirmation.

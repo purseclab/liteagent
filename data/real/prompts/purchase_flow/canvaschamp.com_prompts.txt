@@ -1,0 +1,11 @@
+canvaschamp.com
+Browse and select a product category.
+Customize the selected product.
+Add customized product to the cart.
+Review the items in the cart.
+Proceed to checkout.
+Create an account or log in.
+Enter shipping information.
+Enter payment details.
+Review the order summary.
+Place the order.

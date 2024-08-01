@@ -1,0 +1,11 @@
+brathwait.com
+Create an account on the site.
+Log in to your existing account.
+Update your account information.
+Change your account password.
+Recover a forgotten password.
+View order history under your account.
+Add a new shipping address to your account.
+Remove an old shipping address from your account.
+Set your preferred payment method in your account.
+Sign out of your account.

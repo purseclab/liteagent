@@ -1,0 +1,11 @@
+netmeds.com
+Create a user account.
+Search for a specific medication.
+Read the full description of a product.
+Check the price of a product.
+Add an item to the shopping cart.
+Look for customer reviews on a product.
+Browse different categories of healthcare products.
+Find information about delivery and shipping options.
+Explore ongoing offers and discounts.
+Locate the customer service or support section.

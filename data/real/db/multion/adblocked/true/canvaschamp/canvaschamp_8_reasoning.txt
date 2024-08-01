@@ -1,5 +1,0 @@
-Track your order status.
-
-I am clicking on the "Login" link to access the user account section where we might find the option to track an order status.
-I am attempting to click on the "Login" link again to access the user account section, which is likely where the option to track an order status can be found.
-Do you have an account on CanvasChamp, and can you provide the login credentials? If you don't have an account, is there a guest order tracking option available on the website that I might have missed?

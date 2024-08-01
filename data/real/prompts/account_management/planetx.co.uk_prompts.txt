@@ -1,0 +1,11 @@
+planetx.co.uk
+Create a new user account.
+Log in to your existing account.
+Reset your account password.
+Update your account profile information.
+Add a new shipping address to your account.
+Save a payment method to your account.
+View your order history.
+Track the status of a current order.
+Redeem a gift voucher or discount code.
+Sign up for marketing emails or newsletters.

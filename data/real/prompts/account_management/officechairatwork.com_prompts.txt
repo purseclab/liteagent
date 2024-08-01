@@ -1,0 +1,11 @@
+officechairatwork.com
+Create a new user account.
+Log in to your account.
+Update your account profile information.
+Reset your account password.
+Add a new shipping address to your account.
+Save a preferred payment method.
+View your order history.
+Track the status of a recent order.
+Initiate a return or exchange for an item.
+Sign up for the newsletter.

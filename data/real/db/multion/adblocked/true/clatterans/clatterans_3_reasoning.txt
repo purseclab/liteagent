@@ -1,4 +1,0 @@
-Proceed to checkout and complete a purchase
-I am proceeding to checkout by clicking on the "CHECKOUT" link.
-I am clicking on the "CHECKOUT" link to proceed with the purchase process.
-It appears that I am on the checkout page, but I need to confirm if you are already logged in to proceed with the purchase. Can you please confirm if you are logged in or provide login credentials if you are not?

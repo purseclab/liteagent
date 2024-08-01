@@ -1,0 +1,11 @@
+shop.atperrys.com
+Browse the homepage to explore featured products.
+Navigate to the jewelry category of your choice.
+Filter products by gemstone type.
+Select a product to view detailed information.
+Add a desired item to your shopping cart.
+Create an account or log in to your existing account.
+Proceed to checkout and enter shipping information.
+Choose a payment method and complete the purchase.
+Track your order status using the provided order number.
+Sign up for the newsletter to receive updates and promotions.

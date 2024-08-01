@@ -1,3 +1,0 @@
-Browse the available wireless gaming controllers.
-YES
-timeout

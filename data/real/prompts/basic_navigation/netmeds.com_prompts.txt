@@ -1,0 +1,11 @@
+netmeds.com
+Go to the homepage.
+Search for a specific medication.
+Add a medication to the cart.
+Create a new user account.
+Sign in to an existing account.
+Navigate to the 'Offers' or 'Discounts' section.
+Check the details of a specific medication.
+Locate the customer support section.
+Review the return policy.
+Browse the categories of medications available.

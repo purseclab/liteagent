@@ -1,0 +1,11 @@
+geekbuying.com
+Browse for the latest gadgets and electronics deals.
+Create an account or log in to your existing account.
+Search for a specific product using the search bar.
+Filter products by category, price, or brand.
+Add a product to your shopping cart.
+Compare different products and read customer reviews.
+Enter a discount code or coupon at checkout.
+Select a shipping method and enter your shipping address.
+Complete the payment process with your preferred payment method.
+Track your order using the tracking information provided.

@@ -1,0 +1,11 @@
+liligal.com
+Browse new arrivals section
+Search for a specific clothing item
+Add a product to the cart
+View the cart and update item quantities
+Proceed to checkout
+Create a new user account
+Enter shipping and billing information
+Apply a discount code
+Review the order summary
+Complete the purchase and get a confirmation

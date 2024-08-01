@@ -1,3 +1,0 @@
-Proceed to checkout
-I am navigating to gogroopie.com to proceed with the checkout process as requested by the user.
-timeout

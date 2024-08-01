@@ -1,0 +1,11 @@
+stayclassy.in
+Create an account.
+Log in to your existing account.
+Sign up for a subscription plan.
+Cancel an existing subscription.
+Update your payment information.
+Change your subscription plan.
+View your billing history.
+Contact customer support.
+Update personal information.
+Reset your account password.

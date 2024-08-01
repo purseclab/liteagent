@@ -1,5 +1,0 @@
-Add a watch to your shopping cart.
-I am going to the Brathwait website to add a watch to the shopping cart as per the user's request.
-I am clicking on the "Mens Watches" link to view the selection of men's watches available for purchase.
-I am re-issuing the click on the "Mens Watches" link to view the selection of men's watches, as the browser content did not update previously.
-I'm having trouble accessing the Men's Watches page on brathwait.com. Could you please check if the website is working correctly and provide any additional instructions if needed?

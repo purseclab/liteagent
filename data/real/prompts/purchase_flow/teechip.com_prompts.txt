@@ -1,0 +1,11 @@
+teechip.com
+Visit the homepage of the Teechip website.
+Search for available men's clothing options.
+Click on a specific clothing item to learn more details.
+Select your desired size and color for the clothing item.
+Add the selected item to your shopping cart.
+View your shopping cart to review selected items.
+Proceed to checkout to start the payment process.
+Fill in your shipping and billing information.
+Confirm and complete the purchase.
+Track your order using provided tracking information.

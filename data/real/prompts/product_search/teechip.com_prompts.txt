@@ -1,0 +1,11 @@
+teechip.com
+Search for men's clothing.
+Browse products under the "peace love" category.
+Filter results by color options.
+Check the sizes available for a selected product.
+View product details and descriptions.
+Add a product to the shopping cart.
+Remove an item from the shopping cart.
+Proceed to checkout.
+Apply a discount code during checkout.
+Create an account or log in.

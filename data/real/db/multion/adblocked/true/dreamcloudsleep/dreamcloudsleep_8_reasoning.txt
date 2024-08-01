@@ -1,3 +1,0 @@
-View the materials and construction details of the mattresses.
-I am re-issuing the navigation command to the DreamCloud website to find information on the materials and construction details of the mattresses as requested by the user.
-timeout

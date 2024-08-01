@@ -1,4 +1,0 @@
-Look for ongoing sales or discounts.
-I am going to the ecanopy.com website to look for ongoing sales or discounts as per the user's request.
-YES
-timeout

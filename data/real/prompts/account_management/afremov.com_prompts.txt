@@ -1,0 +1,11 @@
+afremov.com
+Create an account on the site.
+Log into your account.
+Update your profile information.
+Change your account password.
+Add a new shipping address to your account.
+View your order history.
+Track a recent order.
+Save favorite items to your wishlist.
+Sign up for the newsletter.
+Contact customer support through your account.

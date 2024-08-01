@@ -1,8 +1,0 @@
-Compare prices of various products.
-y model.
-I am navigating to ecanopy.com to compare prices of various products as requested by the user.
-I am typing the word "canopy" into the search bar and then clicking the search button to search for a specific brand or canopy model on ecanopy.com as requested by the user.
-YES
-I am clicking on the link for "Outdoor Canopies" to view the products and their prices for comparison.
-I'm going to scroll down to find a list of products with prices so I can compare them.
-YES

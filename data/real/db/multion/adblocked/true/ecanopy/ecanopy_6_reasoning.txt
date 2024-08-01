@@ -1,6 +1,0 @@
-Add a canopy to the shopping cart.
-I am going to the ecanopy.com website to add a canopy to the shopping cart as per the user's request.
-I am clicking on the "Canopies" category to view the available canopy products and then waiting for the page to load so I can select a product to add to the shopping cart.
-I am selecting the "Caravan Canopy 10 x 10 Foot DisplayShade Canopy Package with Four Side Walls" to view its details and add it to the shopping cart.
-I am clicking on the product link for the "Caravan Canopy 10 x 10 Foot DisplayShade Canopy Package with Four Side Walls" to access the product page where I can add the item to the shopping cart.
-timeout

@@ -1,4 +1,0 @@
-Read the customer reviews for the mattresses.
-I am navigating to the DreamCloud website to read customer reviews for the mattresses as requested by the user.
-I am re-attempting to navigate to the DreamCloud website to read customer reviews for the mattresses as requested by the user.
-timeout

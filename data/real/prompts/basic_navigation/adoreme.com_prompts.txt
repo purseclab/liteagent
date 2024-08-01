@@ -1,0 +1,11 @@
+adoreme.com
+Browse the Amelie Plus collection.
+Add an item to the shopping cart.
+View the details of a specific product.
+Check the size availability for a product.
+Sign up for the newsletter.
+Read customer reviews for a product.
+Remove an item from the shopping cart.
+Sort products by price.
+Filter products by size.
+Look for the return policy.

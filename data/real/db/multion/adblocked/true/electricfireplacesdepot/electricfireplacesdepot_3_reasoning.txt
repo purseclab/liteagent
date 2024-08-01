@@ -1,2 +1,0 @@
-Find the shipping and delivery details for your location.
-timeout

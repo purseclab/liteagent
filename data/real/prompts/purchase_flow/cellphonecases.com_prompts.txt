@@ -1,0 +1,11 @@
+cellphonecases.com
+Browse through the available phone cases.
+Select the model of your phone.
+Filter phone cases by color and material.
+Read customer reviews on a selected phone case.
+Add a phone case to your shopping cart.
+Compare prices of different phone cases.
+Sign in or create an account.
+Proceed to checkout.
+Enter your shipping and payment information.
+Review and confirm your order.

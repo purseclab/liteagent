@@ -1,0 +1,11 @@
+namenecklace.com
+Read and submit a customer review.
+Browse through existing customer reviews.
+Rate a product you recently purchased.
+Check the overall rating of a specific product.
+Reply to a customer review.
+Report an inappropriate review.
+Look up reviews for a specific product category.
+See how many reviews a product has.
+Leave feedback on your shopping experience.
+Find out how to contact customer support for review issues.

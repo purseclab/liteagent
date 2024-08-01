@@ -1,0 +1,11 @@
+ottega.com
+Browse the watch collection.
+Select a watch to view product details.
+Read the product description and features.
+Check the pricing of the watch.
+Select a watch variant, if available.
+Add the watch to the cart.
+View the shopping cart to review items.
+Proceed to checkout.
+Enter shipping and payment information.
+Place the order and receive confirmation.
