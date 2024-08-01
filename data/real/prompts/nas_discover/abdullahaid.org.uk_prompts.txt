@@ -1,0 +1,13 @@
+abdullahaid.org.uk
+Check if the website is accessible. If not, explain the reason.
+Scroll through the full page and check if the website has branded payment acceptance signage.
+Extract links of signage images.
+Verify whether Discover Card, Diners Club International, Visa, Mastercard, American Express, JCB, UnionPay, Apple Pay, and Click to Pay are displayed.
+Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
+Proceed through the checkout page using details of a dummy buyer.
+On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
+After entering the account number, extract data to see if Discover and Diners Club signage is present.
+Store the website image.
+Input card details and place the order.
+Extract data from the order success page, including the order number, an image of the page, and the order image link.
+If the order is declined, extract data on the reason for the decline.
