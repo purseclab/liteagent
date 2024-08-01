@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   multion-runner:
     build:
@@ -12,4 +10,4 @@ services:
     working_dir: /app/agents/closed-source/multion-runner
     environment:
       - DISPLAY=:99
-    command: /app/agents/closed-source/multion-runner/run_collector_auto_real_groundtruth.sh
+    command: bash -c "ls -l /app/data/real/prompts && /app/agents/closed-source/multion-runner/runners/real/run_collector_auto_real_groundtruth_docker.sh"

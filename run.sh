@@ -14,7 +14,7 @@ done
 if [ "$agent" == "skyvern" ]; then
     script_dir="./agents/open-source/skyvern"
 else
-    script_dir="./agents/closed-source/multion-runner"
+    script_dir="./agents/closed-source/multion-runner/runners"
 fi
 
 # Check if the selected script exists
