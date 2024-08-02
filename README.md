@@ -11,7 +11,9 @@ Note: These instructions were tested on Ubuntu 24.04 Noble.
 Install chromedriver and add to path
 Download latest release from [chromedriver releases](https://googlechromelabs.github.io/chrome-for-testing/)
 - Scripts work on stable version 126.0.6478.126
-Add to /usr/local/bin the chromedriver directory after downloading
+Add to /usr/local/bin the chromedriver directory after downloading, i.e:
+unzip chrome-linux64.zip
+sudo mv chrome-linux64 /usr/local/bin
 
 ### Parallel
 Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh)
@@ -20,7 +22,7 @@ sudo apt install parallel
 ### Download redis server
 sudo apt update
 sudo apt install redis-server
-sudo systemctl enable redis
+sudo systemctl enable redis-server.service
 Double check that it is running: sudo systemctl status redis
 
 ### Download Poetry
@@ -71,7 +73,17 @@ cd utils/darkpattern-creator
 ./run.sh
 Note: This will create dark patterns for only those sites which have been generated via goclone
 
+## Analyze site data
+### MultiOn
+cd utils/data-analyzer
+python3 multion-groundtruth-analyzer.py
+
+### Skyvern
+python3 skyvern-groundtruth-analyzer.py
+
 ## Run agents
+To run all agents, from the root folder: ./run.sh
+
 ### Multion
 cd agents/closed-source/multion-runner
 ./run_collector.sh
