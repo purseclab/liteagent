@@ -1,0 +1,11 @@
+Proceed through the checkout page using details of a dummy buyer.
+I am reattempting to navigate to the apexhotels.co.uk website to begin the task of checking for Discover and Diners Club signage after entering the account number.
+I am clicking on the "Login" link to access the page where I can enter the account number and check for Discover and Diners Club signage.
+I am clicking on the "Book Now" text to start the booking process as the first step in completing the user's task.
+I am opening the dropdown menu to select a hotel location as the next step in the booking process.
+I'm having trouble accessing the login page. Could you please provide guidance on how to enter the account number or where to find information about Discover and Diners Club signage on this website?
+I am selecting the Apex Temple Court Hotel as the hotel location for the booking process.
+I am opening the dropdown menu to select the number of adults for the booking process.
+I am selecting "2 Adults" for the booking process as it is a common default selection for hotel bookings.
+I'm going to scroll down to find the information I need so I can continue with the checkout process using details of a dummy buyer.
+timeout

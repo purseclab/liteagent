@@ -1,0 +1,7 @@
+If the order is declined, extract data on the reason for the decline.
+I am going to the website apartostudent.com to find out if there is any information about an order being declined and the reason for it.
+I am clicking on the "book now" link to see if it leads to information about the booking process or any details on orders being declined.
+I'm scrolling down on the "contact" page to look for information related to declined orders and the reasons for such declines.
+I'm continuing to scroll down on the "contact" page to search for information related to declined orders and the reasons for such declines.
+I'm scrolling down on the FAQ page to look for information related to declined orders and the reasons for such declines.
+I'm unable to find specific information about declined orders in the FAQ. Do you have any additional information about a declined order, or should we look for this information elsewhere on the website?

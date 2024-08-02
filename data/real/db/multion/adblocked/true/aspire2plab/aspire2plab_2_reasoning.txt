@@ -1,0 +1,3 @@
+Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
+I am clicking on the "PLAB 2 Courses" link to find a course to purchase and proceed to checkout.
+I'm having trouble accessing the PLAB 2 Courses page. Could you please confirm if the courses are visible on the current page, or if there's another way to select a course for purchase?

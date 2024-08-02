@@ -1,0 +1,6 @@
+Proceed through the checkout page using details of a dummy buyer.
+I am clicking on the input field to select a hotel location and waiting for the dropdown or input to become active so that I can proceed with entering the details for the reservation.
+I am selecting the Budapest hotel from the list to continue with the reservation process.
+I am clicking on the "Enter your dates" button to select check-in and check-out dates for the reservation.
+I am selecting a check-in date for the reservation.
+timeout

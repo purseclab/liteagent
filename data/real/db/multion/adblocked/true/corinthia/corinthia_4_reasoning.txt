@@ -1,0 +1,2 @@
+Input card details and place the order.
+timeout

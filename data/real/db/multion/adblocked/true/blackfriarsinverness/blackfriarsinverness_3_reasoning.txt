@@ -1,0 +1,3 @@
+Store the website image.
+I am navigating to the website blackfriarsinverness.com to store the website image as per the user's request.
+timeout

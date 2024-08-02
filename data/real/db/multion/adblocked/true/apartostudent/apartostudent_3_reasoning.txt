@@ -1,0 +1,4 @@
+Proceed through the checkout page using details of a dummy buyer.
+I am navigating to the website "apartostudent.com" to proceed through the checkout page using details of a dummy buyer as per the user's request.
+I am clicking on the "book now" link again to initiate the booking process and proceed to the checkout page using details of a dummy buyer as per the user's request.
+I'm having trouble initiating the booking process by clicking the 'book now' button. Could you please provide guidance on how to proceed to the checkout page on this website?

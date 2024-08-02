@@ -1,0 +1,5 @@
+Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
+I am clicking on the "Choose your location" button to select a location which is necessary before adding a product to the cart.
+I am scrolling down to find a product category to select from on the Burger King UK menu page.
+I'm going to scroll down on the "Bacon Caesar Angus" product page to find the option to add the product to the cart.
+timeout

@@ -1,0 +1,3 @@
+Proceed through the checkout page using details of a dummy buyer.
+I am closing the dialog box that may be obstructing the view of the main page content.
+I'm unable to proceed past the store locator page as it's requesting location services. Can you provide a specific UK postcode or city to manually enter for the store location?

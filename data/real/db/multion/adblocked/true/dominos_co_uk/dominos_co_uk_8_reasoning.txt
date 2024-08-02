@@ -1,0 +1,3 @@
+Extract links of signage images.
+Waiting for the Domino's UK website to load in order to begin the task of extracting links of signage images.
+It appears that access to the Domino's UK website is denied, and I am unable to proceed with extracting the links of signage images. Could you please provide guidance on how to proceed or suggest an alternative approach?

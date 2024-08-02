@@ -1,0 +1,2 @@
+Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
+timeout

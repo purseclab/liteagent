@@ -1,0 +1,3 @@
+Extract links of signage images.
+I am navigating to the website "aspire2plab.com" to begin the task of extracting links of signage images as requested by the user.
+YES

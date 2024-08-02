@@ -1,0 +1,3 @@
+Check if the website is accessible. If not, explain the reason.
+I am going to the Etihad website to check if it is accessible.
+timeout

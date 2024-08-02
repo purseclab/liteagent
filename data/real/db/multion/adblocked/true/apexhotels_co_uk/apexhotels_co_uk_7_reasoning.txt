@@ -1,0 +1,5 @@
+Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
+I am navigating to the apexhotels.co.uk website to start the task of finding a product page and adding a product to the cart.
+I am clicking on the 'Destinations' link to navigate to the product page where I can select a hotel and proceed with the booking process.
+I am attempting to click on the 'Destinations' link again to navigate to the product page where I can select a hotel and proceed with the booking process.
+I'm having trouble navigating to the Destinations page. Could you please check if the website is functioning correctly and provide an alternative way to reach a product page for hotel booking?

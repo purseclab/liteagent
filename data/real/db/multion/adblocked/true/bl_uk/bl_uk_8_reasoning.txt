@@ -1,0 +1,3 @@
+Extract links of signage images.
+I am navigating to the British Library website to extract links of signage images as requested by the user.
+YES

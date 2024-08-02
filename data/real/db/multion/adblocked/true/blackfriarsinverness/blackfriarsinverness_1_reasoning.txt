@@ -1,0 +1,17 @@
+Proceed through the checkout page using details of a dummy buyer.
+er, an image of the page, and the order image link.
+I am going to the specified website to begin the task of checking for branded payment acceptance signage.
+I am navigating to the website blackfriarsinverness.com to extract data from the order success page as requested by the user.
+I am scrolling down the page to look for branded payment acceptance signage as per the user's request.
+I am continuing to scroll down the page to look for branded payment acceptance signage as per the user's request.
+I am clicking on the "Book A Room" link to navigate to the product page where I can add a room booking to the cart.
+I am waiting for the booking interface to load so that I can select a room and add it to the cart.
+I am continuing to scroll through the full page to check for branded payment acceptance signage as per the user's request.
+I am clicking on the "Book Now" link which is likely to lead to the booking interface where I can select a room and add it to the cart.
+I am scrolling down to find the booking form or a button that leads to the booking process on the reservations page.
+I have navigated to the Blackfriars Inverness website and explored various pages, including the contact and booking sections. However, I have not found a place to enter an account number or any signage for Discover and Diners Club. Could you please confirm if blackfriarsinverness.com is the correct website for this task, or provide additional information on where to find the account number entry and payment signage on this specific website?
+I am clicking on the "Book Now" link again to attempt to navigate to the booking interface where I can select a room and add it to the cart.
+I have scrolled through the full page and reached the bottom, but I haven't found any branded payment acceptance signage. Can you confirm if there is any such signage visible on the page, or should I look for this information in a different section of the website?
+I'm having trouble accessing the booking interface after clicking the 'Book Now' link. Could you please check if the website is working correctly and provide guidance on how to proceed with booking a room?
+I am scrolling down on the current reservation page to find the booking form or any relevant information that will allow me to proceed with the checkout process using a dummy buyer's details.
+Can you confirm if the current page (https://hotels.cloudbeds.com/reservation/MtracJ) is the correct booking page for Blackfriars Inverness, and if so, could you guide me to where on this page I can find the booking form or input fields to enter dummy buyer details?

@@ -1,0 +1,3 @@
+Store the website image.
+I am navigating to the website campuslivingvillages.com to store the website image as requested by the user.
+timeout

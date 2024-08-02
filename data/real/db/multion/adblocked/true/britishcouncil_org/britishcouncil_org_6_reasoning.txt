@@ -1,0 +1,2 @@
+On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
+timeout

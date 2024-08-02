@@ -1,0 +1,2 @@
+Extract data from the order success page, including the order number, an image of the page, and the order image link.
+It appears that the shopping cart is currently empty, which means there is no order success page to extract data from. To proceed, I need to know if you have already placed an order that I should look for, or if I should simulate placing an order to reach the order success page. Could you please provide guidance on how to access the order success page?

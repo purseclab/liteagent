@@ -1,0 +1,3 @@
+After entering the account number, extract data to see if Discover and Diners Club signage is present.
+I am going to the Chelsea FC website to complete the task of checking for Discover and Diners Club signage after entering the account number.
+Could you please provide more details on where to find the option to enter the account number on the Chelsea FC website? Is there a specific section or page I should navigate to in order to complete this task?

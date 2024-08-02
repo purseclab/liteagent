@@ -1,0 +1,4 @@
+After entering the account number, extract data to see if Discover and Diners Club signage is present.
+I am clicking on the "Sign Up" button to navigate to the account creation or login section where I might be able to enter an account number and check for Discover and Diners Club signage.
+I am clicking on the "Sign In" button to navigate to the login section where I can enter an account number and check for Discover and Diners Club signage.
+Could you please provide the account number you would like me to use to sign in to the Burger King UK website?

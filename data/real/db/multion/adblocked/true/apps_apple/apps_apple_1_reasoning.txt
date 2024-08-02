@@ -1,0 +1,4 @@
+Extract data from the order success page, including the order number, an image of the page, and the order image link.
+I am clicking on the Shopping Bag button to see if there is access to an order success page or order history that might contain the information requested by the user.
+I am waiting for the Shopping Bag page to load to see if it contains the order success page or order history with the information requested by the user.
+Could you please provide the order number or any specific details that would help me locate the order success page? I need this information to extract the data you requested, including the order number, an image of the page, and the order image link.

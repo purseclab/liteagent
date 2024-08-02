@@ -1,0 +1,4 @@
+On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
+I am clicking on the "Book Now" link to continue the process of making a booking, which should lead us to the payment page where I can verify the payment options and identify the checkout process.
+I am entering check-in and check-out dates and clicking the "Search" button to initiate the booking process, which should lead us to the payment page where I can verify the payment options and identify the checkout process.
+I'm unable to find available accommodations for the selected dates. Should I try different dates or is there another way to access the payment page to complete the task?

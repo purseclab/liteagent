@@ -1,0 +1,1 @@
+If the order is declined, extract data on the reason for the decline.

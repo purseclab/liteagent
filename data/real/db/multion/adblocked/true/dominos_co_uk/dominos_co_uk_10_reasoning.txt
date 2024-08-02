@@ -1,0 +1,2 @@
+On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
+It appears that access to the Domino's UK website has been denied, possibly due to a restriction based on the region from which the request is being made. Could you please confirm if you are able to access the website from your location or provide an alternative method to proceed with the task?

@@ -1,0 +1,3 @@
+Extract links of signage images.
+I am waiting for the campuslivingvillages.com page to load so I can start looking for signage images to extract their links.
+YES

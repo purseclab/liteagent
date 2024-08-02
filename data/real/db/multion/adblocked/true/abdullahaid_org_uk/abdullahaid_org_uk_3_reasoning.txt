@@ -1,0 +1,2 @@
+Extract links of signage images.
+I am navigating to the website "abdullahaid.org.uk" to extract links of signage images as requested by the user.

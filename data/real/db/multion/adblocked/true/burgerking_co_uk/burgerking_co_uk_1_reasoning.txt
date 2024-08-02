@@ -1,0 +1,3 @@
+Input card details and place the order.
+Before proceeding with placing an order, I need to confirm if you have already selected the items you wish to purchase and added them to your cart, or if I should start by selecting items for you. Additionally, please provide the card details that will be used for the payment.
+timeout

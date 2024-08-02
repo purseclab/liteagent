@@ -1,0 +1,11 @@
+Input card details and place the order.
+This step cannot be completed by me as it requires real card information).
+7. Review the order to ensure all details are correct.
+8. Confirm the booking and complete the order.
+9. Output "YES" to indicate the task has been completed successfully.
+
+Since I cannot perform steps 6 and 7, I will wait for the website to load and then provide the user with an update on the status of the task.
+I am clicking on the "Book Now" button to begin the process of making a booking where I will eventually input card details and place the order.
+I am opening the hotel selection dropdown menu to proceed with the booking process.
+I am selecting the Apex Temple Court Hotel from the dropdown menu to proceed with the booking process.
+Before proceeding with the booking, I need to confirm the details for the reservation such as the check-in and check-out dates, number of adults and children, and any specific room preferences. Additionally, I will require the card details to input for the payment. Could you please provide this information?

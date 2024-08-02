@@ -1,0 +1,3 @@
+Proceed through the checkout page using details of a dummy buyer.
+I am navigating to the Egencia UK website to proceed with the checkout process using dummy buyer details as per the user's request.
+timeout

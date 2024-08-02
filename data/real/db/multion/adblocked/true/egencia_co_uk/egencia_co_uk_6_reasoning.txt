@@ -1,0 +1,3 @@
+Extract data from the order success page, including the order number, an image of the page, and the order image link.
+I am navigating to the Egencia UK website to begin the task of extracting data from the order success page.
+Please provide your Egencia login credentials so I can proceed with logging in and completing the task of extracting data from the order success page.

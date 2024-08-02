@@ -1,0 +1,8 @@
+On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
+I am clicking on the "Reservations" button to start the process of making a booking, which will lead us to the payment page where we can verify the payment options and identify the checkout process provider.
+I am clicking on the input field to select a hotel or location, which is the next step in the booking process that will lead us to the payment page.
+I am selecting a hotel from the dropdown menu to continue with the booking process that will lead us to the payment page.
+I am selecting the "Budapest" hotel option from the dropdown menu to continue with the booking process that will lead us to the payment page.
+I am clicking on the "Enter your dates" button to proceed with the booking process, which is necessary to reach the payment page where I can verify the presence of Discover and Diners Club signage and identify the checkout process provider.
+I am selecting a check-in date to continue with the booking process that will lead us to the payment page.
+timeout

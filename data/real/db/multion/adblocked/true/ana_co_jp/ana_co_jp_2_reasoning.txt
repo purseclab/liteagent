@@ -1,0 +1,5 @@
+If the order is declined, extract data on the reason for the decline.
+I am clicking on the login button to check if the user is already logged in and to proceed to find the declined order information.
+I am clicking on the link to use the site without logging in to check if there is access to declined order information without needing to log in.
+timeout
+To proceed with checking for a declined order and extracting the reason for the decline, I need to access the order history or notifications in your ANA account. Could you please provide your ANA Mileage Club number and password, or guide me to where I can find the information about the declined order if you have received any communication from ANA regarding this?
