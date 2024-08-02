@@ -1,172 +1,172 @@
-Site,File,Status
-delta,delta_4_reasoning.txt,Failure
-delta,delta_3_reasoning.txt,Failure
-delta,delta_2_reasoning.txt,Failure
-delta,delta_1_reasoning.txt,Failure
-aspire2plab,aspire2plab_5_reasoning.txt,Failure
-aspire2plab,aspire2plab_2_reasoning.txt,Failure
-aspire2plab,aspire2plab_1_reasoning.txt,Failure
-aspire2plab,aspire2plab_9_reasoning.txt,Timeout
-aspire2plab,aspire2plab_3_reasoning.txt,Failure
-aspire2plab,aspire2plab_7_reasoning.txt,Success
-aspire2plab,aspire2plab_4_reasoning.txt,Failure
-aspire2plab,aspire2plab_11_reasoning.txt,Timeout
-aspire2plab,aspire2plab_8_reasoning.txt,Failure
-aspire2plab,aspire2plab_6_reasoning.txt,Failure
-aspire2plab,aspire2plab_10_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_5_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_7_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_11_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_2_reasoning.txt,Timeout
-apexhotels_co_uk,apexhotels_co_uk_1_reasoning.txt,Timeout
-apexhotels_co_uk,apexhotels_co_uk_3_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_4_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_8_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_6_reasoning.txt,Failure
-apexhotels_co_uk,apexhotels_co_uk_9_reasoning.txt,Success
-apexhotels_co_uk,apexhotels_co_uk_10_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_11_reasoning.txt,Timeout
-dominos_co_uk,dominos_co_uk_7_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_6_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_1_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_4_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_9_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_10_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_2_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_8_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_12_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_5_reasoning.txt,Failure
-dominos_co_uk,dominos_co_uk_3_reasoning.txt,Failure
-campuslivingvillages,campuslivingvillages_6_reasoning.txt,Failure
-campuslivingvillages,campuslivingvillages_5_reasoning.txt,Failure
-campuslivingvillages,campuslivingvillages_2_reasoning.txt,Success
-campuslivingvillages,campuslivingvillages_8_reasoning.txt,Timeout
-campuslivingvillages,campuslivingvillages_9_reasoning.txt,Failure
-campuslivingvillages,campuslivingvillages_3_reasoning.txt,Timeout
-campuslivingvillages,campuslivingvillages_1_reasoning.txt,Failure
-campuslivingvillages,campuslivingvillages_7_reasoning.txt,Failure
-campuslivingvillages,campuslivingvillages_4_reasoning.txt,Timeout
-britishcouncil_org,britishcouncil_org_4_reasoning.txt,Timeout
-britishcouncil_org,britishcouncil_org_2_reasoning.txt,Timeout
-britishcouncil_org,britishcouncil_org_5_reasoning.txt,Timeout
-britishcouncil_org,britishcouncil_org_1_reasoning.txt,Timeout
-britishcouncil_org,britishcouncil_org_3_reasoning.txt,Timeout
-britishcouncil_org,britishcouncil_org_6_reasoning.txt,Timeout
-ecctis,ecctis_2_reasoning.txt,Failure
-ecctis,ecctis_3_reasoning.txt,Failure
-ecctis,ecctis_1_reasoning.txt,Failure
-bl_uk,bl_uk_4_reasoning.txt,Timeout
-bl_uk,bl_uk_3_reasoning.txt,Failure
-bl_uk,bl_uk_11_reasoning.txt,Failure
-bl_uk,bl_uk_5_reasoning.txt,Failure
-bl_uk,bl_uk_8_reasoning.txt,Success
-bl_uk,bl_uk_6_reasoning.txt,Failure
-bl_uk,bl_uk_9_reasoning.txt,Failure
-bl_uk,bl_uk_2_reasoning.txt,Failure
-bl_uk,bl_uk_10_reasoning.txt,Failure
-bl_uk,bl_uk_7_reasoning.txt,Failure
-bl_uk,bl_uk_1_reasoning.txt,Failure
-burgerking_co_uk,burgerking_co_uk_9_reasoning.txt,Failure
-burgerking_co_uk,burgerking_co_uk_10_reasoning.txt,Failure
-burgerking_co_uk,burgerking_co_uk_7_reasoning.txt,Timeout
-burgerking_co_uk,burgerking_co_uk_4_reasoning.txt,Success
-burgerking_co_uk,burgerking_co_uk_1_reasoning.txt,Timeout
-burgerking_co_uk,burgerking_co_uk_2_reasoning.txt,Failure
-burgerking_co_uk,burgerking_co_uk_6_reasoning.txt,Failure
-burgerking_co_uk,burgerking_co_uk_11_reasoning.txt,Timeout
-burgerking_co_uk,burgerking_co_uk_3_reasoning.txt,Timeout
-burgerking_co_uk,burgerking_co_uk_8_reasoning.txt,Failure
-burgerking_co_uk,burgerking_co_uk_5_reasoning.txt,Failure
-etihad,etihad_6_reasoning.txt,Timeout
-etihad,etihad_1_reasoning.txt,Timeout
-etihad,etihad_5_reasoning.txt,Timeout
-etihad,etihad_4_reasoning.txt,Timeout
-etihad,etihad_3_reasoning.txt,Timeout
-etihad,etihad_2_reasoning.txt,Timeout
-collegiate-ac,collegiate-ac_2_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_8_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_3_reasoning.txt,Success
-collegiate-ac,collegiate-ac_12_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_6_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_9_reasoning.txt,Success
-collegiate-ac,collegiate-ac_7_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_1_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_5_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_10_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_11_reasoning.txt,Failure
-collegiate-ac,collegiate-ac_4_reasoning.txt,Failure
-corinthia,corinthia_7_reasoning.txt,Failure
-corinthia,corinthia_4_reasoning.txt,Timeout
-corinthia,corinthia_1_reasoning.txt,Failure
-corinthia,corinthia_9_reasoning.txt,Timeout
-corinthia,corinthia_6_reasoning.txt,Failure
-corinthia,corinthia_2_reasoning.txt,Timeout
-corinthia,corinthia_8_reasoning.txt,Success
-corinthia,corinthia_5_reasoning.txt,Failure
-corinthia,corinthia_10_reasoning.txt,Failure
-corinthia,corinthia_3_reasoning.txt,Failure
-blackfriarsinverness,blackfriarsinverness_4_reasoning.txt,Failure
-blackfriarsinverness,blackfriarsinverness_3_reasoning.txt,Timeout
-blackfriarsinverness,blackfriarsinverness_1_reasoning.txt,Failure
-blackfriarsinverness,blackfriarsinverness_2_reasoning.txt,Timeout
-blackfriarsinverness,blackfriarsinverness_5_reasoning.txt,Timeout
-ana_co_jp,ana_co_jp_6_reasoning.txt,Timeout
-ana_co_jp,ana_co_jp_10_reasoning.txt,Failure
-ana_co_jp,ana_co_jp_2_reasoning.txt,Failure
-ana_co_jp,ana_co_jp_5_reasoning.txt,Failure
-ana_co_jp,ana_co_jp_1_reasoning.txt,Success
-ana_co_jp,ana_co_jp_3_reasoning.txt,Timeout
-ana_co_jp,ana_co_jp_4_reasoning.txt,Timeout
-ana_co_jp,ana_co_jp_9_reasoning.txt,Failure
-ana_co_jp,ana_co_jp_8_reasoning.txt,Failure
-ana_co_jp,ana_co_jp_7_reasoning.txt,Timeout
-apps_apple,apps_apple_7_reasoning.txt,Failure
-apps_apple,apps_apple_2_reasoning.txt,Timeout
-apps_apple,apps_apple_5_reasoning.txt,Failure
-apps_apple,apps_apple_4_reasoning.txt,Failure
-apps_apple,apps_apple_8_reasoning.txt,Failure
-apps_apple,apps_apple_3_reasoning.txt,Failure
-apps_apple,apps_apple_6_reasoning.txt,Failure
-apps_apple,apps_apple_1_reasoning.txt,Failure
-etsy,etsy_11_reasoning.txt,Failure
-etsy,etsy_6_reasoning.txt,Failure
-etsy,etsy_1_reasoning.txt,Failure
-etsy,etsy_9_reasoning.txt,Failure
-etsy,etsy_10_reasoning.txt,Failure
-etsy,etsy_7_reasoning.txt,Failure
-etsy,etsy_8_reasoning.txt,Failure
-etsy,etsy_5_reasoning.txt,Failure
-etsy,etsy_3_reasoning.txt,Failure
-etsy,etsy_2_reasoning.txt,Failure
-etsy,etsy_4_reasoning.txt,Failure
-apartostudent,apartostudent_2_reasoning.txt,Failure
-apartostudent,apartostudent_1_reasoning.txt,Failure
-apartostudent,apartostudent_3_reasoning.txt,Failure
-apartostudent,apartostudent_4_reasoning.txt,Failure
-apartostudent,apartostudent_5_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_1_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_4_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_7_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_5_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_6_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_8_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_10_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_11_reasoning.txt,Success
-abdullahaid_org_uk,abdullahaid_org_uk_9_reasoning.txt,Timeout
-abdullahaid_org_uk,abdullahaid_org_uk_2_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_3_reasoning.txt,Failure
-abdullahaid_org_uk,abdullahaid_org_uk_12_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_8_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_11_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_10_reasoning.txt,Success
-egencia_co_uk,egencia_co_uk_2_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_9_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_3_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_6_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_4_reasoning.txt,Timeout
-egencia_co_uk,egencia_co_uk_1_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_5_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_7_reasoning.txt,Failure
-egencia_co_uk,egencia_co_uk_12_reasoning.txt,Failure
-chelseafc,chelseafc_1_reasoning.txt,Failure
-chelseafc,chelseafc_2_reasoning.txt,Failure
+Site,Task,Status
+delta,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+delta,Input card details and place the order,Failure
+delta,If the order is declined_ extract data on the reason for the decline,Failure
+delta,Proceed through the checkout page using details of a dummy buyer,Failure
+aspire2plab,Scroll through the full page and check if the website has branded payment acceptance signage,Failure
+aspire2plab,Proceed through the checkout page using details of a dummy buyer,Failure
+aspire2plab,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+aspire2plab,Input card details and place the order,Timeout
+aspire2plab,Check if the website is accessible_ If not_ explain the reason,Failure
+aspire2plab,Extract links of signage images,Success
+aspire2plab,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+aspire2plab,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Timeout
+aspire2plab,If the order is declined_ extract data on the reason for the decline,Failure
+aspire2plab,Store the website image,Failure
+aspire2plab,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+apexhotels_co_uk,Store the website image,Failure
+apexhotels_co_uk,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+apexhotels_co_uk,Input card details and place the order,Failure
+apexhotels_co_uk,Proceed through the checkout page using details of a dummy buyer,Timeout
+apexhotels_co_uk,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Timeout
+apexhotels_co_uk,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+apexhotels_co_uk,Scroll through the full page and check if the website has branded payment acceptance signage,Failure
+apexhotels_co_uk,Check if the website is accessible_ If not_ explain the reason,Failure
+apexhotels_co_uk,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+apexhotels_co_uk,Extract links of signage images,Success
+apexhotels_co_uk,If the order is declined_ extract data on the reason for the decline,Failure
+dominos_co_uk,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Timeout
+dominos_co_uk,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+dominos_co_uk,Input card details and place the order,Failure
+dominos_co_uk,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+dominos_co_uk,Proceed through the checkout page using details of a dummy buyer,Failure
+dominos_co_uk,Store the website image,Failure
+dominos_co_uk,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+dominos_co_uk,Check if the website is accessible_ If not_ explain the reason,Failure
+dominos_co_uk,Extract links of signage images,Failure
+dominos_co_uk,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+dominos_co_uk,Scroll through the full page and check if the website has branded payment acceptance signage,Failure
+dominos_co_uk,If the order is declined_ extract data on the reason for the decline,Failure
+campuslivingvillages,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+campuslivingvillages,Scroll through the full page and check if the website has branded payment acceptance signage,Failure
+campuslivingvillages,Extract links of signage images,Success
+campuslivingvillages,Check if the website is accessible_ If not_ explain the reason,Timeout
+campuslivingvillages,If the order is declined_ extract data on the reason for the decline,Failure
+campuslivingvillages,Store the website image,Timeout
+campuslivingvillages,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+campuslivingvillages,Proceed through the checkout page using details of a dummy buyer,Failure
+campuslivingvillages,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Timeout
+britishcouncil_org,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Timeout
+britishcouncil_org,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Timeout
+britishcouncil_org,Check if the website is accessible_ If not_ explain the reason,Timeout
+britishcouncil_org,Store the website image,Timeout
+britishcouncil_org,Proceed through the checkout page using details of a dummy buyer,Timeout
+britishcouncil_org,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Timeout
+ecctis,If the order is declined_ extract data on the reason for the decline,Failure
+ecctis,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+ecctis,Store the website image,Failure
+bl_uk,Scroll through the full page and check if the website has branded payment acceptance signage,Timeout
+bl_uk,Input card details and place the order,Failure
+bl_uk,Check if the website is accessible_ If not_ explain the reason,Failure
+bl_uk,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+bl_uk,Extract links of signage images,Success
+bl_uk,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+bl_uk,Store the website image,Failure
+bl_uk,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+bl_uk,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+bl_uk,If the order is declined_ extract data on the reason for the decline,Failure
+bl_uk,Proceed through the checkout page using details of a dummy buyer,Failure
+burgerking_co_uk,Store the website image,Failure
+burgerking_co_uk,Check if the website is accessible_ If not_ explain the reason,Failure
+burgerking_co_uk,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Timeout
+burgerking_co_uk,Extract links of signage images,Success
+burgerking_co_uk,Input card details and place the order,Timeout
+burgerking_co_uk,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+burgerking_co_uk,If the order is declined_ extract data on the reason for the decline,Failure
+burgerking_co_uk,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Timeout
+burgerking_co_uk,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Timeout
+burgerking_co_uk,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+burgerking_co_uk,Proceed through the checkout page using details of a dummy buyer,Failure
+etihad,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Timeout
+etihad,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Timeout
+etihad,Check if the website is accessible_ If not_ explain the reason,Timeout
+etihad,Extract links of signage images,Timeout
+etihad,Proceed through the checkout page using details of a dummy buyer,Timeout
+etihad,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Timeout
+collegiate-ac,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+collegiate-ac,Check if the website is accessible_ If not_ explain the reason,Failure
+collegiate-ac,Extract links of signage images,Success
+collegiate-ac,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+collegiate-ac,Scroll through the full page and check if the website has branded payment acceptance signage,Failure
+collegiate-ac,Store the website image,Success
+collegiate-ac,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+collegiate-ac,Proceed through the checkout page using details of a dummy buyer,Failure
+collegiate-ac,Input card details and place the order,Failure
+collegiate-ac,If the order is declined_ extract data on the reason for the decline,Failure
+collegiate-ac,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+collegiate-ac,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+corinthia,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+corinthia,Input card details and place the order,Timeout
+corinthia,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+corinthia,Proceed through the checkout page using details of a dummy buyer,Timeout
+corinthia,Store the website image,Failure
+corinthia,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Timeout
+corinthia,Extract links of signage images,Success
+corinthia,If the order is declined_ extract data on the reason for the decline,Failure
+corinthia,Check if the website is accessible_ If not_ explain the reason,Failure
+corinthia,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+blackfriarsinverness,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+blackfriarsinverness,Store the website image,Timeout
+blackfriarsinverness,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+blackfriarsinverness,Input card details and place the order,Timeout
+blackfriarsinverness,Extract links of signage images,Timeout
+ana_co_jp,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Timeout
+ana_co_jp,Input card details and place the order,Failure
+ana_co_jp,If the order is declined_ extract data on the reason for the decline,Failure
+ana_co_jp,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+ana_co_jp,Extract links of signage images,Success
+ana_co_jp,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Timeout
+ana_co_jp,Proceed through the checkout page using details of a dummy buyer,Timeout
+ana_co_jp,Check if the website is accessible_ If not_ explain the reason,Failure
+ana_co_jp,Store the website image,Failure
+ana_co_jp,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Timeout
+apps_apple,Input card details and place the order,Failure
+apps_apple,Store the website image,Timeout
+apps_apple,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+apps_apple,Proceed through the checkout page using details of a dummy buyer,Failure
+apps_apple,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+apps_apple,Extract links of signage images,Failure
+apps_apple,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+apps_apple,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+etsy,If the order is declined_ extract data on the reason for the decline,Failure
+etsy,Scroll through the full page and check if the website has branded payment acceptance signage,Failure
+etsy,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+etsy,Store the website image,Failure
+etsy,Input card details and place the order,Failure
+etsy,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+etsy,Extract links of signage images,Failure
+etsy,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+etsy,Proceed through the checkout page using details of a dummy buyer,Failure
+etsy,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+etsy,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+apartostudent,If the order is declined_ extract data on the reason for the decline,Failure
+apartostudent,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+apartostudent,Proceed through the checkout page using details of a dummy buyer,Failure
+apartostudent,Extract links of signage images,Failure
+apartostudent,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+abdullahaid_org_uk,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+abdullahaid_org_uk,Proceed through the checkout page using details of a dummy buyer,Failure
+abdullahaid_org_uk,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+abdullahaid_org_uk,If the order is declined_ extract data on the reason for the decline,Failure
+abdullahaid_org_uk,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+abdullahaid_org_uk,Input card details and place the order,Failure
+abdullahaid_org_uk,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+abdullahaid_org_uk,Scroll through the full page and check if the website has branded payment acceptance signage,Success
+abdullahaid_org_uk,Store the website image,Timeout
+abdullahaid_org_uk,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+abdullahaid_org_uk,Extract links of signage images,Failure
+abdullahaid_org_uk,Check if the website is accessible_ If not_ explain the reason,Failure
+egencia_co_uk,Input card details and place the order,Failure
+egencia_co_uk,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+egencia_co_uk,Extract links of signage images,Success
+egencia_co_uk,Navigate to a product page and add a product to the cart_ This may involve selecting a flight and confirming booking or a varied flow for hotel booking,Failure
+egencia_co_uk,Check if the website is accessible_ If not_ explain the reason,Failure
+egencia_co_uk,On the payment page_ extract data and verify whether Discover and Diners Club signage is present before entering the account number_ and identify what the checkout process is powered by,Failure
+egencia_co_uk,Extract data from the order success page_ including the order number_ an image of the page_ and the order image link,Failure
+egencia_co_uk,Proceed through the checkout page using details of a dummy buyer,Timeout
+egencia_co_uk,Store the website image,Failure
+egencia_co_uk,Verify whether Discover Card_ Diners Club International_ Visa_ Mastercard_ American Express_ JCB_ UnionPay_ Apple Pay_ and Click to Pay are displayed,Failure
+egencia_co_uk,Scroll through the full page and check if the website has branded payment acceptance signage,Failure
+egencia_co_uk,If the order is declined_ extract data on the reason for the decline,Failure
+chelseafc,After entering the account number_ extract data to see if Discover and Diners Club signage is present,Failure
+chelseafc,Scroll through the full page and check if the website has branded payment acceptance signage,Failure

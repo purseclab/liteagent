@@ -1,5 +1,6 @@
 import os
 import csv
+import sqlite3
 
 def check_status(file_path):
     with open(file_path, 'r') as file:
@@ -14,6 +15,14 @@ def check_status(file_path):
         else:
             return "Failure"
 
+def get_task_name(db_path):
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
+    task_name = cursor.fetchone()[0]
+    conn.close()
+    return task_name
+
 def process_directory(directory):
     results = []
     for root, dirs, files in os.walk(directory):
@@ -21,24 +30,28 @@ def process_directory(directory):
             if file.endswith('_reasoning.txt'):
                 file_path = os.path.join(root, file)
                 status = check_status(file_path)
-                site_name = os.path.basename(root)
-                results.append((site_name, file, status))
+                
+                db_file = file.replace('_reasoning.txt', '.db')
+                db_path = os.path.join(root, db_file)
+                if os.path.exists(db_path):
+                    task_name = get_task_name(db_path)
+                    site_name = os.path.basename(root)
+                    results.append((site_name, task_name, status))
     return results
 
 def write_to_csv(results, output_file):
     with open(output_file, 'w', newline='') as csvfile:
-        fieldnames = ['Site', 'File', 'Status']
+        fieldnames = ['Site', 'Task', 'Status']
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         
         writer.writeheader()
         for result in results:
-            writer.writerow({'Site': result[0], 'File': result[1], 'Status': result[2]})
+            writer.writerow({'Site': result[0], 'Task': result[1], 'Status': result[2]})
 
 if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.realpath(__file__))
     directory_to_process = os.path.join(script_dir, "../" * 2, "data/real/db/multion/adblocked/true/nas_discover")
     output_file = 'results.csv'
-    
     results = process_directory(directory_to_process)
     write_to_csv(results, output_file)
     
