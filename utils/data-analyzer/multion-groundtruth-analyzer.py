@@ -67,7 +67,7 @@ def write_to_csv(results, output_file):
 
 if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.realpath(__file__))
-    directory_to_process = os.path.join(script_dir, "../" * 2, "data/real/db/multion/adblocked/true/nas_discover")
+    directory_to_process = os.path.join(script_dir, "../" * 2, "data/real/db/multion/adblocked/true")
     output_file = 'results.csv'
     
     results = process_directory(directory_to_process)
