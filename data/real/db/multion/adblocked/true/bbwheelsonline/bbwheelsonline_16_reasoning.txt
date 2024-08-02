@@ -1,0 +1,8 @@
+Add a wheel or tire to the shopping cart.
+I am navigating to the website bbwheelsonline.com to add a wheel or tire to the shopping cart as per the user's request.
+I am re-attempting to navigate to bbwheelsonline.com to add a wheel or tire to the shopping cart as per the user's request.
+I am clicking on the "Wheels By Vehicle" option to begin the process of adding a wheel to the shopping cart.
+I am clicking on the "Tires By Vehicle" option to select a tire to add to the shopping cart.
+I am clicking on the "Wheels By Vehicle" option to select a wheel to add to the shopping cart.
+I am clicking on the "Wheels By Size" option to try and select a wheel to add to the shopping cart.
+It seems that I am unable to navigate the website to find and add a specific wheel or tire to the cart using the current method. Could you please provide more detailed instructions or guidance on how to proceed with adding an item to the shopping cart on bbwheelsonline.com?

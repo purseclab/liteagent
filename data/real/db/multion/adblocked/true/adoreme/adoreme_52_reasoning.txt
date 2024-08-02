@@ -1,0 +1,9 @@
+Add a product from the Amelie Plus collection to the shopping cart.
+I am navigating to the Adoreme website to begin the task of adding a product from the Amelie Plus collection to the shopping cart.
+I am reissuing the command to navigate to the Adoreme website to add a product from the Amelie Plus collection to the shopping cart as the previous attempt did not result in the expected navigation.
+I am clicking on the 'Collections' link to find the Amelie Plus collection and add a product to the shopping cart.
+I am attempting to click on the 'Collections' link again to navigate to the Amelie Plus collection and add a product to the shopping cart.
+I am clicking on the 'All Collections' link to find the Amelie Plus collection and add a product to the shopping cart.
+I'm going to scroll down the collections page to find the "Amelie Plus" collection.
+I'm going to keep scrolling to find the Amelie Plus collection so I can add a product to the shopping cart.
+I am currently on the collections page of Adoreme.com, but I am unable to locate the Amelie Plus collection. Could you please provide more information on how to find this specific collection? Is there a search function on the website that I should use, or is there another method to navigate to the Amelie Plus collection?

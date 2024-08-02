@@ -1,0 +1,13 @@
+Browse different styles of best-selling sunglasses.
+I am going to the Knockaround website to find and read customer reviews about the Matte Black on Black Smoke Premiums.
+I am going to the Knockaround website to browse different styles of best-selling sunglasses as requested by the user.
+Checking if we have successfully navigated to the Knockaround website and looking for the Matte Black on Black Smoke Premiums product or the reviews section.
+I am clicking on the 'Sunglasses' button to browse different styles of best-selling sunglasses as requested by the user.
+I am clicking on the search button to use the search function to find the Matte Black on Black Smoke Premiums product.
+I am clicking on the 'Best Sellers' link to browse different styles of best-selling sunglasses as requested by the user.
+I am typing "Matte Black on Black Smoke Premiums" into the search input and submitting the search to find the product and read customer reviews about it.
+YES
+Checking the search results for the Matte Black on Black Smoke Premiums product and looking for the customer reviews section to read them.
+I am scrolling down to check if the search results for the Matte Black on Black Smoke Premiums product are present on the page.
+I am re-typing "Matte Black on Black Smoke Premiums" into the search input and submitting the search again to find the product and read customer reviews about it.
+I seem to be having trouble locating the Matte Black on Black Smoke Premiums product through the search function on the Knockaround website. Could you provide a direct link to the product page or suggest an alternative method to find the product on the website?

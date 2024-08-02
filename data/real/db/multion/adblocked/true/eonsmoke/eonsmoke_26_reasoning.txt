@@ -1,0 +1,3 @@
+Explore the product catalog.
+YES
+timeout

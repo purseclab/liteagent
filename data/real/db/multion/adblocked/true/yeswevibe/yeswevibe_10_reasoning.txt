@@ -1,0 +1,5 @@
+Sort the products by price to find the most affordable option.
+I am navigating to yeswevibe.com to sort the products by price and find the most affordable option as requested by the user.
+I am clicking on the "Shoes" category to access the product listings where I can then attempt to sort the products by price to find the most affordable option.
+I am re-issuing the click command on the "Shoes" category to access the product listings and sort the products by price to find the most affordable option.
+I'm having trouble accessing the Shoes category page. Could you please check if the website is functioning correctly and provide guidance on how to access the product listings where I can sort by price?

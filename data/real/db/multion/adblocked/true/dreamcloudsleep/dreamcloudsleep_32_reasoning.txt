@@ -1,0 +1,3 @@
+Explore the types of mattresses available on the site
+I am navigating to the website dreamcloudsleep.com to explore the types of mattresses available as per the user's request.
+timeout

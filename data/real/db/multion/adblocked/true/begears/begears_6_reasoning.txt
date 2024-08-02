@@ -1,0 +1,8 @@
+Read customer reviews for a product.
+I am going to the website begears.com to read customer reviews for a product as requested by the user.
+I am clicking on a product link to navigate to its page where customer reviews are likely to be found.
+I am waiting for the product page to load after clicking on the product link to find the customer reviews section.
+I am scrolling down the product page to locate the customer reviews section.
+I'm going to keep scrolling to find the information I need so I can memorize it.
+I'm going to keep scrolling to find the customer reviews section so I can read the reviews as per the user's request.
+I have scrolled down the product page but have not located the customer reviews section. Can you confirm if there are any customer reviews for this product on the page, and if so, where they are located? If there are no reviews, please let me know how you would like me to proceed with the task.

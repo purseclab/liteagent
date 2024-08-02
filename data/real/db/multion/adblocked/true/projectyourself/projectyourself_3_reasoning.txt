@@ -1,0 +1,6 @@
+Explore the categories of products available on the site.
+I am going to the website projectyourself.com as requested by the user to explore the categories of products available on the site.
+I am re-attempting to navigate to projectyourself.com to explore the categories of products available on the site as per the user's request.
+I am clicking on the "SHOP" link to explore the categories of products available on the site.
+I am clicking on the "SHOP" link again to explore the categories of products available on the site, as the previous attempt did not result in a change in the browser content.
+YES

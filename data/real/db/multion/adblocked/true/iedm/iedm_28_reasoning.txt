@@ -1,0 +1,5 @@
+Register for an event or conference.
+I am navigating to the iedm.com website to register for an event or conference as requested by the user.
+I am checking if we have successfully navigated to the iedm.com website to continue with the task of registering for an event or conference.
+I am attempting to navigate to the correct iedm.com website again in order to register for an event or conference as requested by the user.
+I am searching for the correct iedm.com website that is associated with events or conferences in order to register for an event or conference as requested by the user.

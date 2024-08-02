@@ -1,0 +1,5 @@
+Compare prices of different office chairs.
+I am navigating to the website "officechairatwork.com" to compare prices of different office chairs as requested by the user.
+I am re-issuing the navigation command to "officechairatwork.com" to start the task of comparing prices of different office chairs as per the user's request.
+I am clicking on the products that do not have a visible current price to view their prices for comparison.
+YES

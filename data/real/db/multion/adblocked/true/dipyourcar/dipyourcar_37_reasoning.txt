@@ -1,0 +1,5 @@
+View a tutorial or guide on how to use the product.
+I am navigating to the website dipyourcar.com to find a tutorial or guide on how to use the product as requested by the user.
+I am re-attempting to navigate to the website dipyourcar.com to find a tutorial or guide on how to use the product as requested by the user.
+I am clicking on the "DYC University" link which is likely to contain tutorials or guides on how to use the product as requested by the user.
+YES

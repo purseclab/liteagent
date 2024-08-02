@@ -1,0 +1,4 @@
+Read reviews for a specific office chair.
+I am navigating to the website officechairatwork.com to read reviews for a specific office chair as per the user's request.
+I am clicking on the link for the Herman Miller Aeron Chair to access the specific product page where I can read reviews for this office chair.
+I am clicking on the Herman Miller Aeron Chair product link to access the specific page where I can read reviews for this office chair.

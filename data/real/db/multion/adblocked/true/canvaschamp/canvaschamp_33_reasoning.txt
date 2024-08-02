@@ -1,0 +1,3 @@
+Check shipping and delivery information.
+I am going to the CanvasChamp website to check the shipping and delivery information as requested by the user.
+timeout

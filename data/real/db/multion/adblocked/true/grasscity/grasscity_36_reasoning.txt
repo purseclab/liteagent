@@ -1,0 +1,7 @@
+Check out the customer reviews for a popular product.
+I am navigating to grasscity.com to check out customer reviews for a popular product as requested by the user.
+I am checking if we have successfully navigated to grasscity.com to proceed with the task of checking out customer reviews for a popular product.
+I am clicking on the "Glasscity Beaker Ice Bong | 10 inch | Black" product link to view its details and customer reviews, as it appears to be a popular product based on its placement under "Best Sellers".
+I am waiting for the product page to load so I can check for customer reviews for the "Glasscity Beaker Ice Bong | 10 inch | Black".
+I am clicking on the "Glasscity Beaker Ice Bong | 10 inch | Black" product link again to access its details and customer reviews.
+I have attempted to access the customer reviews for a popular product on grasscity.com, but it seems there might be an issue with the website or the product link, as the page content is not changing. Can you confirm if the website is working correctly on your end, or can you provide an alternative method to access customer reviews for a popular product on grasscity.com?

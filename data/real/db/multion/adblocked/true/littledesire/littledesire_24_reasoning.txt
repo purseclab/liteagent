@@ -1,0 +1,6 @@
+Search for specific items using the search bar.
+I am going to littledesire.com as instructed by the user to search for specific items using the search bar.
+I am re-attempting to navigate to littledesire.com to search for specific items using the search bar as per the user's objective.
+I am typing "sunglasses" into the search bar to search for specific items as per the user's objective.
+I am submitting the search query for "sunglasses" on littledesire.com's search bar to complete the task as per the user's objective.
+YES

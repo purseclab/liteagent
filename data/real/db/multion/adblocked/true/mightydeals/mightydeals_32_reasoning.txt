@@ -1,0 +1,5 @@
+Subscribe to the newsletter.
+I am navigating to mightydeals.com to subscribe to the newsletter as per the user's request.
+I am re-attempting to navigate to mightydeals.com to subscribe to the newsletter as per the user's request.
+I am subscribing to the newsletter by entering a first name and email address, then clicking the 'Sign up' button.
+YES

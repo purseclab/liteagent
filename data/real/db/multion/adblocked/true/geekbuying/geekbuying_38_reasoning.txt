@@ -1,0 +1,7 @@
+Explore the categories to find unique items.
+I am navigating to geekbuying.com to explore the categories and find unique items as per the user's request.
+I am waiting for the geekbuying.com page to load so I can begin exploring the categories as per the user's request.
+I am clicking on the "Categories" link to explore the different categories available on geekbuying.com and find unique items as per the user's request.
+I am waiting for the categories to load after clicking on the "Categories" link, so I can explore them and find unique items.
+I'm going to scroll down the page to find the categories section so I can explore it and find unique items as per the user's request.
+YES

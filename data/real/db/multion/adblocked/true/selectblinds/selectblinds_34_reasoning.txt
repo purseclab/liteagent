@@ -1,0 +1,6 @@
+Read customer reviews for a product you like.
+I am navigating to selectblinds.com to begin the task of reading customer reviews for a product.
+I am clicking on the "Window Blinds & Shades" category to browse products and find one to read customer reviews for.
+I am clicking on the "Window Blinds & Shades" category again to ensure navigation to the product listings where I can select a product to read customer reviews.
+I am clicking on the "Curtains" category to attempt to navigate to a product selection page where I can choose a product and read customer reviews.
+I am using the search function to find a product named "cellular shades" and then I will attempt to read customer reviews for it.

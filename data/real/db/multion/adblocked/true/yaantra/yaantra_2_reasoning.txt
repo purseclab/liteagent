@@ -1,0 +1,6 @@
+Register for an account on the website.
+I am navigating to yaantra.com to begin the process of registering for an account as requested by the user.
+I am attempting to navigate to yaantra.com again to register for an account as per the user's request.
+I am clicking on the "Sell Your Phone" link, which is the first interactive element that might lead to an account registration option.
+I am scrolling up to the top of the page to locate the registration or sign-up link on yaantra.com to create a new account as per the user's request.
+Could you please guide me on where to find the registration or sign-up option on yaantra.com? If there's a specific section or link I should look for to complete the account registration, that would be very helpful.

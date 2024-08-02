@@ -1,0 +1,6 @@
+Read through the customer reviews.
+I am going to the specified website to read through the customer reviews as requested by the user.
+I am clicking on the "About DYC" link, which might contain or lead to customer reviews or testimonials about the company and its products.
+I am clicking on the "Car & Truck Kits" link, as customer reviews are often found on product pages, and this link seems likely to lead to such a page where reviews might be displayed.
+I am navigating back to the homepage to locate the customer reviews section or a product page where reviews might be displayed.
+timeout

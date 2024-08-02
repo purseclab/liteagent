@@ -1,0 +1,7 @@
+Browse through the different product categories
+I am navigating to the website "stayclassy.in" to browse through the different product categories as requested by the user.
+I am re-navigating to the correct website "stayclassy.in" to browse through the different product categories as requested by the user.
+I am clicking on the "Phone Cases" category and waiting for any potential dropdown or navigation to occur, to browse through the product category.
+I am clicking on the next product category "Acrylic Wall Photo" and waiting for any potential dropdown or navigation to occur, to continue browsing through the product categories.
+I am clicking on the remaining product categories "Custom Photo Rakhi", "Viha By Stayclassy", and "Premium Mobile Cases" to browse through them as requested by the user.
+YES

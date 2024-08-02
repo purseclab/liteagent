@@ -1,0 +1,6 @@
+Create an account on the Grasscity website.
+I am navigating to the Grasscity website to create an account as requested by the user.
+I am clicking on the "My Account" link to navigate to the account management section where I can find the option to create a new account.
+I am clicking on the "Sign Up here" link to navigate to the account creation page.
+I am clicking on the "Create an Account" link to proceed with the account creation process.
+Please provide the necessary details to create an account on Grasscity, including your name, email, desired password, and any other information that may be required.

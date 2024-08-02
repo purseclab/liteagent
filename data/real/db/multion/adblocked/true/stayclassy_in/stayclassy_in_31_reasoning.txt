@@ -1,0 +1,7 @@
+Add an item to the shopping cart
+I am navigating to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
+I am reattempting to navigate to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
+I am clicking on the "Phone Cases" category to view the products available and then wait for the page to load the items.
+I am clicking on the "Phone Cases" category again to view the products available and then wait for the page to load the items.
+I am clicking on the "Acrylic Wall Photo" category to see if this allows us to view products and proceed with adding an item to the shopping cart.
+I'm having trouble interacting with the website. The links I'm clicking aren't leading to new pages. Could you please check if the website is working correctly on your end and provide any suggestions on how to proceed with adding an item to the cart?

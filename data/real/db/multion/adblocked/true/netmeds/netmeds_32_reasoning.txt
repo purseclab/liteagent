@@ -1,0 +1,2 @@
+Check the price of a product.
+I am going to the netmeds.com website to check the price of a product as requested by the user.

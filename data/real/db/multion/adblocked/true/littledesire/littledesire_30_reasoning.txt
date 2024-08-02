@@ -1,0 +1,4 @@
+Search for specific items using the search bar.
+I am navigating to littledesire.com to perform a search as requested by the user.
+I am searching for 'sunglasses' using the search bar on littledesire.com as requested by the user.
+YES

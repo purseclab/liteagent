@@ -1,0 +1,6 @@
+Find the shipping and delivery options available for the product.
+I am going to the specified website to find the shipping and delivery options for a product as requested by the user.
+I will scroll down the page to find the shipping and delivery options available for the product.
+I'm going to keep scrolling to find the information I need so I can memorize it.
+I'm going to keep scrolling to find the shipping and delivery options available for the product.
+I'm having trouble finding the shipping and delivery options on the main page. Should I look for a specific product or check for a 'Shipping' or 'FAQ' section in the website's menu?

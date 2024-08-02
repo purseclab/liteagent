@@ -1,0 +1,2 @@
+Add a product to the shopping cart.
+I am navigating to the ecanopy.com website to add a product to the shopping cart as per the user's request.

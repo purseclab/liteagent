@@ -1,0 +1,7 @@
+Create an account on the website.
+I am navigating to motoloot.com to create an account as per the user's request.
+I am re-navigating to motoloot.com to create an account as per the user's request.
+I am clicking on the "Support" link and waiting for any potential dropdown or navigation to occur, as it may contain a link to create an account.
+I am clicking on what appears to be the site logo or home link, which may bring the header into view where I can find a "Sign In" or "Account" link to create a new account.
+I am scrolling down the page to reveal more content that might include a "Sign In" or "Account" link to create a new account.
+I'm having trouble finding the option to create an account on motoloot.com. Could you please check if there's a 'Sign Up' or 'Create Account' button visible on the page, or if there's a specific process to create an account on this website?

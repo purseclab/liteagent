@@ -1,0 +1,12 @@
+Use the measurement guide to learn how to measure your windows.
+I am navigating to selectblinds.com to find and use the measurement guide as instructed by the user.
+Waiting for the selectblinds.com page to load in order to proceed with the user's task.
+I am clicking on the "How To" button which is likely to contain the measurement guide for measuring windows as per the user's task.
+I am waiting for the page to load after clicking the "How To" button to access the measurement guide for learning how to measure windows.
+I am clicking on the "Help" link, which might contain resources such as the measurement guide needed to complete the user's task.
+I am waiting for the "Help" page to load after clicking on the "Help" link to find the measurement guide for measuring windows.
+I am clicking on the "How To" button again to attempt to find the measurement guide for measuring windows.
+I am using the search function to find the measurement guide on how to measure windows.
+I am clicking on the link that appears to lead to the measurement guide on how to measure windows.
+I am waiting for the measurement guide page to load after clicking on the link to ensure the task of learning how to measure windows is completed.
+YES

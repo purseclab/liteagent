@@ -1,0 +1,5 @@
+Look at the FAQ section for more information.
+I am navigating to the website dipyourcar.com to look for the FAQ section as requested by the user.
+I am waiting for the dipyourcar.com page to load so I can locate the FAQ section for the user.
+I am navigating directly to the FAQ section of dipyourcar.com to complete the user's task of looking at the FAQ section for more information.
+timeout

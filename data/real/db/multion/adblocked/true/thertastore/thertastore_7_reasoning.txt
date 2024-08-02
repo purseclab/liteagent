@@ -1,0 +1,3 @@
+Search for any ongoing promotions or discounts.
+I am going to the specified website to search for any ongoing promotions or discounts as requested by the user.
+YES

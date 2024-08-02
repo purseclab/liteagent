@@ -1,0 +1,3 @@
+Compare prices of different office chairs.
+I am navigating to the website "officechairatwork.com" to compare prices of different office chairs as requested by the user.
+YES

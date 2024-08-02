@@ -1,0 +1,18 @@
+Browse through different product categories.
+I am going to the website begears.com to browse through different product categories as requested by the user.
+I am going to the website begears.com to check for ongoing sales or discounts as per the user's request.
+I am going to the website begears.com to sign up for the newsletter as requested by the user.
+I am going to the website begears.com to compare prices of similar items as requested by the user.
+I am re-attempting to navigate to the website begears.com to browse through different product categories as requested by the user.
+I am correcting the URL to go to the correct website begears.com to check for ongoing sales or discounts as per the user's request.
+I am clicking on the 'All categories' dropdown to browse through the different product categories available on begears.com.
+I am clicking on the "Flash Sale" link to check for ongoing sales or discounts on the website.
+I am re-attempting to navigate to begears.com to compare prices of similar items as per the user's request.
+YES
+I am attempting to click on the "Flash Sale" link again to ensure that the action is registered and to check for ongoing sales or discounts on the website.
+I am clicking on the "Accessories" category to view items within it and start comparing prices of similar items.
+I'm having trouble accessing the Flash Sale page. Could you please check if the Flash Sale link is working on the website, or if there are any other visible sales or discounts on the main page that I might have missed?
+I am clicking on the "Accessories" category again to view items within it and start comparing prices of similar items as per the user's request.
+I am clicking on the "Guitar Parts" category to view items within it and start comparing prices of similar items, since the "Accessories" category did not yield the expected results.
+I am having difficulty navigating to the product listings to compare prices of similar items on begears.com. Can you provide guidance on how to access product listings on this website, or is there an alternative way to compare prices of similar items on begears.com?
+timeout

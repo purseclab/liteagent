@@ -1,0 +1,2 @@
+Browse the available product categories.
+I am going to the Personalization Mall website to browse the available product categories as requested by the user.

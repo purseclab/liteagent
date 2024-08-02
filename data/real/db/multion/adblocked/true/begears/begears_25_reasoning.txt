@@ -1,0 +1,5 @@
+Check out ongoing sales or discounts.
+I am going to the website begears.com to check for ongoing sales or discounts as per the user's request.
+I am re-attempting to navigate to begears.com to check for ongoing sales or discounts as per the user's request.
+I am clicking on the "Flash Sale" link to check out ongoing sales or discounts on begears.com as per the user's request.
+YES

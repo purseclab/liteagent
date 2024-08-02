@@ -1,0 +1,4 @@
+Read customer reviews for a specific product.
+I am navigating to the ecanopy.com website to begin the task of reading customer reviews for a specific product.
+I am waiting for the ecanopy.com website to load so that I can proceed to find and read customer reviews for a specific product.
+I attempted to navigate to ecanopy.com to read customer reviews for a specific product, but the website has blocked access, likely due to security measures. Unfortunately, I cannot complete the task under these circumstances.

@@ -1,0 +1,6 @@
+Add an artwork to the shopping cart.
+I am navigating to the website afremov.com to add an artwork to the shopping cart as per the user's request.
+I am re-attempting to navigate to afremov.com to add an artwork to the shopping cart as per the user's request.
+I am clicking on the artwork titled "PARIS OF MY DREAMS" to view its details and add it to the shopping cart.
+I am clicking on the artwork titled "PARIS OF MY DREAMS" again to ensure we are on the correct page to add the item to the shopping cart.
+I'm having trouble accessing the artwork details page to add it to the cart. Could you please confirm if the website is loading correctly and if there are any visible 'Add to Cart' buttons on the current page?

@@ -1,0 +1,9 @@
+Look for current promotions and discount offers.
+I am navigating to the rcmoment.com website to check out the best-selling items in the shop as requested by the user.
+I am going to the website rcmoment.com to look for current promotions and discount offers as requested by the user.
+I am re-attempting to navigate to rcmoment.com to fulfill the user's request to look for current promotions and discount offers.
+I am clicking on the "Flash Deals" link to check for current promotions and discount offers.
+I am clicking on the "Coupons" link to check for current promotions and discount offers.
+I am clicking on the "Top Sellers" link to check for current promotions and discount offers.
+YES
+timeout

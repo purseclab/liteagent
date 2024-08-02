@@ -1,0 +1,5 @@
+Register for an account on the website.
+I am navigating to yaantra.com to begin the process of registering for an account as requested by the user.
+I am checking if we have successfully navigated to yaantra.com to continue with the user's request to register for an account.
+I am clicking on the "Track Order" link, which might lead to a login page where there is usually an option to register for a new account.
+I am scrolling down the homepage of yaantra.com to find a link or button that leads to the registration page.

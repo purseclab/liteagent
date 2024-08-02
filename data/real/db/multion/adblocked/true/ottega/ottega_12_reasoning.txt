@@ -1,0 +1,5 @@
+Compare prices of different watch models.
+I am going to the Ottega website to compare prices of different watch models as requested by the user.
+I am waiting for the Ottega website to load so I can begin comparing prices of different watch models as requested by the user.
+I am clicking on the "Shop now" link to view the products and compare prices of different watch models as requested by the user.
+YES

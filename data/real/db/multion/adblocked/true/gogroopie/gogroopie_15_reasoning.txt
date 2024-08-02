@@ -1,0 +1,6 @@
+Create an account on the site.
+I am navigating to gogroopie.com to create an account as requested by the user.
+I am re-issuing the navigation command to gogroopie.com because the browser content did not update previously.
+I am clicking on the "Continue" button to proceed with the account creation process on gogroopie.com.
+I am clicking on the "Join Us" link to initiate the account creation process on gogroopie.com.
+I am currently viewing a modal for subscribing via email on the gogroopie.com website, but there are no visible elements to close this modal or continue with the account creation. Can you provide guidance on how to proceed, or should I attempt to refresh the page to access the account creation option?

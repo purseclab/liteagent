@@ -1,0 +1,6 @@
+Create an account or log in.
+I am navigating to the website prettylittlething.us to create an account or log in as per the user's request.
+I am clicking on the "My Account" link to navigate to the account creation or login page.
+I am clicking on the "My Account" link again to ensure navigation to the account creation or login page.
+I am clicking on the "Create an Account" button to navigate to the account creation page.
+Could you please provide the correct password to log into your account on prettylittlething.us, or would you prefer to create a new account instead?

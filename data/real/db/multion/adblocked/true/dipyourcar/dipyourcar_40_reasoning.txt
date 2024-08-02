@@ -1,0 +1,5 @@
+Compare prices of different kits.
+I am navigating to the website dipyourcar.com to compare prices of different kits as requested by the user.
+I am clicking on the "Kits" section to view the different kits available and compare their prices.
+I am clicking on the "Car & Truck Kits" section to view the different car and truck kits available and compare their prices.
+I am scrolling down the page to view and memorize the prices of different car kits for comparison as per the user's request.

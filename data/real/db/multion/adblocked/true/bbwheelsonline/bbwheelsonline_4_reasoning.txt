@@ -1,0 +1,5 @@
+Search for tires based on your vehicle make and model.
+I am going to the website bbwheelsonline.com to search for tires based on vehicle make and model as per the user's request.
+I am clicking on the "Tires By Vehicle" option to begin the search for tires based on vehicle make and model.
+I am waiting for the page to finish loading so that I can access the search functionality for tires based on vehicle make and model.
+It seems that the page is not fully loading, as indicated by the multiple "Loading..." texts and the absence of interactive elements that would allow me to search for tires by vehicle make and model. Can you confirm if the website is loading correctly on your end? If not, could you provide an alternative method or website to search for tires based on vehicle make and model?

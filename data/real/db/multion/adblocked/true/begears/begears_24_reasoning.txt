@@ -1,0 +1,3 @@
+Find the contact information for the company.
+I am navigating to the website "begears.com" to find the contact information for the company as requested by the user.
+YES

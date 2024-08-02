@@ -1,0 +1,6 @@
+Add a water filter to your shopping cart.
+I am navigating to clatterans.com to add a water filter to the shopping cart as requested by the user.
+I am re-attempting to navigate to clatterans.com to add a water filter to the shopping cart as requested by the user.
+I am clicking on the "Water Filters" category to find a water filter to add to the shopping cart.
+I am clicking on the "Refrigerator Filter" link to find a water filter to add to the shopping cart.
+I have attempted to navigate to clatterans.com and interact with the page elements to add a water filter to the shopping cart, but the page content isn't changing as expected. Can you confirm that the clatterans.com website is accessible on your end and provide any additional information or instructions on how to navigate the site to find and add a water filter to the cart?

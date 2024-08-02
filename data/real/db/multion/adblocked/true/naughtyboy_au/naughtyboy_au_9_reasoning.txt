@@ -1,0 +1,4 @@
+Browse the latest collection of products.
+I am navigating to the website naughtyboy.com.au to browse the latest collection of products as requested by the user.
+I am waiting to ensure that the naughtyboy.com.au page has fully loaded so I can browse the latest collection of products.
+I am clicking on the "New Arrivals" link to browse the latest collection of products as requested by the user.

@@ -1,0 +1,9 @@
+Compare prices of different mattress sizes.
+I am navigating to the Nectar Sleep website to compare prices of different mattress sizes as requested by the user.
+I am waiting for the Nectar Sleep website to load so I can locate the mattress section and compare prices of different mattress sizes.
+I am clicking on the "Mattresses" link to view the different mattress sizes and their prices for comparison.
+I am waiting for the mattress selection page to load so I can compare the prices of different mattress sizes as requested by the user.
+I am clicking on the "Select Size" dropdown to view and compare the prices of different mattress sizes.
+I am waiting for the "Select Size" dropdown options to load so I can view and compare the prices of different mattress sizes.
+I am clicking on the "Select Size" dropdown again to ensure it is open and to view the options for different mattress sizes.
+I'm having trouble accessing the different mattress sizes and their prices through the 'Select Size' dropdown. Could you please check if the website is displaying the mattress sizes and prices correctly, and provide me with the information about the available sizes and their corresponding prices?

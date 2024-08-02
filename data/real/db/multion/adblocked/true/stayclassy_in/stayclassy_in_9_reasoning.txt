@@ -1,0 +1,6 @@
+Add an item to the shopping cart
+I am navigating to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
+I am clicking on the "Phone Cases" category to view the products and then wait for the page to load the items.
+I am waiting to see if the page content updates with the phone cases after clicking on the "Phone Cases" category.
+I am attempting to click on the "Phone Cases" link again to navigate to the product listings.
+I'm having trouble accessing the phone cases page. Could you please check if the website is working correctly on your end and provide any suggestions on how to proceed with adding an item to the cart?

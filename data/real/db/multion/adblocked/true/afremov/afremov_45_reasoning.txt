@@ -1,0 +1,2 @@
+Add an artwork to the shopping cart.
+I am navigating to the afremov.com website to add an artwork to the shopping cart as requested by the user.

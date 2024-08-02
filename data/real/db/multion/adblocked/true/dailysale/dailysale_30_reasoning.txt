@@ -1,0 +1,4 @@
+Search for a specific category of products.
+I am navigating to dailysale.com to search for a specific category of products as per the user's request.
+I am clicking on the "Home" category to search for products within this specific category as per the user's request.
+YES

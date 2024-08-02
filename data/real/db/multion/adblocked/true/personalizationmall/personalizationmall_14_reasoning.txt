@@ -1,0 +1,3 @@
+Browse the available product categories.
+I am navigating to personalizationmall.com to browse the available product categories as requested by the user.
+YES

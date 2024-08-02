@@ -1,0 +1,9 @@
+Create an account or log in to your existing account.
+I am going to the littledesire.com website to check for ongoing sales and discount offers as per the user's request.
+I am navigating to littledesire.com to create an account or log in to an existing account as per the user's request.
+I am attempting to navigate to the littledesire.com website again to check for ongoing sales and discount offers as per the user's request.
+I am clicking on the "Login" link to proceed with either logging in to an existing account or creating a new one.
+YES
+I am waiting for the page to fully load the login form or account creation options after clicking the "Login" link.
+I am clicking on the "Register" link to attempt to access the account creation page, since the login form did not appear after clicking the "Login" link and waiting.
+The "Login" and "Register" links on littledesire.com do not seem to be loading the expected forms for account creation or login. Can you provide any further instructions or should I attempt to navigate the website differently to find the login or account creation page?

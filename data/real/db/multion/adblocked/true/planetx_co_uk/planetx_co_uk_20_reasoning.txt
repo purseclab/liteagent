@@ -1,0 +1,3 @@
+Check out the current deals and discounts.
+I am navigating to the website planetx.co.uk to check out the current deals and discounts as per the user's request.
+timeout

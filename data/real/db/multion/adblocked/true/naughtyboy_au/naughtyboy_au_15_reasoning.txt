@@ -1,0 +1,11 @@
+Check the shipping and delivery policy.
+.
+I am navigating to the website naughtyboy.com.au to browse the latest collection of products as requested by the user.
+I am navigating to the website naughtyboy.com.au to check their shipping and delivery policy as requested by the user.
+I am waiting for the naughtyboy.com.au page to load so I can browse the latest collection of products as per the user's request.
+I am clicking on the "New Arrivals" link to browse the latest collection of products as per the user's request.
+I am using the search function to find the shipping and delivery policy on naughtyboy.com.au.
+I am clicking on the "MY ACCOUNT" link, which might contain a link to the shipping and delivery policy or related customer service information.
+I am clicking on the "Shipping Policy" link to check the shipping and delivery policy as requested by the user.
+YES
+timeout

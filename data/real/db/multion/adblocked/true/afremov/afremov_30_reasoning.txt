@@ -1,0 +1,7 @@
+View and compare different framing options for a selected artwork.
+I am going to the Afremov website to view and compare different framing options for a selected artwork.
+I am reattempting to navigate to the Afremov website to view and compare different framing options for a selected artwork.
+I am clicking on the link for the artwork titled "PARIS OF MY DREAMS" to view its details and framing options.
+I am clicking on the artwork titled "PARIS OF MY DREAMS" again to ensure I am on the page that contains the framing options for this artwork.
+I am clicking on the "Framed art" link to view and compare different framing options for the selected artwork.
+I'm having trouble finding the specific framing options for the 'PARIS OF MY DREAMS' artwork. Could you please guide me on how to locate and compare the framing options for this specific piece on the website?

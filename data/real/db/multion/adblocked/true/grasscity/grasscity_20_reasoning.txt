@@ -1,0 +1,10 @@
+Add a product to your shopping cart.
+I am navigating to grasscity.com to add a product to the shopping cart as per the user's request.
+I am going to the grasscity.com website to browse through the different smoking accessories available as per the user's request.
+I am navigating to grasscity.com to search for the best-selling products as requested by the user.
+I am attempting to navigate to grasscity.com again to browse through the different smoking accessories available as per the user's request.
+I am clicking on the "Add to Cart" button for the first product listed to add it to the shopping cart.
+I am clicking on the "Smoking Accessories" link to browse through the different smoking accessories available on grasscity.com as per the user's request.
+YES
+YES
+YES

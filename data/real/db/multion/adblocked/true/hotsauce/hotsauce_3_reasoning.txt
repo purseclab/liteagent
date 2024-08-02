@@ -1,0 +1,7 @@
+Read customer reviews for a popular hot sauce.
+I am navigating to hotsauce.com to read customer reviews for a popular hot sauce as requested by the user.
+I am re-attempting to navigate to hotsauce.com to read customer reviews for a popular hot sauce as requested by the user.
+I am clicking on the "BEST SELLERS!" link to find a popular hot sauce and read its customer reviews.
+I am clicking on the "BEST SELLERS!" link to access the page where I can find a popular hot sauce and read its customer reviews.
+I am waiting for the page to potentially load the best sellers section after having clicked on the "BEST SELLERS!" link.
+I'm having trouble accessing the Best Sellers page. Could you please confirm if the website is working correctly on your end, and if so, provide guidance on how to find customer reviews for a popular hot sauce?

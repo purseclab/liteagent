@@ -1,0 +1,5 @@
+Read customer reviews for a popular hot sauce.
+I am navigating to hotsauce.com to read customer reviews for a popular hot sauce as requested by the user.
+I am reissuing the navigation command to hotsauce.com to read customer reviews for a popular hot sauce as requested by the user.
+I am clicking on the "BEST SELLERS!" link to find a popular hot sauce and then read customer reviews for it.
+I am attempting to click on the "BEST SELLERS!" link again to find a popular hot sauce and read customer reviews for it, as the previous attempt did not update the browser content as expected.

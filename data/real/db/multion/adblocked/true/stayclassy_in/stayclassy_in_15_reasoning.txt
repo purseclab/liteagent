@@ -1,0 +1,4 @@
+Find the contact information for the company
+I am navigating to the website "stayclassy.in" to find the contact information for the company as requested by the user.
+I am clicking on the "Contact us" link to find the contact information for the company as requested by the user.
+I am clicking on the "Contact us" link again to try and access the contact information for the company as requested by the user.

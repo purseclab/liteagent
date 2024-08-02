@@ -1,0 +1,8 @@
+Find the return policy of the company.
+I am navigating to the website brathwait.com to find the return policy of the company as requested by the user.
+I am re-issuing the navigation command to brathwait.com to find the return policy of the company, as the browser content has not updated from the previous command.
+I am scrolling down the page to look for the return policy information or a link that might lead to it.
+I am scrolling down the page to continue looking for the return policy information or a link that might lead to it.
+I am scrolling up the page to look for the return policy information or a link that might lead to it since we are currently at the bottom of the page.
+I am clicking on the "Free domestic shipping & returns" text which might lead to the return policy information of the company.
+YES

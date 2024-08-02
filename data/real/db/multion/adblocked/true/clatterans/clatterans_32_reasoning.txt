@@ -1,0 +1,6 @@
+Read customer reviews for a specific product.
+I am navigating to the clatterans.com website to begin the task of reading customer reviews for a specific product.
+I am clicking on the "Refrigerator Filter" link to navigate to the product category where I can then select a specific product to read its customer reviews.
+I am attempting to click on the "Refrigerator Filter" link again to navigate to the product category, where I can then select a specific product to read its customer reviews.
+I am clicking on a different product titled "Clatterans CL-RF05 Refrigerator Water Filter Compatible for 4396710 4396841 Filter 3 & 9030 9083 Water Filter, 3-Pack" to navigate to its specific product page where I can read the customer reviews.
+I'm having trouble navigating to a specific product page to read customer reviews. Could you please provide me with a direct link to a product page on clatterans.com that has customer reviews?

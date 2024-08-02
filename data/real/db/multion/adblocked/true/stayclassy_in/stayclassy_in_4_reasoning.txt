@@ -1,0 +1,6 @@
+Read customer reviews of a product
+I am going to the website stayclassy.in to read customer reviews of a product as requested by the user.
+I am refreshing the browser content to display the content of stayclassy.in so I can proceed with reading customer reviews of a product as per the user's request.
+I am clicking on the "Phone Cases" category to find a product and read its customer reviews.
+I am attempting to click on the "Phone Cases" category again to access a product page and read its customer reviews, as the content did not change previously.
+I'm having trouble accessing the Phone Cases category on stayclassy.in. The page content isn't changing when I click on it. Could you please check if the website is working correctly or provide an alternative way to find product reviews?

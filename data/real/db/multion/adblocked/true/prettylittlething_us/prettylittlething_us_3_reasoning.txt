@@ -1,0 +1,9 @@
+Read customer reviews on a product.
+I am going to the PrettyLittleThing US website to read customer reviews on a product.
+Checking if the PrettyLittleThing US website has loaded successfully and then proceeding to find a product to read its customer reviews.
+I am clicking on the "DRESSES" category to select a product and read its customer reviews.
+I am clicking on a specific dress to view its product page and read the customer reviews.
+Checking if the product page has loaded and locating the customer reviews section to read them as per the user's request.
+I'm going to scroll down the product page to find the customer reviews section so I can read it as per the user's request.
+I'm going to keep scrolling to find the customer reviews section for the product on PrettyLittleThing US website.
+I have scrolled through the product page but have not found a customer reviews section. Can you confirm if customer reviews are available for this product, or would you like me to select a different product that might have reviews?

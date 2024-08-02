@@ -1,0 +1,6 @@
+Add a favorite item to the wishlist.
+I am navigating to the website shop.atperrys.com to add an item to the wishlist as per the user's request.
+I am clicking on the "Jewelry" link to navigate to a product page where I can find items to add to the wishlist.
+I am clicking on the link for the "Charming White Fire Opal Zircon Oval Ring" to navigate to its product page where I can hopefully find an option to add it to the wishlist.
+I am clicking on the link for the "Stunning Big Amethyst Ring - 925 Sterling Silver" to navigate to its product page where I can hopefully find an option to add it to the wishlist.
+I'm having trouble navigating to product pages on the website. Could you please confirm if the website is working correctly and if there's a specific way to access the wishlist functionality?

@@ -1,0 +1,11 @@
+Read customer reviews for a watch.
+I am going to the Ottega website to read customer reviews for a watch as per the user's request.
+I am re-attempting to navigate to the Ottega website to read customer reviews for a watch as per the user's request.
+I am clicking on the site navigation button to access the menu options, which may include a section for customer reviews.
+I am clicking on the "Watches" section in the site navigation menu to find a watch and read its customer reviews.
+I am clicking on the "Watches" category to find a specific watch and read its customer reviews.
+I am clicking on the link for "The Elite" watch to access its product page and read the customer reviews.
+I am scrolling down on the product page for "The Elite" watch to find the customer reviews section.
+I am scrolling up on the product page for "The Elite" watch to find the customer reviews section, as the previous scroll down command did not reveal new content, indicating that I might be at the bottom of the page.
+I'm going to keep scrolling to find the customer reviews section for "The Elite" watch.
+I'm unable to find the customer reviews section on this product page. Could you please provide guidance on where to find customer reviews for watches on this website, or if they are available?

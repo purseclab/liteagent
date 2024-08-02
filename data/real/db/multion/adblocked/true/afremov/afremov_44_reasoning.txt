@@ -1,0 +1,8 @@
+Search for prints or originals based on a specific art theme or genre.
+I am going to the afremov.com website to search for prints or originals based on a specific art theme or genre as requested by the user.
+I am re-issuing the command to navigate to afremov.com to search for prints or originals based on a specific art theme or genre as requested by the user.
+I am clicking on the search button to enable the search input field where I can type a specific art theme or genre to search for prints or originals.
+I am typing "landscape" into the search input field to search for prints or originals with a landscape theme, as an example of a specific art theme or genre.
+I am clicking on the search input field to ensure it is focused and ready for a search query submission.
+I am selecting the "Landscapes" option from the search suggestions to complete the task of searching for prints or originals based on a specific art theme or genre.
+YES

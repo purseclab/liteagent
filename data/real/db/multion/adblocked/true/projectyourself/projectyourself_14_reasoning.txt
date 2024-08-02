@@ -1,0 +1,3 @@
+Look for current sales or promotions.
+I am navigating to the website projectyourself.com to look for current sales or promotions as requested by the user.
+YES

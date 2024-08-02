@@ -1,0 +1,3 @@
+Search for products using the search bar.
+I am navigating to the website projectyourself.com to search for products using the search bar as per the user's request.
+YES

@@ -1,0 +1,5 @@
+Look for the bestsellers list.
+I am navigating to dailysale.com to look for the bestsellers list as per the user's request.
+I am re-attempting to navigate to dailysale.com to look for the bestsellers list as per the user's request.
+I am clicking on the "Best Sellers" link to view the bestsellers list on dailysale.com.
+YES

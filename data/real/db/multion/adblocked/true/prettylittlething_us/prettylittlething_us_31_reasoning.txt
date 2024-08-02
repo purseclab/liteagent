@@ -1,0 +1,10 @@
+Add a dress to your shopping cart.
+I am navigating to the website prettylittlething.us to add a dress to the shopping cart as per the user's request.
+I am clicking on the "DRESSES" category to view the available dresses and select one to add to the shopping cart.
+I am clicking on "View All Dresses" to see the full selection of dresses available for purchase.
+I am clicking on a dress to view its details and add it to the shopping cart.
+I am refreshing the page to view the details of the selected dress and to add it to the shopping cart.
+I am clicking on a dress to view its details and find the option to add it to the shopping cart.
+I am selecting size "2 (S)" for the dress to enable the option to add it to the shopping cart.
+I am clicking on the "Add to bag" button to add the selected dress to the shopping cart.
+timeout

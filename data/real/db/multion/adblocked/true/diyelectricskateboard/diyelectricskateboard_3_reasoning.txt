@@ -1,0 +1,7 @@
+Find the shipping and delivery options available for the product.
+I am going to the specified website to find the shipping and delivery options for a product.
+I am clicking on the "LEARN" section which may contain information about shipping and delivery options, and then waiting for any dropdown menus or additional content to load.
+I am clicking on the "CONTACT" link to see if it leads to a page with detailed shipping and delivery information.
+I am clicking on the "SHOP" section to look for product pages that may contain shipping and delivery options.
+I am clicking on the "CONTACT" link again to see if it leads to a page with detailed shipping and delivery information.
+I'm having difficulty locating the shipping and delivery options on diyelectricskateboard.com. Could you guide me to the specific page or section where this information might be found, or is there a particular link or section I should look for?

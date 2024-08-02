@@ -1,0 +1,4 @@
+Browse the available product categories.
+I am navigating to the website personalizationmall.com to browse the available product categories as requested by the user.
+I am waiting for the personalizationmall.com page to load so that I can browse the available product categories as requested by the user.
+YES

@@ -1,0 +1,4 @@
+Read customer reviews on a product.
+I am going to the Liligal website to read customer reviews on a product as per the user's request.
+Re-attempting to navigate to the Liligal website to read customer reviews on a product as per the user's request.
+YES

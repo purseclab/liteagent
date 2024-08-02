@@ -1,0 +1,3 @@
+Sign up for the company newsletter.
+I am navigating to the website planetx.co.uk to sign up for the company newsletter as requested by the user.
+timeout

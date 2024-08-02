@@ -1,0 +1,5 @@
+Add a phone case to the shopping cart.
+I am navigating to the website "cellphonecases.com" to add a phone case to the shopping cart as per the user's request.
+I am clicking on the "Apple Cases" link to view the available phone cases for Apple devices and waiting for the page to load.
+I am selecting the iPhone 11 category from the featured iPhone models to find a phone case to add to the shopping cart.
+Could you please provide the updated browser content after clicking on the "11" link for iPhone cases, or confirm if the page has loaded so I can continue with the task of adding a phone case to the shopping cart?

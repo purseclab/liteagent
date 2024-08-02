@@ -1,0 +1,7 @@
+Explore framing options for your canvas print.
+I am navigating to the website canvaschamp.com to explore framing options for a canvas print as per the user's request.
+I am re-attempting to navigate to the website canvaschamp.com to explore framing options for a canvas print as per the user's request.
+I am clicking on the "Canvas Shop" link and waiting for the page to load to explore framing options for a canvas print.
+I am clicking on the "Start Order" button to begin the process of customizing a canvas print, where I expect to find framing options.
+I am clicking on the "Select Product" dropdown to find and explore framing options for a canvas print.
+timeout

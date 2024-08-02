@@ -1,0 +1,12 @@
+Find information about the company’s mission and vision.
+I am navigating to projectyourself.com to check out the latest blog articles as per the user's request.
+I am navigating to the website projectyourself.com to find information about the company's mission and vision as requested by the user.
+Re-navigating to projectyourself.com to check out the latest blog articles as per the user's request.
+I am clicking on the "ABOUT" link which is likely to contain information about the company's mission and vision.
+I am clicking on the "BLOG" link to check out the latest articles as per the user's request.
+Attempting to click on the "BLOG" link again to access the latest blog articles as per the user's request.
+Waiting for the ABOUT page to load after clicking on the link to find the company's mission and vision.
+I am scrolling down the "About Us" page to find information about the company's mission and vision.
+Since clicking the "BLOG" link did not work, I am directly navigating to the blog page by entering the expected URL for the blog section to check out the latest articles as per the user's request.
+YES
+I'm having trouble accessing the blog section of the website. The 'BLOG' link doesn't seem to be working. Could you please check if the website is functioning correctly or if there's an alternative way to access the blog?

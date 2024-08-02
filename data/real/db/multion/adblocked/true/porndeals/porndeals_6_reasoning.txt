@@ -1,0 +1,8 @@
+Filter content by categories.
+ng.
+I am navigating to the website porndeals.com to filter content by categories as per the user's request.
+I am opening the dropdown menu to filter content by categories on porndeals.com.
+I am reopening the dropdown menu to select the correct category filter option on porndeals.com as per the user's request.
+I am clicking on the dropdown menu that I presume might contain the category filtering options, as the previous interactions were with sorting options.
+I'm having trouble finding the option to filter content by categories. Can you please provide guidance on where to find this option on the porndeals.com website?
+timeout

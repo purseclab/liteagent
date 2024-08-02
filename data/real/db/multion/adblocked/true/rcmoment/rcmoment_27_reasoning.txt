@@ -1,0 +1,7 @@
+Add a product to your shopping cart.
+I am navigating to the website rcmoment.com to add a product to the shopping cart as per the user's request.
+I am re-attempting to navigate to the website rcmoment.com to add a product to the shopping cart as per the user's request.
+I am clicking on the "New Arrivals" link to view the latest products available on rcmoment.com, from which I will select a product to add to the shopping cart.
+I am selecting a product from the "New Arrivals" section to add to the shopping cart.
+I am attempting to add the selected product to the shopping cart by clicking on the product's link to access its details page where I can find the option to add it to the cart.
+I seem to be stuck in a loop trying to add a product to the shopping cart on rcmoment.com. Can you provide more specific instructions on how to add a product to the cart on this website, or can you confirm whether the "Add to Cart" button is visible on the current page?

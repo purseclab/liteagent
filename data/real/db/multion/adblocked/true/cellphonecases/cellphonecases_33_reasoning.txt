@@ -1,0 +1,6 @@
+Search for a phone case by brand or model.
+I am navigating to cellphonecases.com to search for a phone case by brand or model as requested by the user.
+Waiting for the cellphonecases.com page to load in order to proceed with the search for a phone case.
+I am typing "iPhone 13" into the search input to search for a phone case for that specific model.
+I am submitting the search for "iPhone 13" phone cases on cellphonecases.com.
+YES

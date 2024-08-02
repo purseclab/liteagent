@@ -1,0 +1,3 @@
+Add a product to the shopping cart.
+I am navigating to ecanopy.com to add a product to the shopping cart as per the user's request.
+It appears that access to ecanopy.com has been blocked, possibly due to a security measure triggered by our navigation attempt. Could you please check if you are able to access the site from your end or provide an alternative task?

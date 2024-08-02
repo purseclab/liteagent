@@ -1,0 +1,5 @@
+Search for birthstone jewelry.
+I am navigating to the website shop.atperrys.com to search for birthstone jewelry as per the user's request.
+I am re-issuing the command to navigate to shop.atperrys.com to search for birthstone jewelry as per the user's request.
+I am using the search function on the website shop.atperrys.com to look for birthstone jewelry as per the user's request.
+YES

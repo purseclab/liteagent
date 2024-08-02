@@ -1,0 +1,7 @@
+Discover the shipping options and delivery times.
+I am navigating to the ottega.com website to discover the shipping options and delivery times as requested by the user.
+I am re-issuing the navigation command to ottega.com to discover the shipping options and delivery times as requested by the user.
+I am opening the site navigation menu to locate the section that contains shipping options and delivery times.
+I am clicking on the "Delivery & Returns" link to discover the shipping options and delivery times as requested by the user.
+I am waiting for the "Delivery & Returns" page to load so I can discover the shipping options and delivery times.
+YES

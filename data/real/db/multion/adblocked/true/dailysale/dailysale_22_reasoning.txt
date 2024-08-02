@@ -1,0 +1,6 @@
+Read customer reviews of a product.
+I am navigating to dailysale.com to read customer reviews of a product as requested by the user.
+I am re-attempting to navigate to dailysale.com to read customer reviews of a product as requested by the user.
+I am clicking on the "Rope Chain in Yellow Gold - 6mm" product to view its details and read customer reviews.
+I am clicking on the product link again to access the product details and read customer reviews, as the previous attempt did not result in the expected page content change.
+I have attempted to click on a product link to read customer reviews, but the page content has not changed to show the product details or customer reviews as expected. Can you confirm if the product page is loading correctly on your end, or can you provide an alternative product link or instructions to check for reviews?

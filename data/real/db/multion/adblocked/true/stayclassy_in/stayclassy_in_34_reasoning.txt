@@ -1,0 +1,8 @@
+Read customer reviews of a product
+I am navigating to the website "stayclassy.in" to read customer reviews of a product as requested by the user.
+I am clicking on the "Phone Cases" category to navigate to a product page where I can find and read customer reviews.
+I am clicking on a product within the "Phone Cases" category to navigate to its product page where I can find and read customer reviews.
+I am clicking on another product within the "Phone Cases" category to navigate to its product page where I can find and read customer reviews.
+I am clicking on the link for the "Apple" product category under "Glass Case" to navigate to a product page where I can find and read customer reviews.
+I am clicking on the "Apple" category link to navigate to a product page within this category where I can find and read customer reviews.
+I'm having trouble finding a specific product page with customer reviews. Could you provide me with a direct link to a product page on stayclassy.in that has customer reviews?

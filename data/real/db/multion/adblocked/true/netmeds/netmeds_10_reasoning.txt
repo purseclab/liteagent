@@ -1,0 +1,4 @@
+Check the price of a product.
+I am navigating to netmeds.com to check the price of a product as requested by the user.
+Waiting for the netmeds.com page to load so I can check the price of a product as per the user's request.
+It seems that there is an issue with accessing netmeds.com, as the browser is showing an "Access Denied" error. Could you please check if you are able to access the website on your end or suggest an alternative way to proceed?

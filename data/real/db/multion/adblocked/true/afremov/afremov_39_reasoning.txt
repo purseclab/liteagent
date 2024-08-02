@@ -1,0 +1,3 @@
+View and compare different framing options for a selected artwork.
+I am navigating to the afremov.com website to view and compare different framing options for a selected artwork.
+timeout

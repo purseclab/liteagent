@@ -1,0 +1,3 @@
+Check the current deals and discounts available.
+I am navigating to geekbuying.com to check the current deals and discounts available as requested by the user.
+timeout

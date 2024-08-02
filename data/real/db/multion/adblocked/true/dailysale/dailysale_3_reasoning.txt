@@ -1,0 +1,6 @@
+Create an account on the site.
+I am navigating to dailysale.com to create an account as per the user's request.
+I am re-attempting to navigate to dailysale.com to create an account as per the user's request.
+I am clicking on the "Login / Signup" link to initiate the account creation process on dailysale.com.
+I am waiting for the page to load the login or signup form after clicking on the "Login / Signup" link.
+I attempted to access the account creation form by clicking on the "Login / Signup" link and waiting for the page to load, but the browser content has not updated to reflect a login or signup form. Are you seeing the same issue on your end, or do you have any specific instructions on how to proceed with account creation on dailysale.com?

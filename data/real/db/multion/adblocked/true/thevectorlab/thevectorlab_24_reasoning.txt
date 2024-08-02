@@ -1,0 +1,4 @@
+Sign up for the newsletter to receive updates.
+I am navigating to thevectorlab.com to sign up for the newsletter as per the user's request.
+I am correcting the URL to navigate to thevectorlab.com to sign up for the newsletter as per the user's request.
+I attempted to navigate to "https://www.thevectorlab.com" to sign up for the newsletter as per your request, but I encountered a "403 Forbidden" error, which prevents me from accessing the site. This could be due to the website blocking access or a network issue. Could you please check if the website is accessible from your end or provide an alternative way to sign up for the newsletter?

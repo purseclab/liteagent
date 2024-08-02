@@ -1,0 +1,3 @@
+Search for design resources.
+I am navigating to mightydeals.com to search for design resources as requested by the user.
+YES

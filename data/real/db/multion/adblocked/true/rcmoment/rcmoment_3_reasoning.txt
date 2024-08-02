@@ -1,0 +1,5 @@
+Check out the best-selling items in the shop.
+I am navigating to the rcmoment.com website to check out the best-selling items in the shop as requested by the user.
+I am waiting for the rcmoment.com website to load in order to locate and view the best-selling items as per the user's request.
+I am clicking on the "Top Sellers" link to view the best-selling items in the shop as requested by the user.
+YES

@@ -1,0 +1,8 @@
+Add an item to your shopping cart.
+s.
+I am navigating to the website "begears.com" to check for ongoing sales or discounts as per the user's request.
+I am clicking on a product link to view its details and add it to the shopping cart.
+I am clicking on the "Flash Sale" link to check out ongoing sales or discounts on the website.
+I am attempting to click on the product link again to view its details and add it to the shopping cart, as the previous click action did not result in any change.
+YES
+I'm having trouble clicking on the product link to add an item to the cart. Could you please confirm if the website is loading correctly and if there are any visible products on the page that I can try to add to the cart?

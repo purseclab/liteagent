@@ -1,0 +1,6 @@
+Look at the customer reviews for a product.
+I am navigating to the website shop.atperrys.com to check out the best sellers section as requested by the user.
+I am navigating to the shop.atperrys.com website to find a product and view its customer reviews.
+I am clicking on the 'Reviews' link to view customer reviews for a product.
+YES
+YES

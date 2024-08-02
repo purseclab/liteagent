@@ -1,0 +1,6 @@
+Read customer reviews for a product you are interested in.
+I am going to geekbuying.com to read customer reviews for a product I am interested in, as per the user's request.
+I am scrolling down on the geekbuying.com homepage to find a product that I am interested in so I can read its customer reviews.
+I am clicking on the product "ANBERNIC RG353V Game Console" to view its details and read customer reviews.
+I am attempting to click on the product "ANBERNIC RG353V Game Console" again to view its details and read customer reviews, as the previous click did not navigate to the product page as intended.
+I am clicking on the link with the title "ANBERNIC RG353V Game Console" to navigate to the product details page where I can read customer reviews.

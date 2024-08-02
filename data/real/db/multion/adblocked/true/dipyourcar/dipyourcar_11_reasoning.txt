@@ -1,0 +1,5 @@
+Browse the available beginner kits.
+I am navigating to the website dipyourcar.com to browse the available beginner kits as requested by the user.
+I am clicking on the "Car & Truck Kits" link which seems to be the category where beginner kits would be listed.
+I am returning to the main page of dipyourcar.com to correctly navigate to the "Car & Truck Kits" section to browse the available beginner kits.
+YES

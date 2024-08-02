@@ -1,0 +1,4 @@
+Find the contact information for the company.
+I am navigating to the ecanopy.com website to find the contact information for the company as requested by the user.
+Checking if the ecanopy.com page has loaded and looking for the contact information.
+It appears that access to ecanopy.com has been blocked due to a security measure. Would you like me to attempt to access the contact information through an alternative method, such as searching for the company's contact details on another website or a directory service?

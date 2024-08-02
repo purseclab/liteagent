@@ -1,0 +1,6 @@
+Subscribe to the newsletter.
+I am navigating to mightydeals.com to subscribe to the newsletter as per the user's request.
+I am scrolling down the page to find the newsletter subscription form or input field.
+I am typing the user's email into the newsletter subscription field and clicking the 'Sign up' button to subscribe to the newsletter.
+I am entering the user's email address into the newsletter subscription input field and clicking the 'Sign up' button to complete the subscription to the newsletter.
+Has the newsletter subscription been successful? If yes, I'll output "YES". If not, do you have any additional instructions for me?

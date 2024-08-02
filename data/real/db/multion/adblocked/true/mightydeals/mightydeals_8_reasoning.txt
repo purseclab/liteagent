@@ -1,0 +1,6 @@
+Look for customer reviews on purchased items.
+I am going to mightydeals.com to look for customer reviews on purchased items as requested by the user.
+I am clicking on the link for the product "Reissfeder: Elegant Handwritten Font" to access its page, where I will look for customer reviews on purchased items as per the user's request.
+I am waiting for the product page to load so that I can look for customer reviews on purchased items as per the user's request.
+I am clicking on the "Reviews" link to check for customer reviews on the "Reissfeder: Elegant Handwritten Font" product page as per the user's request.
+YES

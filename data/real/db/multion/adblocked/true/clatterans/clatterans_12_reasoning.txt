@@ -1,0 +1,6 @@
+Add a water filter to your shopping cart.
+I am navigating to clatterans.com to add a water filter to the shopping cart as requested by the user.
+I am opening the "Water Filters" dropdown menu to select a water filter to add to the shopping cart.
+I am opening the "Refrigerator Water Filters" dropdown menu to select a water filter to add to the shopping cart, as it seems to be the most likely category where I can find a water filter.
+I am adding the "Advanced Faucet Water Filter System Stainless Steel Tap Water Filtration System" to the shopping cart by clicking on the "Add to Cart" button.
+YES

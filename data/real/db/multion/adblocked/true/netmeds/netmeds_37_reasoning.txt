@@ -1,0 +1,4 @@
+Add an item to the shopping cart.
+I am navigating to netmeds.com to add an item to the shopping cart as per the user's request.
+I am clicking on the 'Medicine' category to find an item to add to the shopping cart.
+I encountered an "Access Denied" error while trying to access netmeds.com, which prevents me from adding an item to the shopping cart. This could be due to a network error, geographic restrictions, or a temporary issue with the website. Would you like me to attempt to access the site again, or do you have an alternative task for me?

@@ -1,0 +1,9 @@
+View and compare different framing options for a selected artwork.
+I am navigating to the afremov.com website to view and compare different framing options for a selected artwork.
+I am waiting for the afremov.com page to load so I can view and compare different framing options for a selected artwork.
+I am clicking on the "Framed art" link to navigate to the section where I can view and compare different framing options for an artwork.
+I am waiting for the "Framed art" page to load so I can select an artwork and view its framing options for comparison.
+I am clicking on the link for the artwork titled "SWEET RED FALL - FRAMED" to view its details and framing options for comparison.
+I am waiting for the page with the details of "SWEET RED FALL - FRAMED" to load so I can view and compare the framing options.
+I am scrolling down the page to look for additional framing options for the artwork "SWEET RED FALL - FRAMED" to compare them.
+I'm unable to find different framing options for the selected artwork 'SWEET RED FALL - FRAMED'. Are there supposed to be multiple framing options available for this specific piece, or should I look for a different artwork that offers various framing choices?

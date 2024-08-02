@@ -1,0 +1,5 @@
+Compare prices of different kits.
+I am going to the specified website to compare prices of different kits as requested by the user.
+I am clicking on the "Kits" section to view the different types of kits available and their prices.
+I am navigating back to the main page of dipyourcar.com to access the different types of kits and compare their prices as requested by the user.
+I'm having trouble accessing dipyourcar.com to compare kit prices. The website keeps redirecting me to dycinternational.com. Do you have any suggestions on how to access the correct website or an alternative way to compare kit prices for DipYourCar products?

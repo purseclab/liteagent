@@ -1,0 +1,4 @@
+Add an item to the shopping cart.
+I am navigating to netmeds.com to add an item to the shopping cart as per the user's request.
+I am going to the netmeds.com website to search for a specific medication as requested by the user.
+I attempted to navigate to netmeds.com to search for a specific medication as per your request. However, I encountered an "Access Denied" error and cannot access the site. Therefore, I am unable to complete the task of searching for the medication on netmeds.com.

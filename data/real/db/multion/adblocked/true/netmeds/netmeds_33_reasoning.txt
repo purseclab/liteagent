@@ -1,0 +1,3 @@
+Browse different categories of healthcare products.
+I am navigating to netmeds.com to browse different categories of healthcare products as per the user's request.
+YES

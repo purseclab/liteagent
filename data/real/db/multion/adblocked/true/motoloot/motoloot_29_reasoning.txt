@@ -1,0 +1,7 @@
+Create an account on the website.
+I am navigating to motoloot.com to create an account as per the user's request.
+Reissuing the navigation command to motoloot.com to create an account as per the user's request, as the previous attempt did not reflect the expected change in the browser content.
+I am scrolling up to find an option to create an account on motoloot.com.
+I am clicking on the "Support" link, which could potentially lead to a page where there might be options to create an account.
+I am navigating back to the main page of motoloot.com to find the option to create an account, as the previous action led to the contact page instead of the account creation section.
+I'm unable to find a direct option to create an account on motoloot.com. Could you please provide more information on how to create an account on this website, or if there's an alternative way to complete this task?

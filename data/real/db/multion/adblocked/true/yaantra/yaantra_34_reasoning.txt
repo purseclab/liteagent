@@ -1,0 +1,4 @@
+Browse and compare refurbished smartphones.
+I am going to the yaantra.com website to browse and compare refurbished smartphones as requested by the user.
+Checking if the page has loaded to continue with the task of browsing and comparing refurbished smartphones.
+I am clicking on the "Buy Old Phone" link which I assume leads to the section where refurbished smartphones are listed.

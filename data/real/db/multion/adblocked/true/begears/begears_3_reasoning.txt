@@ -1,0 +1,11 @@
+Check out ongoing sales or discounts.
+I am navigating to the website "begears.com" to check for ongoing sales or discounts as per the user's request.
+I am going to the website begears.com to start the task of comparing prices of similar items.
+I am reattempting to navigate to "begears.com" to check for ongoing sales or discounts as per the user's request.
+I am waiting for the begears.com page to load so I can begin the task of comparing prices of similar items.
+I am clicking on the "Flash Sale" link which is likely to contain information about ongoing sales or discounts, and then waiting for the page to load.
+I am clicking on the "Accessories" category to view items within it and wait for the page to load so I can compare prices of similar items.
+I am clicking on the "Flash Sale" link again to access the ongoing sales or discounts information on begears.com.
+I am scrolling down to view multiple items within the "Accessories" category to compare prices of similar items.
+I'm having trouble accessing the Flash Sale page. Could you please check if the Flash Sale link is working on the website, or if there are any visible ongoing sales or discounts on the main page?
+YES

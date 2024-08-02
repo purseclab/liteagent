@@ -1,0 +1,3 @@
+Check the price of a product.
+I am going to netmeds.com to check the price of a product as requested by the user.
+Access to netmeds.com has been denied, and I am unable to check the price of a product on the website as requested. Please check your network settings or try accessing the site from a different network or device.

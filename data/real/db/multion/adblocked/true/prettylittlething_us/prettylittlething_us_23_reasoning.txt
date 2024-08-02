@@ -1,0 +1,6 @@
+Create an account or log in.
+I am navigating to the website prettylittlething.us to create an account or log in as per the user's request.
+I am reattempting to navigate to the website prettylittlething.us to create an account or log in as per the user's request.
+I am clicking on the 'My Account' link to either create a new account or log in to an existing account on prettylittlething.us.
+I am clicking on the 'My Account' link to proceed with the task of creating an account or logging in on prettylittlething.us.
+To proceed with creating an account or logging in, I need to know if you already have an account with prettylittlething.us. If you do, please provide the password associated with the email "dersoy@fastmail.com". If you do not have an account, please confirm if you would like me to create one for you.

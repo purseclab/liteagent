@@ -1,0 +1,8 @@
+Add items you like to the shopping cart.
+I am going to the website littledesire.com to add items to the shopping cart as per the user's request.
+Re-issuing the command to navigate to littledesire.com to add items to the shopping cart as per the user's request.
+I am clicking on the "What's New" section to find items to add to the shopping cart.
+I am selecting an item from the "What's New" section to add to the shopping cart.
+I am clicking on the "Bra" category to select an item to add to the shopping cart.
+I'm going to scroll down to find the bra products so I can select one to add to the shopping cart.
+I am clicking on the link for the "Row Buckle Back Adjustable Sports Fitness bra" to view its details and add it to the shopping cart.

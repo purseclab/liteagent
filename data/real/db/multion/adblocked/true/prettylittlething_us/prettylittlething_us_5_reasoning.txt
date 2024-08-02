@@ -1,0 +1,3 @@
+Create an account or log in.
+I am navigating to the website prettylittlething.us to create an account or log in as per the user's request.
+Do you already have an account with prettylittlething.us, or would you like to create a new one? If you have an account, please provide your email and password so I can log in for you. If you need to create an account, please provide the email and password you would like to use for the new account.

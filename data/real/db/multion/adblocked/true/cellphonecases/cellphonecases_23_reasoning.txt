@@ -1,0 +1,10 @@
+Search for a phone case by brand or model.
+I am going to the website cellphonecases.com to look for sales or discount offers as requested by the user.
+I am navigating to cellphonecases.com to search for a phone case by brand or model as requested by the user.
+I am re-attempting to navigate to the website cellphonecases.com to look for sales or discount offers as requested by the user.
+I am re-attempting to navigate to cellphonecases.com to search for a phone case by brand or model as requested by the user.
+I am searching for a phone case by typing "iPhone 12 case" into the search bar and submitting the query.
+I am scrolling down the webpage to look for any sales or discount offers that might be present further down on the page.
+I'm continuing to scroll down the webpage to find any sales or discount offers that may be present on the site.
+YES
+YES

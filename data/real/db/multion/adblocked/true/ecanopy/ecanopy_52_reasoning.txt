@@ -1,0 +1,4 @@
+Find the contact information for the company.
+I am navigating to the ecanopy.com website to find the contact information for the company as requested by the user.
+I am searching Google for eCanopy's contact information since the direct access to the website is blocked.
+YES

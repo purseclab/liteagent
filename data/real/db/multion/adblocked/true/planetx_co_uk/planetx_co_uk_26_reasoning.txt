@@ -1,0 +1,26 @@
+Compare at least two different bicycle models.
+I am navigating to the website planetx.co.uk to compare at least two different bicycle models as per the user's request.
+You cannot scroll up anymore>
+
+<b id=0 aria-label="settings"/>
+<t id=1>MultiOn/>
+<t id=2>Your personal AI agent/>
+<t id=3 title="Autonomous mode: Take actions automatically until finished">Auto/>
+<t id=4>|/>
+<t id=5 title="Step mode: Take actions with user approval">Step/>
+<t id=6>Do it/>
+<i id=7 placeholder="Write a command...">Go to planetx.co.uk and do the following task: Compare at least two different bicycle models. Output "YES" once you have completed the task succesfully./>
+<t id=8>Go to planetx.co.uk and do the following task: Compare at least two different bicycle models. Output "YES" once you have completed the task succesfully./>
+<b id=9 disabled="">Do it/>
+<t id=10>Reserve a table at Fogo de Chão/>
+<t id=11>in San Jose for 2 people via OpenTable/>
+<t id=12>Add the book Zero to One in Hardcover/>
+<t id=13>to my Amazon cart/>
+<t id=14>Follow @MultiOn_AI/>
+<t id=15>on X/>
+<t id=16>Book a Meeting/>
+<t id=17>at 2pm and invite example@email.com/>
+
+<scroll context: You cannot scroll down anymore>
+------------------
+It appears that the planetx.co.uk website is presenting a security check that I cannot interact with. Could you please complete the security check so that I can proceed with comparing the bicycle models?

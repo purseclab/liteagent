@@ -1,0 +1,8 @@
+Add a product to your shopping cart.
+I am navigating to the website rcmoment.com to add a product to the shopping cart as per the user's request.
+I am re-issuing the navigation command to go to rcmoment.com because the previous attempt did not update the browser content to the correct website.
+I am clicking on the "Laser Engravers" category to view the products available in order to add one to the shopping cart.
+I am clicking on a product within the "Laser Engravers" category to view its details and add it to the shopping cart.
+I'm going to scroll down to find a product to add to the shopping cart as per the user's request.
+I am clicking on the "Add To Cart" button for the Atomstack A10 V2 12W Laser Engraver to add it to the shopping cart as per the user's request.
+YES

@@ -1,0 +1,3 @@
+Browse different categories of healthcare products.
+I am going to netmeds.com to browse different categories of healthcare products as requested by the user.
+It seems that I'm unable to access netmeds.com due to an "Access Denied" message. This could be related to regional restrictions or other access control measures. Could you please check if you are able to access the site from your location or provide guidance on how to proceed?

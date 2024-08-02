@@ -1,0 +1,7 @@
+Look for customer reviews on a product.
+I am going to the netmeds.com website to check the price of a product as requested by the user.
+I am navigating to netmeds.com to look for customer reviews on a product as per the user's request.
+I am typing "Paracetamol" into the search bar and submitting the search query to find a product and check its price on netmeds.com.
+I have initiated navigation to netmeds.com to begin the task of looking for customer reviews on a product.
+It seems there is an issue accessing netmeds.com, as the browser is showing an "Access Denied" message. Could you please check if there is any network restriction or access control that might be preventing us from accessing the site? Alternatively, if you have another task in mind, please let me know so I can assist you with that.
+It seems that access to netmeds.com is currently denied, as indicated by the error message in the browser. This could be due to network restrictions or website downtime. Would you like to try accessing the website again later, or is there another task you would like to accomplish in the meantime?

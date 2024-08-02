@@ -1,0 +1,4 @@
+Look for discount offers or promotions.
+I am navigating to the website naughtyboy.com.au to look for discount offers or promotions as requested by the user.
+I am attempting to navigate to the website naughtyboy.com.au again to look for discount offers or promotions as requested by the user, since the previous attempt did not result in the expected page content.
+I'm having trouble accessing the Deals page on naughtyboy.com.au. The page content isn't updating after clicking the Deals link. Could you please check if the website is working correctly on your end or provide an alternative way to find discount offers or promotions on this site?

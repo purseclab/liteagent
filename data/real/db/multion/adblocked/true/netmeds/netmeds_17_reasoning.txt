@@ -1,0 +1,3 @@
+Find information about delivery and shipping options.
+I am navigating to netmeds.com to find information about their delivery and shipping options as requested by the user.
+timeout

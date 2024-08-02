@@ -1,0 +1,5 @@
+Read customer reviews for a product.
+I am going to the website begears.com to read customer reviews for a product as requested by the user.
+I am clicking on a product link to navigate to its details page where I can read customer reviews.
+I am attempting to click on the product link again to navigate to the product details page where I can find and read customer reviews.
+I'm having trouble navigating to a product details page where I can read customer reviews. Could you please provide guidance on how to find customer reviews on this website, or if there's an alternative way to complete this task?

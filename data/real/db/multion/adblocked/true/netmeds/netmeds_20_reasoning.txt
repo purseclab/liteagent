@@ -1,0 +1,3 @@
+Read the full description of a product.
+I am navigating to netmeds.com to read the full description of a product as requested by the user.
+It seems that access to netmeds.com has been denied, possibly due to a network or permission issue. Could you please check your network settings or try accessing the site from a different network to see if the issue persists?

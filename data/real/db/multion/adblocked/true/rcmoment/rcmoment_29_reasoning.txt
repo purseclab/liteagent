@@ -1,0 +1,6 @@
+Browse the latest drone models available on the site.
+I am navigating to the rcmoment.com website to browse the latest drone models available on the site as per the user's request.
+I am waiting for the rcmoment.com page to load so I can browse the latest drone models available on the site.
+I am clicking on the "New Arrivals" link to browse the latest drone models available on the site.
+I am attempting to click on the "New Arrivals" link again to browse the latest drone models available on the site, as the previous click action did not result in a page change.
+YES

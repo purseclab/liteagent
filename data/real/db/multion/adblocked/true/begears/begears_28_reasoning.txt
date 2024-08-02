@@ -1,0 +1,4 @@
+Browse through different product categories.
+I am going to the website begears.com as instructed by the user to browse through different product categories.
+I am opening the 'All categories' dropdown menu to browse through different product categories as per the user's objective.
+YES

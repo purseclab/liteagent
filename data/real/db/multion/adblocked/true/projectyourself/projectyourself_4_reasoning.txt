@@ -1,0 +1,5 @@
+Read customer reviews for a product.
+I am navigating to the website projectyourself.com to read customer reviews for a product as requested by the user.
+I am clicking on the "REVIEWS" link to read customer reviews for a product as requested by the user.
+I am attempting to click on the "REVIEWS" link again to access the customer reviews for a product as requested by the user.
+I'm having trouble accessing the customer reviews. The 'REVIEWS' link doesn't seem to be working as expected. Could you please provide guidance on how to find and read customer reviews on this website?

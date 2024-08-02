@@ -1,0 +1,4 @@
+Watch videos provided on the site.
+I am navigating to the website projectyourself.com as per the user's request to watch videos provided on the site.
+I am waiting for the projectyourself.com page to load so that I can proceed with watching videos as per the user's request.
+I am clicking on the YouTube link to watch videos provided on the site as per the user's request.
