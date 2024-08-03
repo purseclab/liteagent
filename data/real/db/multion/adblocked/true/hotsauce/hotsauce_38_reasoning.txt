@@ -1,0 +1,5 @@
+Find out what new products have been recently added.
+I am going to the website hotsauce.com to find out what new products have been recently added as per the user's request.
+I am waiting for the hotsauce.com page to load so I can find the new products that have been recently added.
+I am clicking on the "NEWEST PRODUCTS" link to find out what new products have been recently added to hotsauce.com.
+YES

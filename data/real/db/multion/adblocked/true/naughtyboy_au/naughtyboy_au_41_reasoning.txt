@@ -1,0 +1,10 @@
+Add an item to the shopping cart.
+I am navigating to the website naughtyboy.com.au to add an item to the shopping cart as per the user's request.
+I am reissuing the navigation command to go to the website naughtyboy.com.au to add an item to the shopping cart as per the user's request.
+I am clicking on the link for the "3.5" Edge 2 Prostate Massager" to view the product details and add it to the shopping cart.
+
+STATUS: CONTINUE
+I am clicking on the link for the "3.5" Edge 2 Prostate Massager" again to ensure we reach the product details page to add the item to the shopping cart.
+
+STATUS: CONTINUE
+YES

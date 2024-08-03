@@ -1,0 +1,7 @@
+Find information about shipping and returns.
+I am navigating to the website shop.atperrys.com to find information about shipping and returns as requested by the user.
+I am clicking on the FAQ link which is likely to contain information about shipping and returns.
+I am clicking on the FAQ link again to access the information about shipping and returns as per the user's request.
+I'm going to scroll down to find the information about shipping and returns as requested by the user.
+I'm continuing to scroll down to find the information about shipping and returns as requested by the user.
+YES

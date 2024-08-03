@@ -1,0 +1,6 @@
+Create an account on the site.
+I am navigating to gogroopie.com to create an account as per the user's request.
+I am re-attempting to navigate to gogroopie.com to create an account as per the user's request.
+I am clicking on the "Continue" button to proceed with the account creation process on gogroopie.com.
+I am clicking on the "Join Us" link to initiate the account creation process on gogroopie.com.
+I seem to be stuck in the modal for subscribing via email, and I'm not making progress in creating an account on gogroopie.com. Could you please provide guidance on how to proceed with creating an account? Are there any specific steps or information needed to create an account, or is there an alternative method to sign up that I might be missing?

@@ -1,0 +1,7 @@
+Find the shipping and return policy.
+I am going to the website dipyourcar.com to find the shipping and return policy as requested by the user.
+I am scrolling down on the dipyourcar.com homepage to find the shipping and return policy.
+I am clicking on the FAQ's link which might contain the shipping and return policy information.
+I am scrolling down on the dipyourcar.com homepage to continue searching for the shipping and return policy.
+I am navigating back to the homepage of dipyourcar.com to locate the shipping and return policy.
+timeout

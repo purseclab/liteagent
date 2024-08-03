@@ -1,0 +1,7 @@
+Create an account on the site.
+I am navigating to gogroopie.com to create an account as requested by the user.
+I am re-navigating to gogroopie.com to create an account as requested by the user.
+I am clicking on the "Join Us" link to start the process of creating an account on gogroopie.com as requested by the user.
+I am clicking on the "Join Us" link to initiate the account creation process on gogroopie.com.
+I am clicking on the "Continue with Google" button to proceed with creating an account on gogroopie.com using the user's Google account.
+I have attempted to create an account by clicking on the "Join Us" link and the "Continue with Google" button, but I am not seeing a registration form or fields for account creation. Can you confirm if there is a visible registration form on your end, or if there are any pop-ups or additional steps that I need to take to access the account creation page on gogroopie.com?

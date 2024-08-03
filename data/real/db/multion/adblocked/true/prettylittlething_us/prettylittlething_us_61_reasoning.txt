@@ -1,0 +1,6 @@
+Read customer reviews on a product.
+I am navigating to the PrettyLittleThing US website to begin the task of reading customer reviews on a product.
+I am re-issuing the command to navigate to the PrettyLittleThing US website because the current browser content does not reflect the expected page. This is necessary to proceed with the task of reading customer reviews on a product.
+I am clicking on the "DRESSES" category to navigate to a product listing where I can then select a product to read its customer reviews.
+I am attempting to click on the "DRESSES" category once more to navigate to a product listing, as the previous click action did not result in a change in the browser content.
+I have attempted to navigate to the product listings by clicking on the "DRESSES" category multiple times, but the page content is not changing, which prevents me from accessing a specific product page to read customer reviews. Can you confirm if the website is loading correctly for you? Additionally, if possible, could you provide a direct link to a product page with customer reviews on the PrettyLittleThing US website?

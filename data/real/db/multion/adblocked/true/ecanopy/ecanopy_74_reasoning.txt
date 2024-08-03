@@ -1,0 +1,3 @@
+Add a product to the shopping cart.
+I am navigating to ecanopy.com to add a product to the shopping cart as per the user's request.
+I attempted to navigate to ecanopy.com to add a product to the shopping cart as requested. However, access to the site has been blocked by a security service. The page suggests contacting the site owner to resolve the issue and provides a Cloudflare Ray ID for reference. Unfortunately, I cannot complete the task of adding a product to the shopping cart under these circumstances.

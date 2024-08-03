@@ -1,0 +1,4 @@
+Find the best sellers list.
+I am navigating to personalizationmall.com to sign up for the email newsletter as requested by the user.
+I am navigating to personalizationmall.com to find the best sellers list as per the user's request.
+YES

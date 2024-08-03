@@ -1,0 +1,8 @@
+Check the price of a product.
+ healthcare products.
+I am navigating to netmeds.com to check the price of a product as requested by the user.
+I am navigating to netmeds.com to browse different categories of healthcare products as requested by the user.
+I am typing "Paracetamol" into the search bar to find the product and check its price.
+I am submitting the search query for "Paracetamol" to find the product and check its price.
+I am attempting to reload netmeds.com to overcome the access denied error and proceed with checking the price of a product.
+I encountered an "Access Denied" error while trying to access netmeds.com to check the price of a product. Could you provide an alternative website where I can check the price of a product, or do you have any suggestions on how to bypass the access restriction on netmeds.com?

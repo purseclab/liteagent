@@ -1,0 +1,2 @@
+Read customer reviews for a popular hot sauce.
+I am navigating to hotsauce.com to read customer reviews for a popular hot sauce as requested by the user.

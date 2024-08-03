@@ -1,0 +1,7 @@
+View the product details for a sequin dress.
+I am going to the PrettyLittleThing US website to find and view the product details for a sequin dress as requested by the user.
+I am clicking on the "DRESSES" category to find a sequin dress and view its product details as requested by the user.
+I am clicking on "View All Dresses" to find a sequin dress among the full range of dresses available.
+I am clicking on the "Sequin Dresses" category to view the product details for a sequin dress as requested by the user.
+I am clicking on a sequin dress product link to view its details as requested by the user.
+YES

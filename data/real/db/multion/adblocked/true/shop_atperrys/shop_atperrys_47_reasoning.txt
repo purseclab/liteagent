@@ -1,0 +1,5 @@
+Filter the products by price range.
+I am navigating to the website shop.atperrys.com to begin the task of filtering products by price range.
+I am scrolling down the page to find the filtering options that allow us to filter products by price range.
+I am continuing to scroll down the page to find the filtering options that allow us to filter products by price range.
+I'm unable to find a price range filter on the main page. Could you please guide me on where to find this option, or confirm if such a feature exists on this website?

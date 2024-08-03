@@ -1,0 +1,4 @@
+Browse through the bridesmaid dress collection.
+I am going to the specified website to browse through the bridesmaid dress collection as requested by the user.
+Checking if we are on the correct website and looking for elements related to the bridesmaid dress collection to complete the browsing task.
+YES

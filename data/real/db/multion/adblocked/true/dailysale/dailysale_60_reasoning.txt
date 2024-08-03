@@ -1,0 +1,6 @@
+Create an account on the site.
+I am navigating to dailysale.com to create an account as per the user's request.
+I am reattempting to navigate to dailysale.com to create an account as per the user's request.
+I am clicking on the "Login / Signup" link to start the process of creating an account on dailysale.com.
+I am clicking on the "Login / Signup" link again to access the account creation form on dailysale.com.
+It appears that clicking on the "Login / Signup" link is not leading to the expected signup page. Can you confirm if you see a signup or account creation option on your screen, or if there is another link or button that I should click to proceed with account creation on dailysale.com?

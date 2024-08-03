@@ -1,0 +1,8 @@
+Check out the customer reviews for a popular product.
+I am navigating to grasscity.com to check out customer reviews for a popular product as requested by the user.
+I am reissuing the command to navigate to grasscity.com to ensure that the page loads correctly and to proceed with checking out customer reviews for a popular product as requested by the user.
+I am clicking on the "Glasscity Beaker Ice Bong | 10 inch | Black" product link to view its details and customer reviews, as it appears to be a popular product based on its placement under "Best Sellers".
+I am waiting for the product details page to load so that I can check out the customer reviews for the "Glasscity Beaker Ice Bong | 10 inch | Black" product.
+I am scrolling down the product details page to locate the customer reviews section for the "Glasscity Beaker Ice Bong | 10 inch | Black" product.
+I am scrolling up the product details page to locate the customer reviews section for the "Glasscity Beaker Ice Bong | 10 inch | Black" product, as they were not found at the bottom of the page.
+I have navigated to the product details page for a popular item, "Glasscity Beaker Ice Bong | 10 inch | Black," but I am unable to locate the customer reviews section on the page. Could you provide guidance on how to find the reviews, or should I attempt to access a different product's reviews?

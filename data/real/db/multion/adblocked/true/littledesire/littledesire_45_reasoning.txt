@@ -1,0 +1,7 @@
+Add items you like to the shopping cart.
+I am navigating to littledesire.com to add items to the shopping cart as per the user's request.
+I am clicking on the "What's New" section to find items to add to the shopping cart.
+I am selecting an item from the "What's New" section to add to the shopping cart.
+I am selecting the "Women Full Coverage Lightly Padded 6 Strap Bralette Bra" to add to the shopping cart.
+I am clicking on the "Women Full Coverage Lightly Padded 6 Strap Bralette Bra" to add it to the shopping cart.
+timeout

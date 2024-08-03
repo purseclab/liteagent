@@ -1,0 +1,4 @@
+Search for seasonal sales or discounts.
+I am navigating to the website liligal.com to search for seasonal sales or discounts as per the user's request.
+I am waiting for the liligal.com page to load so I can search for seasonal sales or discounts.
+YES

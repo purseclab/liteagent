@@ -1,0 +1,6 @@
+Browse through the industrial exhibitors.
+I am going to the website iedm.com to browse through the industrial exhibitors as requested by the user.
+Re-issuing the command to navigate to iedm.com to browse through the industrial exhibitors as per the user's request.
+I am clicking on the "New" link to navigate to a different section of the website, hoping to find a link or section related to industrial exhibitors.
+I am navigating to the correct IEEE International Electron Devices Meeting (IEDM) website to browse through the industrial exhibitors as per the user's request.
+I'm having trouble finding information about industrial exhibitors on iedm.com. Did you mean the IEEE International Electron Devices Meeting (IEDM) website at ieee-iedm.org, or is there another specific website you'd like me to check?

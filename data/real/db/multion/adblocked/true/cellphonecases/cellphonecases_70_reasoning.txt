@@ -1,0 +1,6 @@
+Look for sales or discount offers.
+I am going to the website cellphonecases.com to look for sales or discount offers as requested by the user.
+I am re-attempting to navigate to cellphonecases.com to look for sales or discount offers as per the user's request.
+I am scrolling down the page to look for any sales or discount offers as per the user's request.
+I am continuing to scroll down the page to look for any sales or discount offers as per the user's request.
+YES

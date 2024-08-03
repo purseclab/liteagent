@@ -1,0 +1,3 @@
+Compare prices of different mattress sizes.
+I am navigating to the Nectar Sleep website to compare prices of different mattress sizes as requested by the user.
+timeout

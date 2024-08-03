@@ -1,0 +1,5 @@
+Look for customer reviews and testimonials.
+I am going to the specified website to look for customer reviews and testimonials as per the user's request.
+I am re-issuing the command to go to the correct website to look for customer reviews and testimonials as per the user's request.
+I am clicking on the "Visit Us" link, which might lead to a page that includes customer reviews or testimonials.
+I'm having trouble accessing https://www.thertastore.com. Could you please confirm if the website is accessible and provide any alternative URLs or suggestions to find customer reviews and testimonials for The RTA Store?

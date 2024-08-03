@@ -1,0 +1,4 @@
+Compare prices of different kits.
+I am going to the specified website to compare prices of different kits as requested by the user.
+I am navigating back to the main page of DipYourCar to access the "Kits" section correctly and compare the prices of different kits as requested by the user.
+timeout

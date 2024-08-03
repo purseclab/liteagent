@@ -1,0 +1,8 @@
+Read customer reviews on a product.
+I am navigating to the PrettyLittleThing US website to begin the task of reading customer reviews on a product.
+Checking if the PrettyLittleThing US website has loaded and looking for a product to read its customer reviews.
+I am clicking on the "DRESSES" category to find a product and read its customer reviews.
+I am clicking on "View All Dresses" to select a specific dress and read its customer reviews.
+I am scrolling down the product page to find the customer reviews section.
+I'm going to keep scrolling to find the customer reviews section so I can read the reviews and complete the task.
+I'm unable to find the customer reviews section on this product page. Could you please provide instructions on how to access customer reviews on PrettyLittleThing's website?

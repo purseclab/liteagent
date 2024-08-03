@@ -1,0 +1,9 @@
+Check the pricing for different kitchen cabinet collections.
+I am going to the RTA Store website to check the pricing for different kitchen cabinet collections as requested by the user.
+I am clicking on the "Kitchen Cabinets" link to view the different collections and check their pricing as per the user's request.
+I am clicking on the "Ready-to-Assemble" section to view the collections and check their pricing as per the user's request. The
+I am clicking on the "Ready-to-Assemble" option to view the collections and check their pricing, which is part of the user's request to check the pricing for different kitchen cabinet collections.
+I am clicking on the "Pre-Assembled" option to view these collections and check their pricing as well. This, along with the "Ready-to-Assemble" collection, will allow me to complete the task of checking the pricing for different kitchen cabinet collections.
+I am scrolling down the page to find the pricing information for the different kitchen cabinet collections.
+I am scrolling up the page to find the pricing information for the different kitchen cabinet collections since the previous scroll down command did not change the DOM, indicating that I might be at the bottom of the page.
+I'm having trouble finding the pricing information for different kitchen cabinet collections on this page. Could you please provide more specific instructions on where to find this information or how to navigate to it?

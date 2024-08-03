@@ -1,0 +1,7 @@
+Compare prices of different watch models.
+I am going to the Ottega website to compare prices of different watch models as per the user's request.
+I am opening the site navigation to access the different categories of watches to compare their prices.
+I am expanding the submenu for watches to access the different watch models and compare their prices.
+I am going to the page for Fashion Watches to start comparing the prices of different watch models.
+I am going to the page for Digital/Smart Watches to compare their prices with the Fashion Watches.
+YES

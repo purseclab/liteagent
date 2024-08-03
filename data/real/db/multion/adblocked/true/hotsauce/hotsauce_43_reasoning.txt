@@ -1,0 +1,6 @@
+Find out what new products have been recently added.
+I am going to the website hotsauce.com to find out what new products have been recently added as per the user's request.
+I am re-attempting to navigate to hotsauce.com to find out what new products have been recently added as per the user's request.
+I am clicking on the "NEWEST PRODUCTS" link to find out what new products have been recently added to hotsauce.com as per the user's request.
+I am attempting to click on the "NEWEST PRODUCTS" link again to access the new products section on hotsauce.com.
+I'm having trouble accessing the 'NEWEST PRODUCTS' page. Could you please check if the website is working correctly and provide any alternative ways to find the recently added products on hotsauce.com?

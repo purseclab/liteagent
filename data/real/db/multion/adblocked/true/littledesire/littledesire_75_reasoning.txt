@@ -1,0 +1,3 @@
+Browse through different product categories.
+I am navigating to the website littledesire.com to browse through different product categories as requested by the user.
+timeout

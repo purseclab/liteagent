@@ -1,0 +1,5 @@
+Browse the gallery of sample artworks.
+I am going to canvaschamp.com to browse the gallery of sample artworks as requested by the user.
+I am clicking on the "Wall Art" link, which is likely to lead to a gallery of sample artworks for the user to browse.
+I am waiting for the "Wall Art" section to load to see if it contains the gallery of sample artworks.
+I am checking the "Canvas Wall Art Prints" section to confirm the presence of a gallery of sample artworks and to browse through it as per the user's request.

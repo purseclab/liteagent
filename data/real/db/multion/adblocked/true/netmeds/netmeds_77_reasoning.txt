@@ -1,0 +1,2 @@
+Search for a specific medication.
+I am going to the netmeds.com website to search for a specific medication as requested by the user.

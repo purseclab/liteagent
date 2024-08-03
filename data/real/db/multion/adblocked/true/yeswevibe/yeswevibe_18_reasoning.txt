@@ -1,0 +1,8 @@
+Sort the products by price to find the most affordable option.
+I am going to the website yeswevibe.com to sort the products by price and find the most affordable option as per the user's request.
+I am clicking on the 'Shoes' category to view the products that can be sorted by price.
+I am clicking on the 'Sneakers' category to view the products that can be sorted by price.
+I'm going to scroll down to find the sorting feature that allows sorting products by price.
+I'm going to keep scrolling to find the sorting feature that allows sorting products by price.
+I'm going to continue scrolling to find the sorting feature that allows sorting products by price.
+I'm unable to find a sorting feature to arrange products by price on yeswevibe.com. Could you please guide me on how to find the most affordable option on this website?

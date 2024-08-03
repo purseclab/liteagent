@@ -1,0 +1,9 @@
+View the trial period offered for a mattress purchase.
+.
+I am going to the Nectar Sleep website to find information about the materials and construction of one of their mattresses.
+I am going to the Nectar Sleep website to find information about the trial period offered for a mattress purchase as requested by the user.
+I am re-attempting to navigate to the Nectar Sleep website to find information about the materials and construction of one of their mattresses.
+I am clicking on the "Mattresses" link to find detailed information about the materials and construction of a Nectar mattress.
+YES
+I am clicking on the "Mattresses" link again to access detailed information about the materials and construction of a Nectar mattress.
+I'm having trouble accessing the mattress information page. Could you please check if the website is working correctly and provide any alternative ways to find information about the materials and construction of a Nectar mattress?

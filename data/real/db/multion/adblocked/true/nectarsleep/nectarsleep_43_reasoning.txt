@@ -1,0 +1,6 @@
+Compare prices of different mattress sizes.
+I am navigating to the Nectar Sleep website to compare prices of different mattress sizes as requested by the user.
+I am scrolling down the page to locate the section where the mattresses and their prices are listed.
+I am clicking on the "Mattresses" link to navigate to the section where I can find and compare the prices of different mattress sizes.
+I am clicking on the "Shop Mattress" link to navigate to the section where I can find and compare the prices of different mattress sizes.
+I'm having trouble finding the section where I can compare prices for different mattress sizes. Could you please provide guidance on how to navigate to the correct page or section where all mattress sizes and their prices are displayed?

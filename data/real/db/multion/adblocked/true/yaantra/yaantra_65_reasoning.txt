@@ -1,0 +1,8 @@
+Register for an account on the website.
+I am navigating to yaantra.com to begin the process of registering for an account as requested by the user.
+I am re-issuing the command to navigate to yaantra.com to ensure we reach the website and can start the registration process.
+I am clicking on the "Track Order" link, which is often located near account or login options, to find a way to register for an account on yaantra.com.
+I am clicking on the "Sell Your Phone" link as it may lead to a page where a user can register an account on yaantra.com.
+I am clicking on the "Home" link to refresh the page content and look for a registration or sign-up option on the homepage of yaantra.com.
+I am navigating back to the homepage of yaantra.com to search for a registration or sign-up option to create an account as per the user's request.
+I'm unable to find a registration or sign-up option on yaantra.com. Could you please provide instructions on how to register for an account on this website, or confirm if registration is possible?

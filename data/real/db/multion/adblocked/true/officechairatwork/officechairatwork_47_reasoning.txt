@@ -1,0 +1,5 @@
+Compare prices of different office chairs.
+I am navigating to the website officechairatwork.com to compare prices of different office chairs as requested by the user.
+I am clicking on the third chair's link to view its price for comparison.
+I have clicked on the link for the third Herman Miller Aeron Chair to view its price for comparison. I will now wait for the page to load and display the price information.
+YES

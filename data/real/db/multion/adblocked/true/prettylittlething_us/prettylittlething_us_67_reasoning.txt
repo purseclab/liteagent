@@ -1,0 +1,5 @@
+Browse the latest arrivals section.
+I am going to the PrettyLittleThing US website to browse the latest arrivals section as requested by the user.
+I am waiting for the PrettyLittleThing US website to load so I can browse the latest arrivals section as requested by the user.
+I am clicking on the "NEW IN" link which is typically where the latest arrivals section can be found on retail websites.
+YES

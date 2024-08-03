@@ -1,0 +1,6 @@
+Compare prices of similar items.
+I am navigating to littledesire.com to compare prices of similar items as per the user's request.
+I am reattempting to navigate to littledesire.com to compare prices of similar items as per the user's request.
+I am clicking on the "Western Wear" category to find similar items to compare their prices.
+I am attempting to click on the "Western Wear" category again to find similar items for price comparison.
+I'm having trouble navigating to the Western Wear category. Could you please provide an alternative category or method to find similar items for price comparison on the littledesire.com website?

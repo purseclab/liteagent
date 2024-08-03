@@ -1,0 +1,4 @@
+Add an item to the shopping cart.
+I am navigating to the website planetx.co.uk to add an item to the shopping cart as per the user's request.
+I am waiting for the planetx.co.uk page to load so I can proceed with adding an item to the shopping cart.
+It appears that the website planetx.co.uk is presenting a security check that I cannot interact with. Could you please complete the security check so that we can proceed with adding an item to the shopping cart?

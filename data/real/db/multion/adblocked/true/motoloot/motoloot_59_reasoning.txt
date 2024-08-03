@@ -1,0 +1,7 @@
+Read customer reviews for the keychain.
+I am navigating to motoloot.com to read customer reviews for the keychain as requested by the user.
+I am clicking on the 'Key Tags' category to find the keychain products and then read customer reviews for them.
+I am clicking on 'All Key Tags' to view the list of keychains and find the customer reviews for them.
+I am clicking on the 'Reviews' section to read customer reviews for the keychains.
+I am clicking on the link to read the customer reviews for the "Left Unsupervised - Motorcycle Keychain" which is one of the keychains listed on the page.
+YES

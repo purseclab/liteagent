@@ -1,0 +1,6 @@
+Read customer reviews for a product you like.
+I am navigating to selectblinds.com to begin the task of reading customer reviews for a product.
+I am clicking on the "Window Blinds & Shades" category to find a product and read customer reviews for it.
+I am attempting to click on the "Window Blinds & Shades" category again to access the products and read customer reviews for one of them.
+I am clicking on the "Curtains" category to find a product and read customer reviews for it, since the "Window Blinds & Shades" category did not result in a page change.
+I'm having trouble accessing the 'Window Blinds & Shades' category. Could you please confirm if the website is loading correctly and provide guidance on how to navigate to a product page where I can read customer reviews?

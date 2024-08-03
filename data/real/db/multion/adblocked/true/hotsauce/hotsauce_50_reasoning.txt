@@ -1,0 +1,11 @@
+Browse the different categories of hot sauces.
+I am navigating to hotsauce.com to check for any current discounts or promotional offers.
+I am navigating to hotsauce.com to compare the prices of various hot sauces as per the user's request.
+I am navigating to hotsauce.com to browse the different categories of hot sauces as per the user's request.
+I am re-attempting to navigate to hotsauce.com to compare the prices of various hot sauces as per the user's request.
+I am re-attempting to navigate to hotsauce.com to browse the different categories of hot sauces as per the user's request.
+I am clicking on the "BEST SELLERS!" link to view a list of hot sauces and compare their prices.
+I am clicking on the "CATEGORY" link to browse the different categories of hot sauces as per the user's request.
+I am scrolling down to find the list of best-selling hot sauces and their prices to compare them.
+YES
+YES

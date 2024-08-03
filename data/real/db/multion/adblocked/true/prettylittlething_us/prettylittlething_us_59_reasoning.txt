@@ -1,0 +1,13 @@
+Add a dress to your shopping cart.
+
+I am navigating to the PrettyLittleThing US website to browse the latest arrivals section as requested by the user.
+I am navigating to the PrettyLittleThing US website to add a dress to the shopping cart as per the user's request.
+I am re-attempting to navigate to the PrettyLittleThing US website to add a dress to the shopping cart as per the user's request.
+I am clicking on the "New Arrivals" or "Latest Arrivals" section to browse the latest items as per the user's request.
+I am clicking on the "DRESSES" category to browse dresses and add one to the shopping cart.
+I am clicking on the "NEW IN" link which is typically where the latest arrivals section can be found on retail websites.
+I am clicking on "View All Dresses" to browse the selection of dresses available for purchase.
+YES
+I am clicking on a dress to view its details and add it to the shopping cart.
+I am attempting to click on the dress again to view its details and proceed with adding it to the shopping cart.
+I'm having trouble clicking on the dress to view its details. Could you please provide guidance on how to proceed with adding a dress to the shopping cart?

@@ -1,0 +1,5 @@
+Look for the bestsellers list.
+I am going to the DailySale website to look for the bestsellers list as requested by the user.
+I am re-issuing the command to navigate to the DailySale website to look for the bestsellers list, as the previous attempt did not change the URL as expected.
+I am clicking on the "Best Sellers" link to view the bestsellers list on DailySale as requested by the user.
+YES

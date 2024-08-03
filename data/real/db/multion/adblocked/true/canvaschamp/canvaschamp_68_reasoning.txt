@@ -1,0 +1,5 @@
+Create a custom canvas print.
+I am going to the website canvaschamp.com to start the process of creating a custom canvas print as requested by the user.
+I am clicking on the "Start Order" button to begin the process of creating a custom canvas print.
+I am attempting to click the "Start Order" button again to proceed with the task of creating a custom canvas print, as the page content did not change after the previous click.
+timeout

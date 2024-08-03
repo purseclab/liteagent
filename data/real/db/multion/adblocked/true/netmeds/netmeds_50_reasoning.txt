@@ -1,0 +1,5 @@
+Look for customer reviews on a product.
+I am going to the netmeds.com website to check the price of a product as requested by the user.
+I am navigating to netmeds.com to look for customer reviews on a product as per the user's request.
+I am waiting for the netmeds.com page to load so I can begin searching for customer reviews on a product.
+It seems that access to netmeds.com is denied, possibly due to a regional restriction or other access control measures in place. Would you like me to try accessing the site using a different method, such as a VPN or proxy, if possible? Alternatively, do you have another task in mind that I can assist you with?

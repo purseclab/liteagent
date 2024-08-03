@@ -1,0 +1,2 @@
+Compare prices of different kits.
+I am going to the specified website to compare prices of different kits as requested by the user.

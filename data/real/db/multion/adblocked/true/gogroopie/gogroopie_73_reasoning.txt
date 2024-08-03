@@ -1,0 +1,6 @@
+Create an account on the site.
+I am navigating to the website gogroopie.com to create an account as per the user's request.
+I am re-attempting to navigate to gogroopie.com to create an account as per the user's request.
+I am clicking on the "Join Us" link to start the process of creating an account on gogroopie.com.
+I am clicking on the "Join Us" link again to proceed with the account creation process on gogroopie.com.
+It appears that clicking on the "Join Us" link has not resulted in the expected outcome, and the browser content has not updated to reflect a new page or form for account creation. Can you confirm if a pop-up blocker or any other issue might be preventing the page from navigating correctly? Alternatively, is there any other information on the screen that I might not be seeing that could help us proceed with account creation?

@@ -1,0 +1,5 @@
+Search for tires based on your vehicle make and model.
+I am going to the website bbwheelsonline.com to search for tires based on vehicle make and model as per the user's request.
+I am clicking on the "Tires By Vehicle" option to start the process of searching for tires based on vehicle make and model.
+I am clicking on the "Tires By Vehicle" option to continue the process of searching for tires based on vehicle make and model.
+I'm having trouble loading the 'Tires By Vehicle' page. Could you please check if the website is working correctly on your end, or if there's an alternative way to search for tires by vehicle make and model on this site?

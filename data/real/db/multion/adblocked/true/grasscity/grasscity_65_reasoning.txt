@@ -1,0 +1,6 @@
+Check out the customer reviews for a popular product.
+I am navigating to grasscity.com to check out customer reviews for a popular product as requested by the user.
+I am attempting to click on a popular product to view its details and then wait for the page to load. After that, I will scroll down to find the customer reviews section.
+I am clicking on the link for the "Glasscity Beaker Ice Bong | 10 inch | Black" which appears to be a popular product based on its placement under "Best Sellers" to view its details and customer reviews.
+I am scrolling down the page to find the customer reviews section for the "Glasscity Beaker Ice Bong | 10 inch | Black" product.
+YES

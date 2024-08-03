@@ -1,0 +1,4 @@
+Add a product to your shopping cart.
+I am navigating to grasscity.com to add a product to the shopping cart as per the user's request.
+I am adding the "Glasscity Beaker Ice Bong | 10 inch | Black" to the shopping cart as per the user's request.
+YES

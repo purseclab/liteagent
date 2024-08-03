@@ -1,0 +1,11 @@
+Add an item to the shopping cart
+I am navigating to the website "stayclassy.in" to begin the task of reading customer reviews of a product.
+I am navigating to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
+I am re-attempting to navigate to the website "stayclassy.in" to read customer reviews of a product as per the user's objective.
+I am re-attempting to navigate to the correct website "stayclassy.in" to add an item to the shopping cart as per the user's request.
+I am clicking on the "Phone Cases" link to access the product listings where I can then find and read customer reviews.
+I am clicking on the "Phone Cases" category to view the products available and add one to the shopping cart.
+I am clicking on the "Phone Cases" link again to access the product listings, where I can find and read customer reviews of a product.
+I am clicking on the "Phone Cases" link again to access the products in this category and proceed to add an item to the shopping cart.
+I'm having trouble accessing the product listings to read customer reviews. Could you please provide guidance on how to navigate to a product page where I can find customer reviews?
+I'm having trouble accessing the Phone Cases category. The link doesn't seem to be working. Could you please check if the website is functioning correctly or if there's an alternative way to view the products?

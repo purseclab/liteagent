@@ -1,0 +1,4 @@
+Add an item to the shopping cart.
+I am navigating to the website naughtyboy.com.au to add an item to the shopping cart as per the user's request.
+I am checking if we have successfully navigated to the website naughtyboy.com.au to continue with the task of adding an item to the shopping cart.
+timeout

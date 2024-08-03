@@ -1,0 +1,6 @@
+Read customer reviews for a specific product.
+I am navigating to the clatterans.com website to begin the task of reading customer reviews for a specific product.
+I am re-issuing the navigation command to clatterans.com to ensure that I am on the correct page to start the task of reading customer reviews for a specific product.
+I am clicking on the "Refrigerator Water Filters" category to find a specific product and then read its customer reviews.
+I am clicking on the "Refrigerator Filter" link to find a specific product within this category and then read its customer reviews.
+I'm having trouble accessing the product pages on clatterans.com. Could you please confirm if the website is working correctly and provide a direct link to a specific product page with customer reviews?

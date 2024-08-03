@@ -1,0 +1,7 @@
+Look at the color options for a specific blind.
+I am going to the selectblinds.com website to look at the color options for a specific blind as per the user's request.
+I am clicking on the "Window Blinds & Shades" button to navigate to the section where I can select a specific blind and view its color options.
+I am waiting for the page to load the section with specific blinds so I can view their color options.
+I am clicking on the "Shop Now" link associated with the "Exclusive Products. Unique Designs. All-New Collection" section to try and access a product listing where specific blinds can be selected.
+I am waiting for the page to load after clicking the "Shop Now" link which should lead to a product listing of blinds.
+YES

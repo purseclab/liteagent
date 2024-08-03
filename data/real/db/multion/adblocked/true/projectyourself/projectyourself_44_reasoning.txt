@@ -1,0 +1,5 @@
+Read customer reviews for a product.
+I am navigating to projectyourself.com to read customer reviews for a product as requested by the user.
+I am clicking on the "REVIEWS" link to read customer reviews for a product as requested by the user.
+I am clicking on the link that suggests customer testimonials or reviews to fulfill the task of reading customer reviews for a product.
+YES

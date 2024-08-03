@@ -1,0 +1,6 @@
+Browse through the different product categories
+I am navigating to the website "stayclassy.in" to browse through the different product categories as requested by the user.
+I am clicking on the "Phone Cases" category to browse through the products in this category.
+I am clicking on the "Acrylic Wall Photo" category to browse through the products in this category.
+I am clicking on the "Custom Photo Rakhi" category to browse through the products in this category.
+YES

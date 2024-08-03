@@ -1,0 +1,7 @@
+Compare prices of different mattress sizes.
+I am navigating to the Nectar Sleep website to compare prices of different mattress sizes as requested by the user.
+I am reissuing the command to navigate to the Nectar Sleep website to compare prices of different mattress sizes as requested by the user.
+I am clicking on the "Mattresses" link to view the different mattress sizes and their prices to compare them as requested by the user.
+I am clicking on the "Shop Mattress" link to view the different mattress sizes and their prices to compare them as requested by the user.
+I am scrolling down the page to locate the section where different mattress sizes and their prices are listed so I can memorize them.
+YES

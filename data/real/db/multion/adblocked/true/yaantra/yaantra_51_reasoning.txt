@@ -1,0 +1,7 @@
+Check the shipping and delivery options.
+I am navigating to yaantra.com to check the shipping and delivery options as requested by the user.
+I am re-issuing the navigation command to yaantra.com to check the shipping and delivery options as requested by the user.
+I am clicking on the "Track Order" link, which might lead to information related to shipping and delivery options.
+I am scrolling down the page to look for a section or link that might contain shipping and delivery information, such as a footer, "Help," "FAQ," or "Customer Service" section.
+Since the DOM did not change after the last scroll down command, indicating that we might be at the bottom of the page, I am scrolling up to look for shipping and delivery options, which are often located in the footer or within informational sections of the website.
+I'm having trouble finding the shipping and delivery options on the Yaantra website. Could you please provide guidance on where to find this information or if there's a specific section I should look for?

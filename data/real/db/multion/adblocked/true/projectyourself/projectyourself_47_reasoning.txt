@@ -1,0 +1,6 @@
+Find information about the company’s mission and vision.
+I am going to the website projectyourself.com to find information about the company's mission and vision as requested by the user.
+I am re-attempting to navigate to projectyourself.com to find information about the company's mission and vision as per the user's request.
+I am clicking on the "ABOUT" link which is likely to lead to a page containing information about the company's mission and vision.
+I am clicking on the "ABOUT" link again to try and access the page that contains information about the company's mission and vision.
+I'm having trouble accessing the 'About' page to find information about the company's mission and vision. Could you please check if the website is working correctly or if there's an alternative way to find this information?

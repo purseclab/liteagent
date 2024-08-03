@@ -1,0 +1,4 @@
+Compare different types of vaporizers.
+I am navigating to grasscity.com to compare different types of vaporizers as requested by the user.
+I am selecting different categories of vaporizers to compare them. Each click is followed by a wait to ensure the page loads the relevant products for each category.
+YES

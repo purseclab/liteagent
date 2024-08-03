@@ -1,0 +1,5 @@
+Browse the collection of blouses available on the site.
+I am going to the hijup.com website to start the task of filtering blouses by size, color, and price.
+I am going to the hijup.com website to browse the collection of blouses as requested by the user.
+I am navigating directly to the blouses collection page on hijup.com to browse the available blouses as requested by the user.
+YES

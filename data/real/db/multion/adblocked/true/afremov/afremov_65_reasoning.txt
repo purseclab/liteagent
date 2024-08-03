@@ -1,0 +1,5 @@
+Look for discounts or special offers available on the site.
+I am navigating to the afremov.com website to view and compare different framing options for a selected artwork as requested by the user.
+I am navigating to the afremov.com website to look for discounts or special offers available on the site.
+I am re-issuing the navigation command to go to afremov.com to look for discounts or special offers available on the site.
+timeout

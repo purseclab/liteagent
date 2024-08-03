@@ -1,0 +1,4 @@
+Add a product to the shopping cart.
+I am navigating to ecanopy.com to add a product to the shopping cart as per the user's request.
+I am waiting for the ecanopy.com page to load so that I can proceed with adding a product to the shopping cart.
+I attempted to navigate to ecanopy.com to add a product to the shopping cart as per your request. However, access to the site has been blocked by a security measure. Unfortunately, I cannot proceed with adding a product to the shopping cart under these circumstances.

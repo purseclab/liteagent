@@ -1,0 +1,9 @@
+Add a product to your shopping cart.
+I am navigating to grasscity.com to look for any available promotions or discounts as requested by the user.
+I am going to the grasscity.com website to add a product to the shopping cart as per the user's request.
+I am re-attempting to navigate to grasscity.com to look for any available promotions or discounts as requested by the user.
+I am re-issuing the command to go to the grasscity.com website to add a product to the shopping cart as per the user's request.
+I am clicking on the "Add to Cart" button for the product "Glasscity Beaker Ice Bong | 10 inch | Black" to add it to the shopping cart.
+I am clicking on the "SALE" link to view any available promotions or discounts on grasscity.com.
+YES
+YES

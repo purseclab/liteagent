@@ -1,0 +1,6 @@
+Browse the collection of available products.
+I am navigating to projectyourself.com to browse the collection of available products as requested by the user.
+I have initiated navigation to projectyourself.com and am waiting for the page to load to browse the available products.
+I am clicking on the "COLLECTIONS" link to browse the collection of available products on projectyourself.com.
+I am clicking on the "SHOP THE COLLECTION" link to browse the available products within the Wellness & Self-Care Collection.
+YES

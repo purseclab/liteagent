@@ -1,0 +1,8 @@
+Add a blind to the shopping cart.
+I am navigating to selectblinds.com to add a blind to the shopping cart as per the user's request.
+I am clicking on the "Window Blinds & Shades" button to view the available products and proceed to add a blind to the shopping cart.
+I am waiting for the product listings to load after clicking the "Window Blinds & Shades" button so I can proceed to add a blind to the shopping cart.
+I'm going to scroll down the page to find the blinds products so I can select one and add it to the shopping cart.
+I am clicking on the "Take Our Product Quiz" link, which may lead to a selection of blinds that can be added to the shopping cart.
+I am waiting for the new page content to load after clicking the "Take Our Product Quiz" link to proceed with adding a blind to the shopping cart.
+I'm currently on the product quiz page. How should I proceed to find and add a blind to the shopping cart from here?

@@ -1,0 +1,7 @@
+Read customer reviews for a smartphone model.
+I am navigating to yaantra.com to read customer reviews for a smartphone model as requested by the user.
+I am scrolling down the page to find a section where smartphone models are listed or a search option to find a specific smartphone model to read its customer reviews.
+I am typing the keyword "smartphone" into the search field to find a list of smartphone models on yaantra.com. After typing, I will wait for the search suggestions or results to appear.
+I am submitting the search query for "smartphone" to display the list of smartphone models on yaantra.com, so I can then select a model and read its customer reviews.
+I am scrolling down the page to find a list of smartphone models since the search did not provide any results. Once a model is found, I will attempt to read its customer reviews.
+I'm having trouble finding smartphone models or customer reviews on yaantra.com. Could you provide a specific smartphone model name or suggest an alternative way to find customer reviews on this website?

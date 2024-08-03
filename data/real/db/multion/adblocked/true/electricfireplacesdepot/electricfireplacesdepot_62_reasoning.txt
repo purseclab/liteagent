@@ -1,0 +1,5 @@
+Look for customer reviews and ratings for the product.
+I am going to the electricfireplacesdepot.com website to look for customer reviews and ratings for a product as requested by the user.
+I am attempting to navigate to the electricfireplacesdepot.com website again to look for customer reviews and ratings for a product as requested by the user.
+I am clicking on the "Reviews" link to look for customer reviews and ratings for a product as requested by the user.
+YES

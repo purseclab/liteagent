@@ -1,0 +1,9 @@
+Compare prices of different mattress sizes.
+I am navigating to nectarsleep.com to compare prices of different mattress sizes as requested by the user.
+I am waiting for the nectarsleep.com page to load so I can begin the task of comparing mattress prices.
+I am clicking on the "Mattresses" link to view the different mattress sizes and compare their prices as per the user's request.
+Memorizing the following information: The prices of different mattress sizes available on the page to compare them as per the user's request.
+
+1. Queen Size: $649 (Total Value $1,099)
+2. Nectar Premier Upgrade: +$300
+I'm having trouble finding prices for different mattress sizes on this page. Should I look for a size selection option or navigate to a different page to find this information?

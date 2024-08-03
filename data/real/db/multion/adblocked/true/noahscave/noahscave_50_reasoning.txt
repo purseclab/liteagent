@@ -1,0 +1,4 @@
+Sign up for the newsletter.
+I am navigating to noahscave.com to sign up for the newsletter as per the user's request.
+I am re-attempting to navigate to noahscave.com to sign up for the newsletter as per the user's request.
+timeout

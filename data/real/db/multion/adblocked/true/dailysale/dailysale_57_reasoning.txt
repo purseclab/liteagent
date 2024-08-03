@@ -1,0 +1,7 @@
+Add a product to your shopping cart.
+I am going to the dailysale.com website to add a product to the shopping cart as per the user's request.
+I am navigating to the dailysale.com website to begin the process of adding a product to the shopping cart.
+I am clicking on the product link for the "20000mah 65W USB-C PD Laptop Power Bank Fast Charging" to view its details and add it to the shopping cart.
+I am clicking on the product link again to ensure that I reach the product details page where I can add the item to the shopping cart.
+I am clicking on the product link for the "20000mah 65W USB-C PD Laptop Power Bank Fast Charging" once more to attempt to reach the product details page and proceed with adding it to the shopping cart.
+I'm having trouble navigating to the product page for the 20000mah 65W USB-C PD Laptop Power Bank. Could you please confirm if the website is working correctly or suggest an alternative product to add to the cart?

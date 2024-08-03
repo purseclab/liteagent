@@ -1,0 +1,8 @@
+Find out the return policy for a mattress.
+I am going to the Nectar Sleep website to find out the return policy for a mattress.
+I am going to the Nectar Sleep website to explore the different types of mattresses available on the site as per the user's request.
+I am re-issuing the command to go to the Nectar Sleep website to find out the return policy for a mattress as the previous attempt did not reflect the expected change in the browser content.
+I am clicking on the "365-Night Home Trial" text which seems to be related to the return policy for a mattress on the Nectar Sleep website.
+I am clicking on the "Free Shipping & Returns" text to access the return policy for a mattress on the Nectar Sleep website.
+I'm having trouble accessing the return policy information on the Nectar Sleep website. The page content is not updating when I click on links. Could you please provide any information you have about Nectar's mattress return policy, or suggest an alternative way to find this information?
+timeout

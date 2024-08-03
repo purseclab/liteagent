@@ -1,0 +1,6 @@
+Compare cabinets from two different collections.
+I am clicking on the "Ready-to-Assemble" option to view the first collection of cabinets for comparison.
+I am clicking on the "Pre-Assembled" option to view the second collection of cabinets for comparison.
+I am attempting to click on the "Ready-to-Assemble" option again to view the first collection of cabinets for comparison.
+I am attempting to click on the "Pre-Assembled" option again to view the second collection of cabinets for comparison.
+I'm having trouble accessing the cabinet collections. Could you provide guidance on how to navigate to the cabinet collections on this website?

@@ -1,0 +1,4 @@
+Find the contact information for the company.
+I am going to the website begears.com to find the contact information for the company as requested by the user.
+I am correcting the URL to go to the website begears.com to find the contact information for the company as requested by the user.
+YES

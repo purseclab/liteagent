@@ -1,0 +1,4 @@
+Look for current sales or promotions.
+I am going to the website projectyourself.com to look for current sales or promotions as requested by the user.
+I am re-issuing the command to navigate to projectyourself.com to look for current sales or promotions as per the user's request.
+YES

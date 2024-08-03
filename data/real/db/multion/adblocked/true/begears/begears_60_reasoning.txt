@@ -1,0 +1,6 @@
+Compare prices of similar items.
+I am going to the website begears.com to compare prices of similar items as requested by the user.
+I am re-attempting to navigate to begears.com to compare prices of similar items as per the user's request.
+I am clicking on the "Accessories" category to find similar items to compare their prices.
+I'm scrolling down to find similar items in the "Accessories" category to compare their prices.
+YES

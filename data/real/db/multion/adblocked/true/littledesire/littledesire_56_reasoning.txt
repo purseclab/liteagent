@@ -1,0 +1,6 @@
+Search for specific items using the search bar.
+I am navigating to littledesire.com to perform a search as requested by the user.
+I am waiting for littledesire.com to load so that I can use the search bar to search for specific items as requested by the user.
+I am typing "sunglasses" into the search bar to search for specific items as requested by the user.
+I am submitting the search query for "sunglasses" on littledesire.com as requested by the user.
+YES

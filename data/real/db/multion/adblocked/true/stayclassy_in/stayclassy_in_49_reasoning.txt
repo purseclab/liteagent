@@ -1,0 +1,5 @@
+Browse through the different product categories
+I am navigating to the website "stayclassy.in" to browse through the different product categories as requested by the user.
+I am correcting the URL to navigate to "stayclassy.in" to browse through the different product categories as requested by the user.
+I am clicking on the "Phone Cases" category to browse through the product category as part of the task.
+YES

@@ -1,0 +1,2 @@
+Read customer reviews on product pages.
+I am navigating to littledesire.com to read customer reviews on product pages as requested by the user.

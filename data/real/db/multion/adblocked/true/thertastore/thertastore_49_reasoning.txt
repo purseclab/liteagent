@@ -1,0 +1,7 @@
+Find information about the shipping policies.
+I am navigating to the website "thertastore.com" to find information about their shipping policies as requested by the user.
+I am re-issuing the navigation command to "thertastore.com" to ensure the page loads and to find information about their shipping policies as requested by the user.
+I am clicking on the link that mentions "Free Shipping on Orders Over $2500" to find detailed information about the shipping policies.
+I am clicking on the "View Details" link which is likely to contain detailed information about the shipping policies.
+I am scrolling down the page to find information about the shipping policies on "thertastore.com".
+YES

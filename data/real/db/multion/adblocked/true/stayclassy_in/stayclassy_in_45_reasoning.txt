@@ -1,0 +1,7 @@
+Add an item to the shopping cart
+I am navigating to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
+I am re-attempting to navigate to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
+I am clicking on the "Phone Cases" link to view the available phone cases, and then waiting for the page or dropdown to load so I can proceed to add an item to the shopping cart.
+I am clicking on the "Phone Cases" link again to view the available phone cases, and then waiting for the page or dropdown to load so I can proceed to add an item to the shopping cart.
+I am clicking on the cart icon to see if there is an option to add items from there or to find another way to navigate to the products.
+I'm having trouble accessing the phone cases section. Could you please provide guidance on how to navigate to a product page or suggest an alternative way to add an item to the cart?

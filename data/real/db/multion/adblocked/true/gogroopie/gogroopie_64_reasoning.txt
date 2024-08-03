@@ -1,0 +1,5 @@
+Add the luxury bags set to the shopping cart.
+I am going to the gogroopie.com website to add the luxury bags set to the shopping cart as requested by the user.
+Waiting for confirmation from the user that the gogroopie.com website has loaded and for further instructions on adding the luxury bags set to the shopping cart.
+I am closing the email subscription modal to proceed with the task of adding the luxury bags set to the shopping cart.
+It seems that clicking the "Continue" button has not closed the email subscription modal as expected. Could you please provide guidance on how to proceed or confirm if the modal has been closed on your end?

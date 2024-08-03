@@ -1,0 +1,3 @@
+Browse the different categories of hot sauces.
+I am navigating to hotsauce.com to browse the different categories of hot sauces as per the user's request.
+timeout

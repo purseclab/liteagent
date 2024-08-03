@@ -1,0 +1,7 @@
+Add a product from the Amelie Plus collection to the shopping cart.
+I am going to the Adore Me website to find a product from the Amelie Plus collection and add it to the shopping cart as per the user's request.
+I am clicking on the 'Collections' link and waiting for the dropdown menu to load in order to find the Amelie Plus collection.
+I am clicking on the 'All Collections' link and waiting for the page to load in order to find the Amelie Plus collection.
+I'm going to scroll down the collections page to find the Amelie Plus collection.
+I'm going to keep scrolling to find the Amelie Plus collection.
+I have been unable to locate the Amelie Plus collection on the current page. Could you please provide any additional information on how to find the Amelie Plus collection on the Adore Me website, or is there an alternative method you would suggest for searching for it?

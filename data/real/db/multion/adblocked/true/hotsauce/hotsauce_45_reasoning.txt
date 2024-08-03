@@ -1,0 +1,5 @@
+Browse the different categories of hot sauces.
+I am navigating to hotsauce.com to browse the different categories of hot sauces as requested by the user.
+I am reissuing the navigation command to hotsauce.com to browse the different categories of hot sauces as requested by the user.
+I am clicking on the "CATEGORY" link to browse the different categories of hot sauces as requested by the user.
+YES

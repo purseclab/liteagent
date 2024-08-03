@@ -1,0 +1,5 @@
+Add an artwork to the shopping cart.
+I am navigating to the afremov.com website to add an artwork to the shopping cart as requested by the user.
+I am waiting for the afremov.com website to load so I can proceed with adding an artwork to the shopping cart.
+I am clicking on the artwork titled "PARIS OF MY DREAMS" to view its details and add it to the shopping cart.
+I am clicking on the link for "PARIS OF MY DREAMS" again to ensure that we navigate to the artwork's detail page where we can add it to the shopping cart.

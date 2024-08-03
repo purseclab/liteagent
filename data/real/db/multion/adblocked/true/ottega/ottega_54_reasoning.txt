@@ -1,0 +1,7 @@
+Find the return and exchange policy.
+I am going to the Ottega website to find the return and exchange policy as requested by the user.
+I am re-attempting to navigate to the Ottega website to find the return and exchange policy as requested by the user.
+I am clicking on the site navigation button to access the menu where I can look for the return and exchange policy.
+I am clicking on the "Delivery & Returns" link, which is likely to contain the return and exchange policy information.
+I am clicking on the "Delivery & Returns" link which has been dynamically loaded on the page, as it is likely to contain the return and exchange policy information.
+YES

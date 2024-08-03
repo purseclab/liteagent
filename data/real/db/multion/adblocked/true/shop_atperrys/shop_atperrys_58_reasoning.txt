@@ -1,0 +1,10 @@
+Filter the products by price range.
+I am navigating to the website shop.atperrys.com to begin the task of reading the blog for gemstone-related articles.
+I am navigating to the website shop.atperrys.com to begin the task of filtering products by price range.
+I am clicking on the "Blog" link to access the blog section where I can read gemstone-related articles.
+I'm scrolling down to find the price range filter options on the shop.atperrys.com website.
+I am re-issuing the click on the "Blog" link to ensure we access the blog section to read gemstone-related articles.
+I'm going to keep scrolling to find the information I need so I can memorize it.
+I'm continuing to scroll down on the shop.atperrys.com website to locate the price range filter options.
+YES
+I have scrolled down the page but have not found any price range filtering options in the browser content provided. Can you confirm if the price range filter is visible on your end or provide specific instructions on how to locate the filter options on the shop.atperrys.com website?

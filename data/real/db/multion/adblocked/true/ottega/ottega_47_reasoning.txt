@@ -1,0 +1,8 @@
+Read customer reviews for a watch.
+I am going to the Ottega website to read customer reviews for a watch as per the user's request.
+I am opening the site navigation menu to find a section where customer reviews for watches might be available.
+I am accessing the watches section to find customer reviews for a watch.
+I am clicking on the newly appeared link which might lead to the page where customer reviews for watches can be found.
+I am clicking on the link for "The Elite" watch to access its product page, where I expect to find customer reviews.
+I am waiting for the "The Elite" watch product page to load so I can read the customer reviews.
+I'm unable to find any customer reviews for 'The Elite' watch on the product page. Could you please confirm if there are customer reviews available on this website, or if I should look for reviews elsewhere?

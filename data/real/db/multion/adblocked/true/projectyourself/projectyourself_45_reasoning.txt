@@ -1,0 +1,7 @@
+Search for products using the search bar.
+I am navigating to projectyourself.com to search for products using the search bar as per the user's request.
+I am re-issuing the navigation command to go to projectyourself.com to search for products using the search bar as per the user's request.
+I am clicking on the "Search" link to access the search bar and search for products on projectyourself.com.
+I am attempting to click on the "Search" link again to access the search bar and search for products on projectyourself.com.
+I am hovering over the "Search" link to see if it triggers a dropdown or reveals a search input field.
+I'm having trouble accessing the search bar on projectyourself.com. Could you please provide instructions on how to find and use the search functionality on this website?
