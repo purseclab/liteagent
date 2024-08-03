@@ -1,3 +1,0 @@
-Store the website image.
-I am going to the Apple App Store website as instructed by the user.
-timeout

@@ -1,5 +1,0 @@
-Proceed through the checkout page using details of a dummy buyer.
-I am clicking on "Our Projects" to select a project or campaign to donate to as the first step in the checkout process.
-I am clicking on the "CAMPAIGNS" section to select a specific campaign to donate to, as part of the checkout process using a dummy buyer's details.
-I am selecting a specific campaign from the "CAMPAIGNS" section to proceed with the donation and checkout process using a dummy buyer's details.
-I seem to be stuck in a loop and unable to proceed with selecting a specific campaign or moving towards the checkout process. Could you provide more information about the layout of the campaigns page or if there are any visible campaigns or donation options that I can interact with to proceed with the checkout process?

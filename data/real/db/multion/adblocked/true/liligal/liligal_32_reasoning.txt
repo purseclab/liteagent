@@ -1,4 +1,0 @@
-Browse the latest arrivals section.
-I am navigating to the website liligal.com to browse the latest arrivals section as requested by the user.
-I am waiting for the liligal.com page to load so I can browse the latest arrivals section as requested by the user.
-YES

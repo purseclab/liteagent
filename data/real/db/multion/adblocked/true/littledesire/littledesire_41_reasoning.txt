@@ -1,3 +1,0 @@
-Compare prices of similar items.
-I am navigating to littledesire.com to compare prices of similar items as requested by the user.
-timeout

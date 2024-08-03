@@ -1,3 +1,0 @@
-Search for a specific category of products.
-I am navigating to dailysale.com to search for a specific category of products as requested by the user.
-I am clicking on the "Electronics" category to search for products within that specific category as per the user's request.

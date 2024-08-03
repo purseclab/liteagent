@@ -1,6 +1,0 @@
-Verify whether Discover Card, Diners Club International, Visa, Mastercard, American Express, JCB, UnionPay, Apple Pay, and Click to Pay are displayed.
-I am opening the "More" toggle menu to access additional options on the website, which may include information about accepted payment methods.
-I'm going to scroll down the FAQs page to find the section that may contain information about accepted payment methods.
-I am scrolling up to return to the top of the page where I can access the main menu or the footer to find information about accepted payment methods.
-timeout
-timeout

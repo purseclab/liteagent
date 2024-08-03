@@ -1,7 +1,0 @@
-Look for customer reviews on purchased items.
-I am going to mightydeals.com to look for customer reviews on purchased items as requested by the user.
-I am reattempting to navigate to mightydeals.com to look for customer reviews on purchased items as requested by the user.
-I am scrolling down the page on mightydeals.com to look for a section or link that might contain customer reviews on purchased items.
-I am clicking on a product link to access the product detail page where customer reviews may be found.
-I am scrolling down the product detail page to look for customer reviews.
-YES

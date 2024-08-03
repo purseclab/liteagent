@@ -1,6 +1,0 @@
-Find the return policy of the company.
-I am going to the Brathwait website to find the return policy as requested by the user.
-I am clicking on the main menu to look for a link to the return policy.
-I am clicking on the FAQ link, which is likely to contain the return policy information.
-I am clicking on the FAQ link again to ensure that the action is registered and to check if it contains the return policy information.
-I'm having trouble accessing the FAQ page where the return policy information might be located. Could you please check if the website is functioning correctly or if there's another way to find the return policy on this site?

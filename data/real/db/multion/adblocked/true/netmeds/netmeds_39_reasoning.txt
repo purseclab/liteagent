@@ -1,8 +1,0 @@
-Create a user account.
-edication.
-I am going to the netmeds.com website to create a user account as requested by the user.
-I am going to the netmeds.com website to search for a specific medication as requested by the user.
-I am waiting for the netmeds.com page to load so I can proceed with creating a user account.
-I am clicking on the Netmeds.com logo which might take me to the homepage where I can find an option to create a user account.
-It seems that access to netmeds.com is denied, possibly due to a network or regional restriction. Could you please check if you are able to access the site from your end or provide an alternative way to search for the medication?
-Unfortunately, access to netmeds.com has been denied, and I am unable to proceed with creating a user account. The website has provided a reference number which may be useful for troubleshooting the issue: Reference #18.4d003d17.1722617831.709d04. You may need to check if there are any restrictions on your network or contact the website's support for further assistance.

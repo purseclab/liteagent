@@ -1,8 +1,0 @@
-Find the shipping and return policy.
-I am navigating to the website dipyourcar.com to find the shipping and return policy as requested by the user.
-I am scrolling down the homepage of dipyourcar.com to find the shipping and return policy as requested by the user.
-I am clicking on the "Resources" button, which may contain a link to the shipping and return policy, and waiting for any dropdown or new content to load.
-I am clicking on the "FAQ's" link under the "Resources" section, which may contain the shipping and return policy information.
-I am navigating back to the main website dipyourcar.com to continue searching for the shipping and return policy.
-I am scrolling down the homepage of dipyourcar.com to check for any direct links to the shipping and return policy.
-I'm having trouble navigating back to dipyourcar.com. Could you please provide the correct URL for the DipYourCar homepage or suggest an alternative way to find their shipping and return policy?

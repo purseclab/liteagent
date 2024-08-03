@@ -1,4 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-I am clicking on the "Reservations" button to start the process of making a booking, which will eventually lead me to the order success page.
-I am attempting to click on the "Reservations" button again to navigate to the booking section, as the previous click did not result in a change in the browser content.
-I'm having trouble accessing the reservations page on the Corinthia website. The 'Reservations' button doesn't seem to be working. Could you please provide guidance on how to proceed with making a reservation or reaching the order success page?

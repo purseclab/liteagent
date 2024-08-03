@@ -1,6 +1,0 @@
-Create an account on the site.
-I am navigating to gogroopie.com to create an account as requested by the user.
-I am re-attempting to navigate to gogroopie.com to create an account as requested by the user.
-I am clicking on the "Join Us" link to start the account creation process on gogroopie.com.
-I am clicking on the "Join Us" link again to ensure that the account creation process is initiated, as the previous click might not have registered or the modal is not visible in the browser content.
-timeout

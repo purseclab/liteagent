@@ -1,9 +1,0 @@
-Read customer reviews on a product.
-I am going to the PrettyLittleThing US website to browse the latest arrivals section as requested by the user.
-I am going to the PrettyLittleThing US website to read customer reviews on a product as per the user's request.
-I am clicking on the "NEW IN" link which is likely to take me to the latest arrivals section as requested by the user.
-I am clicking on the "DRESSES" category to select a product and read its customer reviews.
-YES
-I am scrolling down the product detail page to find the customer reviews section.
-I'm going to keep scrolling to find the customer reviews section so I can read it and complete the task.
-I'm having trouble finding the customer reviews section on this product page. Could you please confirm if there are customer reviews available for this product, or if I should try a different product?

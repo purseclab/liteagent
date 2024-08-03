@@ -1,2 +1,0 @@
-Find the best sellers list.
-I am navigating to personalizationmall.com to find the best sellers list as requested by the user.

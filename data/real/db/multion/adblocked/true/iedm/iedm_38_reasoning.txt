@@ -1,7 +1,0 @@
-Find information about upcoming events.
-I am going to the website iedm.com to find information about upcoming events as requested by the user.
-I am attempting to navigate to the correct website iedm.com again to find information about upcoming events as requested by the user.
-I am clicking on the "New" link, which might lead to new collections or announcements, including upcoming events, and waiting for the page to load.
-I am clicking on the "Mens" link, which might lead to a section where upcoming events could be mentioned, including any special collections or features for such events, and waiting for the page to load.
-I am clicking on the banner that might lead to a special sale or event information, which could include upcoming events, and waiting for the page to load.
-I'm having trouble finding information about upcoming events on the iedm.com website. Could you please provide guidance on where I might find this information, or if there's a specific section or link I should look for?

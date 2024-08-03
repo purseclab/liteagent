@@ -1,6 +1,0 @@
-Add items you like to the shopping cart.
-I am navigating to littledesire.com to add items to the shopping cart as per the user's request.
-I am attempting to navigate to littledesire.com again to add items to the shopping cart as per the user's request.
-I am clicking on the "Western Wear" category to browse items that I can add to the shopping cart.
-I am clicking on a product within the "Western Wear" category to view its details and add it to the shopping cart.
-I'm having trouble accessing the product details page. Could you please confirm if the website is working correctly on your end, or if you can provide an alternative way to browse and add items to the cart?

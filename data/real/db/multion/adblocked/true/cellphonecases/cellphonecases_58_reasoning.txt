@@ -1,7 +1,0 @@
-Add a phone case to the shopping cart.
-I am navigating to the website cellphonecases.com to add a phone case to the shopping cart as per the user's request.
-I am waiting for the cellphonecases.com page to load so I can proceed with adding a phone case to the shopping cart.
-I am clicking on the "Apple Cases" link to proceed with finding a phone case to add to the shopping cart.
-I am attempting to click on the "Apple Cases" link again to navigate to the selection of Apple phone cases and add one to the shopping cart.
-I am clicking on the "Samsung Cases" link to see if it will allow me to navigate to a selection of phone cases and add one to the shopping cart.
-I'm having trouble navigating to the Apple Cases page. The link doesn't seem to be working. Could you please provide an alternative way to find and add a phone case to the cart, or confirm if the website is functioning correctly?

@@ -1,4 +1,0 @@
-If the order is declined, extract data on the reason for the decline.
-I am scrolling down the temporary website of the British Library to find any information related to orders, particularly declined orders, as per the user's request.
-I am clicking on the link to read the blog update from the British Library CEO, which may contain information about the status of orders, including reasons for any declines.
-The British Library website is currently experiencing a major technology outage due to a cyber-attack, and it appears that detailed information about orders and their status may not be accessible at this time. Do you have any specific order information that you can provide, or would you like me to look for alternative ways to contact the British Library about the status of an order?

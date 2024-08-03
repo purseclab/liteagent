@@ -1,6 +1,0 @@
-Locate the shipping information for your area.
-I am navigating to the Nectar Sleep website to locate the shipping information for the user's area.
-I am re-issuing the navigation command to go to the Nectar Sleep website as the previous attempt did not result in the correct page being loaded.
-I am clicking on the "Help" link to access more detailed shipping information, and then waiting for any potential dropdown or new page to load.
-I am clicking on the "Help" link again to access the shipping information for the user's area and waiting for any potential dropdown or new page to load.
-I'm having trouble accessing the shipping information through the 'Help' link. Could you please provide guidance on how to find shipping information on this website, or if there's another way to access it?

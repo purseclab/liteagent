@@ -1,6 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-I am beginning to scroll through the full page of campuslivingvillages.com to check for branded payment acceptance signage.
-I am clicking on the 'Book Now' button to initiate the process of booking or viewing an order, which is the first step in locating the order success page.
-I am continuing to scroll through the campuslivingvillages.com page to look for branded payment acceptance signage.
-It appears that the 'Book Now' button click did not result in a change in the browser content, which suggests that I might not be able to proceed with the task as expected. Can you confirm if the 'Book Now' button is the correct element to interact with to reach the order success page, or if there is another specific action or section on the campuslivingvillages.com website that I should navigate to in order to find the order success page?
-After scrolling through the entire campuslivingvillages.com page, I did not find any branded payment acceptance signage.

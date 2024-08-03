@@ -1,7 +1,0 @@
-Read customer reviews for a product you like.
-I am navigating to selectblinds.com to begin the task of reading customer reviews for a product.
-I am re-issuing the command to navigate to selectblinds.com due to a possible issue with the browser content display, in order to read customer reviews for a product.
-I am clicking on the "Window Blinds & Shades" category to find a product and read its customer reviews.
-I am clicking on the "Window Blinds & Shades" category again to ensure that we proceed to the product listings where I can select a product to read its customer reviews.
-I am clicking on the "Curtains" category to find a product and read its customer reviews since the previous attempt with "Window Blinds & Shades" did not update the browser content.
-I'm having trouble accessing the product listings for Window Blinds & Shades. Could you please provide guidance on how to navigate to a specific product page where I can read customer reviews?

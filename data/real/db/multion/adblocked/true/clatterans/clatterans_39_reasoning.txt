@@ -1,7 +1,0 @@
-Read customer reviews for a specific product.
-I am navigating to the clatterans.com website to begin the task of reading customer reviews for a specific product.
-I am checking if we have arrived at the clatterans.com website to proceed with the task of reading customer reviews for a specific product.
-I am opening the 'Refrigerator Water Filters' dropdown menu to select a product and read its customer reviews.
-I am clicking on the 'Refrigerator Filter' link to navigate to the section where I can select a specific product and read its customer reviews.
-I am clicking on the 'Customer Reviews' text to navigate to a section where I can find and read customer reviews for a specific product.
-Can you confirm if the clatterans.com website is loading correctly for you? If possible, could you provide a direct link to a product page with customer reviews so I can complete the task of reading customer reviews for a specific product?

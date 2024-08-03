@@ -1,5 +1,0 @@
-Compare the prices of various hot sauces.
-I am going to the website hotsauce.com to compare the prices of various hot sauces as requested by the user.
-I am clicking on the "HOTTEST HOT SAUCES!" link to view the products and compare their prices.
-I am scrolling down to find the list of hot sauces and their prices to compare them.
-YES

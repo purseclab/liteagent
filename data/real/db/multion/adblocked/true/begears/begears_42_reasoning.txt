@@ -1,9 +1,0 @@
-Browse through different product categories.
-I am going to the website begears.com to browse through different product categories as requested by the user.
-I am going to the website begears.com to explore the latest product arrivals as requested by the user.
-I am attempting to navigate to begears.com again to explore the latest product arrivals as per the user's request.
-I am re-attempting to navigate to begears.com to browse through different product categories as per the user's request.
-I am opening the product categories dropdown to browse through different categories as requested by the user.
-I am clicking on the link to a product which appears to be one of the latest arrivals to explore it as per the user's task.
-YES
-YES

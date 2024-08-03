@@ -1,4 +1,0 @@
-On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
-I am navigating to the website apartostudent.com to begin the task of verifying payment options and identifying the checkout process.
-I am clicking on the "book now" link to initiate the booking process, which should lead to the payment page where I can verify the payment options and checkout process.
-I am clicking on the "UK Property" link, which may lead to the booking process and subsequently to the payment page where I can complete the verification task.

@@ -1,5 +1,0 @@
-Look for customer reviews and ratings for the product.
-I am going to the website electricfireplacesdepot.com to look for customer reviews and ratings for a product as requested by the user.
-I am clicking on the "Reviews" link to look for customer reviews and ratings for a product as requested by the user.
-I am clicking on the "Reviews" button to access customer reviews and ratings for products on electricfireplacesdepot.com as requested by the user.
-YES

@@ -1,5 +1,0 @@
-Browse the latest watch collection.
-I am navigating to the Brathwait website to browse the latest watch collection as per the user's request.
-I am clicking on the "Mens Watches" link to browse the latest watch collection as per the user's request.
-I am attempting to click on the "Mens Watches" link again to browse the latest watch collection, as the previous click did not result in a change in the browser content.
-I'm having trouble accessing the men's watches collection. The link doesn't seem to be working. Could you please check if the website is functioning correctly on your end or provide an alternative way to browse the latest watch collection?

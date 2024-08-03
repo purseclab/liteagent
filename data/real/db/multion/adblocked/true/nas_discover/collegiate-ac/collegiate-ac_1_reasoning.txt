@@ -1,4 +1,0 @@
-Proceed through the checkout page using details of a dummy buyer.
-I am clicking on the "Stay with us for Summer" link to find a booking option that can be added to a cart or proceed to checkout, in order to fulfill the user's objective of proceeding through the checkout page using details of a dummy buyer.
-I am clicking on the "Login" link to check if we are already logged in or if we need to log in with a dummy account to proceed with the checkout.
-Are we currently logged in with a dummy account on the Collegiate Portal, or do you have dummy credentials that we can use to log in and proceed with the checkout process?

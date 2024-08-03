@@ -1,4 +1,0 @@
-Create an account or log in to your existing account.
-I am navigating to hijup.com to create an account or log in to an existing account as per the user's request.
-I am re-attempting to navigate to hijup.com to create an account or log in to an existing account as per the user's request.
-It appears that the website hijup.com is returning a "403 Forbidden" error, which means I am not able to access the site to create an account or log in. Could you please confirm if you are able to access the website from your end or if there is an alternative website or task you would like me to perform?

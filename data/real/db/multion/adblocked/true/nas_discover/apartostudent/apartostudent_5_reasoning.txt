@@ -1,3 +1,0 @@
-After entering the account number, extract data to see if Discover and Diners Club signage is present.
-I am navigating to the website "apartostudent.com" to begin the task of entering the account number and checking for Discover and Diners Club signage.
-Could you please provide me with more specific instructions on where to find the account number input field on the "apartostudent.com" website? Alternatively, if there is a specific page I should navigate to for this task, please let me know the URL or the navigation path.

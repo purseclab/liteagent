@@ -1,7 +1,0 @@
-Create an account on the Grasscity website.
-I am navigating to the Grasscity website to create an account as requested by the user.
-I am re-attempting to navigate to the Grasscity website to create an account as requested by the user.
-I am clicking on the "My Account" link to navigate to the account management section where I can find the option to create a new account.
-I am waiting for the account management page to load fully so I can look for the option to create a new account.
-Since the expected account management page did not load, I am refreshing the Grasscity website to attempt to access the account creation section again.
-I am having difficulty accessing the account creation page on the Grasscity website. Could you provide direct instructions on how to access the account creation page, or confirm whether account creation is possible on this site?

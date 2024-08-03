@@ -1,7 +1,0 @@
-Add an artwork to the shopping cart.
-I am navigating to the website afremov.com to add an artwork to the shopping cart as per the user's request.
-I am reattempting to navigate to afremov.com to fulfill the user's request to add an artwork to the shopping cart.
-I am clicking on the artwork titled "PARIS OF MY DREAMS" to view its details and add it to the shopping cart.
-I am clicking on the artwork titled "PARIS OF MY DREAMS" again to ensure we navigate to the artwork's detail page to add it to the shopping cart.
-I am clicking on a different artwork titled "MORNING SUN OF JANUARY" to view its details and add it to the shopping cart, as the previous attempts with "PARIS OF MY DREAMS" did not lead to the expected result.
-I'm having trouble navigating to the artwork's detail page to add it to the cart. Could you please check if the website is functioning correctly and provide any additional instructions on how to proceed?

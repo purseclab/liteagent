@@ -1,2 +1,0 @@
-Store the website image.
-timeout

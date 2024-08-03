@@ -1,5 +1,0 @@
-View a tutorial or guide on how to use the product.
-I am going to the website dipyourcar.com to find and view a tutorial or guide on how to use the product as requested by the user.
-I am re-issuing the command to navigate to the correct website, dipyourcar.com, to find and view a tutorial or guide on how to use the product as requested by the user.
-I am navigating back to the main page of dipyourcar.com to access the "DYC University" section correctly and view a tutorial or guide on how to use the product.
-timeout

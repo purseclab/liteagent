@@ -1,5 +1,0 @@
-Search for products using the search bar.
-I am navigating to the website "projectyourself.com" to search for products using the search bar as per the user's request.
-Checking if the page "projectyourself.com" has loaded and looking for a search bar to complete the user's task.
-I am clicking on the search link, typing "healing crystals" into the search bar, and submitting the search query to search for products on "projectyourself.com".
-YES

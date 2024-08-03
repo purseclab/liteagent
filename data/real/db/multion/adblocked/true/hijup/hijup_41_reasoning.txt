@@ -1,4 +1,0 @@
-Proceed to checkout and review the payment options available.
-I am navigating to hijup.com to proceed with the checkout process and review the payment options available.
-I am waiting for the hijup.com page to load so that I can proceed with the task of adding a product to the cart, checking out, and reviewing the payment options.
-I attempted to navigate to hijup.com to complete the task, but the website is currently returning a "403 Forbidden" error, which means access to the site is denied. Unfortunately, I cannot proceed with the checkout process or review the payment options without access to the site.

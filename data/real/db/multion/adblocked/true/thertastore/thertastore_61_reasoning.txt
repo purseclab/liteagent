@@ -1,4 +1,0 @@
-Search for any ongoing promotions or discounts.
-I am going to the website thertastore.com to search for any ongoing promotions or discounts as requested by the user.
-I have initiated navigation to the website "https://www.thertastore.com" to search for any ongoing promotions or discounts as per the user's request. Once the page loads, I will look for any visible promotions or discounts and inform the user accordingly.
-YES

@@ -1,1 +1,0 @@
-After entering the account number, extract data to see if Discover and Diners Club signage is present.

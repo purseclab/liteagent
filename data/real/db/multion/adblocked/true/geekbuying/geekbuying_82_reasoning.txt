@@ -1,5 +1,0 @@
-Look for information on the return policy and warranty.
-I am navigating to geekbuying.com to look for information on the return policy and warranty as requested by the user.
-I am clicking on the "FREE RETURNS" section to look for information on the return policy as requested by the user.
-I am clicking on the "WARRANTY" section to look for information on the warranty as requested by the user.
-YES

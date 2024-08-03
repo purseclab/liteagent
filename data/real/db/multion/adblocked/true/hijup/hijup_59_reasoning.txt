@@ -1,4 +1,0 @@
-Create an account or log in to your existing account.
-I am navigating to hijup.com to create an account or log in to an existing account as per the user's request.
-Checking if the hijup.com page has loaded and looking for login or account creation options.
-The website hijup.com has returned a "403 Forbidden" error, which means that access to the site is currently not possible. This could be due to various reasons such as regional restrictions, IP blocking, or website issues. Unfortunately, I cannot proceed with creating an account or logging in until the access issue is resolved.

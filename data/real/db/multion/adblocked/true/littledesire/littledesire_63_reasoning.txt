@@ -1,6 +1,0 @@
-Read customer reviews on product pages.
-I am going to littledesire.com to read customer reviews on product pages as requested by the user.
-I am re-attempting to navigate to littledesire.com to read customer reviews on product pages as requested by the user.
-I am clicking on the "Western Wear" category to navigate to a list of products where I can then select a product and read its customer reviews.
-I am clicking on the product link for "Sexy Bralette" to navigate to the product details page where I can find and read customer reviews.
-It seems that I'm unable to navigate to the product details page to read customer reviews on littledesire.com. Can you provide an alternative method to access product reviews on the website, or can you confirm whether customer reviews are available on this particular website?

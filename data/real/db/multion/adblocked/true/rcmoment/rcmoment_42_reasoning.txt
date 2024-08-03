@@ -1,7 +1,0 @@
-Add a product to your shopping cart.
-I am going to the rcmoment.com website to investigate the return and refund policy as requested by the user.
-I am going to the rcmoment.com website to add a product to the shopping cart as requested by the user.
-I am scrolling down the rcmoment.com website to find the return and refund policy section.
-I'm continuing to scroll down on the rcmoment.com website to locate the return and refund policy section.
-YES
-timeout

@@ -1,4 +1,0 @@
-Add a product to your wish list for future reference.
-I am navigating to geekbuying.com to add a product to the wishlist as per the user's request.
-I am clicking on the "Sign in" link to check if there is an account currently logged in or to proceed with the login process.
-Could you please confirm if you are already logged in to your Geekbuying account? If not, could you provide your login credentials so I can proceed with adding a product to your wishlist?

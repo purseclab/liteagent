@@ -1,8 +1,0 @@
-Read customer reviews on a product.
-I am navigating to the PrettyLittleThing US website to begin the task of reading customer reviews on a product.
-I am re-navigating to the PrettyLittleThing US website to begin the task of reading customer reviews on a product.
-I am clicking on the "DRESSES" category to find a product that will likely have customer reviews to read.
-I am clicking on "View All Dresses" to browse through the products and select one that may have customer reviews.
-I am clicking on a product to view its details, where I can then read customer reviews.
-I am attempting to click on the product link again to access the product details page to read customer reviews.
-I'm having trouble accessing the product details page to read customer reviews. Could you please provide guidance on how to navigate to a product page with customer reviews on the PrettyLittleThing website?

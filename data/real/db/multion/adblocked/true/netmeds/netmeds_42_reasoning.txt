@@ -1,3 +1,0 @@
-Look for customer reviews on a product.
-I am navigating to netmeds.com to look for customer reviews on a product.
-I attempted to navigate to netmeds.com to look for customer reviews on a product, but I encountered an "Access Denied" error with a reference number. This may be due to a network or access restriction. Could you please check if you are able to access the site from your end or provide guidance on how to proceed?

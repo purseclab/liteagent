@@ -1,3 +1,0 @@
-Look for the bestsellers list.
-I am going to the website dailysale.com to look for the bestsellers list as requested by the user.
-YES

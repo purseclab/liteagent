@@ -1,4 +1,0 @@
-Explore the types of mattresses available on the site
-I am navigating to the DreamCloud website to explore the types of mattresses available as requested by the user.
-Waiting for the DreamCloud website to load in order to explore the types of mattresses available as per the user's request.
-timeout

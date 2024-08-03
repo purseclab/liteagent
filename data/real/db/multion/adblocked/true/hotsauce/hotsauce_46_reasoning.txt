@@ -1,7 +1,0 @@
-Read customer reviews for a popular hot sauce.
-I am navigating to hotsauce.com to read customer reviews for a popular hot sauce as requested by the user.
-I am re-attempting to navigate to hotsauce.com to read customer reviews for a popular hot sauce as requested by the user.
-I am clicking on the "BEST SELLERS!" link to find a popular hot sauce and read its customer reviews.
-I am clicking on the "BEST SELLERS!" link again to access the popular hot sauces and read customer reviews for one of them.
-I am clicking on the "SEEN ON 'HOT ONES'" link, which may lead to popular hot sauces featured on the show, and where we can likely find customer reviews.
-I'm having trouble navigating the hotsauce.com website. The links I'm clicking aren't leading to new pages. Could you please check if the website is working correctly on your end, or if there's an alternative way to access customer reviews for popular hot sauces?

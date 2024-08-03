@@ -1,4 +1,0 @@
-Extract links of signage images.
-I am scrolling down the page to find and extract links of signage images as per the user's objective.
-I am continuing to scroll down the page to find and extract links of signage images as per the user's objective.
-YES

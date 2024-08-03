@@ -1,3 +1,0 @@
-Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
-It seems that there is an issue with accessing the Delta website, as the page is showing "Access Denied." This could be due to a variety of reasons such as a network or access restriction. Could you please check if you're able to access the site from your end or provide any additional instructions?
-It appears that access to the Delta website has been denied, possibly due to a network or permission issue. Could you please check your network connection or try accessing the site from a different browser or device to see if the issue persists?

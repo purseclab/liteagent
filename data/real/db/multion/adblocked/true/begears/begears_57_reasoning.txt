@@ -1,8 +1,0 @@
-Add an item to your shopping cart.
-I am navigating to the website "begears.com" to add an item to the shopping cart as per the user's request.
-I am waiting for the "begears.com" page to load so that I can proceed with adding an item to the shopping cart.
-I am clicking on a product link to view its details before adding it to the shopping cart.
-I am clicking on another product link to view its details before adding it to the shopping cart.
-I am clicking on the "Add to cart" button to add the selected item to the shopping cart.
-I am clicking on the already checked option for "No gift box" to see if this enables the "Add to cart" button.
-I'm unable to add the item to the cart as the 'Add to cart' button is disabled. Could you please check if there are any required selections I'm missing or if there's an issue with the website?

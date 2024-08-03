@@ -1,4 +1,0 @@
-Browse the latest arrivals section.
-I am going to the website liligal.com to browse the latest arrivals section as requested by the user.
-I am re-issuing the command to navigate to liligal.com to browse the latest arrivals section as per the user's request.
-I cannot browse the latest arrivals section on liligal.com because the website has been shut down since April 23rd, 2020. The message on the page suggests visiting Rotita.com for shopping.

@@ -1,3 +1,0 @@
-After entering the account number, extract data to see if Discover and Diners Club signage is present.
-I am going to the ANA (All Nippon Airways) website to enter the account number and check for Discover and Diners Club signage as per the user's request.
-Could you please provide the account number for the ANA website? Additionally, if we need to log in to access the account details, please provide the login credentials as well.

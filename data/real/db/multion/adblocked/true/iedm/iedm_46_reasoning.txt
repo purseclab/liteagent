@@ -1,6 +1,0 @@
-Look up the keynote speakers.
-I am going to the website iedm.com to look up the keynote speakers as requested by the user.
-I am re-attempting to navigate to the iedm.com website to look up the keynote speakers as requested by the user.
-I am attempting to navigate to the correct IEEE International Electron Devices Meeting (IEDM) website to look up the keynote speakers as requested by the user.
-I am clicking on the "Keynote Speakers" link to look up the information about the keynote speakers as requested by the user.
-Could you please provide the correct URL for the IEEE International Electron Devices Meeting (IEDM) website where I can find information about the keynote speakers? The URL "iedm.com" redirects to a clothing store, and "iedm.org" does not seem to be the correct site either.

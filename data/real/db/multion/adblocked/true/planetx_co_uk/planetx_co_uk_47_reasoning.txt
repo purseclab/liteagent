@@ -1,3 +1,0 @@
-Compare at least two different bicycle models.
-I am navigating to the website planetx.co.uk to compare at least two different bicycle models as per the user's request.
-It seems that the website planetx.co.uk is presenting a security check page, possibly due to Cloudflare protection. I cannot interact with the page to compare bicycle models until the security check is completed. Could you please complete the security check so we can proceed?

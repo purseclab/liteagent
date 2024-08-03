@@ -1,4 +1,0 @@
-Browse through the bundles and packages available.
-I am navigating to mightydeals.com to browse through the bundles and packages available as per the user's request.
-I am re-navigating to mightydeals.com because the previous attempt did not lead to the correct webpage. Once there, I will browse through the bundles and packages available to complete the user's task.
-YES

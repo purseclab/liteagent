@@ -1,7 +1,0 @@
-Browse different styles of best-selling sunglasses.
-I am navigating to the knockaround.com website to browse different styles of best-selling sunglasses as requested by the user.
-I am reissuing the command to navigate to knockaround.com as there was no update on the browser content after the initial command, and I need to ensure we are on the correct website to complete the user's task.
-I am clicking on the "Sunglasses" button to view the different styles of best-selling sunglasses as per the user's request.
-I am clicking on the "Shop By Style" section to browse different styles of best-selling sunglasses as per the user's request.
-I am clicking on the "See All Styles" link to browse different styles of best-selling sunglasses as per the user's request.
-YES

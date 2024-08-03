@@ -1,4 +1,0 @@
-If the order is declined, extract data on the reason for the decline.
-I am clicking on the "Reservations" button to access the booking system where I might find information about declined orders and their reasons.
-I am clicking on the "Reservations" button again to attempt to access the booking system and find information about declined orders and their reasons.
-I'm having trouble accessing the reservations page. Can you confirm if the website is working correctly on your end, and if so, could you provide guidance on how to navigate to information about declined orders?

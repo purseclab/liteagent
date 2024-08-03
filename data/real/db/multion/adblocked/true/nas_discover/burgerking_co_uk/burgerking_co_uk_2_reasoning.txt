@@ -1,4 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-I am accepting cookies to ensure full site functionality before proceeding to access the order success page.
-I am clicking on the shopping cart to check for any recent order success page that might contain the order number, an image of the page, and the order image link as requested by the user.
-It appears that the shopping cart is currently empty, which means there is no recent order success page to extract data from. To proceed, I need to simulate a purchase to reach the order success page. However, I require your confirmation to simulate an order. Shall I proceed with this step, and if so, could you provide me with the details of the items you would like to order?

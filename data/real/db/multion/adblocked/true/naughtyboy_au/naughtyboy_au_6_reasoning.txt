@@ -1,7 +1,0 @@
-Explore individual product pages to read descriptions and reviews.
-I am re-attempting to navigate to the website naughtyboy.com.au to explore individual product pages, read descriptions, and reviews as per the user's request.
-I am clicking on the "Most Popular" category to view a list of products and start exploring individual product pages to read descriptions and reviews.
-I am clicking on the product "MAIN SQUEEZE - GIRLS OF SOCAIL MEDIA @MS_PUIYI" to view its individual product page, read the description, and reviews as per the user's request.
-I am waiting for the product page to load so I can read the description and reviews.
-I am scrolling down to find and read the reviews for the product "MAIN SQUEEZE - GIRLS OF SOCIAL MEDIA @MS_PUIYI".
-YES

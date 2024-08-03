@@ -1,6 +1,0 @@
-Find the shipping and return policy.
-I am navigating to the website gogroopie.com to find the shipping and return policy as requested by the user.
-I am clicking on the first link available, which might lead to additional information or a footer where shipping and return policies are commonly found.
-I am closing the email subscription modal to return to the main page and continue searching for the shipping and return policy.
-I am clicking on the "T&Cs" link which might contain the shipping and return policy information.
-I'm having trouble finding the shipping and return policy on this website. Could you provide any guidance on where to look for this information on gogroopie.com?

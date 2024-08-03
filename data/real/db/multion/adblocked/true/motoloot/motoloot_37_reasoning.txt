@@ -1,6 +1,0 @@
-Find the return and refund policy.
-I am navigating to motoloot.com to find the return and refund policy as requested by the user.
-I am re-attempting to navigate to motoloot.com to find the return and refund policy as requested by the user.
-I am clicking on the 'Support' link, which is likely to contain information about the return and refund policy.
-I am clicking on the 'Support' link again, as it did not result in a page change previously, and it is likely to lead to the return and refund policy information.
-timeout

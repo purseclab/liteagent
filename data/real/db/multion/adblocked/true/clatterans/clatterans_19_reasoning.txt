@@ -1,5 +1,0 @@
-Read customer reviews for a specific product.
-I am navigating to the clatterans.com website to begin the task of reading customer reviews for a specific product.
-I am clicking on the "Refrigerator Filter" link to navigate to the product category where I can find a specific product to read its customer reviews.
-I am clicking on the "Refrigerator Filter" link again to navigate to the product category where I can find a specific product to read its customer reviews.
-I seem to be having trouble navigating to the product reviews on clatterans.com. Could you please provide a direct link to a specific product page where I can read customer reviews, or guide me on how to navigate to a product page from the current homepage?

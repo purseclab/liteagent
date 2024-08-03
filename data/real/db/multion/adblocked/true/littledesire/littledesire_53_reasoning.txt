@@ -1,5 +1,0 @@
-Create an account or log in to your existing account.
-I am navigating to littledesire.com to create an account or log in as per the user's request.
-I am clicking on the "Register" link to create a new account as per the user's request.
-I am clicking on the "Login" link to check for an existing account login option as per the user's request.
-I have attempted to click on the "Register" and "Login" links on littledesire.com, but the page content has not changed to display a registration or login form. Can you confirm if the website is functioning correctly on your end? Additionally, could you provide any specific instructions or details on how to access the registration or login forms on this website?

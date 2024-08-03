@@ -1,5 +1,0 @@
-Check the price of a product.
-I am going to the netmeds.com website to check the price of a product as requested by the user.
-I am typing "Paracetamol" into the search input to find a product and check its price.
-I am submitting the search query for "Paracetamol" to find a product and check its price.
-I attempted to check the price of a product on netmeds.com, but access to the website was denied, as indicated by the error message and reference number displayed. Unfortunately, I cannot complete the task of checking the price of a product on netmeds.com at this time.

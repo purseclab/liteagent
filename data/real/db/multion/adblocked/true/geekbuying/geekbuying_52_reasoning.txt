@@ -1,6 +1,0 @@
-Add a product to your wish list for future reference.
-I am going to the geekbuying.com website to add a product to the wishlist as per the user's request.
-I am hovering over the "Sign in" link to check if there is an indication that the user is already logged in.
-I am clicking on the "Sign in / Create account" link to proceed with the login process or to check if the user is already logged in.
-I am hovering over the "Hello, Sign in Account & Order" link to check for any sign-in related information that indicates whether the user is logged in or not.
-To add a product to your wishlist on Geekbuying, I need to log into your account. Please provide the email and password associated with your Geekbuying account so I can proceed.

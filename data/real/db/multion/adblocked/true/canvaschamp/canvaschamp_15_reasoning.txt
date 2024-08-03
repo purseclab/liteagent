@@ -1,9 +1,0 @@
-Create a custom canvas print.
-I am going to canvaschamp.com to learn about their return policy as requested by the user.
-I am navigating to canvaschamp.com to begin the process of creating a custom canvas print as requested by the user.
-I am clicking on the link that I expect to lead to the return policy information.
-I am clicking on the "Useful Links" section which is likely to contain a link to the return policy information, and then waiting for any dropdown or additional content to load.
-I am scrolling down to find the return policy information, which is often located in the footer of a website.
-I am clicking on the element that mentions "Free Returns & Refund" to access the detailed return policy information.
-YES
-timeout

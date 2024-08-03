@@ -1,8 +1,0 @@
-Look for any available promotions or discounts.
-I am navigating to the Grasscity website to create an account as requested by the user.
-I am clicking on the "My Account" link, which is likely where I can find options to either log in or create a new account on the Grasscity website.
-I am clicking on the "Sign Up here" link to initiate the account creation process on the Grasscity website.
-I am clicking on the "Create an Account" link to proceed with the account creation process on the Grasscity website.
-Please provide the following details to create an account on Grasscity: First Name, Last Name, Email, Password (and confirmation), and any other information that may be required for account creation.
-I am navigating to grasscity.com to look for any available promotions or discounts as requested by the user.
-YES

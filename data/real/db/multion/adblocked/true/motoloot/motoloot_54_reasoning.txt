@@ -1,6 +1,0 @@
-Find the return and refund policy.
-I am navigating to motoloot.com to find the return and refund policy as requested by the user.
-I am clicking on the "Support" link to find the return and refund policy on motoloot.com.
-I am re-attempting to click on the "Support" link to access the return and refund policy on motoloot.com.
-I'm scrolling down the page to find the return and refund policy on motoloot.com, as clicking the "Support" link did not yield the expected result.
-It seems that clicking on the "Support" link multiple times has not resulted in finding the return and refund policy on the Moto Loot website. Could you provide any additional information about where to find the return and refund policy, or suggest an alternative way to access this information?

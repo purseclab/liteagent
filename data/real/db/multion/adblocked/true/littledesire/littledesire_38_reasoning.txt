@@ -1,7 +1,0 @@
-Add items you like to the shopping cart.
-I am navigating to littledesire.com to add items to the shopping cart as per the user's request.
-I am clicking on the "What's New" section to browse items that I can add to the shopping cart.
-I am clicking on the "Western Wear" category to find items to add to the shopping cart.
-I am adding the "Cartoon Print Full Sleeve Cotton Top & Pajama Night Suit" to the shopping cart.
-I'm scrolling down to find the "Add to Cart" button or option for the "Cartoon Print Full Sleeve Cotton Top & Pajama Night Suit" item.
-timeout

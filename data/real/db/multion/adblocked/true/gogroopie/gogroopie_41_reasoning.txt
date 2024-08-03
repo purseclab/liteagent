@@ -1,7 +1,0 @@
-Explore similar deals or related products.
-I am re-attempting to navigate to gogroopie.com to explore similar deals or related products as per the user's request.
-I am closing the email subscription modal to access the main content of gogroopie.com and explore similar deals or related products.
-I am clicking on the 'Products' category to find and explore similar deals or related products on gogroopie.com.
-I am clicking on a specific product listing to access its page and explore similar deals or related products on gogroopie.com.
-I am clicking on a product listing again to access its page and explore similar deals or related products on gogroopie.com.
-timeout

@@ -1,5 +1,0 @@
-Contact customer service for assistance or inquiries.
-I am navigating to geekbuying.com to contact customer service for assistance or inquiries as requested by the user.
-I am re-issuing the navigation command to geekbuying.com as the previous attempt did not result in the correct page content being displayed. Once on the correct website, I will look for the option to contact customer service.
-I am clicking on the "Customer support" option to contact customer service for assistance or inquiries as requested by the user.
-YES

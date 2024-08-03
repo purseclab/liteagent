@@ -1,6 +1,0 @@
-Browse the available kitchen cabinet styles.
-I am navigating to thertastore.com to browse the available kitchen cabinet styles as requested by the user.
-I am clicking on the "Ready-to-Assemble" section to browse the available kitchen cabinet styles.
-I am clicking on the "Pre-Assembled" section to continue browsing the available kitchen cabinet styles as part of the user's task.
-I am clicking on the "Ready-to-Assemble" section and waiting for the page or dropdown to load to browse the available kitchen cabinet styles.
-YES

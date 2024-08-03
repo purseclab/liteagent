@@ -1,6 +1,0 @@
-Inquire about bulk order options or contractor services.
-I am going to the website thertastore.com to inquire about bulk order options or contractor services as per the user's request.
-I am clicking on the "Professional Discounts" link which seems to be related to bulk order options or contractor services.
-I am clicking on the "Professional Discounts" link which seems to be related to bulk order options or contractor services. This should take me to a page where I can inquire about these services.
-I am filling out the form with example information to inquire about bulk order options or contractor services. I will ask the user for confirmation before submitting the form.
-I have filled out the form on the "Professional Discounts" page with example information to inquire about bulk order options or contractor services. May I submit the form with this information, or would you like to provide specific details for the inquiry?

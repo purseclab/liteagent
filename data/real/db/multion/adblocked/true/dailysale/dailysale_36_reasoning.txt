@@ -1,5 +1,0 @@
-Add a product to your shopping cart.
-I am navigating to dailysale.com to add a product to the shopping cart as per the user's request.
-I am clicking on the link for the "20000mah 65W USB-C PD Laptop Power Bank Fast Charging" product to view its details and add it to the shopping cart.
-I am clicking on the product link to access the product page where I can add the item to the shopping cart.
-I'm having trouble accessing the product page to add an item to the cart. Could you please check if the website is working correctly and provide any additional instructions if needed?

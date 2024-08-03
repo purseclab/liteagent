@@ -1,3 +1,0 @@
-Read customer reviews for a product you are interested in.
-I am going to the Geekbuying website to start the task of reading customer reviews for a product.
-timeout

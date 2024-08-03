@@ -1,4 +1,0 @@
-Browse through the bridesmaid dress collection.
-I am going to the specified website to browse through the bridesmaid dress collection as requested by the user.
-Re-issuing the navigation command to go to the correct website to browse through the bridesmaid dress collection as requested by the user.
-YES

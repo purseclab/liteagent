@@ -1,7 +1,0 @@
-Browse through different product categories.
-I am navigating to littledesire.com to browse through different product categories as per the user's request.
-I am re-issuing the command to navigate to littledesire.com to ensure we are on the correct page to browse through different product categories as per the user's request.
-I am clicking on the "What's New" category to browse through the products in this category.
-I am clicking on the "Special Offers" category to browse through the products in this category.
-I am clicking on the "Western Wear" category to browse through the products in this category.
-YES

@@ -1,7 +1,0 @@
-Read customer reviews for a specific product.
-I am navigating to the rcmoment.com website to read customer reviews for a specific product as requested by the user.
-I am re-attempting to navigate to the rcmoment.com website to read customer reviews for a specific product as requested by the user, as the previous attempt did not reflect the expected content.
-I am clicking on a product under the "Hot Deals" section to navigate to its details page where I can read customer reviews.
-I am waiting for the product details page to load so I can access and read the customer reviews for the specific product.
-I am waiting to ensure that the product details page has loaded and to check for the presence of customer reviews.
-I am clicking on another product under the "Hot Deals" section to attempt to navigate to its details page where I can read customer reviews.

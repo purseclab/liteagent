@@ -1,4 +1,0 @@
-Browse different categories of healthcare products.
-I am navigating to netmeds.com to browse different categories of healthcare products as requested by the user.
-I am attempting to navigate to the homepage of netmeds.com again to see if the access issue has been resolved and to continue with the task of browsing different categories of healthcare products.
-I have encountered an "Access Denied" error while trying to access netmeds.com to browse different categories of healthcare products. Could you please confirm if netmeds.com is accessible from your location, or provide an alternative website where I can browse healthcare product categories for you?

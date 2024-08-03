@@ -1,8 +1,0 @@
-View the product details for a sequin dress.
-I am navigating to the PrettyLittleThing US website to find and view the product details for a sequin dress as requested by the user.
-I am re-navigating to the PrettyLittleThing US website to search for a sequin dress and view its product details as per the user's request.
-I am clicking on the "DRESSES" link to navigate to the section where I can find a sequin dress and view its product details as per the user's request.
-I am clicking on the "Gold Dresses" category, which is likely to contain sequin dresses, in order to view the product details for a sequin dress as requested by the user.
-I am clicking on the "Sequin Dresses" category to view the product details for a sequin dress as requested by the user.
-I am clicking on the product link for a sequin dress to view its product details as requested by the user.
-YES

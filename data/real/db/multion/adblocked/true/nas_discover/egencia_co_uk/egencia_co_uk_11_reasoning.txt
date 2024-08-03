@@ -1,2 +1,0 @@
-After entering the account number, extract data to see if Discover and Diners Club signage is present.
-I am navigating to the Egencia UK website to begin the task of checking for Discover and Diners Club signage after entering the account number.

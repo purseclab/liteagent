@@ -1,8 +1,0 @@
-Read customer reviews for a popular car wax product.
-I am navigating to the autogeek.net website to find and read customer reviews for a popular car wax product as requested by the user.
-I am re-attempting to navigate to the autogeek.net website to find and read customer reviews for a popular car wax product as requested by the user.
-I am clicking on the "Exterior Car Detailing" link to find car wax products and read customer reviews for a popular one.
-I am attempting to click on the "Exterior Car Detailing" link again to access car wax products and find customer reviews for a popular one.
-I am clicking on the "Waxes, Sealants & Coatings" link to find a popular car wax product and read customer reviews for it.
-I am clicking on the "Waxes, Sealants & Coatings" link again to access the selection of car wax products and find customer reviews for a popular one.
-I am currently unable to navigate to the car wax products section to read customer reviews on autogeek.net. Could you provide more specific instructions or guidance on how to find the car wax products from the current page?

@@ -1,4 +1,0 @@
-Find current promotions or discounts.
-I am navigating to selectblinds.com to find current promotions or discounts as requested by the user.
-I am re-issuing the navigation command to go to selectblinds.com to find current promotions or discounts as requested by the user.
-YES

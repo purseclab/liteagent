@@ -1,4 +1,0 @@
-On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
-I am accepting all cookies to ensure the website functions properly and to proceed with the task.
-I am clicking on the "Choose your location" button to proceed with the ordering process, which is necessary to reach the payment page where I can verify the payment options and identify the checkout process.
-timeout

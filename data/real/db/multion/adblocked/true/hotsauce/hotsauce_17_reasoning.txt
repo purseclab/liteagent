@@ -1,6 +1,0 @@
-Compare the prices of various hot sauces.
-I am navigating to hotsauce.com to compare the prices of various hot sauces as per the user's request.
-I am correcting the URL to navigate to hotsauce.com to compare the prices of various hot sauces as per the user's request.
-I am clicking on the "HOTTEST HOT SAUCES!" link to view a selection of hot sauces and compare their prices.
-I am scrolling down the page to view the available hot sauces and their prices for comparison.
-YES

@@ -1,6 +1,0 @@
-Register for an account on the website.
-I am navigating to yaantra.com to begin the process of registering for an account as requested by the user.
-I am scrolling down the page to look for a registration option to create an account on yaantra.com.
-I am continuing to scroll down the page to look for a registration option to create an account on yaantra.com.
-I am clicking on the "Register" link to initiate the account registration process on yaantra.com.
-Could you please provide the necessary details to fill out the registration form on yaantra.com, such as your name, email address, password, and any other required information?

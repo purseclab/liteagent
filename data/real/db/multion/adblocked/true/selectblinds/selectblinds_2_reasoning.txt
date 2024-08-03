@@ -1,3 +1,0 @@
-Check the best-selling products.
-I am going to the website selectblinds.com to check the best-selling products as requested by the user.
-timeout

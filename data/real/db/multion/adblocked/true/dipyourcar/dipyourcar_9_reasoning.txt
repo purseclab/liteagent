@@ -1,4 +1,0 @@
-Locate the contact information for customer support.
-I am clicking on the "contact us" link to locate the contact information for customer support as requested by the user.
-I am returning to the main page of dipyourcar.com to locate the correct contact information for customer support as requested by the user.
-timeout

@@ -1,6 +1,0 @@
-Search for a phone case by brand or model.
-I am navigating to cellphonecases.com to search for a phone case by brand or model as requested by the user.
-I am waiting for the cellphonecases.com page to load to search for a phone case by brand or model.
-I am typing "iPhone 12 case" into the search input to search for a phone case by model.
-I am submitting the search for "iPhone 12 case" to find phone cases for that model.
-YES

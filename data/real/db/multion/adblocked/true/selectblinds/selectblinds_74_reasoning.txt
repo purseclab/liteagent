@@ -1,6 +1,0 @@
-Add a blind to the shopping cart.
-I am navigating to selectblinds.com to add a blind to the shopping cart as per the user's request.
-I am going to the selectblinds.com website to find current promotions or discounts as requested by the user.
-I am clicking on the "Window Blinds & Shades" button to browse the available blinds and proceed to add one to the shopping cart.
-I am clicking on the "Curtains" button as an alternative to find a product to add to the shopping cart, since the previous attempts with the "Window Blinds & Shades" button have not been successful.
-I'm having trouble interacting with the website elements to navigate to the blinds selection. Could you provide guidance on how to proceed to add a blind to the shopping cart?

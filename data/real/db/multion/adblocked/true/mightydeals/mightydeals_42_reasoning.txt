@@ -1,5 +1,0 @@
-Look for customer reviews on purchased items.
-I am navigating to mightydeals.com to look for customer reviews on purchased items as requested by the user.
-I am clicking on a product to see if there are customer reviews on the product page.
-I am clicking on the "Reviews (0)" link to check if there are any customer reviews available for this product or if this indicates a general lack of reviews on the site.
-YES

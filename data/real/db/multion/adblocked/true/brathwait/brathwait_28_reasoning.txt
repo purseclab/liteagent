@@ -1,5 +1,0 @@
-Browse the latest watch collection.
-I am going to the Brathwait website to browse the latest watch collection as per the user's request.
-I am clicking on the "Mens Watches" link to browse the latest watch collection as per the user's request.
-I am clicking on "Shop Watches" to browse the latest watch collection as per the user's request.
-YES

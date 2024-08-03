@@ -1,6 +1,0 @@
-Browse through different product categories.
-I am going to the website begears.com to browse through different product categories as requested by the user.
-I am opening the product categories dropdown to browse through different product categories as requested by the user.
-I am clicking on the "Accessories" category to browse through the products in this category.
-I am clicking on the "Guitar Parts" category to browse through the products in this category as part of the task to browse through different product categories.
-YES

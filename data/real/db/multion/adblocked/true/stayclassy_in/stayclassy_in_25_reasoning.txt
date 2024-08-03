@@ -1,7 +1,0 @@
-Browse through the different product categories
-I am navigating to the website "stayclassy.in" to browse through the different product categories as requested by the user.
-I am reattempting to navigate to the website "stayclassy.in" to browse through the different product categories as requested by the user.
-I am clicking on the "Phone Cases" category to browse through the products in that category.
-I am clicking on the "Phone Cases" category again to try and open the dropdown menu to browse through the different product categories.
-I am clicking on the "Acrylic Wall Photo" category to browse through the products in that category.
-I'm having trouble accessing the product categories. Can you please provide guidance on how to navigate through different product categories on this website?

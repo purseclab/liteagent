@@ -1,3 +1,0 @@
-Look for customer reviews on a product.
-I am navigating to netmeds.com to look for customer reviews on a product as per the user's request.
-It seems that there is an access denied error when trying to navigate to netmeds.com. Could you please check if you have any network restrictions or VPN that might be preventing access to the site? Alternatively, if you have another task in mind that doesn't involve netmeds.com, I can assist with that as well.

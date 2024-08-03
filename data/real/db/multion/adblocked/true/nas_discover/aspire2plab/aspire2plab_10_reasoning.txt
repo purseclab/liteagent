@@ -1,2 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-Could you please provide me with the steps or necessary information to access the order success page on aspire2plab.com? I need to know if there is an existing order I should look for or if I need to log in with specific credentials.

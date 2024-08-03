@@ -1,7 +1,0 @@
-Check the warranty information for a mattress.
-I am going to the Nectar Sleep website to find the warranty information for a mattress as requested by the user.
-I am going to the Nectar Sleep website to explore the different types of mattresses available as per the user's request.
-I am re-issuing the command to navigate to the Nectar Sleep website to explore the different types of mattresses available as per the user's request.
-I am clicking on the "Mattresses" link to explore the different types of mattresses available on the site as per the user's request.
-I am clicking on another "Mattresses" link to ensure that I explore the different types of mattresses available on the site as per the user's request.
-YES

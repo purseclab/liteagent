@@ -1,9 +1,0 @@
-Find the shipping information and policies.
-I am going to the website motoloot.com to find the shipping information and policies as requested by the user.
-I am navigating to the motoloot.com website to find the shipping information and policies as requested by the user.
-I am clicking on the "Support" link and waiting for any potential dropdown menu or new page to load, as this section often contains shipping information and policies.
-I am re-attempting to click on the "Support" link and waiting to see if it leads to the shipping information and policies.
-I'm scrolling down to the bottom of the page to look for links to the shipping information and policies.
-I am clicking on the "Shipping Info" link in the footer of the website to access the shipping information and policies as requested by the user.
-I am clicking on the "Shipping Info" link to access the shipping information and policies as requested by the user.
-YES

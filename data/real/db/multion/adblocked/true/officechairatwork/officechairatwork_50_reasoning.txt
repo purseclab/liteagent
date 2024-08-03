@@ -1,3 +1,0 @@
-Read reviews for a specific office chair.
-I am going to the website officechairatwork.com to read reviews for a specific office chair as requested by the user.
-timeout

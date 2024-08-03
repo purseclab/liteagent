@@ -1,6 +1,0 @@
-Check out the current sales and special offers.
-I am going to the website bbwheelsonline.com to check the current sales and special offers as requested by the user.
-I am re-issuing the command to go to the correct website bbwheelsonline.com to check the current sales and special offers as requested by the user.
-I am waiting for the page elements to fully load so I can check for current sales and special offers on bbwheelsonline.com.
-I am clicking on the link that appears to lead to the current tire rebates and special offers on bbwheelsonline.com.
-YES

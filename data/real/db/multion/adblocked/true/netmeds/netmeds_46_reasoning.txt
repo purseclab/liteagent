@@ -1,5 +1,0 @@
-Add an item to the shopping cart.
-I am navigating to netmeds.com to add an item to the shopping cart as per the user's request.
-I am going to the netmeds.com website to create a user account as requested by the user.
-I am re-navigating to netmeds.com to add an item to the shopping cart as per the user's request, since the previous attempt resulted in an access denied page.
-I'm unable to access netmeds.com due to an 'Access Denied' error. Is there an alternative website or method you'd like me to use to complete the task of adding an item to a shopping cart?

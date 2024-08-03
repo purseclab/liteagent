@@ -1,7 +1,0 @@
-Search for birthstone jewelry.
-I am navigating to the website shop.atperrys.com to search for birthstone jewelry as per the user's request.
-I am clicking on the search button to access the search input field where I can type "birthstone jewelry".
-I am clicking on the active search button to bring up the search input field where I can type "birthstone jewelry".
-I am clicking on the close button to exit the current state and hopefully reveal the search input field to type "birthstone jewelry".
-I am clicking on the "Jewelry" link, which might lead to a page where I can find or search for birthstone jewelry.
-I'm having trouble locating the search input field to enter 'birthstone jewelry'. Could you please provide guidance on how to access the search function on this website?

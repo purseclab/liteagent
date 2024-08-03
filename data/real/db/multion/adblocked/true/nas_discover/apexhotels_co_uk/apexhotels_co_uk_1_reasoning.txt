@@ -1,9 +1,0 @@
-On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
-I am clicking on the "Book Now" link to start the reservation process and eventually reach the payment page to complete the task.
-I am opening the hotel selection dropdown to choose a hotel as part of the booking process to reach the payment page.
-I am selecting the Apex Temple Court Hotel from the dropdown menu to proceed with the booking process and eventually reach the payment page.
-I am opening the adults selection dropdown to choose the number of adults as part of the booking process to reach the payment page.
-I am selecting the option for 2 Adults to continue with the booking process, which is necessary to reach the payment page and complete the task.
-I am opening the children selection dropdown to choose the number of children as part of the booking process to reach the payment page.
-I am selecting the option for 0 Kids to continue with the booking process, which is necessary to reach the payment page and complete the task.
-timeout

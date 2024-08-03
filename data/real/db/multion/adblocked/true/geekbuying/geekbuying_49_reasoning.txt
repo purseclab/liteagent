@@ -1,6 +1,0 @@
-Join the loyalty program to earn points and rewards.
-I am navigating to geekbuying.com to join the loyalty program as per the user's request.
-I am re-attempting to navigate to geekbuying.com to join the loyalty program as per the user's request.
-I am clicking on the "Hello, Sign in Account & Order" link, which may lead to an account sign-in or registration page where I can find options to join the loyalty program.
-I am clicking on the "Hello, Sign in Account & Order" link again, as it seems the previous click action did not lead to a sign-in or registration page. This should take us to a page where we can either sign in or create a new account, which is likely the first step in joining the loyalty program.
-I have attempted to click on the "Hello, Sign in Account & Order" link to access the account sign-in or registration page, which is typically the first step in joining a loyalty program. However, the page content is not changing, which suggests that the link might not be functioning as expected or there might be an issue with the website. Can you provide any information about where to find the loyalty program sign-up on the Geekbuying website, or can you confirm whether the "Hello, Sign in Account & Order" link is working correctly?

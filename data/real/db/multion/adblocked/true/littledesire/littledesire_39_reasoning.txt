@@ -1,7 +1,0 @@
-Read customer reviews on product pages.
-I am navigating to littledesire.com to read customer reviews on product pages as requested by the user.
-I am re-issuing the navigation command to littledesire.com to read customer reviews on product pages as requested by the user.
-I am clicking on the "Western Wear" category to navigate to a section with products where I can then select a product to read its customer reviews.
-I am clicking on the "Western Wear" category again to ensure navigation to a section with products where I can then select a product to read its customer reviews.
-I am clicking on the link for "Buy Pajama Sleepwear Online" to navigate to the product page where I can read customer reviews.
-I am clicking on the link for "Cartoon Print Full Sleeve Cotton Top & Pajama Night Suit" to navigate to the product page where I can read customer reviews.

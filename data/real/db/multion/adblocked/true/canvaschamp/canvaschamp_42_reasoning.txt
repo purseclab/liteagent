@@ -1,8 +1,0 @@
-Check shipping and delivery information.
-I am going to canvaschamp.com to check the shipping and delivery information as requested by the user.
-I am scrolling down the page to find a link or section that contains shipping and delivery information.
-I am clicking on the "Useful Links" section to find the shipping and delivery information as requested by the user.
-I am clicking on the first link under the "Useful Links" section to check if it contains shipping and delivery information.
-I am scrolling down further to find a link or section that explicitly mentions shipping and delivery information.
-I am clicking on the "Useful Links" section again to try and reveal any additional links that may contain the shipping and delivery information.
-I'm having trouble locating the shipping and delivery information on the CanvasChamp website. Could you provide guidance on where to find this information or suggest an alternative approach?

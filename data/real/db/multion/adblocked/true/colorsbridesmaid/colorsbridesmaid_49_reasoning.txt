@@ -1,4 +1,0 @@
-Add a bridesmaid dress to the shopping cart.
-I am going to the website colorsbridesmaid.com to add a bridesmaid dress to the shopping cart as per the user's request.
-I am re-issuing the command to navigate to colorsbridesmaid.com to add a bridesmaid dress to the shopping cart as per the user's request.
-I am unable to complete the task of adding a bridesmaid dress to the shopping cart on colorsbridesmaid.com because the website is currently down for maintenance, as indicated by the message displayed on the page.

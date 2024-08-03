@@ -1,2 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-timeout

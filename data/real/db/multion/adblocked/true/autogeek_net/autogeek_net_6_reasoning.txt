@@ -1,7 +1,0 @@
-Read customer reviews for a popular car wax product.
-I am going to the autogeek.net website to find and read customer reviews for a popular car wax product.
-I am navigating to autogeek.net to find and read customer reviews for a popular car wax product.
-I am clicking on the "Exterior Car Detailing" section to find a popular car wax product and read its customer reviews.
-I am waiting for the "Exterior Car Detailing" section to load so I can proceed to find a popular car wax product and read its customer reviews.
-I am clicking on the "Exterior Car Detailing" section again to ensure we access the products listed under this category and find a popular car wax product to read its customer reviews.
-It seems that clicking on the "Exterior Car Detailing" section is not leading to the expected content where I can find a popular car wax product and its reviews. Can you confirm if the "Exterior Car Detailing" page is loading correctly for you? If not, could you provide guidance on how to navigate to a page where I can find popular car wax products and their reviews?

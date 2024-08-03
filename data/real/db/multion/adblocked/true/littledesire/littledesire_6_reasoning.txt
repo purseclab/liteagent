@@ -1,6 +1,0 @@
-Compare prices of similar items.
-I am navigating to littledesire.com to compare prices of similar items as requested by the user.
-I am scrolling down to find the search bar or category menu to locate similar items for price comparison.
-I am clicking on the "Western Wear" category to find similar items for price comparison.
-I am clicking on the "Sexy Bralette" link to view items within this subcategory and find similar items for price comparison.
-YES

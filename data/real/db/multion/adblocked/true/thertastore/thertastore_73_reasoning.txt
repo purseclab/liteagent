@@ -1,7 +1,0 @@
-Find information about the shipping policies.
-I am navigating to the website "thertastore.com" to find information about their shipping policies as requested by the user.
-I am re-issuing the navigation command to "thertastore.com" to find information about their shipping policies as requested by the user.
-I am clicking on the "Free Shipping" link to find information about the shipping policies of "thertastore.com".
-I am clicking on the "View Details" link under the "Free Shipping on Orders Over $2500" section to find detailed information about the shipping policies of "thertastore.com".
-I'm going to scroll down the page to find the shipping policy information as it was not found in the current visible content.
-YES

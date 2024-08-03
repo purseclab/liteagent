@@ -1,9 +1,0 @@
-Check for compatibility information with different skateboard models.
-I am going to the specified website to check for compatibility information with different skateboard models.
-I am navigating to the website diyelectricskateboard.com to look for customer reviews of the electric skateboard motor as per the user's request.
-I am re-issuing the command to navigate to the correct website to check for compatibility information with different skateboard models.
-I am clicking on the "LEARN" section, which may contain compatibility information with different skateboard models. I will wait for any dropdown menus or new pages to load.
-I am clicking on the "SHOP" section, which might contain product descriptions and compatibility information with different skateboard models.
-I am clicking on the "Skip to content" link, which may take us directly to the main content of the page where we could find detailed product information or a compatibility guide.
-I'm having trouble finding specific compatibility information for different skateboard models on this website. Could you provide more guidance on where to look for this information, or if there's a specific product or section I should focus on?
-timeout

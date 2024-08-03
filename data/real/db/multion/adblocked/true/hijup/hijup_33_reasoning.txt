@@ -1,4 +1,0 @@
-Add a blouse to your shopping cart.
-I am navigating to hijup.com to add a blouse to the shopping cart as requested by the user.
-Checking if the hijup.com page has loaded and then will proceed with the task of adding a blouse to the shopping cart.
-I attempted to navigate to hijup.com as per your request, but I encountered a "403 Forbidden" error, which means I cannot access the site. This could be due to the website's access restrictions. Would you like me to try accessing the website again, or is there another task you would like me to perform?

@@ -1,3 +1,0 @@
-Browse the collection of blouses available on the site.
-I am going to the hijup.com website to browse the collection of blouses as requested by the user.
-It appears that the website hijup.com is returning a 403 Forbidden error, which typically indicates that access to the site is denied for some reason. This could be due to a variety of factors, such as regional restrictions or the website blocking access from certain IP addresses. Could you please confirm if you are able to access the site from your location, or if there is an alternative task you would like me to perform?

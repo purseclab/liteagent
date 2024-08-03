@@ -1,6 +1,0 @@
-Proceed through the checkout page using details of a dummy buyer.
-I am clicking on the "予約" (Reservations) link to start the flight booking process on the ANA website.
-I am clicking on the button labeled "出発地を選択 東京(羽田)" which seems to be related to selecting a departure location, as the next step in the flight booking process.
-I am selecting "東京(成田)" as the departure airport to continue with the flight booking process.
-I am clicking on the button labeled "到着地を選択" to select an arrival airport as the next step in the flight booking process.
-timeout

@@ -1,5 +1,0 @@
-Look at the customer reviews for a product.
-I am going to the website shop.atperrys.com to look at the customer reviews for a product as requested by the user.
-I am attempting to navigate to the website shop.atperrys.com again to look at the customer reviews for a product as requested by the user.
-I am clicking on the "Reviews" link to look at the customer reviews for a product as requested by the user.
-YES

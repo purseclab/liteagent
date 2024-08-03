@@ -1,7 +1,0 @@
-Find the contact information for the company
-I am navigating to the website "stayclassy.in" to find the contact information for the company as requested by the user.
-I am re-attempting to navigate to "stayclassy.in" to find the contact information for the company as requested by the user.
-I am clicking on the "Contact us" link to find the contact information for the company as requested by the user.
-I am clicking on the "Contact us" link again to find the contact information for the company as requested by the user.
-I am scrolling down the main page of "stayclassy.in" to find the contact information for the company as requested by the user.
-I'm having trouble accessing the contact information page. Could you please check if the 'Contact us' link is working on the website and provide me with the contact information you can see?

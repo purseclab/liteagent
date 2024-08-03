@@ -1,5 +1,0 @@
-Subscribe to the newsletter.
-I am navigating to mightydeals.com to subscribe to the newsletter as requested by the user.
-I am subscribing to the newsletter by entering a first name and email address, then clicking the sign-up button.
-I am clicking the 'Sign up' button to complete the subscription to the newsletter.
-YES

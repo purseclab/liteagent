@@ -1,4 +1,0 @@
-Browse the different categories of blinds available.
-I am navigating to the website selectblinds.com to browse the different categories of blinds as requested by the user.
-I am clicking on the "Window Blinds & Shades" button to browse the different categories of blinds available.
-YES

@@ -1,6 +1,0 @@
-Add an item to the shopping cart
-I am navigating to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
-I am attempting to navigate to "stayclassy.in" again to add an item to the shopping cart as per the user's request.
-I am clicking on the "Phone Cases" category to view the products and then waiting for the dropdown menu to load.
-I am clicking on the "Phone Cases" category again to view the products and then waiting for the dropdown menu to load.
-I'm having trouble accessing the Phone Cases category on stayclassy.in. Could you please check if the website is working correctly and provide any additional instructions on how to navigate to a product page?

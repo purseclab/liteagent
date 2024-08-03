@@ -1,4 +1,0 @@
-Compare prices and features of different bridesmaid dresses.
-I am going to the specified website to compare prices and features of different bridesmaid dresses as requested by the user.
-I am re-issuing the navigation command to go to the specified website to compare prices and features of different bridesmaid dresses as requested by the user.
-The task cannot be completed because the website is down for maintenance.

@@ -1,9 +1,0 @@
-Add a favorite item to the wishlist.
-I am navigating to the website shop.atperrys.com to add an item to the wishlist as per the user's request.
-I am re-attempting to navigate to the website shop.atperrys.com to add an item to the wishlist as per the user's request.
-I am clicking on the 'Jewelry' section to view the items available and find a favorite item to add to the wishlist.
-I am clicking on the "Charming White Fire Opal Zircon Oval Ring" to view its product page and look for an option to add it to the wishlist.
-I am clicking on the "Stunning Big Amethyst Ring - 925 Sterling Silver" to view its product page and look for an option to add it to the wishlist.
-I'm going to scroll down on the product page to find the option to add the item to the wishlist.
-I'm continuing to scroll down on the product page to find the option to add the item to the wishlist.
-I'm unable to find a wishlist or favorite option on this website. Could you please confirm if this feature exists on shop.atperrys.com, and if so, provide guidance on where to find it?

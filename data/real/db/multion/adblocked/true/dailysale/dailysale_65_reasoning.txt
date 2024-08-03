@@ -1,5 +1,0 @@
-Check the return policy page.
-I am navigating to dailysale.com to check their return policy page as requested by the user.
-I am re-attempting to navigate to dailysale.com to check their return policy page as requested by the user.
-I am navigating directly to the return policy page on dailysale.com to complete the user's task.
-YES

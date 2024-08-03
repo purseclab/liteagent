@@ -1,7 +1,0 @@
-Add a product to your shopping cart.
-I am going to the dailysale.com website to add a product to the shopping cart as per the user's request.
-I am attempting to navigate to the correct website, dailysale.com, to add a product to the shopping cart as per the user's request.
-I am clicking on a product to view its details and add it to the shopping cart.
-I am clicking on the product "6-Piece Bibb Home Absorbent 100% Egyptian Cotton Towel Set" to view its details and proceed with adding it to the shopping cart.
-I am clicking on the link for the "6-Piece Bibb Home Absorbent 100% Egyptian Cotton Towel Set" to ensure that we reach the product details page where we can add the item to the shopping cart.
-I'm having trouble accessing the product details page to add an item to the cart. Could you please provide step-by-step instructions on how to add a product to the shopping cart on this website?

@@ -1,8 +1,0 @@
-Read customer reviews for a specific mattress.
-I am going to the Nectar Sleep website to find and read customer reviews for a specific mattress as requested by the user.
-I am reissuing the command to navigate to the Nectar Sleep website as the current browser content does not reflect that we are on the desired website.
-I am clicking on the "Mattresses" link to navigate to the section where I can find specific mattresses and their customer reviews.
-I am clicking on the second "Mattresses" link to navigate to the section where I can find specific mattresses and then locate the customer reviews for one of them.
-I am clicking on the link for "The Nectar Mattress" to navigate to its product page where I can find and read customer reviews.
-I am clicking on the number of reviews, which is commonly linked to the section where customer reviews can be read.
-Checking if the customer reviews are visible on the page after clicking on the reviews count.

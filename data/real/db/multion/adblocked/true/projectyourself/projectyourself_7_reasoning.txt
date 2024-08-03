@@ -1,3 +1,0 @@
-Look for current sales or promotions.
-I am navigating to the website projectyourself.com to look for current sales or promotions as requested by the user.
-I am re-navigating to the website projectyourself.com to look for current sales or promotions as requested by the user, since the current browser content does not reflect the content of projectyourself.com.

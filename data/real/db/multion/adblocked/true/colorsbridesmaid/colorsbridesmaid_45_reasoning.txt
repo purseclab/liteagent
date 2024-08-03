@@ -1,6 +1,0 @@
-Browse through the bridesmaid dress collection.
-I am going to the colorsbridesmaid.com website to check the available color options for a bridesmaid dress as requested by the user.
-I am attempting to navigate to the colorsbridesmaid.com website again to check the available color options for a bridesmaid dress as requested by the user.
-I am navigating to the correct website to browse through the bridesmaid dress collection as requested by the user.
-YES
-YES

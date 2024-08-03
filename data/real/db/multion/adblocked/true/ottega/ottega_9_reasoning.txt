@@ -1,5 +1,0 @@
-Discover the shipping options and delivery times.
-I am going to the Ottega website to discover the shipping options and delivery times as requested by the user.
-I am clicking on the "Site navigation" button to access more options on the website where I might find information about shipping options and delivery times.
-I am clicking on the "Delivery & Returns" link to find information about shipping options and delivery times as requested by the user.
-YES

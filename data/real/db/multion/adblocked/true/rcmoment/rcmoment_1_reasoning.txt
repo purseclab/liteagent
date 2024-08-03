@@ -1,5 +1,0 @@
-Browse the latest drone models available on the site.
-I am navigating to the rcmoment.com website to browse the latest drone models available on the site as requested by the user.
-Re-issuing the navigation command to rcmoment.com to browse the latest drone models as per the user's request.
-I am clicking on the "New Arrivals" link to browse the latest drone models available on the site as requested by the user.
-YES

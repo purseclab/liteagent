@@ -1,4 +1,0 @@
-Find information about the company’s mission and vision.
-I am re-attempting to navigate to the website projectyourself.com to find information about the company's mission and vision as requested by the user.
-I am clicking on the "ABOUT" link, as it is the most likely place to find information about the company's mission and vision.
-I have clicked on the "ABOUT" link, which is expected to lead to the page containing the company's mission and vision information.

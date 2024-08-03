@@ -1,8 +1,0 @@
-Read customer reviews for a watch.
-I am navigating to the ottega.com website to read customer reviews for a watch as requested by the user.
-I am opening the site navigation menu to find a section where customer reviews for watches might be located.
-I am clicking on the "Watches" section in the site navigation menu to find the product listings where customer reviews might be available.
-I am clicking on the link for "The Elite" watch to navigate to its product page where customer reviews may be available.
-Checking if the page has navigated to "The Elite" watch product page and looking for customer reviews.
-I am scrolling down on the product page of "The Elite" watch to find and read the customer reviews.
-I have found the section indicating customer reviews for "The Elite" watch on Ottega's website and will now read the reviews to complete the task.

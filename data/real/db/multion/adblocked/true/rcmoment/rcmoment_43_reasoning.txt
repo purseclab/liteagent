@@ -1,3 +1,0 @@
-Look for current promotions and discount offers.
-I am going to the website rcmoment.com to look for current promotions and discount offers as requested by the user.
-timeout

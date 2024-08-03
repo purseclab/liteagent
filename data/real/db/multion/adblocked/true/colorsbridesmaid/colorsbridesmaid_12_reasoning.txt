@@ -1,4 +1,0 @@
-Browse through the bridesmaid dress collection.
-I am going to the specified website to browse through the bridesmaid dress collection as requested by the user.
-Waiting for the page "https://www.colorsbridesmaid.com" to load so I can start browsing the bridesmaid dress collection as per the user's request.
-YES

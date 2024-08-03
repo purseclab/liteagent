@@ -1,6 +1,0 @@
-Check the available colors for the luxury bags set.
-I am going to the GoGroopie website to check the available colors for the luxury bags set as per the user's request.
-I am clicking on the 'Products' link to search for the luxury bags set and check the available colors.
-I am clicking the 'Continue' button to close the subscribe modal and proceed to the main content of the GoGroopie website.
-I am attempting to click the 'Continue' button once more to close the subscribe modal and access the main content of the GoGroopie website where I can search for the luxury bags set and check the available colors.
-I'm having trouble closing the subscription modal on the GoGroopie website. Could you please provide instructions on how to bypass or close this modal so I can access the main content and search for the luxury bags set?

@@ -1,6 +1,0 @@
-Sort the products by price to find the most affordable option.
-I am going to yeswevibe.com to sort the products by price and find the most affordable option as requested by the user.
-I am re-attempting to go to yeswevibe.com to sort the products by price and find the most affordable option as requested by the user.
-I am clicking on the "Shoes" category to view the products and sort them by price to find the most affordable option.
-I am attempting to click on the "Shoes" category again to view the products and sort them by price to find the most affordable option.
-I'm having trouble navigating to the Shoes category. The page isn't changing when I click on it. Could you please check if the website is working correctly and provide any suggestions on how to proceed?

@@ -1,3 +1,0 @@
-Extract links of signage images.
-I am scrolling down the Burger King UK website to find and extract links of signage images.
-YES

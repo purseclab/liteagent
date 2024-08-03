@@ -1,4 +1,0 @@
-Find the contact information for the company.
-I am going to the eonsmoke.com website to find the contact information for the company as requested by the user.
-I am attempting to navigate to the eonsmoke.com website again to find the contact information for the company as requested by the user.
-YES

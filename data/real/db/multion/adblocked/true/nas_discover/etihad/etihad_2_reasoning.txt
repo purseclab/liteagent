@@ -1,3 +1,0 @@
-Verify whether Discover Card, Diners Club International, Visa, Mastercard, American Express, JCB, UnionPay, Apple Pay, and Click to Pay are displayed.
-I am navigating to the Etihad website to verify the different payment methods available.
-timeout

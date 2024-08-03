@@ -1,6 +1,0 @@
-Compare prices of different kits.
-I am going to the specified website to begin the task of comparing prices of different kits.
-I am clicking on the "Kits" section to view the different types of kits available and their prices for comparison.
-I am navigating back to the main page of dipyourcar.com to access the kits section correctly and compare the prices of different kits.
-I am clicking on the "Car & Truck Kits" section to view the different types of car kits available and their prices for comparison.
-YES

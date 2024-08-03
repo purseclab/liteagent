@@ -1,4 +1,0 @@
-Look at the customer reviews for the luxury bags set.
-I am navigating to gogroopie.com to look for customer reviews for the luxury bags set as requested by the user.
-I am closing the email subscription modal to access the main page and search for the luxury bags set to view customer reviews.
-It seems that clicking the "Continue" button did not close the modal as expected. Can you confirm if the modal is still present on your screen or if there has been any change on the webpage after the click?

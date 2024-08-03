@@ -1,5 +1,0 @@
-Add a phone case to the shopping cart.
-I am waiting for the "cellphonecases.com" website to load so that I can proceed with adding a phone case to the shopping cart.
-I am clicking on the "Apple Cases" link to select a phone case for an Apple device to add to the shopping cart.
-I am attempting to click on the "Apple Cases" link again to navigate to the selection of phone cases for Apple devices, as the previous action did not result in a page change.
-I am clicking on the "Samsung Cases" link to test if the website is responsive to this action, and if successful, I will navigate to a product page from there to add a phone case to the shopping cart.

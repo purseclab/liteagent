@@ -1,9 +1,0 @@
-Look for the bestsellers list.
-I am navigating to dailysale.com to create an account as per the user's request.
-I am reissuing the navigation command to dailysale.com to ensure that we reach the correct page to create an account as per the user's request.
-I am going to the DailySale website to look for the bestsellers list as requested by the user.
-I am clicking on the "Login / Signup" link to navigate to the account creation page.
-I am going to the website dailysale.com to browse through the latest deals and discounts as requested by the user.
-I am waiting for the account creation page or form to load after clicking on the "Login / Signup" link.
-I am clicking on the "My account" link, which may lead to the account creation or login page.
-I have attempted to access the account creation page on dailysale.com by clicking on "Login / Signup" and "My account," but the page content isn't updating to show a registration form. Can you confirm whether the account creation page is accessible on the website and provide step-by-step instructions on how to reach it?

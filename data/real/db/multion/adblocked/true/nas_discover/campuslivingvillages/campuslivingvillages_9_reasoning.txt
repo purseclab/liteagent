@@ -1,4 +1,0 @@
-If the order is declined, extract data on the reason for the decline.
-I am clicking on the main logo to ensure I am on the homepage, which might provide a navigation menu or links to account-related sections where I can find information about declined orders.
-I am clicking on a link that might lead to more information or a different section of the website where I can find a login or account area to check for a declined order.
-I'm currently on the Campus Living Villages website, which primarily offers student accommodation services. I have not found any section related to orders or a system where I could check for declined orders. Could you please clarify if you meant to check for declined accommodation applications instead of orders, or if there is a specific area on the website where this information would be located?

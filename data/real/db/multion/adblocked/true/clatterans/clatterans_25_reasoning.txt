@@ -1,2 +1,0 @@
-Browse the different product categories available on the site.
-I am navigating to the clatterans.com website to browse the different product categories as requested by the user.

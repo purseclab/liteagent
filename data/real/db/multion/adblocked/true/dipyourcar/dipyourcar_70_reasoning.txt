@@ -1,6 +1,0 @@
-Compare prices of different kits.
-I am navigating to the website dipyourcar.com to compare prices of different kits as per the user's request.
-I am re-attempting to navigate to dipyourcar.com to compare prices of different kits as per the user's request.
-I am clicking on the "Kits" section to view the available kits and their prices for comparison.
-I am clicking on the "Vehicle Kits" button to navigate to the section where the kits are listed and their prices can be compared.
-I'm having trouble navigating to the correct page to compare kit prices. Could you provide me with the direct URL for the page where I can find and compare different DipYourCar kits?

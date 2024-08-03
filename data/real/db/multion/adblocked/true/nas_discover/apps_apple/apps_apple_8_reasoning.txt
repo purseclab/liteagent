@@ -1,2 +1,0 @@
-Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
-I'm having trouble navigating to apps.apple.com. Could you provide guidance on how to directly access this specific URL?

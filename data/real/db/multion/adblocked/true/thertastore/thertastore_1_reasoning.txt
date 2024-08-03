@@ -1,5 +1,0 @@
-Compare cabinets from two different collections.
-I am navigating to thertastore.com to compare cabinets from two different collections as requested by the user.
-I am navigating to the website "thertastore.com" to find information about their shipping policies as requested by the user.
-timeout
-timeout

@@ -1,3 +1,0 @@
-Find and read customer reviews for a specific product.
-I am navigating to the website planetx.co.uk to find and read customer reviews for a specific product as requested by the user.
-Could you please specify the product for which you would like to read customer reviews on planetx.co.uk?

@@ -1,5 +1,0 @@
-Compare the specifications of two similar products.
-I am navigating to geekbuying.com to begin the task of comparing the specifications of two similar products.
-I am clicking on the first product to view its specifications for comparison.
-I am clicking on a second similar product to view its specifications for comparison.
-I am clicking on the first product link again to navigate to its product page and view its specifications for comparison.

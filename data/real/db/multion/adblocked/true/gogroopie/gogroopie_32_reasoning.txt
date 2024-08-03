@@ -1,6 +1,0 @@
-Create an account on the site.
-I am navigating to gogroopie.com to create an account as per the user's request.
-I am re-attempting to navigate to gogroopie.com to create an account as per the user's request.
-I am clicking on the "Join Us" link to start the account creation process on gogroopie.com.
-I am clicking on the "Continue" button to proceed with the account creation process on gogroopie.com.
-To proceed with creating an account on GoGroopie, I need to know which method you prefer to use for signing up. Would you like to continue with Google, continue with Facebook, or should I find an option to sign up with an email address?

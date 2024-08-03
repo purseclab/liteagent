@@ -1,5 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-I am going to the website collegiate-ac.com as instructed by the user to extract data from the order success page.
-I am scrolling down on the homepage of collegiate-ac.com to find a way to navigate to the order success page.
-I am clicking on the "Login" link to check for a user account section where we might access the order success page.
-Could you please provide your login credentials for the Collegiate Portal so that I can access the order success page and extract the required data?

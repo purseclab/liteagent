@@ -1,5 +1,0 @@
-Search for design resources.
-I am going to mightydeals.com to search for design resources as requested by the user.
-I am re-issuing the command to go to mightydeals.com to search for design resources as requested by the user.
-I am navigating directly to the search results page on mightydeals.com with the query for "design resources" to complete the task of searching for design resources.
-YES

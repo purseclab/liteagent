@@ -1,5 +1,0 @@
-Create an account or log in.
-I am navigating to the PrettyLittleThing US website to create an account or log in as per the user's request.
-I am clicking on the "My Account" link to either log in or create a new account on the PrettyLittleThing US website.
-I am attempting to log in using the provided email address. If the password is incorrect or unknown, I will proceed with creating a new account.
-To proceed with logging in or creating an account, I need the password associated with the email "dersoy@fastmail.com". Could you please provide the password or confirm if I should create a new account?

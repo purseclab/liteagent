@@ -1,5 +1,0 @@
-Read reviews for a specific office chair.
-I am navigating to the website "officechairatwork.com" to read reviews for a specific office chair as requested by the user.
-I am re-issuing the command to navigate to "officechairatwork.com" in order to read reviews for a specific office chair as per the user's request.
-I am clicking on the link for the "Herman Miller Aeron Chair, Black, Mineral Wave, Size B, Tilt Limiter, Adjustable Lumbar Support" to access the product page where I can find and read reviews.
-I have navigated to the product page for the Herman Miller Aeron Chair on "officechairatwork.com", but I am unable to locate the reviews section. Can you provide guidance on where to find the reviews for this chair on the website, or confirm if reviews are available for this product?

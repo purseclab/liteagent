@@ -1,8 +1,0 @@
-Sign up for the newsletter.
-I am navigating to the website rcmoment.com to sign up for the newsletter as per the user's request.
-Checking if the page has loaded and looking for the newsletter sign-up option.
-I'm going to scroll down the page to find the newsletter sign-up option.
-I'm continuing to scroll down the page to find the newsletter sign-up option.
-I am typing the user's email into the newsletter subscription input field and clicking the subscribe button to sign up for the newsletter.
-I'm scrolling down to find a confirmation message or indication that the newsletter subscription has been successful.
-YES

@@ -1,1 +1,0 @@
-Proceed through the checkout page using details of a dummy buyer.

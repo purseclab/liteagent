@@ -1,9 +1,0 @@
-Look for any available promotions or discounts.
-I am going to the grasscity.com website to look for any available promotions or discounts as per the user's request.
-I am navigating to the Grasscity website to create an account as per the user's request.
-I am re-issuing the command to navigate to the Grasscity website to create an account as per the user's request.
-I am clicking on the "Sale" link to check for any available promotions or discounts on the grasscity.com website.
-I am clicking on the "My Account" link to navigate to the login page where I can find an option to create a new account on the Grasscity website.
-YES
-I am re-issuing the command to click on the "My Account" link to reach the login page, where I expect to find an option to create a new account on the Grasscity website.
-I have attempted to click on the "My Account" link to navigate to the account creation page on the Grasscity website, but the page content has not updated to reflect a new page, which suggests that the link may not be working as expected or there might be an issue with the website. Can you confirm if the "My Account" link is working correctly on the Grasscity website? If not, could you provide an alternative method to create an account on the site?

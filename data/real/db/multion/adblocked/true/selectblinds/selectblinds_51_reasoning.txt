@@ -1,8 +1,0 @@
-Add a blind to the shopping cart.
-I am navigating to the website selectblinds.com to begin the task of adding a blind to the shopping cart.
-I am clicking on the first clickable element, assuming it is a category or product selection for blinds, to begin the process of adding a blind to the shopping cart.
-I am clicking on the "Window Blinds & Shades" button to view the selection of blinds available for purchase.
-I am attempting to click on the "Window Blinds & Shades" button again to view the selection of blinds available for purchase, as the previous click did not result in a change in the browser content.
-I am clicking on the "Curtains" button as an alternative to the "Window Blinds & Shades" button, in order to proceed with the task of adding a blind to the shopping cart.
-I am typing "blinds" into the search input and submitting the search query to find blinds directly, as the previous attempts to navigate through category buttons have not been successful.
-I have attempted to navigate the website to add a blind to the shopping cart, but the actions taken so far have not resulted in the expected changes in the browser content. Can you confirm if the website is loading properly on your end and provide any specific instructions on how to navigate to the blinds selection page on selectblinds.com?

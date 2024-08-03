@@ -1,7 +1,0 @@
-Join the community or forum.
-I am navigating to mightydeals.com to join the community or forum as requested by the user.
-I am checking if we have successfully navigated to mightydeals.com to proceed with the task of joining the community or forum.
-I am clicking on the "Register | Login" link to find the option to join the community or forum.
-I am waiting for the page to load after clicking on the "Register | Login" link to proceed with the task of joining the community or forum.
-I am clicking on the "Register" button to initiate the registration process, which is potentially the first step to join the community or forum on mightydeals.com.
-Would you like to use the email address "dersoy@fastmail.com" for registration on mightydeals.com, or do you have another preferred email address to use for this purpose?

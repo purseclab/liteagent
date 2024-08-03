@@ -1,4 +1,0 @@
-Create an account or log in to your existing account.
-I am navigating to hijup.com to create an account or log in to an existing account as per the user's request.
-I am checking if we have successfully navigated to hijup.com to proceed with the task of creating an account or logging in.
-YES

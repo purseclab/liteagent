@@ -1,6 +1,0 @@
-Find the contact information for the company.
-I am going to the dailysale.com website to find the contact information for the company as requested by the user.
-I am attempting to navigate to dailysale.com again in order to find the contact information for the company as requested by the user.
-I will scroll down the page to look for contact information for the company.
-I will continue to scroll down the page to look for contact information for the company.
-I'm having trouble finding the contact information on the main page. Could you please guide me on where to look for it on the DailySale website?

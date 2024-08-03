@@ -1,5 +1,0 @@
-Check the price of a product.
-I am going to netmeds.com to check the price of a product as requested by the user.
-I am typing "Paracetamol" into the search bar to find the product and check its price.
-I am clicking on the search bar to ensure it is active for typing in the product name.
-The task to check the price of a product on netmeds.com could not be completed due to an "Access Denied" error on the website.

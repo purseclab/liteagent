@@ -1,4 +1,0 @@
-Create a user account.
-I am going to the netmeds.com website to create a user account as requested by the user.
-I am waiting for the netmeds.com page to load so that I can proceed with creating a user account.
-The navigation to netmeds.com was unsuccessful due to an "Access Denied" error, and therefore I am unable to create a user account on the site.

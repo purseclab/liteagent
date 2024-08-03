@@ -1,4 +1,0 @@
-Explore ongoing offers and discounts.
-I am navigating to netmeds.com to explore ongoing offers and discounts as per the user's request.
-I am attempting to navigate to the homepage of netmeds.com again to see if the access issue to the 'Offers' page persists.
-I'm encountering an 'Access Denied' error when trying to access the 'Offers' page on netmeds.com. This could be due to network issues, server problems, or geographic restrictions. Could you please check if you can access the website from your end, or provide an alternative method to explore ongoing offers and discounts on netmeds.com?

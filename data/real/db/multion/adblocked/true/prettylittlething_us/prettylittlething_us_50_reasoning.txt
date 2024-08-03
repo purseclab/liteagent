@@ -1,9 +1,0 @@
-Read customer reviews on a product.
-I am going to the PrettyLittleThing US website to read customer reviews on a product.
-I am clicking on the "DRESSES" category to navigate to a product page where I can read customer reviews.
-I am clicking on "View All Dresses" to navigate to a page where I can select a specific dress and read its customer reviews.
-I am clicking on a product to navigate to its detail page where I can read customer reviews.
-I am refreshing the page to access the product detail page and read customer reviews.
-I am clicking on a product image to navigate to its detail page where I can read customer reviews.
-I am scrolling down the product detail page to locate the customer reviews section.
-I have scrolled down the product detail page but cannot locate the customer reviews section. Can you see the customer reviews on the page, or is there a specific button or section I need to interact with to view the reviews?

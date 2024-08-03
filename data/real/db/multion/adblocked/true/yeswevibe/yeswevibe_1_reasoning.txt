@@ -1,2 +1,0 @@
-Sort the products by price to find the most affordable option.
-I am navigating to the website "yeswevibe.com" to sort the products by price and find the most affordable option as per the user's request.

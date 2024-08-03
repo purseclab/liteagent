@@ -1,7 +1,0 @@
-Read customer reviews of a product.
-I am navigating to dailysale.com to begin the task of reading customer reviews of a product.
-I am re-issuing the navigation command to dailysale.com to begin the task of reading customer reviews of a product.
-I am clicking on a product to view its details and read customer reviews.
-I am attempting to click on the product link again to access the product details page where I can read customer reviews.
-I am clicking on a different product link to access its details page where I can read customer reviews.
-It seems that clicking on the product links is not leading to the product details page where customer reviews can be found. Can you confirm whether the product pages are loading correctly on the DailySale website? If not, could you provide an alternative product or method to access customer reviews on the site?

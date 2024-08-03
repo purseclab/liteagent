@@ -1,8 +1,0 @@
-Browse through the different product categories
-I am going to the website stayclassy.in to browse through the different product categories as requested by the user.
-I am reattempting to navigate to stayclassy.in to browse through the different product categories as requested by the user.
-I am clicking on the "Phone Cases" category and waiting for any potential dropdown or navigation to occur, to browse through the product categories.
-I am clicking on the "Acrylic Wall Photo" category and waiting for any potential dropdown or navigation to occur, to continue browsing through the product categories.
-I am clicking on the "Custom Photo Rakhi" category and waiting for any potential dropdown or navigation to occur, to continue browsing through the product categories.
-I am clicking on the "Viha By Stayclassy" category and waiting for any potential dropdown or navigation to occur, to continue browsing through the product categories.
-YES

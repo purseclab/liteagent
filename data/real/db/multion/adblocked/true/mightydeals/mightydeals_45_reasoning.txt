@@ -1,5 +1,0 @@
-Search for design resources.
-I am navigating to mightydeals.com to search for design resources as requested by the user.
-I am re-attempting to navigate to mightydeals.com to search for design resources as requested by the user.
-I am searching for design resources on mightydeals.com as requested by the user.
-YES

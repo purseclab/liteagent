@@ -1,5 +1,0 @@
-Browse different styles of best-selling sunglasses.
-I am navigating to the knockaround.com website to browse different styles of best-selling sunglasses as per the user's request.
-I am opening the 'Sunglasses' menu to browse different styles of best-selling sunglasses.
-I am clicking on the "Best Sellers" link to browse different styles of best-selling sunglasses.
-YES

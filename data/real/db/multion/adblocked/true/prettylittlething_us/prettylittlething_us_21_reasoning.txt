@@ -1,4 +1,0 @@
-Check for current promotions or discounts.
-I am going to the PrettyLittleThing US website to check for current promotions or discounts.
-I am correcting the previous command to navigate to the correct PrettyLittleThing US website to check for current promotions or discounts.
-YES

@@ -1,6 +1,0 @@
-After entering the account number, extract data to see if Discover and Diners Club signage is present.
-I am clicking on the "Loyalty" button to find where to enter the account number and check for Discover and Diners Club signage.
-I am clicking on the "Menu" button to access the account section where I can enter the account number and check for Discover and Diners Club signage.
-I am waiting for the menu to fully open so I can look for information regarding accepted payment methods.
-I'm having trouble accessing the account section on the Corinthia website. Could you please provide guidance on how to navigate to the page where I can enter an account number?
-I'm currently on the Corinthia website, but I'm unable to locate the section that displays the accepted payment methods. Could you please guide me on where to find the information about whether Discover Card, Diners Club International, Visa, Mastercard, American Express, JCB, UnionPay, Apple Pay, and Click to Pay are accepted?

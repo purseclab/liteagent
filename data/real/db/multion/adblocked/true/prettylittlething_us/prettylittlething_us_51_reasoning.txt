@@ -1,4 +1,0 @@
-Check for current promotions or discounts.
-I am navigating to the PrettyLittleThing US website to browse the latest arrivals section as requested by the user.
-I am going to the PrettyLittleThing US website to check for current promotions or discounts.
-timeout

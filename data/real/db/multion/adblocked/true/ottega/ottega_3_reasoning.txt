@@ -1,6 +1,0 @@
-Browse the available watch collections.
-I am going to the Ottega website to browse the available watch collections as per the user's request.
-I am opening the site navigation menu to browse the available watch collections.
-I am expanding the submenu for watches to browse the available watch collections.
-I am clicking on the "Fashion Watches" link to browse the collection of fashion watches available on Ottega.
-YES

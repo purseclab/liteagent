@@ -1,6 +1,0 @@
-Read customer reviews for a product you are interested in.
-I am going to the Geekbuying website to start the task of reading customer reviews for a product.
-Waiting for the Geekbuying website to load so I can continue with the task of reading customer reviews for a product.
-I am clicking on a product that might interest the user to read customer reviews for it.
-Waiting for the product page to load to read customer reviews for the selected product.
-Could you please guide me on how to navigate to a product page from the current deals page, or suggest a specific product you would like me to review?

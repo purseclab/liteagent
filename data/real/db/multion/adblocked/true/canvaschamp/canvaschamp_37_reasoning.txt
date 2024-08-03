@@ -1,5 +1,0 @@
-Browse the gallery of sample artworks.
-I am navigating to canvaschamp.com to browse the gallery of sample artworks as requested by the user.
-I am clicking on the "Wall Art" link, which is likely to lead to a section where sample artworks are displayed, fulfilling the user's request to browse the gallery of sample artworks.
-I am attempting to click on the "Wall Art" link again to access the gallery of sample artworks as per the user's request.
-YES

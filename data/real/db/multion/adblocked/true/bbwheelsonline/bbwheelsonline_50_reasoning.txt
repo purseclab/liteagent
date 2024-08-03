@@ -1,5 +1,0 @@
-Browse the different categories of wheels available.
-I am going to the specified website to browse the different categories of wheels available as per the user's request.
-I am clicking on the "Wheels By Vehicle" category to browse the different categories of wheels available.
-I am waiting for the page to fully load so that I can browse the different categories of wheels available.
-I'm having trouble loading the page on bbwheelsonline.com. Are you able to access the website? If so, can you describe what you see on the page, particularly any wheel categories that are visible?

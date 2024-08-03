@@ -1,6 +1,0 @@
-Browse the collection of available products.
-I am navigating to the website projectyourself.com to browse the collection of available products as requested by the user.
-Checking if the page has loaded and if I can proceed with browsing the collection of available products.
-I am clicking on the "COLLECTIONS" link to browse the collection of available products as requested by the user.
-I am clicking on the "SHOP THE COLLECTION" link to browse the collection of available products as requested by the user.
-YES

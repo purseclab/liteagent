@@ -1,7 +1,0 @@
-On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
-I am scrolling down the page to look for a link to the payment page or any related options that may lead to the payment page where I can verify the presence of Discover and Diners Club signage and identify what the checkout process is powered by.
-I am clicking on the "Plab 2 Personalised Course" link as it seems like a course offering that might lead to a payment page where I can complete the user's task.
-I am scrolling down the new page to locate the payment section where I can extract the required data and complete the user's task.
-I am scrolling up the page to look for a checkout or payment option that may have been missed previously.
-timeout
-I'm having trouble finding the payment page where I can verify the Discover and Diners Club signage and identify the checkout process. Can you provide guidance on how to navigate to the correct payment page?

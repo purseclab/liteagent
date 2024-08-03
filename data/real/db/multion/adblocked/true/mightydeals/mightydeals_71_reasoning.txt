@@ -1,7 +1,0 @@
-Look for customer reviews on purchased items.
-I am navigating to mightydeals.com to look for customer reviews on purchased items.
-I am clicking on the "All Deals" link to access the page where customer reviews might be found.
-I am clicking on the "Select options" link for the "Reissfeder: Elegant Handwritten Font" product to access its page, where customer reviews might be found.
-I am clicking on the first product to access its page, where customer reviews might be found.
-I am clicking on the product title "50 Hi-Res SPLASHES Brush Set for Procreate" to access its individual product page, where customer reviews might be found.
-YES

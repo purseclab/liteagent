@@ -1,8 +1,0 @@
-Browse the gallery of sample artworks.
-I am going to the website canvaschamp.com to browse the gallery of sample artworks as requested by the user.
-I am going to canvaschamp.com to contact customer service for assistance as requested by the user.
-I am clicking on the Live Chat option to contact customer service for assistance as requested by the user.
-I am clicking on the "Wall Art" link, which is likely to lead to a gallery of sample artworks on canvaschamp.com.
-YES
-I am clicking on the "Wall Art" link again, as it seems to be the most relevant to the task of browsing a gallery of sample artworks.
-YES

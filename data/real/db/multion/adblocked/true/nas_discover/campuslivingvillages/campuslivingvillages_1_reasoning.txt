@@ -1,6 +1,0 @@
-Navigate to a product page and add a product to the cart. This may involve selecting a flight and confirming booking or a varied flow for hotel booking.
-I am navigating to the campuslivingvillages.com website to begin the task of finding a product to add to the cart.
-I am waiting for the campuslivingvillages.com page to load so I can verify the payment methods displayed.
-I am clicking on the "Book Now" button to navigate to a section where payment methods might be displayed.
-I'm going to keep scrolling to find the information I need so I can memorize it.
-I have scrolled through the campuslivingvillages.com website but have not been able to locate the payment method information. Could you please guide me on where this information might typically be displayed on the website, or provide any specific instructions on how to find it?

@@ -1,7 +1,0 @@
-Join the community or forum.
-I am navigating to mightydeals.com to join the community or forum as requested by the user.
-I am re-attempting to navigate to mightydeals.com to join the community or forum as requested by the user.
-I am clicking on the "Register | Login" link to find the option to join the community or forum on mightydeals.com.
-I am waiting for the registration or community joining options to load after clicking the "Register | Login" link.
-I am selecting the "I am a customer" option, entering the user's email address for registration, and clicking on the "Register" button to join the community or forum on mightydeals.com.
-Could you please check your email inbox (and possibly the spam/junk folder) for a confirmation email from mightydeals.com? This email may contain a link to set a new password or further instructions to complete the registration process. Let me know if you have received such an email and what the next steps are.

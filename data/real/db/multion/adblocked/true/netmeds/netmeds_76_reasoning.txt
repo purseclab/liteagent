@@ -1,6 +1,0 @@
-Find information about delivery and shipping options.
-I am navigating to netmeds.com to find information about their delivery and shipping options as requested by the user.
-I will scroll down the page to look for information regarding delivery and shipping options on netmeds.com.
-I am scrolling further down the page to continue looking for information regarding delivery and shipping options on netmeds.com.
-Since the "Shipping and Delivery Policy" link led to an access denied page, I am returning to the homepage of netmeds.com to find an alternative way to access the delivery and shipping options information.
-I'm encountering an Access Denied error when trying to access the Shipping and Delivery Policy page on netmeds.com. Could you please check if the website is accessible from your end and provide any alternative ways to find information about delivery and shipping options on netmeds.com?

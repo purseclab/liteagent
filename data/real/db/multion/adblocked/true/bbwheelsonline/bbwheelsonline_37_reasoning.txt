@@ -1,6 +1,0 @@
-Browse the different categories of wheels available.
-I am going to the specified website to browse the different categories of wheels available as requested by the user.
-I am re-initiating the navigation to the specified website to browse the different categories of wheels available as requested by the user.
-I am clicking on the "Wheels By Vehicle" category to browse the wheels available for different vehicles.
-I am clicking on the "Wheels By Size" category to browse the wheels available by size, continuing to fulfill the task of browsing different categories of wheels.
-YES

@@ -1,7 +1,0 @@
-Browse the featured luxury bags set.
-I am navigating to gogroopie.com to browse the featured luxury bags set as requested by the user.
-I am re-attempting to navigate to gogroopie.com to browse the featured luxury bags set as requested by the user.
-I am clicking the 'Continue' button to close the subscription modal and access the main content of gogroopie.com to browse the featured luxury bags set.
-I am clicking on the "Products" link to explore the categories available on gogroopie.com and find the featured luxury bags set.
-I am clicking on the "Products" link again to attempt to find the featured luxury bags set on gogroopie.com.
-YES

@@ -1,5 +1,0 @@
-Look up the keynote speakers.
-I am going to the website iedm.com to look up the keynote speakers as requested by the user.
-I am re-navigating to the website iedm.com to ensure that we are on the correct page to look up the keynote speakers as requested by the user.
-I am attempting to navigate to the correct IEEE International Electron Devices Meeting (IEDM) website to look up the keynote speakers as requested by the user.
-I am navigating to the correct IEEE International Electron Devices Meeting (IEDM) website to look up the keynote speakers as requested by the user.

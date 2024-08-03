@@ -1,8 +1,0 @@
-On the payment page, extract data and verify whether Discover and Diners Club signage is present before entering the account number, and identify what the checkout process is powered by.
-I am clicking on the "Book Now" button to proceed towards making a booking, which should lead me to the payment page where I can verify the presence of Discover and Diners Club signage and identify what the checkout process is powered by.
-I am clicking on the "Australia" button, which may lead to a more specific selection process for accommodation and eventually to the payment page where I can verify the payment options and checkout process.
-I am clicking on the "Select City" textbox to proceed with selecting a city, which is a necessary step before I can continue towards the payment page where I can verify the payment options and checkout process.
-I am selecting Sydney as the city for accommodation, which is part of the process to proceed towards the payment page where I can verify the presence of Discover and Diners Club signage and identify what the checkout process is powered by.
-I am clicking on the "Select village" textbox to choose a specific village, which is necessary to proceed towards the payment page where I can verify the payment options and checkout process.
-I am clicking on the option for Western Sydney University Village Parramatta to proceed with the booking process, which should eventually lead to the payment page where I can verify the presence of Discover and Diners Club signage and identify what the checkout process is powered by.
-timeout

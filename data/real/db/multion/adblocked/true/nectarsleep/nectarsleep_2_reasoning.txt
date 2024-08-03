@@ -1,5 +1,0 @@
-Check the warranty information for a mattress.
-I am going to the Nectar Sleep website to check the warranty information for a mattress.
-I am reissuing the command to navigate to the Nectar Sleep website as the current URL indicates that the navigation was not successful previously. Once on the site, I will look for the warranty information for a mattress.
-I am clicking on the "Forever Warranty™" link which likely contains the warranty information for a mattress.
-YES

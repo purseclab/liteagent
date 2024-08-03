@@ -1,6 +1,0 @@
-Add a product to your wish list for future reference.
-I am going to the geekbuying.com website to add a product to the wishlist as per the user's request.
-I am re-attempting to navigate to the geekbuying.com website to add a product to the wishlist as per the user's request.
-I am clicking on the "Sign in" link to check if the user is already logged in or to navigate to the login page.
-I am clicking on the "Sign in" link again to check if the user is already logged in or to navigate to the login page, as there was no change in the browser content after the previous click.
-I have attempted to click on the "Sign in" link to access the login page and proceed with adding a product to your wishlist, but there seems to be no change in the page content. Could you please confirm if you are already logged in to geekbuying.com? If not, could you provide your login credentials? Additionally, can you describe what you see on the current page to help understand why the login process isn't working as expected?

@@ -1,7 +1,0 @@
-Add an item to the shopping cart or wishlist.
-I am navigating to the website projectyourself.com to add an item to the shopping cart or wishlist as per the user's request.
-I am clicking on the "SHOP" link to view the available items and then wait for the page to load so I can add an item to the shopping cart or wishlist.
-I am clicking on the "SHOP THE COLLECTION" link to view the items in the Wellness & Self-Care Collection and wait for the page to load so I can select an item to add to the shopping cart or wishlist.
-I am clicking on the "Nourishing Tree Of Life Orgone Pyramid" product to view its details and then wait for the page to load so I can add it to the shopping cart or wishlist.
-I am attempting to add the "Nourishing Tree Of Life Orgone Pyramid" to the shopping cart or wishlist.
-I seem to be stuck in a loop trying to add the "Nourishing Tree Of Life Orgone Pyramid" to the shopping cart or wishlist. Can you please guide me on where the "Add to Cart" or "Add to Wishlist" button is located on the product page?

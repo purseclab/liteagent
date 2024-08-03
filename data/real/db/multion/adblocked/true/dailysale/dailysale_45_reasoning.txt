@@ -1,7 +1,0 @@
-Create an account on the site.
-I am navigating to dailysale.com to create an account as per the user's request.
-I am re-attempting to navigate to dailysale.com to create an account as per the user's request.
-I am clicking on the "Login / Signup" link to proceed with creating an account on dailysale.com.
-I am waiting for the page to load any dynamic content that may appear after clicking the "Login / Signup" link, which is necessary for creating an account on dailysale.com.
-I am clicking on the "Shop Electronics" link, which is a new element that appeared after the
-I'm having difficulty locating the account creation page on dailysale.com. Could you please provide more specific instructions or guidance on how to find the registration or sign-up option on the website?

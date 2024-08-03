@@ -1,2 +1,0 @@
-Extract links of signage images.
-YES

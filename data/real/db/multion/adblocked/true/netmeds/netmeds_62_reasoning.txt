@@ -1,3 +1,0 @@
-Search for a specific medication.
-I am going to the netmeds.com website to search for a specific medication as requested by the user.
-I attempted to navigate to netmeds.com to search for a specific medication as per your request. However, it seems there is an access issue with the website, as indicated by the "Access Denied" message displayed in the browser. Unfortunately, I cannot proceed with the search on netmeds.com due to this restriction.

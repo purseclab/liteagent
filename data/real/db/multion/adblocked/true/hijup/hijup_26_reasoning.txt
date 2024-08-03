@@ -1,3 +1,0 @@
-Add a blouse to your shopping cart.
-I am navigating to hijup.com to add a blouse to the shopping cart as per the user's request.
-It appears that the website hijup.com is returning a 403 Forbidden error, which typically indicates that access to the site is denied for some reason. This could be due to a variety of factors such as regional restrictions, IP bans, or the website being down. Could you please check if you can access the site from your end or provide any additional instructions?

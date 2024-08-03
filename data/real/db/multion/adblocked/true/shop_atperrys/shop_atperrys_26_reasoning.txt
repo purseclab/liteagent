@@ -1,5 +1,0 @@
-Search for birthstone jewelry.
-I am navigating to the website shop.atperrys.com to search for birthstone jewelry as per the user's request.
-I am waiting for the shop.atperrys.com page to load so that I can search for birthstone jewelry as per the user's request.
-I am using the search function on the shop.atperrys.com website to search for birthstone jewelry as per the user's request.
-YES

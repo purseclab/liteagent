@@ -1,8 +1,0 @@
-Browse through the different smoking accessories available.
-I am navigating to grasscity.com to add a product to the shopping cart as per the user's request.
-I am going to the grasscity.com website to browse through the different smoking accessories available as per the user's request.
-I am re-issuing the navigation command to grasscity.com to fulfill the user's request to add a product to the shopping cart.
-I am re-issuing the command to navigate to grasscity.com to browse through the different smoking accessories available as per the user's request.
-I am adding the "Glasscity Beaker Ice Bong | 10 inch | Black" to the shopping cart as it is the first product listed with an "Add to Cart" button.
-YES
-YES

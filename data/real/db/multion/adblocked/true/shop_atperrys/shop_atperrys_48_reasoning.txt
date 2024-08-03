@@ -1,7 +1,0 @@
-Add a favorite item to the wishlist.
-I am navigating to the website shop.atperrys.com to add an item to the wishlist as per the user's request.
-I am re-attempting to navigate to the website shop.atperrys.com to add an item to the wishlist as per the user's request.
-I am clicking on the "Jewelry" category to find a product to add to the wishlist.
-I am waiting for the jewelry category page to load so I can select an item to add to the wishlist.
-I am clicking on the "Jewelry" category link again to attempt to load the jewelry items so I can select one to add to the wishlist.
-I'm having trouble accessing the Jewelry category on the website. The page is not updating after clicking the link. Could you please check if the website is working correctly on your end or provide an alternative way to access the products?

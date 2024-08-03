@@ -1,5 +1,0 @@
-Read customer reviews for a watch.
-I am going to the Brathwait website to read customer reviews for a watch as per the user's request.
-I am clicking on the "Reviews" link to read customer reviews for a watch as per the user's request.
-I am attempting to click on the "Reviews" link again to read customer reviews for a watch, as the browser content has not updated from the previous action.
-I'm having trouble accessing the customer reviews. The 'Reviews' link doesn't seem to be working. Could you please provide an alternative way to find customer reviews for a Brathwait watch, or confirm if reviews are available on this website?

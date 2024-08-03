@@ -1,7 +1,0 @@
-Create an account or log in to your existing account.
-I am navigating to littledesire.com to create an account or log in as per the user's request.
-I am re-attempting to navigate to littledesire.com to create an account or log in as per the user's request.
-I am clicking on the "Login" link to either log in to an existing account or to find the option to create a new account as per the user's request.
-I am waiting for the login page to load to check for options to log in or create an account.
-I am clicking on the "Register" link to navigate to a page where I can either create a new account or find an option to log in to an existing account.
-I've attempted to navigate to the login and registration sections of littledesire.com, but it appears that the page content isn't updating as expected after clicking on the "Login" and "Register" links. Are you experiencing any issues with the website's functionality, or can you provide alternative instructions for logging in or creating an account on littledesire.com?

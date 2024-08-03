@@ -1,7 +1,0 @@
-Find the contact information for the company.
-I am going to the rcmoment.com website to find the contact information for the company as requested by the user.
-I am re-issuing the command to navigate to rcmoment.com to find the contact information for the company as requested by the user.
-I am clicking on the icon labeled "icon_customer_service" which is likely to lead to the contact information for the company.
-I am waiting for the page to load after clicking on the customer service icon, which should lead to the company's contact information.
-I am scrolling down the page to look for the contact information in the footer or any other section that might contain it.
-I have attempted to access the contact information by clicking on the customer service icon and scrolling down the page, but the page content has not changed, and I might be at the bottom of the page. Could you provide any specific instructions on where to find the contact information on the rcmoment.com website, or can you confirm if the website is loading correctly for you?

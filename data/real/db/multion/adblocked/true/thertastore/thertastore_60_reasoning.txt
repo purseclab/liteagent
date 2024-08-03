@@ -1,7 +1,0 @@
-Find information about the shipping policies.
-I am navigating to thertastore.com to find information about their shipping policies as requested by the user.
-Re-issuing the navigation command to go to thertastore.com to find information about their shipping policies, as the previous attempt did not result in the expected page content.
-I am clicking on the "Free Shipping" link which might contain information about the shipping policies.
-Attempting to click on the "Free Shipping" link again to access the shipping policies information.
-I am clicking on the "View Details" link which may contain the detailed shipping policies information.
-It seems that clicking on the "Free Shipping" link is not leading to any changes in the browser content, which may indicate an issue with the website's interactivity. Could you please confirm if the "Free Shipping" link is clickable on your end, or provide an alternative method to access the shipping policy information on the website?

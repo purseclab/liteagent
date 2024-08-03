@@ -1,5 +1,0 @@
-Find the contact information for the company.
-I am going to the website rcmoment.com to find the contact information for the company as requested by the user.
-I am re-issuing the command to navigate to rcmoment.com to find the contact information for the company as requested by the user.
-I am clicking on the customer service icon link which is likely to lead to the contact information for the company.
-Checking if the click on the customer service icon has led to the display of the company's contact information.

@@ -1,7 +1,0 @@
-Check the best-selling products.
-I am going to the selectblinds.com website to check for the best-selling products as per the user's request.
-I am re-attempting to navigate to the selectblinds.com website to check for the best-selling products as per the user's request.
-I am hovering over the "Shop By" button to see if there is a dropdown menu that includes a best-selling products section.
-I am using the search function to find the best-selling products on selectblinds.com.
-I am scrolling down to view the search results for best-selling products on selectblinds.com.
-YES

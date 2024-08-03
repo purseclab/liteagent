@@ -1,5 +1,0 @@
-Explore the latest product arrivals.
-I am going to the website begears.com to explore the latest product arrivals as requested by the user.
-I am re-attempting to navigate to begears.com to explore the latest product arrivals as requested by the user.
-I am clicking on the link to one of the latest product arrivals to explore it as requested by the user.
-YES

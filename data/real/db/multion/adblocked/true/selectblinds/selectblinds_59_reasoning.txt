@@ -1,7 +1,0 @@
-Browse the different categories of blinds available.
-I am navigating to selectblinds.com to browse the different categories of blinds available as per the user's request.
-I am waiting for the selectblinds.com page to load so I can confirm that I can view the categories of blinds available.
-I am hovering over the "Window Blinds & Shades" category to browse the different types of blinds available in this category.
-I am hovering over the "Curtains" category to browse the different types of curtains available.
-I am hovering over the "Motorization" category to browse the different types of motorized blinds and shades available.
-YES

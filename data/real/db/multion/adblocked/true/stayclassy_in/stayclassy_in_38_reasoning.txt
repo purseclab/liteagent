@@ -1,7 +1,0 @@
-Add an item to the shopping cart
-I am navigating to the website "stayclassy.in" to add an item to the shopping cart as per the user's request.
-I am re-issuing the navigation command to "stayclassy.in" to proceed with the task of adding an item to the shopping cart.
-I am clicking on the "Phone Cases" category to view the items available for purchase and to add one to the shopping cart.
-I am attempting to click on the "Phone Cases" category again to view the items available for purchase and to add one to the shopping cart.
-I am clicking on the "Acrylic Wall Photo" category to view the items available for purchase and to add one to the shopping cart, as the previous attempt with "Phone Cases" did not yield the expected results.
-I have attempted to click on various product categories on "stayclassy.in" to add an item to the shopping cart, but the website content isn't changing, which suggests there might be an issue with the site's interactivity or my ability to navigate it. Can you confirm if the website is working correctly on your end and provide any specific instructions on how to navigate to a product page or add an item to the cart on this particular website?

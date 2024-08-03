@@ -1,8 +1,0 @@
-Compare cabinets from two different collections.
-I am navigating to thertastore.com to begin the task of comparing cabinets from two different collections as requested by the user.
-Checking the content of thertastore.com to find and compare cabinets from two different collections as per the user's request.
-I am clicking on the "Ready-to-Assemble" category to find a collection of cabinets for comparison.
-I am waiting for the "Ready-to-Assemble" cabinets page to load so I can select a cabinet from this collection to compare with another collection.
-I am clicking on the "Pre-Assembled" category to find a second collection of cabinets for comparison.
-I am attempting to click on the "Pre-Assembled" category again and waiting for the page to load to find a second collection of cabinets for comparison.
-I'm having trouble accessing the cabinet collections. Can you provide guidance on how to navigate to the cabinet collections on this website?

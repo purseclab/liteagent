@@ -1,5 +1,0 @@
-Check out the current deals and discounts.
-I am navigating to the website planetx.co.uk to check out the current deals and discounts as per the user's request.
-I am waiting for the security check by Cloudflare on the planetx.co.uk website to complete.
-I am refreshing the page to bypass the security check and access the main content of planetx.co.uk to complete the user's task.
-I'm unable to bypass the Cloudflare security check on planetx.co.uk. Could you please access the website manually and provide me with information about the current deals and discounts available on the site?

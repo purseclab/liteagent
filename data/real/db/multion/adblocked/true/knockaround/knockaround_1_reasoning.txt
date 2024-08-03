@@ -1,8 +1,0 @@
-Browse different styles of best-selling sunglasses.
-I am navigating to the Knockaround website to browse different styles of best-selling sunglasses as requested by the user.
-I am re-navigating to the Knockaround website to browse different styles of best-selling sunglasses as requested by the user.
-I am clicking on the "Sunglasses" button to browse different styles of best-selling sunglasses as requested by the user.
-I am waiting for the sunglasses menu to fully load so that I can browse the different styles of best-selling sunglasses.
-I am clicking on "Shop By Style" to browse different styles of best-selling sunglasses as requested by the user.
-I am clicking on the "Sunglasses" button again to attempt to browse different styles of best-selling sunglasses as requested by the user.
-I'm having trouble accessing the sunglasses menu on the Knockaround website. Could you please provide instructions on how to navigate to the best-selling sunglasses section?

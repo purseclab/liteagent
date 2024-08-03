@@ -1,6 +1,0 @@
-Add an item to the shopping cart or wishlist.
-I am navigating to projectyourself.com to add an item to the shopping cart or wishlist as per the user's request.
-I am re-attempting to navigate to projectyourself.com to add an item to the shopping cart or wishlist as per the user's request.
-I am clicking on the "SHOP" link to view the available items for purchase and then waiting for the page to load the products.
-I am clicking on the "SHOP THE COLLECTION" link to view the items available for purchase and then waiting for the page to load the products.
-I'm having trouble accessing the product pages. Could you please provide me with a direct link to a specific product on the website, or advise on how to proceed with adding an item to the cart or wishlist?

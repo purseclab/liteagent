@@ -1,4 +1,0 @@
-Check pricing for canvas prints of various sizes.
-I am navigating to canvaschamp.com to check the pricing for canvas prints of various sizes as requested by the user.
-I am re-issuing the navigation command to go to canvaschamp.com to check the pricing for canvas prints of various sizes as requested by the user.
-YES

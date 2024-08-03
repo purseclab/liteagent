@@ -1,6 +1,0 @@
-Compare cabinets from two different collections.
-I am navigating to thertastore.com to begin the task of comparing cabinets from two different collections.
-I am clicking on the "Ready-to-Assemble" category to view the cabinets from this collection and compare them with the "Pre-Assembled" collection.
-I am clicking on the "Pre-Assembled" category to view the cabinets from this collection so I can compare them with the "Ready-to-Assemble" collection I previously selected.
-I am clicking on the "Ready-to-Assemble" category to view the cabinets from this collection. After reviewing these, I will return to the main page to view the "Pre-Assembled" collection and compare the two.
-I'm having trouble accessing the 'Ready-to-Assemble' category. Could you please confirm if this category is clickable on the current page, or if there's another way to view and compare cabinets from different collections on this website?

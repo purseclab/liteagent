@@ -1,4 +1,0 @@
-Add a favorite item to the wishlist.
-I am navigating to the website shop.atperrys.com to add an item to the wishlist as per the user's request.
-I am clicking on a product link to navigate to its page, where I expect to find an option to add the item to the wishlist.
-Could you please confirm if the website shop.atperrys.com has a wishlist feature, and if so, how to access it? Additionally, is user login required to use the wishlist function?

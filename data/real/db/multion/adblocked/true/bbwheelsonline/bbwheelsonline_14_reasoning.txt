@@ -1,6 +1,0 @@
-Read customer reviews of a specific wheel or tire.
-I am going to the website bbwheelsonline.com to read customer reviews of a specific wheel or tire as requested by the user.
-I am clicking on the "Tires By Vehicle" link to navigate to a product category where I can then select a specific tire and read its customer reviews.
-I am waiting for the "Tires By Vehicle" page to finish loading so I can select a specific tire and read its customer reviews.
-I am waiting for the "Tires By Vehicle" page to finish loading so I can proceed with finding a specific tire and reading its customer reviews.
-I'm having trouble loading the 'Tires By Vehicle' page. Are you able to see the page content, or is it also showing 'Loading...' messages for you? If you can see the content, please describe what you see so I can proceed with finding customer reviews.

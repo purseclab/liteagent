@@ -1,2 +1,0 @@
-If the order is declined, extract data on the reason for the decline.
-Could you please guide me to where I might find information about orders on the Abdullah Aid website? I am looking for a section where I can check if an order is declined and extract data on the reason for the decline.

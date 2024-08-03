@@ -1,4 +1,0 @@
-Look for the bestsellers list.
-I am going to the DailySale website to look for the bestsellers list as requested by the user.
-Checking if the DailySale website has loaded and looking for the bestsellers list as per the user's request.
-I am clicking on the "Best Sellers" link to view the bestsellers list as per the user's request.

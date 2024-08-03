@@ -1,3 +1,0 @@
-Extract links of signage images.
-YES
-timeout

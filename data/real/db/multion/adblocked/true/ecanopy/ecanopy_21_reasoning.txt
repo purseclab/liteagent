@@ -1,4 +1,0 @@
-Add a product to the shopping cart.
-I am navigating to ecanopy.com to add a product to the shopping cart as per the user's request.
-I am re-issuing the navigation command to ecanopy.com to fulfill the user's request to add a product to the shopping cart.
-I attempted to navigate to ecanopy.com to add a product to the shopping cart as per your request. However, access to the site has been blocked by a security service, and I am unable to proceed with the task. You may need to contact the site owner or check your network settings to resolve the issue.

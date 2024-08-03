@@ -1,2 +1,0 @@
-Look at the color options for a specific blind.
-timeout

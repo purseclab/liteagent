@@ -1,8 +1,0 @@
-Check pricing for canvas prints of various sizes.
-I am going to the CanvasChamp website to check the pricing for canvas prints of various sizes as requested by the user.
-I am clicking on the radio button for the 11" x 14" canvas size to reveal its price.
-I am clicking on the radio button for the 12" x 12" canvas size to reveal its price.
-I am clicking on the radio button for the 16" x 16" canvas size to reveal its price.
-I am clicking on the radio button for the 16" x 20" canvas size to reveal its price.
-I am clicking on the radio button for the 18" x 24" canvas size to reveal its price.
-It seems that I am unable to progress with gathering the pricing information for all the canvas print sizes as I am stuck in a loop. Would you prefer that I continue checking each size individually, or is there a different method you would like me to use to view all the prices at once?

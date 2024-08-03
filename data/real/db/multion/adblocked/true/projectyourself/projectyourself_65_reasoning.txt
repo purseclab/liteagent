@@ -1,8 +1,0 @@
-Find information about the company’s mission and vision.
-I am navigating to the website projectyourself.com to find information about the company's mission and vision as requested by the user.
-I am clicking on the "ABOUT" link which is likely to contain information about the company's mission and vision.
-I am waiting for the ABOUT page to fully load so I can search for the company's mission and vision information.
-I am clicking on the "ABOUT US" section to access the information about the company's mission and vision.
-I am attempting to click on the "ABOUT US" section again to access the company's mission and vision information, as the previous click action did not result in a page change.
-I am scrolling down the "About Us" page to find the company's mission and vision information.
-I'm having trouble accessing the 'About Us' page to find information about the company's mission and vision. Could you please check if the website is working correctly and provide any visible information about Project Yourself's mission and vision?

@@ -1,8 +1,0 @@
-Investigate the shipping details and estimated delivery time for the fireplace.
-I am going to the electricfireplacesdepot.com website to find the contact information for customer service or support as requested by the user.
-I am going to the specified website to investigate the shipping details and estimated delivery time for a fireplace.
-I am clicking on the "Contact Us" link to find the contact information for customer service or support as requested by the user.
-I am clicking on the "Why Buy From Us" link, which might contain shipping and delivery information.
-YES
-I am attempting to click on the "Why Buy From Us" link again to access shipping and delivery information, as the previous click did not update the browser content.
-YES

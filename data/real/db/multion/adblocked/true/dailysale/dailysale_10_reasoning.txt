@@ -1,6 +1,0 @@
-Find the contact information for the company.
-I am navigating to dailysale.com to find the contact information for the company as requested by the user.
-I am waiting for the dailysale.com page to load so I can find the company's contact information.
-I am scrolling down the page to look for the contact information for DailySale, which is often located in the footer of the website.
-I'm continuing to scroll down the dailysale.com page to locate the company's contact information.
-I have scrolled through the DailySale website but have not been able to locate the contact information. Could you provide any guidance on where to find the contact information on the DailySale website, or do you know of any specific page or section where it might be located?

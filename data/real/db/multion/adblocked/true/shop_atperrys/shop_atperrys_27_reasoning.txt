@@ -1,3 +1,0 @@
-Find information about shipping and returns.
-I am going to the specified website to find information about shipping and returns as requested by the user.
-timeout

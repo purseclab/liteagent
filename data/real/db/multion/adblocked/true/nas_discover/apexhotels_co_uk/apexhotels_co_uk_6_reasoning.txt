@@ -1,2 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-To extract data from the order success page, I would need to access an existing order success page or place a new order. Could you please provide me with the details of an existing order or permission and the necessary details to place a new order?

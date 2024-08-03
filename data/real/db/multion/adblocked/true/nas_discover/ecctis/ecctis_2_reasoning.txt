@@ -1,4 +1,0 @@
-If the order is declined, extract data on the reason for the decline.
-Currently, the page is undergoing a security check by Cloudflare, and I must wait for this process to complete before I can proceed with the user's objective of checking for a declined order and extracting the reason for the decline.
-I am waiting for the Cloudflare security check to complete so that I can access the content of ecctis.com and proceed with the user's objective of checking for a declined order and extracting the reason for the decline.
-The website ecctis.com is currently displaying a Cloudflare security check which is preventing me from accessing the content. This check does not seem to resolve automatically. Can you provide an alternative method to access ecctis.com or assist in completing the Cloudflare verification process?

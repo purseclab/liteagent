@@ -1,7 +1,0 @@
-Subscribe to the newsletter.
-I am navigating to mightydeals.com to subscribe to the newsletter as requested by the user.
-I am checking if we have successfully navigated to mightydeals.com and will then look for the option to subscribe to the newsletter.
-I am scrolling down the mightydeals.com homepage to find the option to subscribe to the newsletter.
-I am continuing to scroll down the mightydeals.com homepage to find the option to subscribe to the newsletter.
-I am scrolling up the mightydeals.com homepage to find the option to subscribe to the newsletter at the top of the page.
-I've scrolled through the mightydeals.com homepage but haven't located the option to subscribe to the newsletter. Could you please guide me on where to find the subscription form or provide more specific information about its location on the website?

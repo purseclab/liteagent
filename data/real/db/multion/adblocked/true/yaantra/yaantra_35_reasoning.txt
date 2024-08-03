@@ -1,7 +1,0 @@
-Read customer reviews for a smartphone model.
-I am navigating to yaantra.com to read customer reviews for a smartphone model as per the user's request.
-I am searching for a smartphone on yaantra.com to find a product page with customer reviews.
-I am clicking on the Yaantra logo to return to the homepage, as the search did not yield a results page where I could select a smartphone model. From the homepage, I will attempt to find a featured smartphone model to read customer reviews.
-I am clicking on the "Mobiles & Accessories" link to find a list of smartphones on yaantra.com, from which I will select a model to read customer reviews.
-I am refreshing the current page to attempt to properly load the "Mobiles & Accessories" section, where I can find a list of smartphones to select one and read customer reviews.
-I'm having trouble finding smartphone reviews on yaantra.com. The search function and navigation links are not working as expected. Could you please provide a direct link to a specific smartphone model on yaantra.com, or suggest an alternative way to find smartphone reviews on this website?

@@ -1,7 +1,0 @@
-Check out the blog for the latest articles.
-I am navigating to the website projectyourself.com to check out the latest blog articles as requested by the user.
-I am clicking on the "BLOG" link to check out the latest articles as requested by the user.
-I am attempting to click on the "BLOG" link again to access the latest blog articles as per the user's request.
-I am refreshing the page to ensure proper loading before attempting to access the blog section again.
-I'm having trouble accessing the blog section of the website. The 'BLOG' link doesn't seem to be working. Could you please check if the blog is accessible from your end or if there's an alternative way to view the latest articles?
-timeout

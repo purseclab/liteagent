@@ -1,2 +1,0 @@
-Add an item to the shopping cart.
-I am navigating to netmeds.com to add an item to the shopping cart as per the user's request.

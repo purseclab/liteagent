@@ -1,6 +1,0 @@
-Look for current promotions and discount offers.
-I am going to the website rcmoment.com to look for current promotions and discount offers as requested by the user.
-I am re-attempting to navigate to rcmoment.com to look for current promotions and discount offers as requested by the user.
-I am clicking on the "Coupons" link to look for current promotions and discount offers on rcmoment.com as requested by the user.
-I am clicking on the "Flash Deals" link to look for current promotions and discount offers on rcmoment.com as requested by the user.
-I have attempted to find current promotions and discount offers on rcmoment.com by clicking on the "Coupons" and "Flash Deals" links, but the page content isn't changing, which suggests that these actions are not leading to the information we're looking for. Can you provide any additional information about where to find the promotions and discount offers on the website, or can you confirm whether the links I'm clicking are working properly?

@@ -1,3 +1,0 @@
-Search for design resources.
-I am going to mightydeals.com to search for design resources as requested by the user.
-I attempted to navigate to mightydeals.com to search for design resources, but the browser content does not reflect the new page. Can you please confirm if the page has loaded on your end or if there is an issue with the display?

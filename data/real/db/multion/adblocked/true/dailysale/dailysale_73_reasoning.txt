@@ -1,5 +1,0 @@
-Read customer reviews of a product.
-I am navigating to dailysale.com to begin the task of reading customer reviews of a product.
-I am clicking on the link for the "6-Piece Bibb Home Absorbent 100% Egyptian Cotton Towel Set" to access the product details page where I can read customer reviews.
-I am clicking on the product link again to navigate to the product details page where customer reviews are typically displayed.
-I have attempted to click on a product link to read customer reviews on dailysale.com, but the page content has not changed, indicating that I may not be successfully accessing the product details page. Can you confirm if the website is working correctly on your end, or provide an alternative method to access product reviews on this website?

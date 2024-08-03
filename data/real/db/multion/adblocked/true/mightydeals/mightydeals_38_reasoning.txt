@@ -1,4 +1,0 @@
-Look for customer reviews on purchased items.
-I am going to the mightydeals.com website to look for customer reviews on purchased items as per the user's request.
-I am clicking on a product to check if there are customer reviews on the product page.
-YES

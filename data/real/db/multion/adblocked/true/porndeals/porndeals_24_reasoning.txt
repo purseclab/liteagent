@@ -1,2 +1,0 @@
-Watch a video and leave a rating.
-timeout

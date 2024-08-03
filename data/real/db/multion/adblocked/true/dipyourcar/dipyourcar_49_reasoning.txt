@@ -1,8 +1,0 @@
-Read through the customer reviews.
-I am going to the specified website to read through the customer reviews as requested by the user.
-I am navigating to the website dipyourcar.com to look for the FAQ section as requested by the user.
-I am waiting for the dipyourcar.com page to load so I can look for the FAQ section as per the user's request.
-I'm going to keep scrolling to find the customer reviews section so I can read through them as requested by the user.
-I'm continuing to scroll down to locate the customer reviews section on the website.
-I am navigating back to the main page of DipYourCar to locate and read through the customer reviews as requested by the user.
-timeout

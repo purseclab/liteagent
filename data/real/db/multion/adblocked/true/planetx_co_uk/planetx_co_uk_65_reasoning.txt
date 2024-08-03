@@ -1,4 +1,0 @@
-Use the search feature to find a specific bike accessory.
-I am navigating to the website planetx.co.uk to use the search feature and find a specific bike accessory as per the user's request.
-I am navigating to the website planetx.co.uk to begin the task of comparing at least two different bicycle models.
-timeout

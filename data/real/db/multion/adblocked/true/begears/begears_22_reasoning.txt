@@ -1,7 +1,0 @@
-Browse through different product categories.
-I am going to the website begears.com as instructed by the user to browse through different product categories.
-I am waiting for the begears.com website to load so I can browse through different product categories as per the user's request.
-I am clicking on the "Accessories" category to browse products in that category.
-I am clicking on the "Guitar Parts" category to browse products in that category as part of the task to browse through different product categories.
-I am clicking on the "Watch" category to browse products in that category, continuing the task of browsing through different product categories.
-YES

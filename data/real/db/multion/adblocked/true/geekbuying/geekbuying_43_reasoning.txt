@@ -1,5 +1,0 @@
-Check the current deals and discounts available.
-I am navigating to the geekbuying.com deals page to check the current deals and discounts available as requested by the user.
-I am going to the Geekbuying website to add a product to the wishlist as per the user's request.
-YES
-timeout

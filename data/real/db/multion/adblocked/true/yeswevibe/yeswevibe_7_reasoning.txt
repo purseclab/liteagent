@@ -1,5 +1,0 @@
-Browse the different collections of boots available on the site.
-I am going to the website yeswevibe.com to browse the different collections of boots as requested by the user.
-I am clicking on the "Boots" category to browse the different collections of boots available on the site as requested by the user.
-I am waiting for the boots collections to load after clicking on the "Boots" category link.
-I'm having trouble accessing the boots collection. The page is not changing after clicking the 'Boots' link. Could you please verify if the website is working correctly or provide an alternative way to browse the boot collections?

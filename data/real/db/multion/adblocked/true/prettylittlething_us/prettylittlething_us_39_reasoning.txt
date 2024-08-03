@@ -1,2 +1,0 @@
-Check for current promotions or discounts.
-I am navigating to the PrettyLittleThing US website to check for current promotions or discounts as requested by the user.

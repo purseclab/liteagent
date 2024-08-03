@@ -1,7 +1,0 @@
-Compare prices of different mattress sizes.
-I am navigating to nectarsleep.com to compare prices of different mattress sizes as requested by the user.
-I am clicking on the "Mattresses" link to view the different mattress sizes and their prices for comparison.
-I am clicking on the "Mattresses" link again to ensure that I am on the page where I can compare the prices of different mattress sizes.
-I am selecting the size dropdown to view and compare prices for different mattress sizes.
-I am opening the size dropdown to view and compare prices for different mattress sizes.
-I'm having trouble accessing the different mattress sizes and their prices. Could you please check if the 'Select Size' dropdown is working on the website and provide me with the sizes and prices you can see?

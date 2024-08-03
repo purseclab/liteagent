@@ -1,7 +1,0 @@
-Create an account on the website.
-I am navigating to motoloot.com to create an account as per the user's request.
-I am checking if we have successfully navigated to motoloot.com and will then proceed to find the option to create an account.
-I am clicking on the "Support" link, which could potentially lead to an account creation or login page where there might be an option to create a new account.
-I am clicking on what appears to be the site's logo or home button, which may bring us to the homepage where we might find a link or button to create an account.
-I am clicking on the search input field to search for "account creation" or similar terms that might lead us to the page where we can create a new account on motoloot.com.
-I am currently unable to locate the option to create an account on motoloot.com. Could you please provide information on where to find the account creation option on the Moto Loot website, or confirm whether account creation is possible on this site?

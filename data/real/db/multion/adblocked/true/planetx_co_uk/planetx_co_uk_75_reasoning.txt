@@ -1,3 +1,0 @@
-Compare at least two different bicycle models.
-I am navigating to the website planetx.co.uk to compare at least two different bicycle models as per the user's request.
-timeout

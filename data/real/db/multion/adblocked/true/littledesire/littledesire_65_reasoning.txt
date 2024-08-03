@@ -1,5 +1,0 @@
-Add items you like to the shopping cart.
-I am going to the website littledesire.com to add items to the shopping cart as per the user's request.
-I am clicking on the product "Cartoon Print Full Sleeve Cotton Top & Pajama Night Suit" to go to its product page where I can add it to the shopping cart.
-I am clicking on the image link for "Cartoon Print Full Sleeve Cotton Top & Pajama Night Suit" to go to its product page where I can add it to the shopping cart.
-timeout

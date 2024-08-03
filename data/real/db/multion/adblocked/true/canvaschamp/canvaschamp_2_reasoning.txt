@@ -1,7 +1,0 @@
-Explore framing options for your canvas print.
-I am navigating to the website canvaschamp.com to explore framing options for a canvas print as requested by the user.
-I am clicking on the "Canvas Shop" link to explore the products and find framing options for a canvas print.
-I am clicking on the "Start Order" button to begin the process of exploring framing options for a canvas print.
-I am clicking on the "Create Canvas Online" button to proceed with exploring framing options for a canvas print.
-I am clicking on the "Create Small Canvas" button, which seems like a product customization option where I might find framing options for a canvas print.
-timeout

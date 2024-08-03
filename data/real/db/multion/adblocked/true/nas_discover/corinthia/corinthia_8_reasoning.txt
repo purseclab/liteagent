@@ -1,3 +1,0 @@
-Extract links of signage images.
-I am opening the menu on the Corinthia website to look for signage images or a gallery section where such images might be found.
-YES

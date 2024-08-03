@@ -1,3 +1,0 @@
-Browse the available product categories.
-I am navigating to personalizationmall.com to browse the available product categories as requested by the user.
-It appears that there is an Error 403 Forbidden message on the page, which typically indicates that access to the website is being denied. This could be due to a variety of reasons such as IP blocking, website restrictions, or other access control measures in place. Could you please check if you are able to access the website from your end or provide any additional information that might help resolve this issue?

@@ -1,3 +1,0 @@
-Find current promotions or discounts.
-I am going to the website selectblinds.com to find current promotions or discounts as requested by the user.
-YES

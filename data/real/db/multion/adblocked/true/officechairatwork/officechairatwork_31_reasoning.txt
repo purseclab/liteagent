@@ -1,8 +1,0 @@
-Compare prices of different office chairs.
-I am navigating to the website officechairatwork.com to find information about bulk purchase discounts as requested by the user.
-I am navigating to the website officechairatwork.com to compare prices of different office chairs as requested by the user.
-I am scrolling down the page to look for information about bulk purchase discounts or a link that might lead to such information.
-I am reissuing the navigation command to go to officechairatwork.com to compare prices of different office chairs as requested by the user.
-I am continuing to scroll down the page to look for information about bulk purchase discounts or a link that might lead to such information.
-YES
-I have scrolled through the officechairatwork.com website but haven't found any information regarding bulk purchase discounts. Would you like me to try using the search function on the website to look for bulk purchase discounts, or should I attempt to contact customer support for this information? Please advise on how you would like me to proceed.

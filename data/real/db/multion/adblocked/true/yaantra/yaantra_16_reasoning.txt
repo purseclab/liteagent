@@ -1,7 +1,0 @@
-Register for an account on the website.
-I am navigating to yaantra.com to begin the process of registering for an account as requested by the user.
-I am re-attempting to navigate to yaantra.com as the previous attempt did not result in the correct page content.
-I am scrolling down on the yaantra.com homepage to find the option to register for an account as per the user's request.
-I'm going to keep scrolling to find the registration option on yaantra.com as per the user's request.
-I am clicking on the Yaantra logo to see if it refreshes the homepage and reveals any additional options for registration.
-I'm unable to find a registration option on the Yaantra website. Could you please provide guidance on how to register for an account on this site, or confirm if registration is possible?

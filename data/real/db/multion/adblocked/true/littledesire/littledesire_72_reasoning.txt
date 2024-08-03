@@ -1,6 +1,0 @@
-Compare prices of similar items.
-I am navigating to littledesire.com to compare prices of similar items as requested by the user.
-I am re-attempting to navigate to littledesire.com to compare prices of similar items as requested by the user.
-I am clicking on the "Western Wear" category to view items and compare their prices.
-I am scrolling down to view the items in the "Western Wear" category to find and memorize the price of the first item.
-YES

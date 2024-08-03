@@ -1,5 +1,0 @@
-Read customer reviews for a watch.
-I am going to the Brathwait website to read customer reviews for a watch as requested by the user.
-I am clicking on the "Reviews" link to read customer reviews for a watch as requested by the user.
-I am clicking on the "Reviews" link to access and read customer reviews for a watch as requested by the user.
-YES

@@ -1,6 +1,0 @@
-Create an account or log in.
-I am navigating to the PrettyLittleThing US website to create an account or log in as per the user's request.
-I am re-navigating to the PrettyLittleThing US website to create an account or log in as per the user's request, since the previous attempt did not result in the correct page being displayed.
-I am clicking on the "My Account" link to either create a new account or log in to an existing one, as per the user's objective.
-I am attempting to click on the "My Account" link again to access the account creation or login page, as the previous click did not result in a change in the browser content.
-I'm having trouble accessing the account creation or login page. Could you please check if there are any pop-ups or overlays blocking the page, and if not, provide alternative instructions on how to access the login or account creation page on this website?

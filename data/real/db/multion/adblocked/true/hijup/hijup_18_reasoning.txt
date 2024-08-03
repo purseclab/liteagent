@@ -1,4 +1,0 @@
-Browse the collection of blouses available on the site.
-I am going to the hijup.com website to add a blouse to the shopping cart as per the user's request.
-I am going to the hijup.com website to browse the collection of blouses as requested by the user.
-I have encountered a "403 Forbidden" error when attempting to access hijup.com, which means I do not have permission to view the page using the current method. This could be due to regional restrictions, IP bans, or other access control measures implemented by the website. Could you please provide guidance on how to proceed or check if you have access to the site from your location?

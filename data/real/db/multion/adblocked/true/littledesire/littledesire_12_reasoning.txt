@@ -1,9 +1,0 @@
-Read customer reviews on product pages.
-I am navigating to littledesire.com to read customer reviews on product pages as requested by the user.
-I am reissuing the command to navigate to littledesire.com because the current URL indicates that we are not on the correct website. Once on littledesire.com, I will look for product pages to read customer reviews.
-I am clicking on the "Western Wear" category to select a product and read its customer reviews.
-I am waiting for the Western Wear category page to load so that I can select a product and read its customer reviews.
-I am clicking on a product within the Western Wear category to proceed to its product page where I can read customer reviews.
-I'm going to scroll down the product page to find the customer reviews section.
-I'm continuing to scroll down the product page to find the customer reviews section so I can read the reviews and complete the task.
-I'm having trouble finding the customer reviews section on this product page. Could you please guide me on where to find the reviews or suggest an alternative product to check?

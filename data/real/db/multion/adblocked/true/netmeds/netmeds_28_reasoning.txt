@@ -1,3 +1,0 @@
-Add an item to the shopping cart.
-I am navigating to netmeds.com to add an item to the shopping cart as per the user's request.
-It appears that access to Netmeds.com is denied, as indicated by the error message and reference number displayed on the page. This could be due to regional restrictions or other access control measures. Would you like to try accessing a different website or have any other tasks in mind that I can assist you with?

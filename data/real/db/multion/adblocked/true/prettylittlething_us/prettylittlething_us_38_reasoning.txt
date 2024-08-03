@@ -1,7 +1,0 @@
-Read customer reviews on a product.
-I am going to the PrettyLittleThing US website to read customer reviews on a product.
-I am clicking on the "DRESSES" category to find a product and read its customer reviews.
-I am clicking on "View All Dresses" to select a specific dress and read its customer reviews.
-I am clicking on a dress product to view its details and read customer reviews.
-I am scrolling down the product detail page to find the customer reviews section.
-Could you please guide me on how to find customer reviews on the PrettyLittleThing website? The layout might be different from what I expected, and I'm having trouble locating the reviews section. Alternatively, if you know of a specific product that has visible reviews, could you point me towards that product?

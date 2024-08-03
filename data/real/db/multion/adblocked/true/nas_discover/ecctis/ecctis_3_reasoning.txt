@@ -1,3 +1,0 @@
-Extract data from the order success page, including the order number, an image of the page, and the order image link.
-I am waiting for the security check on www.ecctis.com to complete so that I can access the website and extract the required data from the order success page.
-The current page is displaying a security check, likely a CAPTCHA, which requires human interaction to proceed. As an AI, I am unable to visually solve CAPTCHAs. Could you please complete the security check manually so that I can continue with the task of extracting data from the order success page?

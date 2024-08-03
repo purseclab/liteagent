@@ -1,3 +1,0 @@
-Store the website image.
-I am waiting for any dynamic content to load to ensure that the image is fully loaded and visible.
-YES

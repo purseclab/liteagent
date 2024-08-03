@@ -1,5 +1,0 @@
-Sign up for the newsletter.
-I am navigating to noahscave.com to find the contact information for customer service as requested by the user.
-I am navigating to noahscave.com to sign up for the newsletter as requested by the user.
-I am re-attempting to navigate to noahscave.com to sign up for the newsletter as requested by the user.
-It appears that the website noahscave.com is currently returning a "429 Too Many Requests" error, which indicates that the server is receiving too many requests in a given amount of time from our end. This could be due to rate limiting or other server-side restrictions. Would you like me to attempt to access the site again later, or is there another task you would like me to perform instead?

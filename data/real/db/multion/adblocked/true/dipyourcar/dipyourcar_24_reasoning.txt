@@ -1,6 +1,0 @@
-Browse the available beginner kits.
-I am going to the website dipyourcar.com to browse the available beginner kits as requested by the user.
-I am waiting for the dipyourcar.com website to load so I can browse the available beginner kits.
-I am clicking on the "Car & Truck Kits" link which should contain the beginner kits that the user wants to browse.
-I am clicking on the "Car & Truck Kits" link again to browse the available beginner kits as per the user's request.
-I'm having trouble accessing the Car & Truck Kits section to browse beginner kits. Could you please confirm if this is the correct section for beginner kits, or suggest an alternative way to find them on the website?

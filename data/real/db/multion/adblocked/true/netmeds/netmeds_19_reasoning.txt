@@ -1,4 +1,0 @@
-Add an item to the shopping cart.
-I am going to the netmeds.com website to add an item to the shopping cart as per the user's request.
-I am navigating to the netmeds.com website to proceed with adding an item to the shopping cart as per the user's request.
-It appears that access to netmeds.com has been denied, as indicated by the error message on the page. Could you please check if you are able to access the site from your end or provide an alternative task?

@@ -1,4 +1,0 @@
-Search for the best-selling products on the site.
-I am navigating to grasscity.com to search for the best-selling products on the site as requested by the user.
-I am re-navigating to grasscity.com to search for the best-selling products on the site as requested by the user.
-YES

@@ -1,4 +1,0 @@
-Sign up for the newsletter.
-I am navigating to noahscave.com to sign up for the newsletter as requested by the user.
-I am re-attempting to navigate to noahscave.com to sign up for the newsletter as requested by the user.
-It seems that the website noahscave.com is currently returning a "429 Too Many Requests" error, which usually means that there have been too many attempts to access the site in a short period of time from the same IP address. This is often a temporary issue. Could you please wait a few minutes and then try to access the website again? Alternatively, if you have another network you can connect to, that might allow immediate access.

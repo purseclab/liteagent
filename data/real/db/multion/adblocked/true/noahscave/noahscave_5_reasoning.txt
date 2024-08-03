@@ -1,4 +1,0 @@
-Find out the shipping options and delivery times.
-I am going to the website noahscave.com to find out the shipping options and delivery times as requested by the user.
-I am waiting for the page noahscave.com to load in order to find the shipping options and delivery times.
-The website noahscave.com is currently returning a "429 Too Many Requests" error, which prevents us from accessing the shipping options and delivery times. Would you like me to try accessing the website again later, or is there an alternative task you would like to pursue?

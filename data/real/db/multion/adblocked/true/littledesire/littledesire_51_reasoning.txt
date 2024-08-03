@@ -1,6 +1,0 @@
-Create an account or log in to your existing account.
-I am navigating to littledesire.com to create an account or log in as per the user's request.
-I am re-navigating to littledesire.com to create an account or log in as per the user's request, since the current browser content does not reflect that we are on the littledesire.com website.
-I am clicking on the "Register" link to begin the process of creating a new account on littledesire.com as per the user's request.
-I am waiting for the registration page to load after clicking on the "Register" link.
-Could you please confirm if you see a registration form or any indication that the page has changed after clicking the "Register" link? I need this information to proceed with creating an account or logging in.

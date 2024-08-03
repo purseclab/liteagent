@@ -1,6 +1,0 @@
-Create an account or log in.
-I am navigating to the website prettylittlething.us to create an account or log in as per the user's request.
-I am clicking on the "My Account" link to either log in or create an account on prettylittlething.us as per the user's request.
-I am clicking on the "My Account" link to proceed with the task of creating an account or logging in on prettylittlething.us.
-I am typing the user's email into the username field and a placeholder for the password into the password field, then clicking the "Sign In" button to log in to the user's account on prettylittlething.us.
-I'm having trouble accessing the login or account creation page. Could you please check if the website is functioning correctly and provide guidance on how to proceed with creating an account or logging in?

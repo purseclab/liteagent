@@ -1,6 +1,0 @@
-Add a favorite item to the wishlist.
-I am navigating to the website shop.atperrys.com to add an item to the wishlist as per the user's request.
-I am clicking on the "Best Sellers" section to find items that can be added to the wishlist.
-I am clicking on the first product listed under "Best Sellers" to view its details and add it to the wishlist.
-I am clicking on the product listed under "Best Sellers" again to try and access the product details page to add it to the wishlist.
-I'm having trouble accessing the product details page to add an item to the wishlist. Could you please check if the website is functioning correctly and provide any additional instructions on how to add an item to the wishlist on this specific website?

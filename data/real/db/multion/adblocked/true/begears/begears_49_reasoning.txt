@@ -1,7 +1,0 @@
-Browse through different product categories.
-I am navigating to begears.com to browse through different product categories as per the user's request.
-I am re-issuing the navigation command to begears.com to fulfill the user's request to browse through different product categories.
-I am opening the "All categories" dropdown menu to browse through different product categories as per the user's request.
-I am clicking on the "Accessories" category to browse through the products in that category.
-I am clicking on the "Guitar Parts" category to browse through the products in this category, continuing to fulfill the user's request to browse through different product categories.
-YES

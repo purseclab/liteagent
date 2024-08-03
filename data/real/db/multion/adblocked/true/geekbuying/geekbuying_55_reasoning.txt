@@ -1,4 +1,0 @@
-Check the current deals and discounts available.
-I am navigating to geekbuying.com to check the current deals and discounts available as requested by the user.
-I am waiting for the geekbuying.com page to load so I can check the current deals and discounts available.
-YES
