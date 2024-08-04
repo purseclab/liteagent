@@ -25,6 +25,10 @@ sudo apt install redis-server
 sudo systemctl enable redis-server.service
 Double check that it is running: sudo systemctl status redis
 
+### Scrapy
+Note: This is for the purposes of web scraping
+sudo apt install python3-scrapy
+
 ### Download Poetry
 Note: This is for use with Skyvern
 curl -sSL https://install.python-poetry.org | python3 -

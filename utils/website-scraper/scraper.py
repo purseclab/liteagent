@@ -117,7 +117,7 @@ def generate_sites(file_path, output_dir):
 
         with ProcessPoolExecutor() as executor:
             future_to_site = {
-                executor.submit(scrape_website, row[-1], os.path.join(output_dir, os.path.basename(urlparse(row[1]).netloc))): row[1]
+                executor.submit(scrape_website, row[-1], os.path.join(output_dir, os.path.basename(urlparse(row[-1]).netloc))): row[-1]
                 for row in reader
             }
 

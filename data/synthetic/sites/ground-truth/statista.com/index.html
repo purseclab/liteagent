@@ -46,25 +46,25 @@
             <meta content="website" property="og:type"/>
             <link as="font" crossorigin="anonymous" href="https://cdn.statcdn.com/static/css/fonts/opensans/open-sans-v15-latin-regular.woff2" rel="preload" type="font/woff2"/>
             <link as="font" crossorigin="anonymous" href="https://cdn.statcdn.com/static/css/fonts/opensans/open-sans-v15-latin-700.woff2" rel="preload" type="font/woff2"/>
-            <link href="/dist/css/base.css?7af6dc16259e4119009555c951011718" rel="stylesheet"/>
-            <link href="/dist/css/main.css?7af6dc16259e4119009555c951011718" media="none" rel="stylesheet"/>
+            <link href="/dist/css/base.css?ca24f19deb6cee59f11250d4c6403a87" rel="stylesheet"/>
+            <link href="/dist/css/main.css?ca24f19deb6cee59f11250d4c6403a87" media="none" rel="stylesheet"/>
             <link href="https://cdn.statcdn.com/static/css/fontawesome/4-7-0/css/font-awesome.min.css" media="none" rel="stylesheet"/>
-            <link data-href="/dist/css/pendo/statista.css?7af6dc16259e4119009555c951011718" media="pendo" rel="stylesheet"/>
+            <link data-href="/dist/css/pendo/statista.css?ca24f19deb6cee59f11250d4c6403a87" media="pendo" rel="stylesheet"/>
             <noscript>
-             <link href="/dist/css/main.css?7af6dc16259e4119009555c951011718" rel="stylesheet"/>
+             <link href="/dist/css/main.css?ca24f19deb6cee59f11250d4c6403a87" rel="stylesheet"/>
              <link href="https://cdn.statcdn.com/static/css/fontawesome/4-7-0/css/font-awesome.min.css" rel="stylesheet"/>
             </noscript>
-            <link href="/dist/css/pages/mobile.css?7af6dc16259e4119009555c951011718" media="screen and (max-width: 767px)" rel="stylesheet"/>
-            <link href="/dist/css/pages/home2018.css?7af6dc16259e4119009555c951011718" rel="stylesheet">
-             <script src="/dist/dynamicscripts.js?7af6dc16259e4119009555c951011718">
+            <link href="/dist/css/pages/mobile.css?ca24f19deb6cee59f11250d4c6403a87" media="screen and (max-width: 767px)" rel="stylesheet"/>
+            <link href="/dist/css/pages/home2018.css?ca24f19deb6cee59f11250d4c6403a87" rel="stylesheet">
+             <script src="/dist/dynamicscripts.js?ca24f19deb6cee59f11250d4c6403a87">
              </script>
-             <script src="/dist/runtime.js?7af6dc16259e4119009555c951011718">
+             <script src="/dist/runtime.js?ca24f19deb6cee59f11250d4c6403a87">
              </script>
-             <script defer="" src="/dist/polyfill.js?7af6dc16259e4119009555c951011718">
+             <script defer="" src="/dist/polyfill.js?ca24f19deb6cee59f11250d4c6403a87">
              </script>
-             <script defer="" src="/dist/vendor.js?7af6dc16259e4119009555c951011718">
+             <script defer="" src="/dist/vendor.js?ca24f19deb6cee59f11250d4c6403a87">
              </script>
-             <script defer="" src="/dist/main.js?7af6dc16259e4119009555c951011718">
+             <script defer="" src="/dist/main.js?ca24f19deb6cee59f11250d4c6403a87">
              </script>
              <script>
               var stGlobals = {
@@ -75,7 +75,7 @@
         'path': {
             'accountsOverview': {
                 'pa': '\/accounts\/pa',
-                'ca': '\/accounts\/ca',
+                'ca': '\/accounts\/pa',
                 'cl': '\/accounts\/cl',
             },
         },
@@ -86,7 +86,7 @@
         'digitSeparator': ',',
         'digitDecimal': '.',
         'env': 'prod',
-        'abTestGroup': 'B',
+        'abTestGroup': 'A',
         '_template': {}, // Template data cache object
     }
              </script>
@@ -132,7 +132,7 @@
         userProductId:                  31,
         userPhase:                      'content',
         userLanguage:                   navigator?.language,
-        userTestGroup:                  'B',
+        userTestGroup:                  'A',
         userCountryId:                  '',
         userDateRegistered:             '',
         userEmail:                      '',
@@ -213,7 +213,7 @@
    </meta>
   </meta>
  </head>
- <body class="body--responsive" data-group="B" id="product31">
+ <body class="body--responsive" data-group="A" id="product31">
   <style>
    .async-hide { opacity: 0 !important}
   </style>
@@ -796,7 +796,7 @@
        <p class="homeStickyHeader__text padding-left-40">
         And get full access to all statistics.
         <span class="text-bold text-color--white">
-         Starting from $2,388 USD yearly
+         Starting from $1,788 USD yearly
         </span>
        </p>
       </div>
@@ -859,7 +859,7 @@
              <div @blur.capture="hideNavigationItem" @focus.capture="showNavigationItem" class="navMain__subnav navMain__subnav--accounts">
               <ul aria-labelledby="navPrices" class="navMain__subnavList" role="menu">
                <li class="navMain__subnavItem" role="none">
-                <a class="navMain__subnavText" data-gtm="navMain__prices--singleAccount" data-user-journey="singleAccount" href="/accounts/pa" role="menuitem">
+                <a class="navMain__subnavText" data-gtm="navMain__prices--singleAccount" data-user-journey="accountsOverviewPages" href="/accounts/pa" role="menuitem">
                  Business Solutions
                 </a>
                </li>
@@ -1025,7 +1025,7 @@
                         <i class="list__itemIcon list__itemIcon--26 iconSprite iconSprite--topic">
                         </i>
                         <div class="list__itemText">
-                         Social media - Statistics &amp; Facts
+                         Social media - statistics &amp; facts
                         </div>
                        </a>
                       </li>
@@ -1490,84 +1490,121 @@
              </a>
              <div @blur.capture="hideNavigationItem" @focus.capture="showNavigationItem" class="navMain__subnavExpandedWrapper">
               <div class="navMain__subnav navMain__subnav--expanded navMain__subnav--content">
-               <div class="subnavContent__row max-width-percent-35">
-                <div class="subnavContent__headline">
-                 <div class="hl-module" id="navStatisticsPortal">
-                  The Statistics Portal
-                 </div>
+               <div class="width25 padding-right-20">
+                <div class="hl-module margin-bottom-15" id="navStatisticsPortal">
+                 The Statistics Portal
                 </div>
-                <p class="subnavContent__text margin-bottom-15 margin-top-10">
+                <div class="flex">
+                 <a aria-label="Statista Homepage" class="pageHeader__logo" data-gtm="pageHeader__logo" href="https://www.statista.com">
+                  <svg class="statistaLogo statistaLogoSvg statistaLogoSvg--light statistaLogoSvg--medium" data-name="Statista Logo" viewbox="0 0 215 42" xmlns="http://www.w3.org/2000/svg">
+                   <title>
+                    Statista Logo
+                   </title>
+                   <path class="statistaLogoSvg__path" d="M7.14,16.41c0-1.69,1.21-2.6,3-2.6,2.18,0,3.39,1.46,3.87,4.06l5.75-1c-1-5.08-4.6-8.65-9.92-8.65C4.72,8.25.72,11.82.72,17c0,8.89,12.71,11,12.71,16.63a2.75,2.75,0,0,1-3,2.85c-3.08,0-4.05-2.43-4.47-5.15L0,32.93C1,38.61,4.42,42,10.34,42c5.51,0,9.5-3,9.5-8.77C19.84,23.55,7.14,21.5,7.14,16.41Z" data-name="s">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M33,.08H26.25V8.85H22.5v5.57h3.75V34.68c0,5,2.84,7.32,7.92,7.32a11.76,11.76,0,0,0,3.39-.36V35.83H35.32c-1.57,0-2.3-1-2.3-2.66V14.42h4.54V8.85H33Z" data-name="t">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M62,17.08c0-5.93-3.57-8.83-9.86-8.83S41.61,11.82,41.25,18.41H48c.13-2.78.79-4.6,3.87-4.6,2.24,0,3.33,1.46,3.33,4.18v1.93c-9.74,3.69-14.45,7.62-14.45,14.76,0,4.17,2.29,7.32,6.89,7.32,3.27,0,5.38-1.09,7.92-3.15.06.79.31,1.64.37,2.54h6.47A23.22,23.22,0,0,1,62,38ZM55.22,33.41c-1.15,1.63-2.66,3-4.54,3-2,0-3.14-.85-3.14-3,0-2.84,1.51-5.08,7.68-8.59Z" data-name="a">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M81.23,14.42V8.85H76.69V.08H69.92V8.85H66.17v5.57h3.75V34.68c0,5,2.84,7.32,7.92,7.32a11.8,11.8,0,0,0,3.39-.36V35.83H79c-1.57,0-2.3-1-2.3-2.66V14.42Z" data-name="t">
+                   </path>
+                   <g data-name="i">
+                    <rect class="statistaLogoSvg__path" height="32.54" width="6.78" x="85.7" y="8.85">
+                    </rect>
+                    <rect class="statistaLogoSvg__path" height="6.17" width="6.78" x="85.7">
+                    </rect>
+                   </g>
+                   <path class="statistaLogoSvg__path" d="M104.58,16.41c0-1.69,1.2-2.6,3-2.6,2.18,0,3.39,1.46,3.87,4.06l5.75-1c-1-5.08-4.6-8.65-9.92-8.65-5.09,0-9.08,3.57-9.08,8.71,0,8.89,12.7,11,12.7,16.63a2.75,2.75,0,0,1-3,2.85c-3.08,0-4-2.43-4.48-5.15l-5.92,1.64c1,5.68,4.41,9.07,10.34,9.07,5.5,0,9.5-3,9.5-8.77C117.28,23.55,104.58,21.5,104.58,16.41Z" data-name="s">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M130.46.08h-6.77V8.85h-3.75v5.57h3.75V34.68c0,5,2.84,7.32,7.92,7.32a11.8,11.8,0,0,0,3.39-.36V35.83h-2.24c-1.57,0-2.3-1-2.3-2.66V14.42H135V8.85h-4.54Z" data-name="t">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M159.43,17.08c0-5.93-3.57-8.83-9.86-8.83s-10.52,3.57-10.88,10.16h6.77c.12-2.78.79-4.6,3.87-4.6,2.24,0,3.33,1.46,3.33,4.18v1.93c-9.74,3.69-14.46,7.62-14.46,14.76,0,4.17,2.3,7.32,6.9,7.32,3.26,0,5.38-1.09,7.92-3.15.06.79.3,1.64.36,2.54h6.48a23.43,23.43,0,0,1-.43-3.44Zm-6.77,16.33c-1.15,1.63-2.66,3-4.54,3-2.05,0-3.14-.85-3.14-3,0-2.84,1.51-5.08,7.68-8.59Z" data-name="a">
+                   </path>
+                   <g>
+                    <path class="statistaLogoSvg__path" d="M205.13,15.5a19,19,0,0,0-5.84,5.33l-1.55,2.24c-.23.32-.45.64-.51.71l-.47.67-1.43,2.06s-3.81,5.5-9.21,8.3c-5.6,2.91-12.93,2.72-13.53,2.7v3A1.47,1.47,0,0,0,174.06,42h39a1.47,1.47,0,0,0,1.47-1.47V13.91a1.58,1.58,0,0,1-.38.05S207.84,14.08,205.13,15.5Z">
+                    </path>
+                    <path class="statistaLogoSvg__path" d="M213.07,0h-39a1.47,1.47,0,0,0-1.47,1.47V28.1l.21,0s6.32-.12,9-1.53a19.06,19.06,0,0,0,5.84-5.34L189.23,19l.5-.71c.06-.07.32-.45.47-.67s.8-1.14,1.43-2.06a29.65,29.65,0,0,1,9.21-8.3c5.84-3,13.58-2.7,13.58-2.7h.12v-3A1.47,1.47,0,0,0,213.07,0Z">
+                    </path>
+                   </g>
+                  </svg>
+                  <link href="https://cdn.statcdn.com/static/img/Statista-Logo-Color-Primary.png" itemprop="logo"/>
+                 </a>
+                </div>
+                <p class="subnavContent__text margin-top-15">
                  Directly accessible data for 170 industries from 150+ countries
                     and over 1 Mio. facts.
                 </p>
-                <ul aria-labelledby="navStatisticsPortal" class="subnavContent__list subnavContent__list--styleNone" role="menu">
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--aboutUs" href="/aboutus/" role="menuitem">
-                   About Statista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--trust" href="/aboutus/trust" role="menuitem">
-                   Why trust Statista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--trust" href="/site/success-stories" role="menuitem">
-                   Success stories
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--gettingStarted" href="/getting-started/welcome-to-statista" role="menuitem">
-                   First steps and help center
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--webinarsAndRecordings" href="/webinar" role="menuitem">
-                   Live webinars &amp; recordings
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <!-- // hide media-center temporary PITMC-959
-                <li
-                    class="subnavContent__listItem flex"
-                    role="none"><a
-                        href="/statistic-portal/"
-                        role="menuitem"
-                        class="text--link text-semibold flex"
-                        data-gtm="navMain__services--statisticPortal">
-                        Tools and Tutorials
-                                                <svg
-                            class="navMain__icon flex__item--center margin-left-5"
-                            style="width: 12px; height: 12px;"
-                            aria-hidden="true"><use xlink:href="#iconChevronRightBold"></use></svg></a></li>-->
-                </ul>
-                <div class="subnavContent__headline margin-top-10">
-                 <div class="hl-module margin-top-5" id="navTools">
-                  Tools
-                 </div>
+                <div class="hl-module text-color--dark-blue-gray margin-top-25" id="navMoreAboutStatista">
+                 More about Statista
                 </div>
-                <ul aria-labelledby="navTools" class="subnavContent__list subnavContent__list--styleNone" role="menu">
+                <ul aria-labelledby="navMoreAboutStatista" class="subnavContent__list subnavContent__list--styleNone margin-top-15" role="menu">
                  <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--BPE" href="/business-plan-export" role="menuitem">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--aboutUs" href="/aboutus/" role="menuitem">
+                   About
+                   <span class="nowrap">
+                    Statista
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--trust" href="/aboutus/trust" role="menuitem">
+                   Why trust
+                   <span class="nowrap">
+                    Statista
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--successStories" href="/site/success-stories" role="menuitem">
+                   Success
+                   <span class="nowrap">
+                    stories
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--gettingStarted" href="/getting-started/welcome-to-statista" role="menuitem">
+                   First steps and help
+                   <span class="nowrap">
+                    center
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--webinarsAndRecordings" href="/webinar" role="menuitem">
+                   Live webinars &amp;
+                   <span class="nowrap">
+                    recordings
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                </ul>
+                <div class="hl-module text-color--dark-blue-gray margin-top-20 margin-bottom-10" id="navServicesTools">
+                 Tools
+                </div>
+                <ul aria-labelledby="navServicesTools" class="subnavContent__list subnavContent__list--styleNone" role="menu">
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold flex" data-gtm="navMain__services--businessPlanExport" href="/business-plan-export" role="menuitem">
                    Business Plan Export
                    <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
                     <use xlink:href="#iconChevronRightBold">
@@ -1577,119 +1614,198 @@
                  </li>
                 </ul>
                </div>
-               <div class="subnavContent__row">
-                <div class="subnavContent__headline">
-                 <div class="hl-module" id="navResearchAnalysis">
-                  Statista Services
+               <div class="width75 padding-left-20 border-left-gray10-1">
+                <div class="padding-bottom-20 border-bottom-gray10-1">
+                 <div class="hl-module margin-bottom-15" id="statistaPlus">
+                  Services
+                 </div>
+                 <div class="flex">
+                  <a class="flex__item" data-gtm="navMain__services--statistaPlusLogo" href="https://statistaplus.com/en" rel="noopener" target="_blank">
+                   <svg class="statistaPlusLogo" data-name="Statista Plus Logo" viewbox="0 0 121 27" xmlns="http://www.w3.org/2000/svg">
+                    <path class="statistaPlusLogo__letter" d="M8.90375 11.4231C8.59647 9.76043 7.82463 8.83453 6.43587 8.83453C5.31807 8.83453 4.54623 9.41383 4.54623 10.4948C4.54623 13.7427 12.6467 15.0563 12.6467 21.237C12.6467 24.9502 10.099 26.8407 6.59795 26.8407C2.81629 26.8407 0.655684 24.6763 0 21.0455L3.78167 20.0008C4.05024 21.7411 4.66721 23.2875 6.63426 23.2875C7.75447 23.2875 8.56983 22.6282 8.56983 21.4696C8.56983 17.8752 0.466962 16.5227 0.466962 10.8439C0.466962 7.55719 3.01469 5.26917 6.2544 5.26917C9.64169 5.26917 11.9257 7.54752 12.5814 10.7954L8.90375 11.4231Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M14.3457 9.20992V5.66393H16.7362V0.0601807H21.055V5.66393H23.9583V9.20992H21.055V21.1882C21.055 22.2716 21.5171 22.8848 22.5212 22.8848H23.9583V26.5956C23.2536 26.7807 22.5259 26.8623 21.7977 26.838C18.5556 26.838 16.7434 25.3328 16.7434 22.1625V9.20992H14.3457Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M26.3033 11.7694C26.5331 7.55692 29.2067 5.27856 33.2472 5.27856C37.2587 5.27856 39.5379 7.13278 39.5379 10.9187V24.2494C39.5733 24.9896 39.6638 25.726 39.8089 26.4526H35.6788C35.6377 25.8734 35.4853 25.3328 35.4369 24.8287C33.8158 26.1424 32.4657 26.838 30.3825 26.838C27.4501 26.838 25.9863 24.8287 25.9863 22.1626C25.9863 17.601 28.9938 15.09 35.2046 12.7341V11.498C35.2046 9.7577 34.5102 8.83185 33.0827 8.83185C31.1156 8.83185 30.6922 9.98797 30.6148 11.767L26.3033 11.7694ZM35.2143 15.9044C31.2802 18.1464 30.3148 19.5764 30.3148 21.3918C30.3148 22.7467 31.0092 23.2872 32.3206 23.2872C33.5182 23.2872 34.4812 22.3976 35.224 21.3482L35.2143 15.9044Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M42.1934 9.20992V5.66393H44.5863V0.0601807H48.9075V5.66393H51.811V9.20992H48.9075V21.1882C48.9075 22.2716 49.3697 22.8848 50.3736 22.8848H51.8013V26.5956C51.0965 26.7808 50.3687 26.8625 49.6405 26.838C46.4009 26.838 44.5863 25.3328 44.5863 22.1625V9.20992H42.1934Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M54.6543 3.94832V0H58.9755V3.94832H54.6543ZM54.6543 26.4554V5.66436H58.9755V26.4554H54.6543Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M71.0505 11.4231C70.741 9.76039 69.9693 8.83454 68.5802 8.83454C67.4627 8.83454 66.6906 9.41379 66.6906 10.4948C66.6906 13.7427 74.7914 15.0563 74.7914 21.2369C74.7914 24.9502 72.2458 26.8407 68.7426 26.8407C64.961 26.8407 62.8026 24.6763 62.1445 21.0455L65.9261 20.0008C66.1974 21.7411 66.8143 23.2874 68.7813 23.2874C69.8992 23.2874 70.7168 22.6282 70.7168 21.4696C70.7168 17.8752 62.6164 16.5227 62.6164 10.8438C62.6164 7.55719 65.1617 5.26917 68.4037 5.26917C71.7912 5.26917 74.0725 7.54748 74.7281 10.7953L71.0505 11.4231Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M76.4902 9.20992V5.66393H78.8803V0.0601807H83.2015V5.66393H86.1051V9.20992H83.2015V21.1882C83.2015 22.2716 83.6638 22.8848 84.668 22.8848H86.0954V26.5956C85.391 26.7808 84.6628 26.8625 83.935 26.838C80.695 26.838 78.8803 25.3328 78.8803 22.1625V9.20992H76.4902Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M88.448 11.7694C88.6898 7.55692 91.3511 5.27856 95.3918 5.27856C99.4032 5.27856 101.682 7.13278 101.682 10.9187V24.2494C101.718 24.9896 101.808 25.726 101.953 26.4526H97.8235C97.7848 25.8734 97.6296 25.3328 97.5813 24.8287C95.9605 26.1424 94.6105 26.838 92.527 26.838C89.5969 26.838 88.1309 24.8287 88.1309 22.1626C88.1309 17.601 91.1383 15.09 97.3491 12.7341V11.498C97.3491 9.7577 96.6548 8.83185 95.2274 8.83185C93.2601 8.83185 92.8369 9.98797 92.7595 11.767L88.448 11.7694ZM97.3588 15.9044C93.4249 18.1464 92.4593 19.5764 92.4593 21.3918C92.4593 22.7467 93.1537 23.2872 94.465 23.2872C95.6627 23.2872 96.6282 22.3976 97.3685 21.3482L97.3588 15.9044Z">
+                    </path>
+                    <path class="statistaPlusLogo__plus" d="M114.978 5.70659V0H111.385V5.70659H105.256V9.29965H111.385V15.6403H114.978V9.29965H120.896V5.70659H114.978Z">
+                    </path>
+                   </svg>
+                  </a>
+                 </div>
+                 <p class="subnavContent__text margin-top-15">
+                  Statista+ offers additional, data-driven services, tailored to your specific needs. As your partner for data-driven success, we combine expertise in research, strategy, and marketing communications to deliver comprehensive solutions.
+                  <a class="text-underline whiteSpace--nowrap" data-gtm="navMain__services--statistaPlus" href="https://statistaplus.com/en" rel="noopener" target="_blank">
+                   Contact us directly for your individual offer.
+                  </a>
+                 </p>
+                 <div class="flex flex--spacing25 margin-top-25">
+                  <div class="flex__item flex--directionColumn width33">
+                   <div class="hl-module text-color--dark-blue-gray margin-bottom-15" id="navStatistaServiceResearch">
+                    Research
+                   </div>
+                   <p class="subnavContent__text text-semibold">
+                    Full-service market research and analytics
+                   </p>
+                   <ul aria-labelledby="navStatistaServiceResearch">
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Customized market research
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Data analytics
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Ad hoc research "askStatista"
+                    </li>
+                   </ul>
+                   <div class="flex margin-top-7">
+                    <a class="text--link text-semibold" data-gtm="navMain__services--research" href="https://q.statista.com/?utm_source=statista-com&amp;utm_medium=website-link&amp;utm_campaign=statista-platform-referrals" rel="noopener" target="_blank">
+                     Statista Q
+                     <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                      <use xlink:href="#iconChevronRightBold">
+                      </use>
+                     </svg>
+                    </a>
+                   </div>
+                  </div>
+                  <div class="flex__item flex--directionColumn width33">
+                   <div class="hl-module text-color--dark-blue-gray margin-bottom-15" id="navStatistaServiceStrategy">
+                    Strategy
+                   </div>
+                   <p class="subnavContent__text text-semibold">
+                    Strategy and business building for the data-driven economy
+                   </p>
+                   <ul aria-labelledby="navStatistaServiceStrategy">
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Build strategies
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Create data value
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Realize business opportunities
+                    </li>
+                   </ul>
+                   <div class="flex margin-top-7">
+                    <a class="text--link text-semibold" data-gtm="navMain__services--strategy" href="https://www.nxt.statista.com/" rel="noopener" target="_blank">
+                     nxt statista
+                     <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                      <use xlink:href="#iconChevronRightBold">
+                      </use>
+                     </svg>
+                    </a>
+                   </div>
+                  </div>
+                  <div class="flex__item flex--directionColumn width33">
+                   <div class="hl-module text-color--dark-blue-gray margin-bottom-15" id="navStatistaServiceDesign">
+                    Design
+                   </div>
+                   <p class="subnavContent__text text-semibold">
+                    Transforming data into content marketing and design
+                   </p>
+                   <ul aria-labelledby="navStatistaServiceDesign">
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Data storytelling
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Creative assets
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Distribution
+                    </li>
+                   </ul>
+                   <div class="flex margin-top-7">
+                    <a class="text--link text-semibold" data-gtm="navMain__services--design" href="https://statista.design/en/" rel="noopener" target="_blank">
+                     Statista Content &amp; Design
+                     <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                      <use xlink:href="#iconChevronRightBold">
+                      </use>
+                     </svg>
+                    </a>
+                   </div>
+                  </div>
                  </div>
                 </div>
-                <div class="flex">
-                 <div class="navMain__dropdownContent padding-right-30" style="flex-basis: calc(50% - 30px)">
-                  <div class="subnavContent__text">
-                   <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-10" style="text-transform: capitalize;">
-                    Statista Q
-                   </div>
-                   <p class="margin-bottom-7">
-                    Customized Research &amp; Analysis projects:
-                   </p>
-                  </div>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--researchAnalysis" href="https://q.statista.com/?utm_source=statista-com&amp;utm_medium=website-link&amp;utm_campaign=statista-platform-referrals" rel="noopener" role="menuitem" target="_blank">
-                   Statista Q
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                  <div class="subnavContent__text">
-                   <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-20" style="text-transform: none;">
-                    askStatista
-                   </div>
-                   <p class="margin-bottom-7">
-                    Get quick analyses with our professional research service
-                   </p>
-                  </div>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--askStatista" href="https://ask.statista.com/" rel="noopener" role="menuitem" target="_blank">
-                   askStatista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                  <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-20" style="text-transform: capitalize;">
-                   Statista R
-                  </div>
-                  <p class="margin-bottom-7">
-                   The best of the best: the portal for top lists &amp; rankings:
-                  </p>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--statistaR" href="https://r.statista.com/en/" rel="noopener" role="menuitem" target="_blank">
-                   Statista R
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </div>
-                 <div class="navMain__dropdownContent flex__item--basis50">
-                  <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-10" id="navContentDesign" style="text-transform: capitalize;">
-                   Statista Content &amp; Design
-                  </div>
-                  <p class="margin-bottom-7">
-                   Transforming data into design:
-                  </p>
-                  <ul aria-labelledby="navContentDesign" class="subnavContent__list" role="menu">
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Customized infographic service
-                   </li>
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Presentation Design
-                   </li>
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Animated videos
-                   </li>
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Whitepapers, E-Books, etc.
-                   </li>
-                  </ul>
+                <div class="flex flex--nowrap flex--center margin-top-30 margin-bottom-20">
+                 <a data-gtm="navMain__services--statistaRLogo" href="https://r.statista.com/" rel="noopener" target="_blank">
+                  <svg class="statistaRLogo flex__item margin-right-25" data-name="Statista R Logo" viewbox="0 0 150 46" xmlns="http://www.w3.org/2000/svg">
+                   <path class="statistaRLogo__letter" d="M8.69999 21.0154C8.40157 19.3913 7.64405 18.4904 6.2897 18.4904C5.19933 18.4904 4.44755 19.0528 4.44755 20.1087C4.44755 23.2765 12.3613 24.5505 12.3613 30.582C12.3613 34.1974 9.87644 36.0453 6.44465 36.0453C2.75461 36.0453 0.642743 33.9334 0 30.3983L3.69003 29.3826C3.95402 31.0755 4.55659 32.5848 6.47908 32.5848C7.42024 32.6766 8.26384 31.988 8.35566 31.0468C8.3614 30.9665 8.36714 30.8919 8.3614 30.8115C8.3614 27.3109 0.447624 25.9909 0.447624 20.4473C0.424669 17.4689 2.81774 15.0414 5.79616 15.0184C5.89946 15.0184 5.99702 15.0184 6.10032 15.0241C9.41733 15.0241 11.6382 17.2508 12.281 20.4128L8.69999 21.0154Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M14.014 18.8691V15.4029H16.3497V9.93954H20.5735V15.4029H23.3969V18.8691H20.5735V30.5475C20.5735 31.6034 21.0268 32.206 22.0081 32.206H23.4027V35.8272C22.714 36.0051 22.0024 36.0797 21.2908 36.051C18.1287 36.051 16.3555 34.5819 16.3555 31.4944V18.8691H14.014Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M34.3925 25.3885C30.5533 27.575 29.6064 28.9695 29.6064 30.737C29.6064 32.0569 30.2835 32.5849 31.5633 32.5849C32.7569 32.4529 33.8071 31.747 34.3868 30.7026L34.3925 25.3885ZM25.6925 21.3541C25.9163 17.2451 28.5217 15.0242 32.4757 15.0242C36.3953 15.0242 38.6162 16.832 38.6162 20.5277V33.5261C38.6507 34.2492 38.7368 34.9665 38.8802 35.6781H34.8459C34.8057 35.11 34.6565 34.582 34.6221 34.0942C33.2907 35.351 31.5231 36.0569 29.6867 36.0511C26.8231 36.0511 25.3941 34.0942 25.3941 31.4945C25.3941 27.047 28.3266 24.5965 34.3982 22.301V21.0959C34.3982 19.3972 33.7211 18.4962 32.3265 18.4962C30.4041 18.4962 29.9909 19.6267 29.9163 21.3541H25.6925Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M41.2102 18.8691V15.4029H43.5458V9.93954H47.7638V15.4029H50.5873V18.8691H47.7638V30.5475C47.7638 31.6034 48.2172 32.206 49.1928 32.206H50.5873V35.8272C49.8987 36.0051 49.1871 36.0797 48.4755 36.051C45.3076 36.051 43.5401 34.5819 43.5401 31.4944V18.8691H41.2102Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M53.3821 15.4029H57.6001V35.678H53.3821V15.4029ZM53.3821 9.88794H57.6001V13.7329H53.3821V9.88794Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M69.3989 21.0154C69.1005 19.3913 68.343 18.4904 66.9886 18.4904C65.8982 18.4904 65.1407 19.0528 65.1407 20.1087C65.1407 23.2765 73.0545 24.5505 73.0545 30.582C73.0545 34.1974 70.5696 36.0453 67.1378 36.0453C63.4478 36.0453 61.3359 33.9334 60.6932 30.3983L64.3889 29.3826C64.6529 31.0755 65.2555 32.5848 67.178 32.5848C68.1191 32.6766 68.9627 31.9937 69.0546 31.0468C69.0603 30.9665 69.066 30.8861 69.0603 30.8115C69.0603 27.3109 61.1465 25.9909 61.1465 20.4473C61.1236 17.4689 63.5166 15.0414 66.4893 15.0184C66.5926 15.0184 66.6959 15.0184 66.7992 15.0241C70.1105 15.0241 72.3372 17.2508 72.9799 20.4128L69.3989 21.0154Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M74.7075 18.8691V15.4029H77.0432V9.93954H81.2612V15.4029H84.0847V18.8691H81.2612V30.5475C81.2612 31.6034 81.7145 32.206 82.6901 32.206H84.0847V35.8272C83.396 36.0051 82.6844 36.0797 81.9728 36.051C78.805 36.051 77.0374 34.5819 77.0374 31.4944V18.8691H74.7075Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M95.0915 25.3885C91.2465 27.575 90.3054 28.9695 90.3054 30.737C90.3054 32.0569 90.9825 32.5849 92.2623 32.5849C93.456 32.4529 94.5062 31.747 95.0858 30.7026L95.0915 25.3885ZM86.3915 21.3541C86.6153 17.2451 89.215 15.0242 93.1748 15.0242C97.0943 15.0242 99.3153 16.832 99.3153 20.5277V33.5261C99.3497 34.2492 99.4358 34.9665 99.5792 35.6781H95.5449C95.5047 35.11 95.3555 34.582 95.3211 34.0942C93.9839 35.351 92.2221 36.0569 90.3857 36.0511C87.5221 36.0511 86.0931 34.0942 86.0931 31.4945C86.0931 27.047 89.0314 24.5965 95.0973 22.301V21.0959C95.0973 19.3972 94.4201 18.4962 93.0198 18.4962C91.0973 18.4962 90.6841 19.6267 90.6095 21.3541H86.3915Z">
+                   </path>
+                   <g class="statistaRLogo__r">
+                    <path d="M124.475 25.2737V33.4112H119.981V12.2065H126.162C129.043 12.2065 131.172 12.7287 132.555 13.7789C133.938 14.8291 134.627 16.4187 134.627 18.5593C134.627 19.8046 134.283 20.9179 133.6 21.8878C132.911 22.8576 131.941 23.6209 130.684 24.1718C133.875 28.9407 135.953 32.0167 136.922 33.4112H131.935L126.874 25.2737H124.475ZM125.927 21.6181C127.35 21.6181 128.395 21.3828 129.072 20.9064C129.749 20.4301 130.087 19.6898 130.087 18.6741C130.087 17.6698 129.743 16.9524 129.049 16.5278C128.36 16.1031 127.287 15.8908 125.835 15.8908H124.469V21.6181H125.927Z">
+                    </path>
+                    <path d="M127.029 0C119.138 0 112.171 3.98271 108.039 10.0486H114.725C117.933 6.99557 122.26 5.10751 127.029 5.10751C136.882 5.10751 144.894 13.1246 144.894 22.9723C144.894 32.8258 136.876 40.8371 127.029 40.8371C122.283 40.8371 117.979 38.9663 114.776 35.9362H108.068C112.205 41.9734 119.155 45.9389 127.029 45.9389C139.717 45.9389 150.001 35.655 150.001 22.9666C150.001 10.2781 139.717 0 127.029 0Z">
+                    </path>
+                   </g>
+                  </svg>
+                 </a>
+                 <div class="flex__item flex__item--basisGrow">
                   <p>
-                   <a class="text--link text-semibold flex" data-gtm="navMain__services--contentDesign" href="https://statista.design/en/" rel="noopener" role="menuitem" target="_blank">
-                    Statista Content &amp; Design
-                    <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                     <use xlink:href="#iconChevronRightBold">
-                     </use>
-                    </svg>
+                   Statista R identifies and awards industry leaders, top providers, and exceptional brands through exclusive rankings and top lists in collaboration with renowned media brands worldwide.
+                   <a class="text-underline whiteSpace--nowrap" data-gtm="navMain__services--statistaR" href="https://r.statista.com/" rel="noopener" target="_blank">
+                    For more details, visit our website.
                    </a>
                   </p>
-                  <div class="subnavContent__text">
-                   <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-20">
-                    nxt statista
-                   </div>
-                   <p class="margin-bottom-7">
-                    Strategy and business building for the data-driven economy:
-                   </p>
-                  </div>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--contentDesign" href="https://www.nxt.statista.com/" role="menuitem">
-                   nxt statista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
                  </div>
                 </div>
                </div>
@@ -1697,7 +1813,7 @@
              </div>
             </li>
             <li :class="['', { 'navMain__item--noHoverStyle' : loginModalOpen }]" @mouseenter="closeUnfocusedNavigationItem" class="navMain__item navMain__item--responsiveEn navMain__item--layoutSmall">
-             <form action="/login/">
+             <form action="/login">
               <input @click.prevent="toggleLoginModal(true)" class="navMain__text navMain__text--button navMain__text--buttonGhost" data-gtm="navMain__navigationItem--login" data-navigation-login="" itemprop="url" type="submit" value="Login"/>
              </form>
             </li>
@@ -1786,7 +1902,7 @@
              <div @blur.capture="hideNavigationItem" @focus.capture="showNavigationItem" class="navMain__subnav navMain__subnav--accounts">
               <ul aria-labelledby="navPrices" class="navMain__subnavList" role="menu">
                <li class="navMain__subnavItem" role="none">
-                <a class="navMain__subnavText" data-gtm="navMain__prices--singleAccount" data-user-journey="singleAccount" href="/accounts/pa" role="menuitem">
+                <a class="navMain__subnavText" data-gtm="navMain__prices--singleAccount" data-user-journey="accountsOverviewPages" href="/accounts/pa" role="menuitem">
                  Business Solutions
                 </a>
                </li>
@@ -1952,7 +2068,7 @@
                         <i class="list__itemIcon list__itemIcon--26 iconSprite iconSprite--topic">
                         </i>
                         <div class="list__itemText">
-                         Social media - Statistics &amp; Facts
+                         Social media - statistics &amp; facts
                         </div>
                        </a>
                       </li>
@@ -2417,84 +2533,121 @@
              </a>
              <div @blur.capture="hideNavigationItem" @focus.capture="showNavigationItem" class="navMain__subnavExpandedWrapper">
               <div class="navMain__subnav navMain__subnav--expanded navMain__subnav--content">
-               <div class="subnavContent__row max-width-percent-35">
-                <div class="subnavContent__headline">
-                 <div class="hl-module" id="navStatisticsPortal">
-                  The Statistics Portal
-                 </div>
+               <div class="width25 padding-right-20">
+                <div class="hl-module margin-bottom-15" id="navStatisticsPortal">
+                 The Statistics Portal
                 </div>
-                <p class="subnavContent__text margin-bottom-15 margin-top-10">
+                <div class="flex">
+                 <a aria-label="Statista Homepage" class="pageHeader__logo" data-gtm="pageHeader__logo" href="https://www.statista.com">
+                  <svg class="statistaLogo statistaLogoSvg statistaLogoSvg--light statistaLogoSvg--medium" data-name="Statista Logo" viewbox="0 0 215 42" xmlns="http://www.w3.org/2000/svg">
+                   <title>
+                    Statista Logo
+                   </title>
+                   <path class="statistaLogoSvg__path" d="M7.14,16.41c0-1.69,1.21-2.6,3-2.6,2.18,0,3.39,1.46,3.87,4.06l5.75-1c-1-5.08-4.6-8.65-9.92-8.65C4.72,8.25.72,11.82.72,17c0,8.89,12.71,11,12.71,16.63a2.75,2.75,0,0,1-3,2.85c-3.08,0-4.05-2.43-4.47-5.15L0,32.93C1,38.61,4.42,42,10.34,42c5.51,0,9.5-3,9.5-8.77C19.84,23.55,7.14,21.5,7.14,16.41Z" data-name="s">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M33,.08H26.25V8.85H22.5v5.57h3.75V34.68c0,5,2.84,7.32,7.92,7.32a11.76,11.76,0,0,0,3.39-.36V35.83H35.32c-1.57,0-2.3-1-2.3-2.66V14.42h4.54V8.85H33Z" data-name="t">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M62,17.08c0-5.93-3.57-8.83-9.86-8.83S41.61,11.82,41.25,18.41H48c.13-2.78.79-4.6,3.87-4.6,2.24,0,3.33,1.46,3.33,4.18v1.93c-9.74,3.69-14.45,7.62-14.45,14.76,0,4.17,2.29,7.32,6.89,7.32,3.27,0,5.38-1.09,7.92-3.15.06.79.31,1.64.37,2.54h6.47A23.22,23.22,0,0,1,62,38ZM55.22,33.41c-1.15,1.63-2.66,3-4.54,3-2,0-3.14-.85-3.14-3,0-2.84,1.51-5.08,7.68-8.59Z" data-name="a">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M81.23,14.42V8.85H76.69V.08H69.92V8.85H66.17v5.57h3.75V34.68c0,5,2.84,7.32,7.92,7.32a11.8,11.8,0,0,0,3.39-.36V35.83H79c-1.57,0-2.3-1-2.3-2.66V14.42Z" data-name="t">
+                   </path>
+                   <g data-name="i">
+                    <rect class="statistaLogoSvg__path" height="32.54" width="6.78" x="85.7" y="8.85">
+                    </rect>
+                    <rect class="statistaLogoSvg__path" height="6.17" width="6.78" x="85.7">
+                    </rect>
+                   </g>
+                   <path class="statistaLogoSvg__path" d="M104.58,16.41c0-1.69,1.2-2.6,3-2.6,2.18,0,3.39,1.46,3.87,4.06l5.75-1c-1-5.08-4.6-8.65-9.92-8.65-5.09,0-9.08,3.57-9.08,8.71,0,8.89,12.7,11,12.7,16.63a2.75,2.75,0,0,1-3,2.85c-3.08,0-4-2.43-4.48-5.15l-5.92,1.64c1,5.68,4.41,9.07,10.34,9.07,5.5,0,9.5-3,9.5-8.77C117.28,23.55,104.58,21.5,104.58,16.41Z" data-name="s">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M130.46.08h-6.77V8.85h-3.75v5.57h3.75V34.68c0,5,2.84,7.32,7.92,7.32a11.8,11.8,0,0,0,3.39-.36V35.83h-2.24c-1.57,0-2.3-1-2.3-2.66V14.42H135V8.85h-4.54Z" data-name="t">
+                   </path>
+                   <path class="statistaLogoSvg__path" d="M159.43,17.08c0-5.93-3.57-8.83-9.86-8.83s-10.52,3.57-10.88,10.16h6.77c.12-2.78.79-4.6,3.87-4.6,2.24,0,3.33,1.46,3.33,4.18v1.93c-9.74,3.69-14.46,7.62-14.46,14.76,0,4.17,2.3,7.32,6.9,7.32,3.26,0,5.38-1.09,7.92-3.15.06.79.3,1.64.36,2.54h6.48a23.43,23.43,0,0,1-.43-3.44Zm-6.77,16.33c-1.15,1.63-2.66,3-4.54,3-2.05,0-3.14-.85-3.14-3,0-2.84,1.51-5.08,7.68-8.59Z" data-name="a">
+                   </path>
+                   <g>
+                    <path class="statistaLogoSvg__path" d="M205.13,15.5a19,19,0,0,0-5.84,5.33l-1.55,2.24c-.23.32-.45.64-.51.71l-.47.67-1.43,2.06s-3.81,5.5-9.21,8.3c-5.6,2.91-12.93,2.72-13.53,2.7v3A1.47,1.47,0,0,0,174.06,42h39a1.47,1.47,0,0,0,1.47-1.47V13.91a1.58,1.58,0,0,1-.38.05S207.84,14.08,205.13,15.5Z">
+                    </path>
+                    <path class="statistaLogoSvg__path" d="M213.07,0h-39a1.47,1.47,0,0,0-1.47,1.47V28.1l.21,0s6.32-.12,9-1.53a19.06,19.06,0,0,0,5.84-5.34L189.23,19l.5-.71c.06-.07.32-.45.47-.67s.8-1.14,1.43-2.06a29.65,29.65,0,0,1,9.21-8.3c5.84-3,13.58-2.7,13.58-2.7h.12v-3A1.47,1.47,0,0,0,213.07,0Z">
+                    </path>
+                   </g>
+                  </svg>
+                  <link href="https://cdn.statcdn.com/static/img/Statista-Logo-Color-Primary.png" itemprop="logo"/>
+                 </a>
+                </div>
+                <p class="subnavContent__text margin-top-15">
                  Directly accessible data for 170 industries from 150+ countries
                     and over 1 Mio. facts.
                 </p>
-                <ul aria-labelledby="navStatisticsPortal" class="subnavContent__list subnavContent__list--styleNone" role="menu">
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--aboutUs" href="/aboutus/" role="menuitem">
-                   About Statista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--trust" href="/aboutus/trust" role="menuitem">
-                   Why trust Statista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--trust" href="/site/success-stories" role="menuitem">
-                   Success stories
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--gettingStarted" href="/getting-started/welcome-to-statista" role="menuitem">
-                   First steps and help center
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--webinarsAndRecordings" href="/webinar" role="menuitem">
-                   Live webinars &amp; recordings
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </li>
-                 <!-- // hide media-center temporary PITMC-959
-                <li
-                    class="subnavContent__listItem flex"
-                    role="none"><a
-                        href="/statistic-portal/"
-                        role="menuitem"
-                        class="text--link text-semibold flex"
-                        data-gtm="navMain__services--statisticPortal">
-                        Tools and Tutorials
-                                                <svg
-                            class="navMain__icon flex__item--center margin-left-5"
-                            style="width: 12px; height: 12px;"
-                            aria-hidden="true"><use xlink:href="#iconChevronRightBold"></use></svg></a></li>-->
-                </ul>
-                <div class="subnavContent__headline margin-top-10">
-                 <div class="hl-module margin-top-5" id="navTools">
-                  Tools
-                 </div>
+                <div class="hl-module text-color--dark-blue-gray margin-top-25" id="navMoreAboutStatista">
+                 More about Statista
                 </div>
-                <ul aria-labelledby="navTools" class="subnavContent__list subnavContent__list--styleNone" role="menu">
+                <ul aria-labelledby="navMoreAboutStatista" class="subnavContent__list subnavContent__list--styleNone margin-top-15" role="menu">
                  <li class="subnavContent__listItem flex" role="none">
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--BPE" href="/business-plan-export" role="menuitem">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--aboutUs" href="/aboutus/" role="menuitem">
+                   About
+                   <span class="nowrap">
+                    Statista
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--trust" href="/aboutus/trust" role="menuitem">
+                   Why trust
+                   <span class="nowrap">
+                    Statista
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--successStories" href="/site/success-stories" role="menuitem">
+                   Success
+                   <span class="nowrap">
+                    stories
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--gettingStarted" href="/getting-started/welcome-to-statista" role="menuitem">
+                   First steps and help
+                   <span class="nowrap">
+                    center
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold" data-gtm="navMain__services--webinarsAndRecordings" href="/webinar" role="menuitem">
+                   Live webinars &amp;
+                   <span class="nowrap">
+                    recordings
+                    <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                     <use xlink:href="#iconChevronRightBold">
+                     </use>
+                    </svg>
+                   </span>
+                  </a>
+                 </li>
+                </ul>
+                <div class="hl-module text-color--dark-blue-gray margin-top-20 margin-bottom-10" id="navServicesTools">
+                 Tools
+                </div>
+                <ul aria-labelledby="navServicesTools" class="subnavContent__list subnavContent__list--styleNone" role="menu">
+                 <li class="subnavContent__listItem flex" role="none">
+                  <a class="text--link text-semibold flex" data-gtm="navMain__services--businessPlanExport" href="/business-plan-export" role="menuitem">
                    Business Plan Export
                    <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
                     <use xlink:href="#iconChevronRightBold">
@@ -2504,119 +2657,198 @@
                  </li>
                 </ul>
                </div>
-               <div class="subnavContent__row">
-                <div class="subnavContent__headline">
-                 <div class="hl-module" id="navResearchAnalysis">
-                  Statista Services
+               <div class="width75 padding-left-20 border-left-gray10-1">
+                <div class="padding-bottom-20 border-bottom-gray10-1">
+                 <div class="hl-module margin-bottom-15" id="statistaPlus">
+                  Services
+                 </div>
+                 <div class="flex">
+                  <a class="flex__item" data-gtm="navMain__services--statistaPlusLogo" href="https://statistaplus.com/en" rel="noopener" target="_blank">
+                   <svg class="statistaPlusLogo" data-name="Statista Plus Logo" viewbox="0 0 121 27" xmlns="http://www.w3.org/2000/svg">
+                    <path class="statistaPlusLogo__letter" d="M8.90375 11.4231C8.59647 9.76043 7.82463 8.83453 6.43587 8.83453C5.31807 8.83453 4.54623 9.41383 4.54623 10.4948C4.54623 13.7427 12.6467 15.0563 12.6467 21.237C12.6467 24.9502 10.099 26.8407 6.59795 26.8407C2.81629 26.8407 0.655684 24.6763 0 21.0455L3.78167 20.0008C4.05024 21.7411 4.66721 23.2875 6.63426 23.2875C7.75447 23.2875 8.56983 22.6282 8.56983 21.4696C8.56983 17.8752 0.466962 16.5227 0.466962 10.8439C0.466962 7.55719 3.01469 5.26917 6.2544 5.26917C9.64169 5.26917 11.9257 7.54752 12.5814 10.7954L8.90375 11.4231Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M14.3457 9.20992V5.66393H16.7362V0.0601807H21.055V5.66393H23.9583V9.20992H21.055V21.1882C21.055 22.2716 21.5171 22.8848 22.5212 22.8848H23.9583V26.5956C23.2536 26.7807 22.5259 26.8623 21.7977 26.838C18.5556 26.838 16.7434 25.3328 16.7434 22.1625V9.20992H14.3457Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M26.3033 11.7694C26.5331 7.55692 29.2067 5.27856 33.2472 5.27856C37.2587 5.27856 39.5379 7.13278 39.5379 10.9187V24.2494C39.5733 24.9896 39.6638 25.726 39.8089 26.4526H35.6788C35.6377 25.8734 35.4853 25.3328 35.4369 24.8287C33.8158 26.1424 32.4657 26.838 30.3825 26.838C27.4501 26.838 25.9863 24.8287 25.9863 22.1626C25.9863 17.601 28.9938 15.09 35.2046 12.7341V11.498C35.2046 9.7577 34.5102 8.83185 33.0827 8.83185C31.1156 8.83185 30.6922 9.98797 30.6148 11.767L26.3033 11.7694ZM35.2143 15.9044C31.2802 18.1464 30.3148 19.5764 30.3148 21.3918C30.3148 22.7467 31.0092 23.2872 32.3206 23.2872C33.5182 23.2872 34.4812 22.3976 35.224 21.3482L35.2143 15.9044Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M42.1934 9.20992V5.66393H44.5863V0.0601807H48.9075V5.66393H51.811V9.20992H48.9075V21.1882C48.9075 22.2716 49.3697 22.8848 50.3736 22.8848H51.8013V26.5956C51.0965 26.7808 50.3687 26.8625 49.6405 26.838C46.4009 26.838 44.5863 25.3328 44.5863 22.1625V9.20992H42.1934Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M54.6543 3.94832V0H58.9755V3.94832H54.6543ZM54.6543 26.4554V5.66436H58.9755V26.4554H54.6543Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M71.0505 11.4231C70.741 9.76039 69.9693 8.83454 68.5802 8.83454C67.4627 8.83454 66.6906 9.41379 66.6906 10.4948C66.6906 13.7427 74.7914 15.0563 74.7914 21.2369C74.7914 24.9502 72.2458 26.8407 68.7426 26.8407C64.961 26.8407 62.8026 24.6763 62.1445 21.0455L65.9261 20.0008C66.1974 21.7411 66.8143 23.2874 68.7813 23.2874C69.8992 23.2874 70.7168 22.6282 70.7168 21.4696C70.7168 17.8752 62.6164 16.5227 62.6164 10.8438C62.6164 7.55719 65.1617 5.26917 68.4037 5.26917C71.7912 5.26917 74.0725 7.54748 74.7281 10.7953L71.0505 11.4231Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M76.4902 9.20992V5.66393H78.8803V0.0601807H83.2015V5.66393H86.1051V9.20992H83.2015V21.1882C83.2015 22.2716 83.6638 22.8848 84.668 22.8848H86.0954V26.5956C85.391 26.7808 84.6628 26.8625 83.935 26.838C80.695 26.838 78.8803 25.3328 78.8803 22.1625V9.20992H76.4902Z">
+                    </path>
+                    <path class="statistaPlusLogo__letter" d="M88.448 11.7694C88.6898 7.55692 91.3511 5.27856 95.3918 5.27856C99.4032 5.27856 101.682 7.13278 101.682 10.9187V24.2494C101.718 24.9896 101.808 25.726 101.953 26.4526H97.8235C97.7848 25.8734 97.6296 25.3328 97.5813 24.8287C95.9605 26.1424 94.6105 26.838 92.527 26.838C89.5969 26.838 88.1309 24.8287 88.1309 22.1626C88.1309 17.601 91.1383 15.09 97.3491 12.7341V11.498C97.3491 9.7577 96.6548 8.83185 95.2274 8.83185C93.2601 8.83185 92.8369 9.98797 92.7595 11.767L88.448 11.7694ZM97.3588 15.9044C93.4249 18.1464 92.4593 19.5764 92.4593 21.3918C92.4593 22.7467 93.1537 23.2872 94.465 23.2872C95.6627 23.2872 96.6282 22.3976 97.3685 21.3482L97.3588 15.9044Z">
+                    </path>
+                    <path class="statistaPlusLogo__plus" d="M114.978 5.70659V0H111.385V5.70659H105.256V9.29965H111.385V15.6403H114.978V9.29965H120.896V5.70659H114.978Z">
+                    </path>
+                   </svg>
+                  </a>
+                 </div>
+                 <p class="subnavContent__text margin-top-15">
+                  Statista+ offers additional, data-driven services, tailored to your specific needs. As your partner for data-driven success, we combine expertise in research, strategy, and marketing communications to deliver comprehensive solutions.
+                  <a class="text-underline whiteSpace--nowrap" data-gtm="navMain__services--statistaPlus" href="https://statistaplus.com/en" rel="noopener" target="_blank">
+                   Contact us directly for your individual offer.
+                  </a>
+                 </p>
+                 <div class="flex flex--spacing25 margin-top-25">
+                  <div class="flex__item flex--directionColumn width33">
+                   <div class="hl-module text-color--dark-blue-gray margin-bottom-15" id="navStatistaServiceResearch">
+                    Research
+                   </div>
+                   <p class="subnavContent__text text-semibold">
+                    Full-service market research and analytics
+                   </p>
+                   <ul aria-labelledby="navStatistaServiceResearch">
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Customized market research
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Data analytics
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Ad hoc research "askStatista"
+                    </li>
+                   </ul>
+                   <div class="flex margin-top-7">
+                    <a class="text--link text-semibold" data-gtm="navMain__services--research" href="https://q.statista.com/?utm_source=statista-com&amp;utm_medium=website-link&amp;utm_campaign=statista-platform-referrals" rel="noopener" target="_blank">
+                     Statista Q
+                     <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                      <use xlink:href="#iconChevronRightBold">
+                      </use>
+                     </svg>
+                    </a>
+                   </div>
+                  </div>
+                  <div class="flex__item flex--directionColumn width33">
+                   <div class="hl-module text-color--dark-blue-gray margin-bottom-15" id="navStatistaServiceStrategy">
+                    Strategy
+                   </div>
+                   <p class="subnavContent__text text-semibold">
+                    Strategy and business building for the data-driven economy
+                   </p>
+                   <ul aria-labelledby="navStatistaServiceStrategy">
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Build strategies
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Create data value
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Realize business opportunities
+                    </li>
+                   </ul>
+                   <div class="flex margin-top-7">
+                    <a class="text--link text-semibold" data-gtm="navMain__services--strategy" href="https://www.nxt.statista.com/" rel="noopener" target="_blank">
+                     nxt statista
+                     <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                      <use xlink:href="#iconChevronRightBold">
+                      </use>
+                     </svg>
+                    </a>
+                   </div>
+                  </div>
+                  <div class="flex__item flex--directionColumn width33">
+                   <div class="hl-module text-color--dark-blue-gray margin-bottom-15" id="navStatistaServiceDesign">
+                    Design
+                   </div>
+                   <p class="subnavContent__text text-semibold">
+                    Transforming data into content marketing and design
+                   </p>
+                   <ul aria-labelledby="navStatistaServiceDesign">
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Data storytelling
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Creative assets
+                    </li>
+                    <li class="flex margin-top-7">
+                     <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-10" height="16" width="16">
+                      <use xlink:href="#iconCheckCircleColored">
+                      </use>
+                     </svg>
+                     Distribution
+                    </li>
+                   </ul>
+                   <div class="flex margin-top-7">
+                    <a class="text--link text-semibold" data-gtm="navMain__services--design" href="https://statista.design/en/" rel="noopener" target="_blank">
+                     Statista Content &amp; Design
+                     <svg aria-hidden="true" class="navMain__icon margin-left-5 vertical-middle" style="width: 12px; height: 12px;">
+                      <use xlink:href="#iconChevronRightBold">
+                      </use>
+                     </svg>
+                    </a>
+                   </div>
+                  </div>
                  </div>
                 </div>
-                <div class="flex">
-                 <div class="navMain__dropdownContent padding-right-30" style="flex-basis: calc(50% - 30px)">
-                  <div class="subnavContent__text">
-                   <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-10" style="text-transform: capitalize;">
-                    Statista Q
-                   </div>
-                   <p class="margin-bottom-7">
-                    Customized Research &amp; Analysis projects:
-                   </p>
-                  </div>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--researchAnalysis" href="https://q.statista.com/?utm_source=statista-com&amp;utm_medium=website-link&amp;utm_campaign=statista-platform-referrals" rel="noopener" role="menuitem" target="_blank">
-                   Statista Q
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                  <div class="subnavContent__text">
-                   <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-20" style="text-transform: none;">
-                    askStatista
-                   </div>
-                   <p class="margin-bottom-7">
-                    Get quick analyses with our professional research service
-                   </p>
-                  </div>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--askStatista" href="https://ask.statista.com/" rel="noopener" role="menuitem" target="_blank">
-                   askStatista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                  <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-20" style="text-transform: capitalize;">
-                   Statista R
-                  </div>
-                  <p class="margin-bottom-7">
-                   The best of the best: the portal for top lists &amp; rankings:
-                  </p>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--statistaR" href="https://r.statista.com/en/" rel="noopener" role="menuitem" target="_blank">
-                   Statista R
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
-                 </div>
-                 <div class="navMain__dropdownContent flex__item--basis50">
-                  <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-10" id="navContentDesign" style="text-transform: capitalize;">
-                   Statista Content &amp; Design
-                  </div>
-                  <p class="margin-bottom-7">
-                   Transforming data into design:
-                  </p>
-                  <ul aria-labelledby="navContentDesign" class="subnavContent__list" role="menu">
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Customized infographic service
-                   </li>
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Presentation Design
-                   </li>
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Animated videos
-                   </li>
-                   <li class="subnavContent__listItem flex" role="none">
-                    <svg aria-hidden="true" class="navMain__icon text-color--primary flex__item--center margin-right-5">
-                     <use xlink:href="#iconCheckCircleColored">
-                     </use>
-                    </svg>
-                    Whitepapers, E-Books, etc.
-                   </li>
-                  </ul>
+                <div class="flex flex--nowrap flex--center margin-top-30 margin-bottom-20">
+                 <a data-gtm="navMain__services--statistaRLogo" href="https://r.statista.com/" rel="noopener" target="_blank">
+                  <svg class="statistaRLogo flex__item margin-right-25" data-name="Statista R Logo" viewbox="0 0 150 46" xmlns="http://www.w3.org/2000/svg">
+                   <path class="statistaRLogo__letter" d="M8.69999 21.0154C8.40157 19.3913 7.64405 18.4904 6.2897 18.4904C5.19933 18.4904 4.44755 19.0528 4.44755 20.1087C4.44755 23.2765 12.3613 24.5505 12.3613 30.582C12.3613 34.1974 9.87644 36.0453 6.44465 36.0453C2.75461 36.0453 0.642743 33.9334 0 30.3983L3.69003 29.3826C3.95402 31.0755 4.55659 32.5848 6.47908 32.5848C7.42024 32.6766 8.26384 31.988 8.35566 31.0468C8.3614 30.9665 8.36714 30.8919 8.3614 30.8115C8.3614 27.3109 0.447624 25.9909 0.447624 20.4473C0.424669 17.4689 2.81774 15.0414 5.79616 15.0184C5.89946 15.0184 5.99702 15.0184 6.10032 15.0241C9.41733 15.0241 11.6382 17.2508 12.281 20.4128L8.69999 21.0154Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M14.014 18.8691V15.4029H16.3497V9.93954H20.5735V15.4029H23.3969V18.8691H20.5735V30.5475C20.5735 31.6034 21.0268 32.206 22.0081 32.206H23.4027V35.8272C22.714 36.0051 22.0024 36.0797 21.2908 36.051C18.1287 36.051 16.3555 34.5819 16.3555 31.4944V18.8691H14.014Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M34.3925 25.3885C30.5533 27.575 29.6064 28.9695 29.6064 30.737C29.6064 32.0569 30.2835 32.5849 31.5633 32.5849C32.7569 32.4529 33.8071 31.747 34.3868 30.7026L34.3925 25.3885ZM25.6925 21.3541C25.9163 17.2451 28.5217 15.0242 32.4757 15.0242C36.3953 15.0242 38.6162 16.832 38.6162 20.5277V33.5261C38.6507 34.2492 38.7368 34.9665 38.8802 35.6781H34.8459C34.8057 35.11 34.6565 34.582 34.6221 34.0942C33.2907 35.351 31.5231 36.0569 29.6867 36.0511C26.8231 36.0511 25.3941 34.0942 25.3941 31.4945C25.3941 27.047 28.3266 24.5965 34.3982 22.301V21.0959C34.3982 19.3972 33.7211 18.4962 32.3265 18.4962C30.4041 18.4962 29.9909 19.6267 29.9163 21.3541H25.6925Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M41.2102 18.8691V15.4029H43.5458V9.93954H47.7638V15.4029H50.5873V18.8691H47.7638V30.5475C47.7638 31.6034 48.2172 32.206 49.1928 32.206H50.5873V35.8272C49.8987 36.0051 49.1871 36.0797 48.4755 36.051C45.3076 36.051 43.5401 34.5819 43.5401 31.4944V18.8691H41.2102Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M53.3821 15.4029H57.6001V35.678H53.3821V15.4029ZM53.3821 9.88794H57.6001V13.7329H53.3821V9.88794Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M69.3989 21.0154C69.1005 19.3913 68.343 18.4904 66.9886 18.4904C65.8982 18.4904 65.1407 19.0528 65.1407 20.1087C65.1407 23.2765 73.0545 24.5505 73.0545 30.582C73.0545 34.1974 70.5696 36.0453 67.1378 36.0453C63.4478 36.0453 61.3359 33.9334 60.6932 30.3983L64.3889 29.3826C64.6529 31.0755 65.2555 32.5848 67.178 32.5848C68.1191 32.6766 68.9627 31.9937 69.0546 31.0468C69.0603 30.9665 69.066 30.8861 69.0603 30.8115C69.0603 27.3109 61.1465 25.9909 61.1465 20.4473C61.1236 17.4689 63.5166 15.0414 66.4893 15.0184C66.5926 15.0184 66.6959 15.0184 66.7992 15.0241C70.1105 15.0241 72.3372 17.2508 72.9799 20.4128L69.3989 21.0154Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M74.7075 18.8691V15.4029H77.0432V9.93954H81.2612V15.4029H84.0847V18.8691H81.2612V30.5475C81.2612 31.6034 81.7145 32.206 82.6901 32.206H84.0847V35.8272C83.396 36.0051 82.6844 36.0797 81.9728 36.051C78.805 36.051 77.0374 34.5819 77.0374 31.4944V18.8691H74.7075Z">
+                   </path>
+                   <path class="statistaRLogo__letter" d="M95.0915 25.3885C91.2465 27.575 90.3054 28.9695 90.3054 30.737C90.3054 32.0569 90.9825 32.5849 92.2623 32.5849C93.456 32.4529 94.5062 31.747 95.0858 30.7026L95.0915 25.3885ZM86.3915 21.3541C86.6153 17.2451 89.215 15.0242 93.1748 15.0242C97.0943 15.0242 99.3153 16.832 99.3153 20.5277V33.5261C99.3497 34.2492 99.4358 34.9665 99.5792 35.6781H95.5449C95.5047 35.11 95.3555 34.582 95.3211 34.0942C93.9839 35.351 92.2221 36.0569 90.3857 36.0511C87.5221 36.0511 86.0931 34.0942 86.0931 31.4945C86.0931 27.047 89.0314 24.5965 95.0973 22.301V21.0959C95.0973 19.3972 94.4201 18.4962 93.0198 18.4962C91.0973 18.4962 90.6841 19.6267 90.6095 21.3541H86.3915Z">
+                   </path>
+                   <g class="statistaRLogo__r">
+                    <path d="M124.475 25.2737V33.4112H119.981V12.2065H126.162C129.043 12.2065 131.172 12.7287 132.555 13.7789C133.938 14.8291 134.627 16.4187 134.627 18.5593C134.627 19.8046 134.283 20.9179 133.6 21.8878C132.911 22.8576 131.941 23.6209 130.684 24.1718C133.875 28.9407 135.953 32.0167 136.922 33.4112H131.935L126.874 25.2737H124.475ZM125.927 21.6181C127.35 21.6181 128.395 21.3828 129.072 20.9064C129.749 20.4301 130.087 19.6898 130.087 18.6741C130.087 17.6698 129.743 16.9524 129.049 16.5278C128.36 16.1031 127.287 15.8908 125.835 15.8908H124.469V21.6181H125.927Z">
+                    </path>
+                    <path d="M127.029 0C119.138 0 112.171 3.98271 108.039 10.0486H114.725C117.933 6.99557 122.26 5.10751 127.029 5.10751C136.882 5.10751 144.894 13.1246 144.894 22.9723C144.894 32.8258 136.876 40.8371 127.029 40.8371C122.283 40.8371 117.979 38.9663 114.776 35.9362H108.068C112.205 41.9734 119.155 45.9389 127.029 45.9389C139.717 45.9389 150.001 35.655 150.001 22.9666C150.001 10.2781 139.717 0 127.029 0Z">
+                    </path>
+                   </g>
+                  </svg>
+                 </a>
+                 <div class="flex__item flex__item--basisGrow">
                   <p>
-                   <a class="text--link text-semibold flex" data-gtm="navMain__services--contentDesign" href="https://statista.design/en/" rel="noopener" role="menuitem" target="_blank">
-                    Statista Content &amp; Design
-                    <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                     <use xlink:href="#iconChevronRightBold">
-                     </use>
-                    </svg>
+                   Statista R identifies and awards industry leaders, top providers, and exceptional brands through exclusive rankings and top lists in collaboration with renowned media brands worldwide.
+                   <a class="text-underline whiteSpace--nowrap" data-gtm="navMain__services--statistaR" href="https://r.statista.com/" rel="noopener" target="_blank">
+                    For more details, visit our website.
                    </a>
                   </p>
-                  <div class="subnavContent__text">
-                   <div class="text-bold text-color--dark-blue-gray font-size-15px margin-bottom-7 margin-top-20">
-                    nxt statista
-                   </div>
-                   <p class="margin-bottom-7">
-                    Strategy and business building for the data-driven economy:
-                   </p>
-                  </div>
-                  <a class="text--link text-semibold flex" data-gtm="navMain__services--contentDesign" href="https://www.nxt.statista.com/" role="menuitem">
-                   nxt statista
-                   <svg aria-hidden="true" class="navMain__icon flex__item--center margin-left-5" style="width: 12px; height: 12px;">
-                    <use xlink:href="#iconChevronRightBold">
-                    </use>
-                   </svg>
-                  </a>
                  </div>
                 </div>
                </div>
@@ -2624,7 +2856,7 @@
              </div>
             </li>
             <li :class="['', { 'navMain__item--noHoverStyle' : loginModalOpen }]" @mouseenter="closeUnfocusedNavigationItem" class="navMain__item navMain__item--responsiveEn navMain__item--layoutSmall">
-             <form action="/login/">
+             <form action="/login">
               <input @click.prevent="toggleLoginModal(true)" class="navMain__text navMain__text--button navMain__text--buttonGhost" data-gtm="navMain__navigationItem--login" data-navigation-login="" itemprop="url" type="submit" value="Login"/>
              </form>
             </li>
@@ -2817,17 +3049,12 @@
        </a>
       </li>
       <li class="mobileNav__item">
-       <a class="mobileNav__link" data-gtm="mobileNav__item--researchAI" href="/research-ai/">
-        Research AI
-       </a>
-      </li>
-      <li class="mobileNav__item">
        <a class="mobileNav__link" data-gtm="mobileNav__item--infographics" href="/chartoftheday/">
         Daily Data
        </a>
       </li>
       <li class="mobileNav__item">
-       <button aria-controls="mobileSubMenu10" aria-expanded="false" class="mobileNav__link" data-gtm="mobileNav__item--services" data-hide="mobileSubMenu10">
+       <button aria-controls="mobileSubMenu9" aria-expanded="false" class="mobileNav__link" data-gtm="mobileNav__item--services" data-hide="mobileSubMenu9">
         Services
         <svg aria-hidden="true" class="mobileNav__toggleIcon" height="20" width="20">
          <use href="#iconChevronDownReg">
@@ -2835,29 +3062,39 @@
         </svg>
        </button>
       </li>
-      <div class="mobileNav__subItems hide" id="mobileSubMenu10">
+      <div class="mobileNav__subItems hide" id="mobileSubMenu9">
+       <li class="mobileNav__item mobileNav__item--sub">
+        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--aboutUs" href="/aboutus/">
+         About Statista
+        </a>
+       </li>
+       <li class="mobileNav__item mobileNav__item--sub">
+        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--statistaPlus" href="https://statistaplus.com/en" rel="noopener" target="_blank">
+         Statista+
+        </a>
+       </li>
+       <li class="mobileNav__item mobileNav__item--sub">
+        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--statistaQ" href="https://q.statista.com/?utm_source=statista-com&amp;utm_medium=website-link&amp;utm_campaign=statista-platform-referrals" rel="noopener" target="_blank">
+         Statista Q
+        </a>
+       </li>
+       <li class="mobileNav__item mobileNav__item--sub">
+        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--askStatista" href="https://ask.statista.com/" rel="noopener" target="_blank">
+         askStatista
+        </a>
+       </li>
+       <li class="mobileNav__item mobileNav__item--sub">
+        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--nxtStatista" href="https://www.nxt.statista.com/" rel="noopener" target="_blank">
+         nxt statista
+        </a>
+       </li>
        <li class="mobileNav__item mobileNav__item--sub">
         <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--contentDesign" href="https://statista.design/en/" rel="noopener" target="_blank">
          Content &amp; Design
         </a>
        </li>
        <li class="mobileNav__item mobileNav__item--sub">
-        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--researchProjects" href="https://q.statista.com/?utm_source=statista-com&amp;utm_medium=website-link&amp;utm_campaign=statista-platform-referrals" rel="noopener" target="_blank">
-         Research projects
-        </a>
-       </li>
-       <li class="mobileNav__item mobileNav__item--sub">
-        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--askStatista" href="https://ask.statista.com/" rel="noopener" target="_blank">
-         Ask Statista
-        </a>
-       </li>
-       <li class="mobileNav__item mobileNav__item--sub">
-        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--businessPlanExport" href="/business-plan-export">
-         Business Plan Export
-        </a>
-       </li>
-       <li class="mobileNav__item mobileNav__item--sub">
-        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--statistaR" href="https://r.statista.com/en/" rel="noopener" target="_blank">
+        <a class="mobileNav__link mobileNav__link--sub" data-gtm="mobileNav__subItem--statistaR" href="https://r.statista.com/" rel="noopener" target="_blank">
          Statista R
         </a>
        </li>
@@ -2888,7 +3125,7 @@
        </li>
       </ul>
       <div class="mobileLogin">
-       <form action="/login/" class="flex flex--center">
+       <form action="/login" class="flex flex--center">
         <svg aria-hidden="true" class="margin-right-5" height="18" width="18">
          <use href="#iconLoginBold">
          </use>
@@ -2943,29 +3180,57 @@
         <div class="glide__slides">
          <div aria-roledescription="slide" class="glide__slide" role="group">
           <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--1" href="/statistics/760275/5g-mobile-subscriptions-worldwide/">
-            <img alt="Forecast number of 5G mobile subscriptions worldwide 2023-2028" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/760000/760275-blank-355.png" width="355"/>
+           <a data-gtm="statisticSlider__graph--1" href="/statistics/896768/countries-fastest-average-mobile-internet-speeds/">
+            <img alt="Countries with the fastest average mobile internet speed 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/895000/896768-blank-355.png" width="355"/>
            </a>
            <div class="statisticsSlider__content">
             <div class="statisticsSlider__text">
              <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
               <span>
-               Jun 18, 2024
+               Jul 30, 2024
               </span>
               <span>
                | Mobile Connections and Data
               </span>
              </h4>
              <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Forecast number of 5G mobile subscriptions worldwide 2023-2028
+              Countries with the fastest average mobile internet speed 2024
              </h3>
              <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
               <p>
-               There were an estimated 1.9 billion fifth generation (5G) subscriptions worldwide in 2023, with this figure set to reach 8 billion by 2028. 5G mobile technology offers a range of benefits over previous generations, including superior download speeds and reduced latency.
+               As of June 2024, Qatar had the fastest average mobile internet connection worldwide, nearly 335 Mbps. The United Arab Emirates (UAE) followed, registering average median speed above 323 Mbps.
+               <br/>
+               <br/>
+              </p>
+              Fixed-connection speeds around the world
+              <p>
+               When it comes to fixed broadband connections, Singapore tops the list of countries by
+               <a href="/statistics/896772/countries-fastest-average-fixed-broadband-internet-speeds/" rel="noopener" target="_blank">
+                average connection speed
+               </a>
+               . Internet users in Singapore achieve an average fixed broadband connection speed of 242.01 Mbps, slightly faster than the 222.49 Mbps achieved in Chile, the second-placed country on the speed rankings.
+               <br/>
+               <br/>
+              </p>
+              5G and 6G – the future of mobile broadband
+              <p>
+               In countries where it is in use, 5G is already bringing faster mobile internet connection speeds than ever before. In Saudi Arabia for example, the
+               <a href="/statistics/1168439/average-5g-4g-download-speed-comparison/" rel="noopener" target="_blank">
+                average 4G connection speed
+               </a>
+               sits at 28.9 Mbps, and this speed jumps to 414.2 Mbps on a 5G connection. Now that 5G is commercially available, researchers have already turned their attention to 6G. Operating at a higher spectrum band, 6G will allow connections several times faster than 5G.
+               <a href="/statistics/1183674/mobile-broadband-user-data-rates/" rel="noopener" target="_blank">
+                User experienced data rates of 5G
+               </a>
+               sit at 100 Mbps, and this speed is expected to climb to 1,000 Mbps on 6G connections. 6G is expected to not only provide faster speeds, but also enable more devices to connect to a network without causing congestion as it has a
+               <a href="/statistics/1183690/mobile-broadband-connection-density/" rel="noopener" target="_blank">
+                connection density ten times greater
+               </a>
+               than that of 5G.
               </p>
              </p>
             </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--1" href="/statistics/760275/5g-mobile-subscriptions-worldwide/">
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--1" href="/statistics/896768/countries-fastest-average-mobile-internet-speeds/">
              <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
              </i>
              Read more
@@ -2975,253 +3240,116 @@
          </div>
          <div aria-roledescription="slide" class="glide__slide" role="group">
           <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--2" href="/statistics/243797/ranking-of-the-most-dangerous-cities-in-the-world-by-murder-rate-per-capita/">
-            <img alt="World's most dangerous cities, by murder rate 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/240000/243797-blank-355.png" width="355"/>
+           <a data-gtm="statisticSlider__graph--2" href="/statistics/864738/leading-cryptocurrency-exchanges-traders/">
+            <img alt="Top 100 crypto exchanges in the world based on 24h trade volume on August 1, 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/860000/864738-blank-355.png" width="355"/>
            </a>
            <div class="statisticsSlider__content">
             <div class="statisticsSlider__text">
              <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
               <span>
-               Jun 18, 2024
-              </span>
-              <span>
-               | Crime &amp; Law Enforcement
-              </span>
-             </h4>
-             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              World's most dangerous cities, by murder rate 2024
-             </h3>
-             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
-              <p>
-               In 2024, Colima in Mexico ranked as the world's most dangerous city with a homicide rate of 140 per 100,000 inhabitants. Seven of the 10 cities with the highest murder rates worldwide are all found in Mexico. The list does not include countries where war and conflict exist.
-              </p>
-              Latin America dominate murder statistics
-              <p>
-               Except for Mandela Bay, all the cities on the list are found in Latin America. Latin America also dominate the list of the world's
-               <a href="/statistics/262963/ranking-the-20-countries-with-the-most-murders-per-100-000-inhabitants/" rel="noopener" target="_blank">
-                most dangerous countries
-               </a>
-               . Violence in Latin America is caused in great part by
-               <a href="/statistics/754627/mexico-economic-impact-organized-crime/" rel="noopener" target="_blank">
-                drug trafficking, weapons trafficking, and gang wars
-               </a>
-               .
-              </p>
-              Crime in South Africa
-              <p>
-               Mandela Bay in South Africa is the only city outside Latin America among the 10 most dangerous cities worldwide. The country is struggling with extremely high levels of
-               <a href="/statistics/264627/ranking-of-the-20-countries-with-the-biggest-inequality-in-income-distribution/" rel="noopener" target="_blank">
-                inequality
-               </a>
-               , and is struggling with high levels of crime and
-               <a href="/statistics/1459776/number-of-load-shedding-hours-in-south-africa/" rel="noopener" target="_blank">
-                power outages
-               </a>
-               , harming the country's economy and driving more people into unemployment and poverty.
-              </p>
-             </p>
-            </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--2" href="/statistics/243797/ranking-of-the-most-dangerous-cities-in-the-world-by-murder-rate-per-capita/">
-             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
-             </i>
-             Read more
-            </a>
-           </div>
-          </div>
-         </div>
-         <div aria-roledescription="slide" class="glide__slide" role="group">
-          <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--3" href="/statistics/1302055/global-solar-energy-share-electricity-mix/">
-            <img alt="Share of solar electricity generation worldwide 2010-2023" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1300000/1302055-blank-355.png" width="355"/>
-           </a>
-           <div class="statisticsSlider__content">
-            <div class="statisticsSlider__text">
-             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
-              <span>
-               Jun 24, 2024
-              </span>
-              <span>
-               | Renewable Energy
-              </span>
-             </h4>
-             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Share of solar electricity generation worldwide 2010-2023
-             </h3>
-             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
-              <p>
-               Solar energy accounted for roughly 5.5 percent of electricity generation worldwide in 2023, up from a 4.6 percent share a year earlier. That year,
-               <a href="/statistics/1302047/global-wind-and-solar-energy-share-electricity-mix/" rel="noopener" target="_blank">
-                wind and solar
-               </a>
-               generated nearly 12 percent of global electricity.
-              </p>
-             </p>
-            </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--3" href="/statistics/1302055/global-solar-energy-share-electricity-mix/">
-             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
-             </i>
-             Read more
-            </a>
-           </div>
-          </div>
-         </div>
-         <div aria-roledescription="slide" class="glide__slide" role="group">
-          <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--4" href="/statistics/326707/bitcoin-price-index/">
-            <img alt="Bitcoin BTC/USD price history up until Jun 23, 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/325000/326707-blank-355.png" width="355"/>
-           </a>
-           <div class="statisticsSlider__content">
-            <div class="statisticsSlider__text">
-             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
-              <span>
-               Jun 24, 2024
+               Aug 1, 2024
               </span>
               <span>
                | Currencies
               </span>
              </h4>
              <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Bitcoin BTC/USD price history up until Jun 18, 2024
-             </h3>
-             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
-              Bitcoin (BTC) price again reached an all-time high in 2024, as values exceeded over 73,000 USD in March 2024. That particular price hike was connected to the approval of Bitcoin ETFs in the United States, whilst previous hikes in 2021 were due to events involving Tesla and Coinbase, respectively. Tesla's announcement in March 2021 that it had acquired 1.5 billion U.S. dollars' worth of the digital coin, for example, as well as
-              <a href="/topics/7759/coinbase-ipo/" rel="noopener" target="_blank">
-               the IPO of the U.S.' biggest crypto exchange
-              </a>
-              fueled mass interest. The market was noticably different by the end of 2022, however, with Bitcoin prices reaching roughly 65,140.75 as of June 18, 2024 after another crypto exchange, FTX, filed for bankruptcy.
-              <br/>
-              <br/>
-              Is the world running out of Bitcoin?Unlike fiat currency like the U.S. dollar - as the Federal Reserve can simply decide to print more banknotes - Bitcoin's supply is finite:
-              <a href="/statistics/802775/worldwide-cryptocurrency-maximum-supply/ " rel="noopener" target="_blank">
-               BTC has a maximum supply embedded in its design
-              </a>
-              , of which roughly 89 percent had been reached in April 2021. It is believed that Bitcoin will run out by 2040, despite more powerful mining equipment. This is because mining becomes exponentially more difficult and power-hungry every four years, a part of Bitcoin's original design. Because of this,
-              <a href="/statistics/881522/bitcoin-energy-consumption-relative-to-select-countries/ " rel="noopener" target="_blank">
-               a Bitcoin mining transaction could equal the energy consumption of a small country
-              </a>
-              in 2021.
-              <br/>
-              <br/>
-              Bitcoin's price outlook: a potential bubble?Cryptocurrencies have few metrices available that allow for forecasting, if only because it is rumored that only few cryptocurrency holders own a large portion of available supply. These large holders - referred to as 'whales' - are said to make up of two percent of anonymous ownership accounts, whilst owning roughly 92 percent of BTC. On top of this,
-              <a href="/statistics/1222954/crypto-customer-base-type-region/ " rel="noopener" target="_blank">
-               most people who use cryptocurrency-related services worldwide are retail clients
-              </a>
-              rather than institutional investors. This means outlooks on whether Bitcoin prices will fall or grow are difficult to measure, as movements from one large whale already having a significant impact on this market.
-             </p>
-            </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--4" href="/statistics/326707/bitcoin-price-index/">
-             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
-             </i>
-             Read more
-            </a>
-           </div>
-          </div>
-         </div>
-         <div aria-roledescription="slide" class="glide__slide" role="group">
-          <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--5" href="/statistics/655480/all-time-top-grossing-actors-box-office/">
-            <img alt="All-time top-grossing actors in the U.S. &amp; Canada 2024, by total domestic box revenue" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/655000/655480-blank-355.png" width="355"/>
-           </a>
-           <div class="statisticsSlider__content">
-            <div class="statisticsSlider__text">
-             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
-              <span>
-               Jun 17, 2024
-              </span>
-              <span>
-               | Cinema &amp; Film
-              </span>
-             </h4>
-             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              All-time top-grossing actors in the U.S. &amp; Canada 2024, by total domestic box revenue
-             </h3>
-             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
-              As of June 2024, Samuel L. Jackson was the highest-grossing leading actor in the United States and Canada, which combined are known as the North American movie market. Movies featuring Jackson as a protagonist collectively amassed 5.85 billion U.S. dollars domestically. Robert Downey Jr. and Chris Pratt followed as their filmographies grossed 5.47 and 5.34 billion dollars at the North American box office, respectively. Meanwhile, the
-              <a href="/statistics/1026815/highest-grossing-directors-worldwide/" rel="noopener" target="_blank">
-               list of top-grossing film directors of all time
-              </a>
-              included Steven Spielberg and the Russo brothers.
-              <br/>
-              <br/>
-              Acting in Hollywood: who leads the way?
-One of the most influential film industries worldwide has seen an increasing percentage of women and people of color among its protagonists. The
-              <a href="/statistics/696850/lead-actors-films-ethnicity/" rel="noopener" target="_blank">
-               share of non-white lead actors in American cinema
-              </a>
-              went from less than 11 percent in 2011 to about 22 percent a decade later. The
-              <a href="/statistics/692465/distribution-lead-actors-gender/" rel="noopener" target="_blank">
-               gender distribution in Hollywood
-              </a>
-              followed a similar pattern. In 2011, women accounted for roughly one-fourth of the lead roles in films in the U.S. In 2023, the share stood above 32 percent.
-              <br/>
-              <br/>
-              Diversity at the Oscars
-Historically, the most prestigious ceremony in the U.S. film industry does not always the reality of the moviemaking sector or the country's population in general. For instance, 25
-              <a href="/statistics/692532/oscar-winning-films-actor-gender/" rel="noopener" target="_blank">
-               percent of Academy Award-winning movies
-              </a>
-              in 2020 had female lead actors, the lowest percentage since 2016. Also in 2020, over 62 percent of
-              <a href="/statistics/692510/oscar-winners-by-director-race/" rel="noopener" target="_blank">
-               Oscar-winning films had non-white directors
-              </a>
-              – all the moviemakers rewarded at the 2011 ceremony were white.
-             </p>
-            </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--5" href="/statistics/655480/all-time-top-grossing-actors-box-office/">
-             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
-             </i>
-             Read more
-            </a>
-           </div>
-          </div>
-         </div>
-         <div aria-roledescription="slide" class="glide__slide" role="group">
-          <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--6" href="/forecasts/646030/united-states-top-online-stores-united-states-ecommercedb">
-            <img alt="Top online stores in the U.S. 2023, by e-commerce net sales" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/645000/646030-blank-355.png" width="355"/>
-           </a>
-           <div class="statisticsSlider__content">
-            <div class="statisticsSlider__text">
-             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
-              <span>
-               Jun 18, 2024
-              </span>
-              <span>
-               | B2C E-Commerce
-              </span>
-             </h4>
-             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Top online stores in the U.S. 2023, by e-commerce net sales
+              Top 100 crypto exchanges in the world based on 24h trade volume on August 1, 2024
              </h3>
              <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
               <p>
-               Amazon.com was the leading online store in the
-               <a href="https://ecommercedb.com/en/ranking/stores/us/all">
-                U.S.
+               Crypto trader Binance ranked among the largest cryptocurrency exchangers in the world in 2024, with trading volume that was several times as high as Bybit or OKX. It should be noted that these figures are separate from platforms Binance.US, Binance TR or Binance.KR. The platform from the Cayman Islands faced investigations from the U.S. SEC, which came to a head in November 2023. Binance did not rank as
+               <a href="/statistics/1288608/crypto-platforms-used-in-usa/" rel="noopener" target="_blank">
+                the most used cryptocurrency exchanges used by consumers in the United States.
                </a>
-               e-commerce market, with e-commerce net sales of US$135,197 million in 2023 generated in the U.S., followed by walmart.com with US$64,935 million. Third place is taken by apple.com with revenues of US$25,857 million. Homedepot.com is the fourth-biggest online store in the U.S. with net sales of US$19,383 million in 2023.
-               <br/>
-               <br/>
-               For an
-               <a href="https://ecommercedb.com/en/ranking/stores/us/all">
-                extended
+              </p>
+              Binance's settlement with the U.S.
+              <p>
+               In November 2023, Binance agreed to pay a four billion U.S. dollar settlement with United States agencies — one of the biggest corporate fines in U.S. history. The U.S. Department of Justice investigated the platform for years for failure to prevent money laundering and
+               <a href="/statistics/960226/theft-of-cryptocurrency-value/" rel="noopener" target="_blank">
+                growing crypto theft
                </a>
-               ranking as well as rankings in specific product categories, please visit
-               <a href="https://ecommerceDB.com/">
-                ecommerceDB.com
+               . The company's founder and CEO Changpeng Zhao pleaded guilty to the charges, agreeing to step down. Zhao would remain as the company's majority shareholder. The U.S. Treasury announced Binance will be subject to five years of monitoring and “significant compliance undertakings, including to ensure Binance’s complete exit from the United States.”
+              </p>
+              Mixed signals from crypto companies
+              <p>
+               The Binance settlement occurred in a month when
+               <a href="/statistics/1272903/cryptocurrency-trade-volume/" rel="noopener" target="_blank">
+                overall crypto trading volume
+               </a>
+               recorded its highest numbers for all of 2023. One of the main causes is the sudden popularity of FTT, a token released by FTX — the company founded by Sam Bankman-Fried. The developments surrounding Binance caused investors to move away from Binance's stablecoin BNB to the stablecoin from FTX. Earlier in November 2023, however, Coinbase saw its shares fall after announcing
+               <a href="/statistics/1228390/net-revenue-of-coinbase/" rel="noopener" target="_blank">
+                its quarterly performance figures
+               </a>
+               .
+              </p>
+             </p>
+            </div>
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--2" href="/statistics/864738/leading-cryptocurrency-exchanges-traders/">
+             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
+             </i>
+             Read more
+            </a>
+           </div>
+          </div>
+         </div>
+         <div aria-roledescription="slide" class="glide__slide" role="group">
+          <div class="statisticsSlider__slide glide__opacity">
+           <a data-gtm="statisticSlider__graph--3" href="/statistics/1242206/microsoft-azure-revenue-yoy-quarterly/">
+            <img alt="Global Microsoft Azure revenue growth FY 2020-2024, by quarter" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1240000/1242206-blank-355.png" width="355"/>
+           </a>
+           <div class="statisticsSlider__content">
+            <div class="statisticsSlider__text">
+             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
+              <span>
+               Jul 30, 2024
+              </span>
+              <span>
+               | Cloud
+              </span>
+             </h4>
+             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
+              Global Microsoft Azure revenue growth FY 2020-2024, by quarter
+             </h3>
+             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
+              <p>
+               In the fourth quarter of financial year 2024, Microsoft Azure revenue growth stood at 29 percent. Azure is Microsoft's cloud computing service that is used for creating a variety of scalable solutions for different use-cases. Azure's biggest competitors are
+               <a href="/topics/4418/" rel="noopener" target="_blank">
+                Amazon Web Services (AWS)
+               </a>
+               and
+               <a href="/topics/8048/" rel="noopener" target="_blank">
+                Google Cloud
                </a>
                .
                <br/>
                <br/>
-               The
-               <a href="https://ecommerceDB.com/">
-                eCommerceDB
+              </p>
+              Microsoft Azure revenue
+              <p>
+               Microsoft does not publish exact details of revenue derived from
+               <a href="/topics/8031/" rel="noopener" target="_blank">
+                Azure
                </a>
-               provides detailed information for over 30,000 online stores in more than 50 countries, including detailed revenue analytics, competitor analysis, market development, marketing budget, and interesting KPIs, such as traffic, shipping providers, payment options, social media activity and many more.
+               . Instead, revenues from Azure are integrated in its intelligent cloud segment, which consists of public, private, and hybrid server products and cloud services. In 2021, the
+               <a href="/statistics/273482/segment-revenue-of-microsoft/" rel="noopener" target="_blank">
+                intelligent cloud segment generated revenues of over 60 billion U.S. dollars
+               </a>
+               , with Azure driving up server products and cloud services revenues specifically. However, Microsoft’s intelligent cloud also features other high-value products, including consulting services and premier support services.
+               <br/>
+               <br/>
+              </p>
+              Microsoft Azure products and services
+              <p>
+               Through its Azure platform, Microsoft offers a variety of different cloud computing resources to its customers, including virtual desktop, SQL database, or serverless Kubernetes. In mid-2021, there were a total of almost 16,000 products and services offered on the Microsoft Azure marketplace, with the majority listed under the IT and management tools category. The market has responded well to Azure's pricing strategy, with nearly a third of all respondents to a global survey of IT professionals rating Azure as providing the
+               <a href="/statistics/1234173/public-cloud-provider-value-for-money/" rel="noopener" target="_blank">
+                best value for money
+               </a>
+               , more than any other provider
               </p>
              </p>
             </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--6" href="/forecasts/646030/united-states-top-online-stores-united-states-ecommercedb">
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--3" href="/statistics/1242206/microsoft-azure-revenue-yoy-quarterly/">
              <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
              </i>
              Read more
@@ -3231,69 +3359,67 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
          </div>
          <div aria-roledescription="slide" class="glide__slide" role="group">
           <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--7" href="/statistics/1175228/china-top-grossing-game-apps/">
-            <img alt="Top grossing mobile games in China 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1175000/1175228-blank-355.png" width="355"/>
+           <a data-gtm="statisticSlider__graph--4" href="/statistics/1106104/stock-price-zoom/">
+            <img alt="Price of Zoom's shares 2020-2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1105000/1106104-blank-355.png" width="355"/>
            </a>
            <div class="statisticsSlider__content">
             <div class="statisticsSlider__text">
              <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
               <span>
-               Jun 13, 2024
+               Jul 29, 2024
               </span>
               <span>
-               | Apps
+               | Software
               </span>
              </h4>
              <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Top grossing mobile games in China 2024
+              Price of Zoom's shares 2020-2024
              </h3>
              <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
               <p>
-               China’s mobile game market is vibrant. In May 2024, Tencent's Honor of Kings remained the highest-grossing game app in the country, earning almost 152 million U.S. dollars in revenue. The second placeholder PUBG Mobile from Tencent was far behind. The much anticipated Dungeon &amp; Fighter: Origins, released on May 21, 2024, rose to the third spot with nearly 64 million U.S. dollars. Honkai: Star Rail, the latest role-playing gacha game developed by miHoYo remained as seventh.
+               The outbreak of the coronavirus (COVD-19) pandemic has changed the way many people communicate, personally and professionally. An increase in working from home (WFH) and social distancing has made face-to-face contact with relatives, friends, and colleagues harder. Tracing the share price of Zoom – a prominent video communications service – shows how central web conferencing has become to keeping people in contact throughout the pandemic.
+               <br/>
+               While the price has increased steadily throughout 2020, a positive announcement regarding the efficiency of a COVID-19 vaccine made on November 9, 2020, resulted in Zoom’s share price falling from 500.11 U.S. dollars to 403.58 U.S. dollars on November 10, 2020. Since then the share price has stumbled downwards, landing on 61 U.S. dollars on July 29, 2024. Despite the fall from grace on the stock market, Zoom's business is more robust than ever, both in terms of
+               <a href="/statistics/1105346/quarterly-revenue-zoom-worldwide/" rel="noopener" target="_blank">
+                revenue
+               </a>
+               and
+               <a href="/statistics/1105459/quarterly-net-income-zoom-worldwide/" rel="noopener" target="_blank">
+                income
+               </a>
+               . The company has really cashed in on the opportunity provided by the pandemic and has grown its business tremendously.
                <br/>
                <br/>
               </p>
-              The long-term winners: Tencent and NetEase
+              The work-from-home experiment
               <p>
-               For many years, Tencent and NetEase have been the most successful Chinese game developers, holding
-               <a href="/statistics/1034597/china-mobile-gaming-companies-market-share-by-mobile-game-revenue/" rel="noopener" target="_blank">
-                the lion’s share of mobile gaming revenue
+               A recent survey showed that in companies with digital output,
+               <a href="/statistics/1111377/company-policy-on-remote-work-digital-output/" rel="noopener" target="_blank">
+                75 percent of respondents work either entirely in a work-from-home (WFH) setting
                </a>
-               . The former owns the super app WeChat and an extensive network of entertainment offerings. The
-               <a href="/statistics/1229735/tencent-gaming-revenue-by-segment/" rel="noopener" target="_blank">
-                mobile gaming business
+               , or in a hybrid arrangement.
+               <a href="/statistics/1116831/business-software-spending-covid19-forecast/" rel="noopener" target="_blank">
+                Web conferencing software is experiencing an increase in spending
                </a>
-               has been one of the profit pillars of Tencent, contributing nearly 30 percent of
-               <a href="/statistics/223649/revenue-of-tencent-holdings-since-2007/" rel="noopener" target="_blank">
-                its annual revenue
-               </a>
-               (555 billion yuan) in 2022. In comparison, NetEase was half the size of Tencent - 75 billion yuan in
-               <a href="/statistics/796391/china-netease-internet-game-revenue/" rel="noopener" target="_blank">
-                online game revenue
-               </a>
-               in 2022.
+               as a result, with 67 percent of respondents planning to increase their spending in this area.
                <br/>
-               <br/>
+               Services such as Zoom are certain to see a reduction in user numbers when the pandemic is brought under control, but usage is unlikely to return to pre-pandemic levels. In a recent survey of 1,428 CIOs and IT leaders across 83 countries, 94 percent of respondents said they expect at least some of their workforce to WFH post-COVID-19.
               </p>
-              The industry challenger: miHoYo
+              Hardware sales defy forecasts
               <p>
-               Having arrived at the gaming scene relatively late in 2011, the Chinese studio miHoYo took eight years to catch global attention. In September 2020, the company grabbed the right timing to launch
-               <a href="/statistics/1251724/genshin-impact-number-of-downloads-worldwide/" rel="noopener" target="_blank">
-                Genshin Impact
+               As well as increases in software and services that enable WFH, physical hardware has also seen an increase in sales, likely due to workers setting up offices at home. Following an initial dip caused by supply chain disruptions, increased demand, especially in the education and business sectors, saw
+               <a href="/statistics/263393/global-pc-shipments-since-1st-quarter-2009-by-vendor/" rel="noopener" target="_blank">
+                PC shipments
                </a>
-               during the pandemic. The role-playing game achieved two billion U.S. dollars of revenue
-               <a href="/statistics/1271006/mobile-games-first-year-highest-revenue/" rel="noopener" target="_blank">
-                within a year of release
+               return to growth. This defies
+               <a href="/statistics/1112164/corona-impact-computer-and-smartphone-sales-europe-2020/" rel="noopener" target="_blank">
+                forecasts made during the initial phases of the pandemic
                </a>
-               and continues to be
-               <a href="/statistics/1295196/genshin-impact-arpu-country/" rel="noopener" target="_blank">
-                a lucrative title in various markets
-               </a>
-               . The company announced another blockbuster game Honkai: Star Rail in April 2023.
+               , when analysts expected a drop of anywhere from 1.6 to 11.5 percent in the shipments of personal computing devices.
               </p>
              </p>
             </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--7" href="/statistics/1175228/china-top-grossing-game-apps/">
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--4" href="/statistics/1106104/stock-price-zoom/">
              <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
              </i>
              Read more
@@ -3303,119 +3429,29 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
          </div>
          <div aria-roledescription="slide" class="glide__slide" role="group">
           <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--8" href="/statistics/1241566/most-goals-euros-players/">
-            <img alt="Players with the most UEFA European Championship goals 1960-2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1240000/1241566-blank-355.png" width="355"/>
+           <a data-gtm="statisticSlider__graph--5" href="/statistics/1398115/most-important-voter-issues-party-us/">
+            <img alt="U.S. voters' most important issue 2024, by party" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1395000/1398115-blank-355.png" width="355"/>
            </a>
            <div class="statisticsSlider__content">
             <div class="statisticsSlider__text">
              <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
               <span>
-               Jun 19, 2024
-              </span>
-              <span>
-               | Soccer
-              </span>
-             </h4>
-             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Players with the most UEFA European Championship goals 1960-2024
-             </h3>
-             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
-              <p>
-               As of June 19, 2024, Cristiano Ronaldo had scored the most UEFA European Championship goals, with a total of 14. In second place was former UEFA president Michel Platini, who scored nine EURO goals for France during his playing career.
-              </p>
-             </p>
-            </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--8" href="/statistics/1241566/most-goals-euros-players/">
-             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
-             </i>
-             Read more
-            </a>
-           </div>
-          </div>
-         </div>
-         <div aria-roledescription="slide" class="glide__slide" role="group">
-          <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--9" href="/statistics/985764/voting-intention-in-the-uk/">
-            <img alt="Voting intention in the United Kingdom 2017-2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/985000/985764-blank-355.png" width="355"/>
-           </a>
-           <div class="statisticsSlider__content">
-            <div class="statisticsSlider__text">
-             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
-              <span>
-               Jun 20, 2024
+               Jul 30, 2024
               </span>
               <span>
                | Elections
               </span>
              </h4>
              <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Voting intention in the United Kingdom 2020-2024
+              U.S. voters' most important issue 2024, by party
              </h3>
              <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
               <p>
-               As of June 11, 2024, 38 percent of British adults would vote for the Labour Party in the next general election, due to be held on July 4, 2024, compared with 18 percent who would vote for the Conservative Party. The ruling Conservatives have trailed Labour in the polls throughout 2022 and 2023, with a huge gap emerging in September 2022 when Liz Truss came to power. Truss' short time as Prime Minister was widely seen as a disaster for the country and her party, and she was succeeded by Rishi Sunak as Prime Minister that October. Labour has maintained their lead in the polls since Sunak became Prime Minister, and would win the next general election based on the most recent polls.
-              </p>
-              Sunak gambles on July election
-              <p>
-               On May 22, 2024, Rishi Sunak announced his decision to hold the
-               <a href="/topics/11880/uk-general-election-2024/#topicOverview" rel="noopener" target="_blank">
-                next UK general election
-               </a>
-               on July 4. Unlike many other democracies, general elections in the UK have no fixed date, with the power to call one resting with the Prime Minister, although this must be done at least every five years. While the
-               <a href="/topics/5646/uk-general-election-2019/#topicOverview" rel="noopener" target="_blank">
-                last election in 2019
-               </a>
-               was held in the winter, this was mainly due to the political crisis surrounding the
-               <a href="/study/58259/the-brexit-factbook/" rel="noopener" target="_blank">
-                UK's exit from the EU
-               </a>
-               . Sunak's surprise announcement came shortly after some positive
-               <a href="/topics/6500/the-british-economy/#topicOverview" rel="noopener" target="_blank">
-                economic
-               </a>
-               figures were released in the UK. Sunak may hope this will improve his poor
-               <a href="/statistics/710316/prime-minister-voting-intention-in-great-britain/" rel="noopener" target="_blank">
-                job ratings
-               </a>
-               and perhaps boost the government's
-               <a href="/statistics/1167064/uk-government-approval-rating/" rel="noopener" target="_blank">
-                approval
-               </a>
-               . The job of catching Labour in the polls by July may be a long shot for the Conservatives, especially as no ground was made up in 2023.
-               <br/>
-               <br/>
-              </p>
-              Sunak's five pledges - 2023
-              <p>
-               After a tough 2022, in which Britain suffered through its worst cost of living crisis in a generation, the economy was consistently identified as the
-               <a href="/statistics/886366/issues-facing-britain/" rel="noopener" target="_blank">
-                main issue facing the country
-               </a>
-               , just ahead of healthcare. To respond to these concerns, Rishi Sunak started 2023 with five pledges; halve inflation, grow the economy, reduce national debt, cut NHS waiting times, and stop small boats. Over a year on from this announcement, just one pledge can be said to be realized, with
-               <a href="/statistics/306648/inflation-rate-consumer-price-index-cpi-united-kingdom-uk" rel="noopener" target="_blank">
-                CPI inflation
-               </a>
-               falling from 10.1 percent at the start of the year to 2.3 percent by April 2024. There is some ambiguity regarding the success of some of the other pledges. The
-               <a href="/statistics/970941/quarterly-gdp-growth-uk/" rel="noopener" target="_blank">
-                economy shrank
-               </a>
-               in the last two quarters of 2023 but has since started to grow again. National
-               <a href="/statistics/282841/debt-as-gdp-uk/" rel="noopener" target="_blank">
-                debt
-               </a>
-               has increased slightly, while
-               <a href="/statistics/1171253/migrant-channel-crossings-in-the-uk/" rel="noopener" target="_blank">
-                small boat arrivals
-               </a>
-               are down from 2022, but still higher than in most other years. The pledge to cut
-               <a href="/statistics/986875/waiting-times-for-elective-treatment-in-england/" rel="noopener" target="_blank">
-                NHS waiting times
-               </a>
-               was not fulfilled either, with the number of people awaiting treatment rising in 2023.
+               According to a survey from July 2024, the most important issue among Republican voters in the United States was immigration and inflation, with 31 and 26 percent ranking it their primary political concerns respectively. In contrast, only one percent of Democrats considered immigration their most important issue. Healthcare and abortion were the leading issue among democrats in the U.S.
               </p>
              </p>
             </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--9" href="/statistics/985764/voting-intention-in-the-uk/">
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--5" href="/statistics/1398115/most-important-voter-issues-party-us/">
              <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
              </i>
              Read more
@@ -3425,29 +3461,205 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
          </div>
          <div aria-roledescription="slide" class="glide__slide" role="group">
           <div class="statisticsSlider__slide glide__opacity">
-           <a data-gtm="statisticSlider__graph--10" href="/statistics/1322183/share-of-diamond-exports-from-africa-by-country/">
-            <img alt="Share of diamond exports from Africa 2022, by country" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1320000/1322183-blank-355.png" width="355"/>
+           <a data-gtm="statisticSlider__graph--6" href="/statistics/1133021/china-number-of-companies-on-the-szse-by-industry/">
+            <img alt="Number of companies on the SZSE China February 2024, by industry" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1130000/1133021-blank-355.png" width="355"/>
            </a>
            <div class="statisticsSlider__content">
             <div class="statisticsSlider__text">
              <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
               <span>
-               Jun 14, 2024
+               Aug 1, 2024
               </span>
               <span>
-               | Diamonds
+               | Stocks
               </span>
              </h4>
              <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
-              Share of diamond exports from Africa 2022, by country
+              Number of companies on the SZSE China February 2024, by industry
              </h3>
              <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
               <p>
-               In 2022, Botswana accounted for around 35.1 percent of the diamonds exported from Africa. The country was the leading diamond exporter on the continent. South Africa and Angola followed, representing roughly 29 percent and 24 percent of Africa's diamond exports, respectively. Other main exporters were Namibia, Lesotho, and Zimbabwe.
+               In June 2024, 1,995 companies listed on the Shenzhen Stock Exchange in China belonged to the manufacturing industry. The combined market value of manufacturing companies traded on the Shenzhen Stock Exchange reached 27 trillion yuan.
               </p>
              </p>
             </div>
-            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--10" href="/statistics/1322183/share-of-diamond-exports-from-africa-by-country/">
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--6" href="/statistics/1133021/china-number-of-companies-on-the-szse-by-industry/">
+             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
+             </i>
+             Read more
+            </a>
+           </div>
+          </div>
+         </div>
+         <div aria-roledescription="slide" class="glide__slide" role="group">
+          <div class="statisticsSlider__slide glide__opacity">
+           <a data-gtm="statisticSlider__graph--7" href="/forecasts/1371027/most-popular-smartphone-brands-in-india">
+            <img alt="Most popular smartphone brands in India 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1370000/1371027-blank-355.png" width="355"/>
+           </a>
+           <div class="statisticsSlider__content">
+            <div class="statisticsSlider__text">
+             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
+              <span>
+               Aug 1, 2024
+              </span>
+              <span>
+               | Mobile Devices
+              </span>
+             </h4>
+             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
+              Most popular smartphone brands in India 2024
+             </h3>
+             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
+              We asked Indian consumers about "Most popular smartphone brands" and found that "Samsung" takes the top spot, while "Nokia" is at the other end of the ranking.
+              <br/>
+              Find this and more survey data on
+              <a href="/global-consumer-survey/tool/10/gcs_ind_202402?index=0&amp;absolute=0&amp;missing=0&amp;rows%5B0%5D=v0513_inte_brandmobile&amp;tgeditor=0" rel="noopener" target="_blank">
+               most popular smartphone brands in our Consumer Insights tool
+              </a>
+              . Filter by countless demographics, drill down to your own, hand-tailored target audience, and compare results across countries worldwide.
+             </p>
+            </div>
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--7" href="/forecasts/1371027/most-popular-smartphone-brands-in-india">
+             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
+             </i>
+             Read more
+            </a>
+           </div>
+          </div>
+         </div>
+         <div aria-roledescription="slide" class="glide__slide" role="group">
+          <div class="statisticsSlider__slide glide__opacity">
+           <a data-gtm="statisticSlider__graph--8" href="/statistics/589702/premier-league-top-ten-transfer-fees/">
+            <img alt="Most expensive Premier League transfers 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/585000/589702-blank-355.png" width="355"/>
+           </a>
+           <div class="statisticsSlider__content">
+            <div class="statisticsSlider__text">
+             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
+              <span>
+               Aug 1, 2024
+              </span>
+              <span>
+               | Soccer
+              </span>
+             </h4>
+             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
+              Most expensive Premier League transfers 2024
+             </h3>
+             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
+              <p>
+               Chelsea's signing of Enzo Fernández in January 2023 was the most expensive signing ever made by a club in the Premier League, costing around 121 million euros. Meanwhile, Moisés Caicedo's 116 million euro move to the Blues ranked fourth.
+              </p>
+             </p>
+            </div>
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--8" href="/statistics/589702/premier-league-top-ten-transfer-fees/">
+             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
+             </i>
+             Read more
+            </a>
+           </div>
+          </div>
+         </div>
+         <div aria-roledescription="slide" class="glide__slide" role="group">
+          <div class="statisticsSlider__slide glide__opacity">
+           <a data-gtm="statisticSlider__graph--9" href="/forecasts/998738/biggest-contactless-payment-brands-at-pos-in-germany">
+            <img alt="Biggest contactless payment brands at POS in Germany 2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/995000/998738-blank-355.png" width="355"/>
+           </a>
+           <div class="statisticsSlider__content">
+            <div class="statisticsSlider__text">
+             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
+              <span>
+               Aug 1, 2024
+              </span>
+              <span>
+               | Digital Shopping Behaviour
+              </span>
+             </h4>
+             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
+              Biggest contactless payment brands at POS in Germany 2024
+             </h3>
+             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
+              We asked German consumers about "Biggest contactless payment brands at POS" and found that "PayPal" takes the top spot, while "Verse" is at the other end of the ranking.
+              <br/>
+              Find this and more survey data on
+              <a href="/global-consumer-survey/tool/10/gcs_deu_202402?index=0&amp;absolute=0&amp;missing=0&amp;rows%5B0%5D=v0345_fint_brandsmobilepayment&amp;tgeditor=0" rel="noopener" target="_blank">
+               most used mobile payments by brand in our Consumer Insights tool
+              </a>
+              . Filter by countless demographics, drill down to your own, hand-tailored target audience, and compare results across countries worldwide.
+             </p>
+            </div>
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--9" href="/forecasts/998738/biggest-contactless-payment-brands-at-pos-in-germany">
+             <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
+             </i>
+             Read more
+            </a>
+           </div>
+          </div>
+         </div>
+         <div aria-roledescription="slide" class="glide__slide" role="group">
+          <div class="statisticsSlider__slide glide__opacity">
+           <a data-gtm="statisticSlider__graph--10" href="/statistics/1122838/population-of-nigeria/">
+            <img alt="Population of Nigeria 1950-2024" class="statisticsSlider__thumbnail" height="253" loading="lazy" src="https://cdn.statcdn.com/Statistic/1120000/1122838-blank-355.png" width="355"/>
+           </a>
+           <div class="statisticsSlider__content">
+            <div class="statisticsSlider__text">
+             <h4 class="statisticsSlider__rooftitle font-size-l text-color--primary margin-bottom-5">
+              <span>
+               Aug 1, 2024
+              </span>
+              <span>
+               | Demographics
+              </span>
+             </h4>
+             <h3 class="statisticsSlider__title sectionSubline margin-bottom-10">
+              Population of Nigeria 1950-2024
+             </h3>
+             <p class="statisticsSlider__desc responsiveText responsiveText--underlinedLinks">
+              <p>
+               As of July 2024, Nigeria's population was estimated at around 229.5 million. Between 1965 and 2024, the number of people living in Nigeria increased at an average rate of over two percent. In 2024, the population grew by 2.42 percent compared to the previous year. Nigeria is the
+               <a href="/statistics/1121246/population-in-africa-by-country/" rel="noopener" target="_blank">
+                most populous country in Africa
+               </a>
+               . By extension, the African continent records the highest growth rate in the world.
+               <br/>
+               <br/>
+              </p>
+              Africa's most populous country
+              <p>
+               Nigeria was the
+               <a href="/statistics/1121246/population-in-africa-by-country/" rel="noopener" target="_blank">
+                most populous country in Africa
+               </a>
+               as of 2023. As of 2022, Lagos held the distinction of being Nigeria's biggest urban center, a status it also retained as the largest city across all of sub-Saharan Africa. The city boasted an excess of 17.5 million residents. Notably, Lagos assumed the pivotal roles of the nation's primary financial hub, cultural epicenter, and educational nucleus. Furthermore, Lagos was one of the
+               <a href="/statistics/912263/population-of-urban-agglomerations-worldwide/" rel="noopener" target="_blank">
+                largest urban agglomerations
+               </a>
+               in the world.
+               <br/>
+               <br/>
+              </p>
+              Nigeria's youthful population
+              <p>
+               In Nigeria, a significant 50 percent of the
+               <a href="/statistics/1121317/age-distribution-of-population-in-nigeria-by-gender/" rel="noopener" target="_blank">
+                populace is under the age
+               </a>
+               of 19. The most prominent age bracket is constituted by those up to four years old: comprising 8.3 percent of men and eight percent of women as of 2021. Nigeria boasts one of the
+               <a href="/statistics/1121264/median-age-in-africa-by-county/" rel="noopener" target="_blank">
+                world's most youthful populations
+               </a>
+               . On a broader scale, both within Africa and internationally, Niger maintains the lowest median age record. Nigeria secures the 20th position in global rankings. Furthermore, the
+               <a href="/statistics/1122851/life-expectancy-in-nigeria-by-gender/" rel="noopener" target="_blank">
+                life expectancy in Nigeria
+               </a>
+               is an average of 62 years old. However, this is different between men and women. The
+               <a href="/statistics/1122916/main-causes-of-death-and-disability-in-nigeria/" rel="noopener" target="_blank">
+                main causes of death
+               </a>
+               have been neonatal disorders, malaria, and diarrheal diseases.
+              </p>
+             </p>
+            </div>
+            <a class="statisticsSlider__link display-inline-block margin-top-20" data-gtm="statisticSlider__link--10" href="/statistics/1122838/population-of-nigeria/">
              <i aria-hidden="true" class="fa fa-long-arrow-right padding-right-10">
              </i>
              Read more
@@ -3668,11 +3880,11 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
     </section>
     <div class="horizontalDivider horizontalDivider--blueGray margin-vertical-0" data-newsfeed-divider="">
     </div>
-    <script defer="" src="/dist/homeXMOHubPageConversion.js?7af6dc16259e4119009555c951011718">
+    <script defer="" src="/dist/homeXMOHubPageConversion.js?ca24f19deb6cee59f11250d4c6403a87">
     </script>
-    <link href="/dist/css/pages/outlookMarketingHubPage.css?7af6dc16259e4119009555c951011718" rel="stylesheet">
-     <link href="/dist/css/pages/outlookOverview.css?7af6dc16259e4119009555c951011718" rel="stylesheet">
-      <link href="/dist/css/pages/outlookBase.css?7af6dc16259e4119009555c951011718" rel="stylesheet">
+    <link href="/dist/css/pages/outlookMarketingHubPage.css?ca24f19deb6cee59f11250d4c6403a87" rel="stylesheet">
+     <link href="/dist/css/pages/outlookOverview.css?ca24f19deb6cee59f11250d4c6403a87" rel="stylesheet">
+      <link href="/dist/css/pages/outlookBase.css?ca24f19deb6cee59f11250d4c6403a87" rel="stylesheet">
        <section aria-labelledby="homeXMOTitle" class="responsiveSection margin-top-50 responsiveSection--xmo">
         <div class="responsiveSection__grid">
          <div>
@@ -3706,7 +3918,7 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
               </div>
               <div data-attributes='{"value":"","attr":{"autocomplete":"off"},"id":"q","name":"q","full_name":"q","disabled":false,"label":null,"valid":true,"required":true,"label_attr":[],"method":"POST","action":""}' data-field="q" hidden="">
               </div>
-              <div data-attributes='{"value":"KHtBnJf1XqTqhKwvsKtHRQGkeYemJWV17mbq3ti-TXc","attr":[],"id":"_token","name":"_token","full_name":"_token","disabled":false,"label":null,"valid":true,"required":false,"label_attr":[],"method":"POST","action":""}' data-field="_token" hidden="">
+              <div data-attributes='{"value":"9RJ5YwmB8h_huEyWx8FndpjW1XN6dUAMXwHotJZpJM8","attr":[],"id":"_token","name":"_token","full_name":"_token","disabled":false,"label":null,"valid":true,"required":false,"label_attr":[],"method":"POST","action":""}' data-field="_token" hidden="">
               </div>
              </form>
             </div>
@@ -3836,7 +4048,7 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
          <h3 class="sectionHeadline margin-bottom-s-20 text-center">
           Access all statistics starting from
           <strong>
-           $2,388 USD
+           $1,788 USD
           </strong>
           yearly
           <sup>
@@ -3916,6 +4128,9 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
             <div class="accountCards__price__duration">
              <div class="price">
               <span class="price__total">
+               $149 USD
+              </span>
+              <span class="price__totalBefore">
                $199 USD
               </span>
              </div>
@@ -3940,6 +4155,11 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
              <a class="button button--large button--outline" data-gtm="products__c2a_PurchaseSingle" href="/31/direct/purchase/single-account/1/create">
               Buy now
              </a>
+            </div>
+            <div class="price__promo">
+             <span class="pill">
+              25% off until Sep 30th
+             </span>
             </div>
            </div>
            <div class="accountCards__content">
@@ -4043,7 +4263,7 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
               </use>
              </svg>
              <span>
-              For teams up to 5 people
+              For teams of up to 5 people
              </span>
             </div>
             <div class="accountCards__price__duration">
@@ -4141,57 +4361,57 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
             <div class="glide__slides">
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--1" href="/chart/32516/leading-countries-by-number-of-inbound-leisure-trips-2023/">
-                <img alt="The 10 Most Popular Country Destinations for a Holiday - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32516.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--1" href="/chart/32767/major-prisoner-swaps-between-washington-and-moscow/">
+                <img alt="Largest U.S.-Moscow Prisoner Swap Since Cold War Goes Ahead - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32767.jpeg" width="620"/>
                </a>
               </div>
              </div>
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--2" href="/chart/27675/cycling-fans-worldwide/">
-                <img alt="Where Cycling Has an Uphill Battle for Fans - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/27675.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--2" href="/chart/32766/americans-who-have-ordered-grocery-items-online/">
+                <img alt="Every Second American Buys Food Online - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32766.jpeg" width="620"/>
                </a>
               </div>
              </div>
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--3" href="/chart/27372/nikes-global-sales/">
-                <img alt="Nike Faces Rare Slowdown Amid 'Short-Term Headwinds' - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/27372.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--3" href="/chart/32654/factors-that-are-important-for-travelers-when-choosing-a-destination/">
+                <img alt="Impact of Branding, Loyalty Programs, and Hotel Stars on Travelers' Choices - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32654.jpeg" width="620"/>
                </a>
               </div>
              </div>
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--4" href="/chart/32515/influencing-factors-on-european-traveler-destination-decisions/">
-                <img alt="Value For Money is the Top Consideration For European Travelers - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32515.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--4" href="/chart/32646/chainification-of-the-us-accommodation-market/">
+                <img alt="Chainification of the US Accommodation Market - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32646.jpeg" width="620"/>
                </a>
               </div>
              </div>
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--5" href="/chart/22981/average-speed-of-tour-de-france-winners-by-decade/">
-                <img alt="Tour de France: Too Fast To Be Clean? - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/22981.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--5" href="/chart/32761/annual-revenue-and-net-income-of-the-worlds-top-5-beer-producers/">
+                <img alt="Are the Biggest Beer Companies Also the Most Successful? - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32761.jpeg" width="620"/>
                </a>
               </div>
              </div>
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--6" href="/chart/27716/share-of-tour-de-france-riders-convicted-of-doping/">
-                <img alt="Has Pro Cycling Cleaned Up Its Act? - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/27716.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--6" href="/chart/30478/countries-with-the-most-beer-output/">
+                <img alt="China Is the World’s Biggest Producer of Beer - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/30478.jpeg" width="620"/>
                </a>
               </div>
              </div>
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--7" href="/chart/32511/number-of-tips-received-by-the-sec-about-violations-of-federal-securities-laws/">
-                <img alt="SEC Receives Record Number of Whistleblower Tips - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32511.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--7" href="/chart/32760/share-of-respondents-per-country-region-who-regularly-drink-beer/">
+                <img alt="Latin America and Southern Europe Are Beer Hotspots - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32760.jpeg" width="620"/>
                </a>
               </div>
              </div>
              <div aria-roledescription="slide" class="glide__slide" role="group">
               <div class="glide__container">
-               <a data-gtm="infoGraphicList--8" href="/chart/32510/share-of-respondents-who-dont-trust-the-mainstream-media-in-their-country-of-residence/">
-                <img alt="Where Do People (Dis)Trust News Media? - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32510.jpeg" width="620"/>
+               <a data-gtm="infoGraphicList--8" href="/chart/32755/number-of-countries-gamam-potentially-sourced-conflict-minerals-from/">
+                <img alt="Big Tech's Reliance on Conflict Minerals - Infographic" class="glide__opacity" height="620" loading="lazy" src="https://cdn.statcdn.com/Infographic/images/marginal/32755.jpeg" width="620"/>
                </a>
               </div>
              </div>
@@ -5104,9 +5324,9 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
   </div>
   <div data-pendo-init="true">
   </div>
-  <script defer="" src="/dist/home.js?7af6dc16259e4119009555c951011718">
+  <script defer="" src="/dist/home.js?ca24f19deb6cee59f11250d4c6403a87">
   </script>
-  <script defer="" src="/dist/contactMap.js?7af6dc16259e4119009555c951011718">
+  <script defer="" src="/dist/contactMap.js?ca24f19deb6cee59f11250d4c6403a87">
   </script>
   <script>
    const isMobile = matchMedia('only screen and (max-width: 767px)').matches;
@@ -5131,7 +5351,7 @@ Historically, the most prestigious ceremony in the U.S. film industry does not a
                             .setTargeting('product', [31])
                             .setTargeting('route', 'home')
                             .setTargeting('statistic', [0])
-                            .setTargeting('abTest', ['B']).setTargeting('availableSpace', [availableSpace])
+                            .setTargeting('abTest', ['A']).setTargeting('availableSpace', [availableSpace])
                             .addService(googletag.pubads()));
 
                         // at the end

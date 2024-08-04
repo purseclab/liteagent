@@ -1,0 +1,2 @@
+import"./shreddit-gallery-carousel-9e30ddc0.js";import"./ad-event-tracker-48b7cb92.js";import"./shreddit-dynamic-ad-link-b961815f.js";import"./search-dynamic-id-cache-controller-d70746ac.js";import"./icon-a1277999.js";import"./faceplate-carousel-3b846b6e.js";import"./shell-853f9904.js";import"./TinyGesture-32f2fddd.js";import"./faceplate-pagination-indicator-7554575c.js";import"./element-inside-db261ab4.js";import"./pixels-ae8be441.js";import"./ad-listeners-9869665e.js";import"./events-82e64833.js";
+//# sourceMappingURL=trending-carousel-client-js-1322f1c2.js.map

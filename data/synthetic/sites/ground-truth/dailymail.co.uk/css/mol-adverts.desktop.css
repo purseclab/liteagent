@@ -532,13 +532,17 @@
         -ms-flex-pack: center;
             justify-content: center;
     top: auto;
-    background-color: hsla(0,0%,100%,.8);
+    background-color: hsla(0, 0%, 100%, 0.8);
     padding: 90px 0 90px 0;
-    -webkit-box-shadow: 0 0 5px 0 rgba(0,0,0,0.2)!important;
-            box-shadow: 0 0 5px 0 rgba(0,0,0,0.2)!important;
+    -webkit-box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.2) !important;
+            box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.2) !important;
   }
 
-  #stickyBanner img, #stickyBanner iframe, #stickyBanner img, #stickyBanner object, #stickyBanner div {
+  #stickyBanner img,
+  #stickyBanner iframe,
+  #stickyBanner img,
+  #stickyBanner object,
+  #stickyBanner div {
     margin: 0 auto;
     display: block;
     bottom: 0;
@@ -551,10 +555,10 @@
   }
 
   #stickyBannerUnderlay .mol-ads-label {
-    background-color: hsla(0,0%,100%,.8);
+    background-color: hsla(0, 0%, 100%, 0.8);
     padding: 3px;
-    -webkit-box-shadow: 0 -1px 1px 0 rgba(0,0,0,0.2);
-            box-shadow: 0 -1px 1px 0 rgba(0,0,0,0.2);
+    -webkit-box-shadow: 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
+            box-shadow: 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
     border: none;
     border-radius: 12px 12px 0 0;
   }
@@ -570,10 +574,10 @@
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width=%2713%27 height=%2713%27 viewBox=%27341 8 13 13%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath fill=%27%234F4F4F%27 d=%27M354 9.31L352.69 8l-5.19 5.19L342.31 8 341 9.31l5.19 5.19-5.19 5.19 1.31 1.31 5.19-5.19 5.19 5.19 1.31-1.31-5.19-5.19z%27 fill-rule=%27evenodd%27/%3E%3C/svg%3E");
     background-size: 13px 13px;
     background-position: 9px;
-    background-color: hsla(0,0%,100%,.8);
+    background-color: hsla(0, 0%, 100%, 0.8);
     background-repeat: no-repeat;
-    -webkit-box-shadow: 0 -1px 1px 0 rgba(0,0,0,0.2);
-            box-shadow: 0 -1px 1px 0 rgba(0,0,0,0.2);
+    -webkit-box-shadow: 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
+            box-shadow: 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
     border: none;
     border-radius: 12px 0 0 0;
   }
@@ -603,7 +607,6 @@
 }
 
 @media all and (orientation: portrait) {
-
   .molads_leader_top_on #leader_top {
     width: 100%;
     position: fixed;
@@ -615,9 +618,8 @@
     display: none;
   }
   .molads_leader_top_on #leader_top.below-smart-banner {
-    top: 160px
+    top: 160px;
   }
-
 }
 
 /* end leader_top */
@@ -769,14 +771,14 @@
 }
 
 .article-large.sponsored .articletext-holder ::before {
-  content: "Sponsored:";
+  content: 'Sponsored:';
   text-transform: uppercase;
   float: left;
   margin-right: 3px;
 }
 
 .article-large.sponsored h2::before {
-  content: "Sponsored";
+  content: 'Sponsored';
   text-transform: uppercase;
   display: block;
   color: #00aad2;
@@ -799,7 +801,7 @@
 
 .native_puff .pufftext::after {
   display: block;
-  content: "Sponsored";
+  content: 'Sponsored';
 }
 
 .native_puff a:hover .pufftext::after {
@@ -816,7 +818,7 @@
 }
 
 .native-related-article span::before {
-  content: "Sponsored";
+  content: 'Sponsored';
   text-transform: uppercase;
   font-weight: bold;
   margin-right: 5px;
@@ -842,23 +844,31 @@
   background-color: #fff;
 }
 
-@media  (max-device-width: 900px) and (orientation: landscape) {
-  #top { padding-top: 0; }
+@media (max-device-width: 900px) and (orientation: landscape) {
+  #top {
+    padding-top: 0;
+  }
   #stickyBanner {
     opacity: 0;
     pointer-events: none;
     display: block;
   }
-  .molads_sticky_banner_on #page-container { margin-top: 0 !important; }
+  .molads_sticky_banner_on #page-container {
+    margin-top: 0 !important;
+  }
   .page-banner {
     padding-top: 0;
     margin-top: 0 !important;
   }
 }
 
-@media  (max-device-width: 900px) and (orientation: portrait) {
-  #top { padding-top: 0; }
-  #stickyBanner { display: block; }
+@media (max-device-width: 900px) and (orientation: portrait) {
+  #top {
+    padding-top: 0;
+  }
+  #stickyBanner {
+    display: block;
+  }
 }
 
 .cnx-main-container ~ .connatix-placeholder {
@@ -1151,7 +1161,7 @@
 .mpu_puff_wrapper.sliding_mpu:not(.watermark) {
   border: none;
   background-color: #f3f3f3;
-  background-image: url("//i.dailymail.co.uk/i/pix/2016/03/23/DOUBLE-MPU-1.jpg");
+  background-image: url('//i.dailymail.co.uk/i/pix/2016/03/23/DOUBLE-MPU-1.jpg');
   margin-top: 5px;
   margin-bottom: 5px;
   position: relative;
@@ -1159,17 +1169,17 @@
 }
 
 .us_country .mpu_puff_wrapper.sliding_mpu:not(.watermark) {
-    background-image: url("//i.dailymail.co.uk/i/pix/2016/03/23/DOUBLE-MPU-1.com.jpg");
+    background-image: url('//i.dailymail.co.uk/i/pix/2016/03/23/DOUBLE-MPU-1.com.jpg');
   }
 
 .au_country .mpu_puff_wrapper.sliding_mpu:not(.watermark) {
-    background-image: url("//i.dailymail.co.uk/i/pix/2016/03/23/DOUBLE-MPU-1.com.au.jpg");
+    background-image: url('//i.dailymail.co.uk/i/pix/2016/03/23/DOUBLE-MPU-1.com.au.jpg');
   }
 
 .mpu_puff_wrapper.sliding_mpu:not(.watermark)::before {
     color: grey;
     display: block;
-    content: "ADVERTISEMENT";
+    content: 'ADVERTISEMENT';
     font-size: 0.9em;
     padding: 0.5em;
   }
@@ -1228,8 +1238,12 @@
   font-size: 12px;
 }
 
+.mol-factbox .dmg-ads {
+  font-size: 0.6em;
+}
+
 .molads_mpu_factbox_off .molads_mpu_factbox {
-  display: none;  
+  display: none;
 }
 
 .mol-ads-cmp--open .mol-ads-cmp .mol-ads-cmp--banner {
@@ -2394,6 +2408,10 @@ html,body{overflow-x:clip !important}
 .au_country .dmg-ads::after{background-image:url("https://i.dailymail.co.uk/i/mads/v2/logo_au.png");width:196px;height:23px}
 
 .tlc-money .dmg-ads::after,.tim-mobile .dmg-ads::after,.tim-desktop .dmg-ads::after{background-image:url("https://i.dailymail.co.uk/i/mads/v2/logo_thisismoney.png");width:154px;height:18px}
+
+.mol-factbox.floatLHS .dmg-ads.dmg-ads-mpu-factbox,.mol-factbox.floatRHS .dmg-ads.dmg-ads-mpu-factbox{margin:24px -12px 15px;padding:0}
+
+.mol-factbox.floatRHS .dmg-ads.dmg-ads-mpu-factbox .dmg-ads-label-container{font-size:.675em}
 
 .puff .dmg-ads{padding-top:1.8em}
 
