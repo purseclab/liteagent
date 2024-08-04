@@ -11,6 +11,10 @@ import urllib3
 import sys
 import threading
 
+"""
+Scrape sites up to a certain depth.
+"""
+
 # Suppress only the single InsecureRequestWarning from urllib3 needed
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
