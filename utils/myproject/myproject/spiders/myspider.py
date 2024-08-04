@@ -1,8 +1,6 @@
 import scrapy
 from scrapy.http import Request
-from scrapy.pipelines.images import ImagesPipeline
-from scrapy.pipelines.files import FilesPipeline
-from scrapy.utils.project import get_project_settings
+from urllib.parse import urlparse
 
 class MySpider(scrapy.Spider):
     name = 'myspider'
@@ -14,34 +12,34 @@ class MySpider(scrapy.Spider):
             'myproject.pipelines.MyImagesPipeline': 1,
             'myproject.pipelines.MyFilesPipeline': 2,
         },
-        'IMAGES_STORE': 'imgs',
-        'FILES_STORE': 'js'
+        'IMAGES_STORE': '.',
+        'FILES_STORE': '.'
     }
 
     def parse(self, response):
+        parsed_uri = urlparse(response.url)
+        base_domain = parsed_uri.netloc
+
         # Extract image URLs
         image_urls = response.css('img::attr(src)').getall()
         for image_url in image_urls:
-            yield {'image_urls': [response.urljoin(image_url)]}
+            yield {
+                'image_urls': [response.urljoin(image_url)],
+                'base_domain': base_domain
+            }
 
         # Extract JavaScript URLs
         js_urls = response.css('script::attr(src)').getall()
         for js_url in js_urls:
-            yield {'file_urls': [response.urljoin(js_url)]}
+            yield {
+                'file_urls': [response.urljoin(js_url)],
+                'base_domain': base_domain
+            }
 
         # Save the main HTML page
         yield {
             'file_urls': [response.url],
             'file_name': 'index.html',
+            'base_domain': base_domain,
             'path': ''
         }
-
-class MyImagesPipeline(ImagesPipeline):
-    def file_path(self, request, response=None, info=None, *, item=None):
-        return request.url.split("/")[-1]
-
-class MyFilesPipeline(FilesPipeline):
-    def file_path(self, request, response=None, info=None, *, item=None):
-        if 'file_name' in item:
-            return f"{item['path']}{item['file_name']}"
-        return request.url.split("/")[-1]

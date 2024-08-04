@@ -12,8 +12,8 @@ BOT_NAME = "myproject"
 SPIDER_MODULES = ["myproject.spiders"]
 NEWSPIDER_MODULE = "myproject.spiders"
 
-IMAGES_STORE = 'imgs'
-FILES_STORE = 'js'
+IMAGES_STORE = '.'
+FILES_STORE = '.'
 
 
 # Crawl responsibly by identifying yourself (and your website) on the user-agent
