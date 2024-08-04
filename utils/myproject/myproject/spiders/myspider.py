@@ -19,6 +19,9 @@ class MySpider(scrapy.Spider):
     def parse(self, response):
         parsed_uri = urlparse(response.url)
         base_domain = parsed_uri.netloc
+        # Remove 'www.' if it exists
+        if base_domain.startswith('www.'):
+            base_domain = base_domain[4:]
 
         # Extract image URLs
         image_urls = response.css('img::attr(src)').getall()
