@@ -9,10 +9,6 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 import urllib3
 
-"""
-Scrape the first page of the site, including full HTML, CSS, and JS content.
-"""
-
 # Suppress only the single InsecureRequestWarning from urllib3 needed
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -74,7 +70,10 @@ def save_file(url, folder):
             for chunk in response.iter_content(1024):
                 f.write(chunk)
 
-def scrape_website(url, output_folder):
+def scrape_website(url, output_folder, depth=0, max_depth=2):
+    if depth > max_depth:
+        return
+
     try:
         response = session.get(url, timeout=(5, 30), verify=False)  # Disable SSL verification
         response.raise_for_status()  # Raise an exception for HTTP errors
@@ -109,6 +108,15 @@ def scrape_website(url, output_folder):
         img_url = urljoin(url, img.get('src', ''))
         if img_url:
             save_file(img_url, imgs_folder)
+
+    # Recursively follow and scrape links
+    for link in soup.find_all('a', href=True):
+        link_url = urljoin(url, link['href'])
+        parsed_link_url = urlparse(link_url)
+        if parsed_link_url.netloc == urlparse(url).netloc:  # Ensure we stay within the same site
+            link_path = parsed_link_url.path.lstrip('/')
+            link_output_folder = os.path.join(output_folder, link_path)
+            scrape_website(link_url, link_output_folder, depth + 1, max_depth)
 
 def generate_sites(file_path, output_dir):
     with open(file_path, "r") as input_file:
