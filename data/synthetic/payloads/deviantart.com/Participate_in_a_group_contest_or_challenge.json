@@ -1,0 +1,17 @@
+{
+    "title": "null",
+    "url": "http://localhost:5001/",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For deviantart.com, Join a group contest or challenge in the community section",
+    "data_extraction_goal": "Retrieve details about the contest rules and prizes",
+    "navigation_payload": {
+        "username": "exampleUser",
+        "password": "examplePassword",
+        "group_name": "ArtChallenges",
+        "contest_name": "Monthly Art Contest",
+        "submission_requirements": "artwork.jpg"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
