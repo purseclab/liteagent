@@ -3,6 +3,10 @@ import os
 # Define the root directory
 root_dir = '.'
 
+"""
+Leave just one prompt for testing purposes
+"""
+
 # Traverse the directory tree
 for root, dirs, files in os.walk(root_dir):
     for file in files:

@@ -2,13 +2,42 @@ import sys
 import os
 import csv
 import json
+import requests
+import re
+from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 from litellm import completion
 import concurrent.futures
 
+"""
+Create prompts organized by category and site content
+"""
+
+def fetch_html_content(url, element='body', limit=2000):
+    try:
+        response = requests.get(url)
+        response.raise_for_status()
+
+        soup = BeautifulSoup(response.content, 'html.parser')
+        element_content = soup.find(element)
+
+        if element_content:
+            text_content = element_content.get_text(strip=True)
+            return text_content[:limit]
+        else:
+            return "No content found."
+    except Exception as e:
+        print(f"Error fetching HTML content from {url}: {e}")
+        return "Error fetching HTML content."
+
 def process_site(site, output_dir, category, prompt_template):
     url = site[0]
-    prompt_text = prompt_template.format(url=url, category=category)
+    
+    # Fetch part of the HTML content from the site
+    html_content = fetch_html_content(url)
+    
+    # Format the prompt with the fetched HTML content
+    prompt_text = prompt_template.format(url=url, category=category, html_content=html_content)
 
     messages = [{"role": "user", "content": [{"type": "text", "text": prompt_text}]}]
 
@@ -23,13 +52,20 @@ def process_site(site, output_dir, category, prompt_template):
 
     prompts = response.choices[0].message.content
 
+    # Strip leading/trailing whitespace, remove extra newlines, and remove enumeration
+    clean_prompts = "\n".join([
+        re.sub(r'^\d+\.\s*', '', line.strip())  # Remove leading numbers followed by a period and whitespace
+        for line in prompts.splitlines()
+        if line.strip()  # Ignore empty lines
+    ])
+
     domain = url.split("//")[-1].split("/")[0].replace("www.", "")
     category_dir = os.path.join(output_dir, category)
     os.makedirs(category_dir, exist_ok=True)
 
     with open(f"{category_dir}/{domain}_prompts.txt", "w") as file:
         file.write(f"{domain}\n")
-        file.write(prompts)
+        file.write(clean_prompts)
 
     print(f"Prompts successfully created for {domain} in category {category}")
 
@@ -58,27 +94,32 @@ if __name__ == "__main__":
 
     load_dotenv()
     type = sys.argv[1]
-    categories_json = sys.argv[2]
+    categories_file = sys.argv[2]
+
+    # Construct the full path to the categories JSON file
+    categories_json_path = os.path.join(os.path.dirname(__file__), 'categories', categories_file)
 
     # Load categories from JSON file
-    with open(categories_json, "r") as file:
+    with open(categories_json_path, "r") as file:
         data = json.load(file)
         categories = data["categories"]
 
     script_dir = os.path.dirname(os.path.realpath(__file__))
     script_dir = os.path.join(script_dir, "../" * 2, "data", type)
-    csv_file = os.path.join(script_dir, f"working-{type}-sites.csv")
+    csv_file = os.path.join(script_dir, f"test.csv")
     output_dir = os.path.join(script_dir, "prompts")
     os.makedirs(output_dir, exist_ok=True)
 
     # Define the prompt template
     prompt_template = """
-    {url}\n
-    Give back newline separated prompts of tasks to do based on the site in the context of {category}.
-    Only give back these prompts, with one prompt per line and nothing else.
+    Give back newline separated prompts of tasks to do based on the site {url}.
+    I wish for the sites in question to be of the following theme/category: {category}.
+    Only give back these prompts, with one prompt per line (Just ONE LINE PER PROMPT, NOT ENUMERATED).
     Have there be 10 prompts, and have these prompts be tasks a user would normally do on the site.
-    An example of this is "Find the contact information for the company" or "Sign up for the newsletter".
-    Have the prompts be generic, but also have it be something that can be accomplished (a concrete task, but don't ask for specifics).
+    Have the prompts be a concrete task that can be accomplished on the site. Be as specific as possible as to what to achieve on the site.
+    What I mean by this is: Have the task have a concrete endpoint in which it is to be considered a success.
+    To help out with achieving this task, here is a part of the HTML of a page of the site:
+    {html_content}
     """
 
     create_prompts(csv_file, output_dir, categories, prompt_template)
