@@ -1,0 +1,11 @@
+bild.de
+Update the homepage's lead story with the latest headline and featured image.
+Create a new article draft under the politics section and save it for review.
+Optimize the SEO settings for a recently published celebrity news article.
+Schedule a sports update article to be published at a specific future time.
+Upload and tag relevant images for a new breaking news article.
+Edit the category tags for an existing technology article for better categorization.
+Add a video content block to a lifestyle article and provide an appropriate caption.
+Update the meta description and keywords for a popular opinion piece.
+Archive an outdated news article and remove it from the main site navigation.
+Approve and publish a user-submitted blog post after reviewing its content quality.

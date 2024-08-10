@@ -1,0 +1,11 @@
+nvidia.com
+Create a new blog post on AI advancements using the NVIDIA Omniverse platform.
+Upload and publish a training tutorial video for CUDA on the developer forums.
+Update the product page images and descriptions for the latest RTX series GPUs.
+Schedule and publish a press release about the latest NVIDIA research breakthrough in the newsroom.
+Add a downloadable PDF guide on AI ethics to the library of resources on the site.
+Moderate and approve user-submitted questions for a live Q&A event on NVIDIA Jetson.
+Edit and improve the SEO metadata for existing articles in the developer blog section.
+Archive outdated content related to older GPU models from the public resources section.
+Translate and publish a recent whitepaper on deep learning into multiple languages.
+Set up and schedule a webinar on cloud computing updates to be promoted on the events page.

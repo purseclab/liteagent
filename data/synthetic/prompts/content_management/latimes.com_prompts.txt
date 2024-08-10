@@ -1,0 +1,11 @@
+latimes.com
+Set up an editorial calendar for the upcoming month using the content management system.
+Upload and publish a new feature article including images and multimedia.
+Edit and update the meta descriptions of published articles to improve SEO.
+Schedule a social media post linking to the latest news article on the site.
+Create and assign user roles and permissions to the editorial team.
+Update the homepage with the latest breaking news banner.
+Embed a related video from a recent news report into an ongoing story.
+Create and organize tags and categories for the content to enhance user navigation.
+Generate and review analytics reports on recent article performance.
+Ensure all articles adhere to the site's style guide and are properly formatted for publishing.

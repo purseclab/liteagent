@@ -1,0 +1,11 @@
+interia.pl
+Add a new blog post to the entertainment section.
+Update the main news headline image for the day.
+Moderate user comments on the latest article about sports.
+Schedule a video interview for the upcoming tech event.
+Edit and publish a review of the newest book release.
+Tag and categorize the latest celebrity news article.
+Create a photo gallery for the recent music festival.
+Draft and send out the weekly newsletter for the lifestyle section.
+Optimize the top travel article for SEO.
+Archive old news articles from the home page.

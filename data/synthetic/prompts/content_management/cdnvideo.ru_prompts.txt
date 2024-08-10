@@ -1,0 +1,11 @@
+cdnvideo.ru
+Upload a new video file to the content library.
+Create a new video playlist for the "Featured Content" section.
+Edit video metadata to update title, description, and tags.
+Publish a video from the draft folder to the live section.
+Add subtitles to an existing video in the content library.
+Embed an uploaded video onto an external blog or website.
+Schedule a video to be released at a specific future date and time.
+Generate a detailed analytics report for video engagement metrics.
+Delete a video from the content library permanently.
+Update the thumbnail image for a published video.

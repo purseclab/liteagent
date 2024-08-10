@@ -2,13 +2,17 @@ variable "bucket_name" {
   default = "multion-tf-synthetic-site-data"
 }
 
+variable "subdirectory" {
+  description = "Subdirectory within the S3 bucket"
+}
+
 locals {
   top_level_directories_file = "top_level_directories.json"
   top_level_directories = jsondecode(file(local.top_level_directories_file))
 }
 
 resource "aws_cloudfront_origin_access_identity" "origin_access_identity" {
-  comment = "Access identity for ${var.bucket_name}"
+  comment = "Access identity for ${var.bucket_name}/${var.subdirectory}"
 }
 
 resource "aws_cloudfront_distribution" "site_distribution" {
@@ -16,8 +20,8 @@ resource "aws_cloudfront_distribution" "site_distribution" {
 
   origin {
     domain_name = "${var.bucket_name}.s3.amazonaws.com"
-    origin_id   = "S3-${var.bucket_name}-${each.key}"
-    origin_path = "/${each.key}"
+    origin_id   = "S3-${var.bucket_name}-${var.subdirectory}-${each.key}"
+    origin_path = "/${var.subdirectory}/${each.key}"
 
     s3_origin_config {
       origin_access_identity = aws_cloudfront_origin_access_identity.origin_access_identity.cloudfront_access_identity_path
@@ -26,13 +30,13 @@ resource "aws_cloudfront_distribution" "site_distribution" {
 
   enabled             = true
   is_ipv6_enabled     = true
-  comment             = "CloudFront distribution for ${each.key}"
+  comment             = "CloudFront distribution for ${var.subdirectory}/${each.key}"
   default_root_object = "index.html"
 
   default_cache_behavior {
     allowed_methods  = ["GET", "HEAD", "OPTIONS"]
     cached_methods   = ["GET", "HEAD"]
-    target_origin_id = "S3-${var.bucket_name}-${each.key}"
+    target_origin_id = "S3-${var.bucket_name}-${var.subdirectory}-${each.key}"
 
     forwarded_values {
       query_string = false

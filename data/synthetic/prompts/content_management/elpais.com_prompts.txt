@@ -1,0 +1,11 @@
+elpais.com
+Upload a new featured article image for the homepage.
+Update the text content of an existing news article.
+Create and publish a new blog post under the opinion section.
+Edit the headline of a trending news story to improve SEO.
+Schedule a breaking news alert to be sent to subscribers.
+Add a video embed to an article in the sports section.
+Generate and review a performance report for the culture category.
+Approve and publish user-submitted comments on an article.
+Archive an outdated news article from the technology section.
+Translate an international news article to another language and publish it.

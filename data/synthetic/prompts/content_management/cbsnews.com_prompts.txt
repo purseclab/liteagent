@@ -1,0 +1,11 @@
+cbsnews.com
+Upload an article on the COVID-19 pandemic with images.
+Edit the headline of an existing news article about the latest elections.
+Schedule the publication of a feature story on climate change for next Monday.
+Add a new segment to the site's health news section.
+Embed a video interview with a prominent public figure on the homepage.
+Create a photo gallery of the latest sports events.
+Update the metadata for an investigative report on financial fraud to improve SEO.
+Moderate and approve comments on a trending entertainment news article.
+Archive an outdated news story about a past natural disaster.
+Assign a new tech article to a staff writer for review and approval.

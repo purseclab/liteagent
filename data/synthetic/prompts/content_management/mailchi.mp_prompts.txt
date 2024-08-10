@@ -1,0 +1,11 @@
+mailchi.mp
+Create a new email campaign and design the email content using the drag-and-drop editor.
+Import a list of subscribers from a CSV file into a new audience segment.
+Set up an automated welcome email series for new subscribers using the automation feature.
+Create a survey using the built-in survey tool and send it to your audience.
+Schedule a social media post to promote your latest blog article.
+Analyze the click-through and open rates of your last email campaign in the reports section.
+Set up a re-engagement campaign for subscribers who haven't opened your emails in the past 6 months.
+A/B test two different subject lines for an upcoming campaign to see which performs better.
+Use the content studio to upload and organize all your marketing assets, including images and files.
+Integrate your e-commerce store to send abandoned cart emails with personalized product recommendations.

@@ -1,0 +1,11 @@
+foxnews.com
+Update the headline for the top news story on the homepage.
+Publish an article covering a breaking news event in the politics section.
+Upload images to the gallery for a specific article in the entertainment category.
+Edit the content of an existing sports news article to include the latest scores.
+Schedule a social media post to promote a new article on the Fox News Facebook page.
+Approve and publish comments on the latest article in the technology section.
+Archive an outdated article from the health section and move it to the archives.
+Embed a new video in an ongoing news article in the World section.
+Tag a recently published article with relevant keywords for better SEO.
+Create a new author profile for a guest columnist in the opinion section.

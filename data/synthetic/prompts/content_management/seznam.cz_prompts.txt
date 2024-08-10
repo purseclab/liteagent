@@ -1,0 +1,11 @@
+seznam.cz
+Upload a new article with images to a blog on Seznam.cz's content management platform.
+Edit the metadata for an already published article on Seznam.cz.
+Schedule a blog post to be published at a specific future date on Seznam.cz.
+Add a new category to the content management system of Seznam.cz.
+Grant editing permissions to a new user on a blog hosted by Seznam.cz.
+Update the SEO settings for a published video on Seznam.cz's content management system.
+Embed a YouTube video into a blog post on Seznam.cz.
+Monitor the analytics for a recently published article on Seznam.cz to track its performance.
+Archive an old, outdated article from the blog section on Seznam.cz.
+Create and publish a new poll or survey for readers on a Seznam.cz managed site.

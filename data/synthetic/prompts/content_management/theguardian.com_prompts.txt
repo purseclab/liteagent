@@ -1,0 +1,11 @@
+theguardian.com
+Create a new article draft and save it in the CMS.
+Edit the headline of an existing article and publish the changes.
+Upload a high-resolution image to be included in a news story.
+Schedule an article to be published at a specific future date and time.
+Add relevant tags and categories to an unpublished article for better SEO.
+Move a published article to the top of the homepage.
+Embed a YouTube video into an article and position it after the third paragraph.
+Track and display the number of views of a recently published story.
+Use the CMS to create a custom author bio page for a new journalist.
+Archive an old article while ensuring its URL remains active for future reference.

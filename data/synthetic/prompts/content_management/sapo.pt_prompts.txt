@@ -1,0 +1,11 @@
+sapo.pt
+Upload a new blog post with text, images, and tags.
+Schedule a blog post to be published at a future date.
+Edit an existing blog post to update its content.
+Delete a blog post that is no longer needed.
+Set up a new category for organizing blog posts.
+Change the blog's overall theme and template.
+Add a new user with author permissions to the blog.
+Create a draft blog post and save it for later editing.
+Review and approve comments submitted by readers on a blog post.
+Integrate social media sharing options on the blog.

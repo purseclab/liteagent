@@ -2,9 +2,10 @@ import os
 import boto3
 import mimetypes
 from concurrent.futures import ThreadPoolExecutor
+import sys
 
 """
-Uploads the synthetic ground-truth files to the s3 bucket
+Uploads the synthetic ground-truth files to the S3 bucket.
 """
 
 s3_client = boto3.client('s3')
@@ -28,14 +29,14 @@ def upload_file_to_s3(bucket_name, local_path, s3_path, content_type):
     else:
         print(f'Skipping {local_path}, already exists in s3://{bucket_name}/{s3_path}')
 
-def upload_directory_to_s3(bucket_name, directory_path):
+def upload_directory_to_s3(bucket_name, directory_path, s3_subdirectory):
     with ThreadPoolExecutor() as executor:
         futures = []
         for root, dirs, files in os.walk(directory_path):
             for filename in files:
                 local_path = os.path.join(root, filename)
                 relative_path = os.path.relpath(local_path, directory_path)
-                s3_path = os.path.join(os.path.basename(directory_path), relative_path).replace("\\", "/")
+                s3_path = os.path.join(s3_subdirectory, relative_path).replace("\\", "/")
 
                 content_type, _ = mimetypes.guess_type(local_path)
                 if content_type is None:
@@ -47,14 +48,20 @@ def upload_directory_to_s3(bucket_name, directory_path):
             future.result()  # Wait for all uploads to complete
 
 def main():
+    if len(sys.argv) < 2:
+        print("Usage: python3 upload_script.py <s3_subdirectory>")
+        sys.exit(1)
+
+    s3_subdirectory = sys.argv[1]
+
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    base_path = os.path.join(script_dir, '../' * 2, 'data/synthetic', 'sites/ground-truth')
+    base_path = os.path.join(script_dir, '../' * 2, 'data/synthetic', 'sites/ground-truth', 'wget')
     bucket_name = 'multion-tf-synthetic-site-data'
 
     for site_name in os.listdir(base_path):
         site_path = os.path.join(base_path, site_name)
         if os.path.isdir(site_path):
-            upload_directory_to_s3(bucket_name, site_path)
+            upload_directory_to_s3(bucket_name, site_path, s3_subdirectory)
 
 if __name__ == "__main__":
     main()

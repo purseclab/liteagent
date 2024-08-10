@@ -1,0 +1,11 @@
+dreamhost.com
+Install WordPress via the DreamHost one-click installer.
+Set up a custom domain for a new Joomla website.
+Upgrade your current Drupal installation to the latest version.
+Create and publish a new blog post on your WordPress site.
+Enable and configure SEO plugins for your WordPress site.
+Back up your existing Joomla site using DreamHost's backup options.
+Set up a staging environment for your Drupal site.
+Migrate a WordPress site from another host to DreamHost.
+Assign a new subdomain to your CMS test site.
+Integrate Google Analytics into your Joomla website for traffic monitoring.

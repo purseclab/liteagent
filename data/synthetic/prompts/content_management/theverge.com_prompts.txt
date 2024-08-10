@@ -1,0 +1,11 @@
+theverge.com
+Create a new article draft in the CMS and save it as "Technology Trends in 2024."
+Edit the existing article "Smart Home Gadgets" to update the section on security features.
+Schedule the publication of the article "Top 10 Smartphones of 2023" for Tuesday at 9 AM.
+Upload and insert relevant images into the article "Virtual Reality Headsets Review."
+Add SEO keywords to the meta-description of the article "The Future of Electric Vehicles."
+Change the author of the draft article "AI in Everyday Life" to "John Doe."
+Categorize the article "Gaming Consoles Comparison" under the "Reviews" section.
+Review and approve the comments pending moderation for the article "Social Media Trends."
+Update the featured image for the homepage article "Fashion Tech Innovations."
+Create a new tag "Blockchain" and apply it to relevant articles in the CMS.

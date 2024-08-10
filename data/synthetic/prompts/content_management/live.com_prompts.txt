@@ -1,0 +1,11 @@
+live.com
+Create a new blog post and publish it to the site.
+Edit an existing blog post and save the changes.
+Upload a new image and insert it into a blog post.
+Change the site's theme and customize the appearance.
+Add a new page and publish it to the navigation menu.
+Set up a content approval workflow for new posts.
+Create and assign categories to organize blog posts.
+Integrate a social media sharing button into a post.
+Set up an automated email notification for new content.
+Schedule a blog post to be published at a future date.

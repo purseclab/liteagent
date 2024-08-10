@@ -1,0 +1,11 @@
+cnbc.com
+Login to your CNBC account and edit your profile information.
+Upload a new article to the CNBC website under the content management section.
+Update an existing article's headline and body text with the latest information.
+Add relevant tags and categories to an article to improve its searchability on CNBC.
+Schedule a pre-written article to be published at a specific date and time.
+Embed a CNBC video into a relevant article to enhance its multimedia content.
+Assign a newly published article to a specific author or contributor.
+Review and approve user comments on your articles before they go live on the site.
+Set up an alert to notify editors about any broken links within your published content.
+Generate and download a performance report of your published articles for the month.

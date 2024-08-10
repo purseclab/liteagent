@@ -1,0 +1,11 @@
+doubleverify.com
+Create and submit a detailed report analyzing the performance of your digital advertising campaigns.
+Set up a new content verification rule to monitor ad placements for brand safety.
+Generate a comprehensive ad fraud detection report for the last month.
+Update the list of allowed and blocked domains for your ad placements.
+Schedule daily email notifications for updates on content quality issues.
+Customize and save a dashboard that tracks real-time content engagement metrics.
+Run a site report to identify and rectify any instances of ads appearing on inappropriate content.
+Configure automatic alerts for when ad viewability drops below a certain threshold.
+Analyze the effectiveness of ad placements by comparing different content categories.
+Export a CSV file of recent ad traffic data for detailed offline analysis.

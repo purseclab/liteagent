@@ -1,0 +1,11 @@
+android.com
+Explore the latest features on the Android 14 page.
+Read the Android app development guide on the Developers section.
+Review security updates and download the latest security patch.
+Download the latest Android Studio software for app development.
+Browse and compare new Android device specifications and reviews.
+Watch tutorial videos on creating content for Android devices.
+Access the official Android blog and read the latest developer news.
+Download and install sample projects from the Android Samples page.
+Read the documentation on managing app user data securely.
+Check out the case studies on optimizing content for Android tablets.

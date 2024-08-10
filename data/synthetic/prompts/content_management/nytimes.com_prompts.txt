@@ -1,0 +1,11 @@
+nytimes.com
+Create a new blog post and publish it.
+Update the metadata for an existing article.
+Schedule a news article to be published at a future date and time.
+Assign a newly-written piece to a specific writer or editor for review.
+Upload and insert images and media into a draft article.
+Add tags to a piece for better search engine optimization.
+Edit the layout of the homepage to feature a new section.
+Generate a report on the most-read articles for the past month.
+Create a custom URL slug for a high-profile article.
+Archive older content to streamline the website's performance.

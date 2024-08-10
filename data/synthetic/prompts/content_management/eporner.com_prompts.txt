@@ -1,0 +1,11 @@
+eporner.com
+Upload a new video to your profile.
+Edit the title and description of an existing video in your content library.
+Change the thumbnail of one of your uploaded videos.
+Add tags to a video to improve its searchability.
+Create a new playlist and add at least three videos to it.
+Set a video to 'private' and share the private link with a friend.
+Check the views and likes statistics of your most popular video.
+Respond to a comment left on one of your uploaded videos.
+Delete a video from your content library.
+Share one of your uploaded videos on social media using the site's sharing options.

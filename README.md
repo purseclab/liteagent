@@ -16,7 +16,7 @@ unzip chrome-linux64.zip
 sudo mv chrome-linux64 /usr/local/bin
 
 ### Parallel
-Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh)
+Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh) as well as for the `wget-scraper.py` file.
 sudo apt install parallel
 
 ### Download redis server

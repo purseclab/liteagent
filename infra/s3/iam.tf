@@ -1,6 +1,6 @@
 variable "iam_user_name" {
   description = "The name of the IAM user to attach the policy to"
-  default     = "nonterra"
+  default     = "Devin"
 }
 
 data "aws_iam_user" "user" {

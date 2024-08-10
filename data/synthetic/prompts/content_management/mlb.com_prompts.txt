@@ -1,0 +1,11 @@
+mlb.com
+Upload a new player profile picture for a team.
+Edit the team's latest game summary and post it to the site.
+Change the headline of the main news article on the homepage.
+Add a new video highlight to the team's video gallery.
+Update the standings section to reflect the latest game results.
+Create a new blog post about an upcoming game and publish it.
+Modify the schedule section to include newly announced games.
+Insert a new sponsor's advertisement into the sidebar.
+Update the player statistics page with the most recent data.
+Delete an outdated post from the team's news feed.

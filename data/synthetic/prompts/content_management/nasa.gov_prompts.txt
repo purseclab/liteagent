@@ -1,0 +1,11 @@
+nasa.gov
+Upload the latest Mars Rover images to the media library.
+Update the homepage carousel to feature the Artemis program.
+Schedule a blog post about the upcoming SpaceX launch.
+Edit the astronaut bio page to include recent ISS mission details.
+Create a new category for lunar mission articles.
+Approve and publish user-submitted space exploration stories.
+Embed the latest NASA TV stream on the front page.
+Configure SEO settings for the new James Webb Telescope article.
+Delete outdated press release PDFs from the document repository.
+Translate the Mars mission overview page to Spanish.

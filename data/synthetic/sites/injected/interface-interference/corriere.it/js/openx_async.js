@@ -1,1 +1,0 @@
-try{window.StartOxA||(window.StartOxA=function(){}),"function"!=typeof OA_show&&(window.OA_show=function(){console.log("Vecchio richiamo openx",arguments)})}catch(o){}var adv_openx_oas_ads=!0;

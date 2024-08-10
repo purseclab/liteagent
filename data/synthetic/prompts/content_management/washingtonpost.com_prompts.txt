@@ -1,0 +1,11 @@
+washingtonpost.com
+Log in to the Washington Post content management system.
+Upload a new article to the Washington Post CMS and publish it.
+Edit an existing article on the Washington Post CMS and save changes.
+Schedule an article for future publication on the Washington Post CMS.
+Add images to an article using the Washington Post CMS media library.
+Assign specific tags to an article in the Washington Post CMS for better categorization.
+Create a new category or section in the Washington Post CMS.
+Generate and analyze a performance report for a published article using the Washington Post CMS analytics tool.
+Archive an old article that is no longer up-to-date using the Washington Post CMS.
+Update the author bio or information for a contributor in the Washington Post CMS.

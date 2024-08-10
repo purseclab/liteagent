@@ -1,0 +1,11 @@
+repubblica.it
+Create and schedule a new article for publication on the main news page.
+Update the featured image of an existing article in the Technology section.
+Edit the headline and subheadline of a published sports article.
+Assign a new category to an article currently listed under Politics.
+Add internal hyperlinks to related articles within a particular Health & Wellness piece.
+Upload and embed a new video in the Entertainment section's lead story.
+Modify the author attribution of an editorial piece in the Opinion section.
+Archive outdated articles from the Lifestyle section to keep content fresh.
+Enable or disable reader comments on a trending Business article.
+Correct typographical errors in the lead paragraph of a breaking news story.

@@ -1,0 +1,11 @@
+hubspot.com
+Create a new blog post and publish it with a featured image and custom tags using HubSpot's content management system.
+Set up a new SEO campaign by optimizing an existing landing page with targeted keywords and meta descriptions.
+Schedule and automate social media posts for the upcoming month using the HubSpot social media calendar.
+Create a new email newsletter template and schedule a campaign to be sent to a specific contact list.
+Design and publish a new website page with responsive elements using the drag-and-drop editor.
+Analyze and generate a report on your most popular blog posts using HubSpot's content analytics tools.
+Set up and customize a content workflow that assigns blog post tasks to specific team members.
+Integrate Google Analytics with your HubSpot account for enhanced tracking and reporting of website metrics.
+Update an existing blog post with new content and republish it to improve SEO performance.
+Configure and launch a content A/B test to determine which version of a landing page performs better.

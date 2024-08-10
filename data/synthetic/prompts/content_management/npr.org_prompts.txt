@@ -1,0 +1,11 @@
+npr.org
+Log in to the NPR CMS to update the headline of an existing article.
+Create a new podcast episode entry in the NPR CMS and save it as a draft.
+Upload an image to the media library and tag it for an upcoming feature story.
+Schedule the publication of a news article for a specific date and time.
+Edit the byline of a published story to include a co-author's name and save the changes.
+Archive an outdated blog post to remove it from the main website but keep it accessible through the archive section.
+Publish a new multimedia story that includes text, images, and video.
+Update the SEO metadata for a trending article to improve search engine rankings.
+Embed a social media post within a news story and ensure it displays correctly on the front end.
+Create and assign categories and tags to a new article to improve site navigation and searchability.

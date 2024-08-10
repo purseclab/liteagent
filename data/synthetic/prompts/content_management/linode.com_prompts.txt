@@ -1,0 +1,11 @@
+linode.com
+Create a Linode instance and install WordPress for content management.
+Configure NGINX on a Linode server to host a Drupal site.
+Set up a new MySQL database on a Linode server for a Joomla installation.
+Deploy a Ghost blog on a Linode instance with HTTPS enabled.
+Backup a WordPress site hosted on a Linode instance using Linode Backup Service.
+Implement a CDN for a large media-heavy content management site using Linode's Cloudflare integration.
+Set up and configure a LAMP stack on a Linode server to host a content management system.
+Enable automatic updates for a WordPress instance hosted on Linode for security compliance.
+Create a snapshot of your Linode server hosting a content management site for easy rollback.
+Migrate an existing content management site to Linode using the Linode Site Manager tool.
