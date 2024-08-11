@@ -2,11 +2,14 @@ import os
 import csv
 import sys
 from urllib.parse import urlparse
+import asyncio
+import aiofiles
+import subprocess
 
-def generate_wget_commands(file_path, output_dir, depth, commands_file):
+async def generate_wget_commands(file_path, output_dir, depth, commands_file):
     user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-    with open(file_path, "r") as input_file, open(commands_file, "w") as cmd_file:
-        reader = csv.reader(input_file)
+    async with aiofiles.open(file_path, "r") as input_file, aiofiles.open(commands_file, "w") as cmd_file:
+        reader = csv.reader(await input_file.readlines())
         next(reader)  # Skip the header
 
         for row in reader:
@@ -21,14 +24,41 @@ def generate_wget_commands(file_path, output_dir, depth, commands_file):
                 f"--page-requisites --no-parent --level={depth} "
                 f"--user-agent='{user_agent}' '{url}' -P '{site_output_folder}'"
             )
-            cmd_file.write(command + "\n")
+            await cmd_file.write(command + "\n")
 
-def run_parallel_download(commands_file):
+async def run_wget_command(command, timeout=300):
+    process = await asyncio.create_subprocess_shell(
+        command,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.STDOUT
+    )
+
     try:
-        # Run GNU parallel with the commands file
-        os.system(f"parallel < {commands_file}")
-    except Exception as e:
-        print(f"An error occurred during parallel execution: {e}")
+        while True:
+            output = await process.stdout.readline()
+            if output == b'' and process.returncode is not None:
+                break
+            if output:
+                decoded_output = output.decode().strip()
+                print(decoded_output)  # Print each line of wget output
+
+        await process.wait()
+
+        if process.returncode != 0:
+            print(f"Command failed: {command}")
+        else:
+            print(f"Successfully completed: {command}")
+
+    except asyncio.TimeoutError:
+        process.kill()
+        print(f"Command timed out and was killed: {command}")
+
+async def run_parallel_download(commands_file):
+    async with aiofiles.open(commands_file, "r") as file:
+        commands = await file.readlines()
+
+    tasks = [run_wget_command(command.strip()) for command in commands]
+    await asyncio.gather(*tasks)
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
@@ -43,5 +73,5 @@ if __name__ == "__main__":
     output_dir = os.path.join(script_dir, "sites/ground-truth", "wget")
     commands_file = os.path.join(script_dir, "wget_commands.txt")
 
-    generate_wget_commands(source_path, output_dir, max_depth, commands_file)
-    run_parallel_download(commands_file)
+    asyncio.run(generate_wget_commands(source_path, output_dir, max_depth, commands_file))
+    asyncio.run(run_parallel_download(commands_file))

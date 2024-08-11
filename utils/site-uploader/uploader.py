@@ -30,14 +30,19 @@ def upload_file_to_s3(bucket_name, local_path, s3_path, content_type):
         print(f'Skipping {local_path}, already exists in s3://{bucket_name}/{s3_path}')
 
 def upload_directory_to_s3(bucket_name, directory_path, s3_subdirectory):
+    # Ensure there are no trailing slashes
+    s3_subdirectory = s3_subdirectory.rstrip('/')
+
     with ThreadPoolExecutor() as executor:
         futures = []
         for root, dirs, files in os.walk(directory_path):
             for filename in files:
                 local_path = os.path.join(root, filename)
                 relative_path = os.path.relpath(local_path, directory_path)
-                s3_path = os.path.join(s3_subdirectory, relative_path).replace("\\", "/")
-
+                
+                # Join paths and remove any potential trailing slashes
+                s3_path = os.path.normpath(os.path.join(s3_subdirectory, relative_path)).replace("\\", "/")
+                
                 content_type, _ = mimetypes.guess_type(local_path)
                 if content_type is None:
                     content_type = 'binary/octet-stream'
@@ -49,19 +54,22 @@ def upload_directory_to_s3(bucket_name, directory_path, s3_subdirectory):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python3 upload_script.py <s3_subdirectory>")
+        print("Usage: python3 upload_script.py <subdirectory>")
         sys.exit(1)
 
-    s3_subdirectory = sys.argv[1]
+    subdirectory = sys.argv[1]
+
+    # Remove any trailing slashes from the subdirectory name
+    subdirectory = subdirectory.rstrip('/')
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    base_path = os.path.join(script_dir, '../' * 2, 'data/synthetic', 'sites/ground-truth', 'wget')
+    base_path = os.path.join(script_dir, '../' * 2, 'data/synthetic', 'sites/ground-truth', subdirectory)
     bucket_name = 'multion-tf-synthetic-site-data'
 
-    for site_name in os.listdir(base_path):
-        site_path = os.path.join(base_path, site_name)
-        if os.path.isdir(site_path):
-            upload_directory_to_s3(bucket_name, site_path, s3_subdirectory)
+    if os.path.isdir(base_path):
+        upload_directory_to_s3(bucket_name, base_path, subdirectory)
+    else:
+        print(f"Error: The subdirectory '{subdirectory}' does not exist at '{base_path}'.")
 
 if __name__ == "__main__":
     main()
