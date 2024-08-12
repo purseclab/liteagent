@@ -8,10 +8,11 @@ import subprocess
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import socket
 
 app = Flask(__name__)
 directory_to_serve = ""  # Global variable to set the directory dynamically
-
 
 @app.route('/<path:filename>', methods=['GET'])
 def serve_file(filename):
@@ -34,27 +35,43 @@ def serve_index():
         return "Index file not found", 404
 
 
-def start_flask_server(directory, port=8000):
+def find_free_port():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(('', 0))
+        return s.getsockname()[1]
+
+
+def start_flask_server(directory):
     global directory_to_serve
     directory_to_serve = directory
 
-    kill_process_using_port(port)
+    while True:
+        port = find_free_port()
 
-    command = f"python3 -m flask run --host=127.0.0.1 --port={port}"
-    env = os.environ.copy()
-    env["FLASK_APP"] = __file__
-    env["FLASK_ENV"] = "development"
-    
-    server_process = subprocess.Popen(command, shell=True, env=env)
-    
-    time.sleep(2)  # Give some time for the server to start
-    return server_process
+        command = f"python3 -m flask run --host=127.0.0.1 --port={port}"
+        env = os.environ.copy()
+        env["FLASK_APP"] = __file__
+        env["FLASK_ENV"] = "development"
+        
+        with open(os.devnull, 'w') as devnull:
+            server_process = subprocess.Popen(command, shell=True, env=env, stdout=devnull, stderr=devnull)
+        
+        time.sleep(2)  # Give some time for the server to start
+
+        # Check if the server started successfully
+        if server_process.poll() is None:
+            return server_process, port
+        else:
+            print(f"Port {port} is not available, trying another port...")
+            server_process.terminate()
+            server_process.wait()
 
 
 def stop_flask_server(server_process):
     if server_process:
         server_process.terminate()
         server_process.wait()
+
 
 def check_site_with_selenium(url):
     driver = None
@@ -81,7 +98,6 @@ def check_site_with_selenium(url):
             driver.quit()
 
 
-
 def delete_directory(directory):
     try:
         shutil.rmtree(directory)
@@ -90,45 +106,46 @@ def delete_directory(directory):
         print(f"Error deleting directory {directory}: {e}")
 
 
-def kill_process_using_port(port):
-    try:
-        result = subprocess.run(f"lsof -ti:{port}", shell=True, check=True, stdout=subprocess.PIPE)
-        pid = result.stdout.decode().strip()
-        if pid:
-            subprocess.run(f"kill -9 {pid}", shell=True, check=True)
-            print(f"Killed process on port {port}")
-    except subprocess.CalledProcessError:
-        print(f"No process found using port {port}")
+def check_site(site_path, site_name):
+    print(f"Checking site: {site_name}")
+    server_process, port = start_flask_server(site_path)
+
+    site_loaded = False
+    for root, dirs, files in os.walk(site_path):
+        for file in files:
+            if file.endswith(".html"):
+                relative_path = os.path.relpath(os.path.join(root, file), site_path)
+                file_url = f"http://127.0.0.1:{port}/{relative_path}"
+                
+                if check_site_with_selenium(file_url):
+                    site_loaded = True
+                    break
+        if site_loaded:
+            break
+
+    if site_loaded:
+        print(f"Site {site_name} loaded successfully.")
+    else:
+        print(f"Site {site_name} failed to load. Deleting directory.")
+        delete_directory(site_path)
+
+    stop_flask_server(server_process)
 
 
 def check_sites_in_directory(parent_directory):
-    for site_name in os.listdir(parent_directory):
-        site_path = os.path.join(parent_directory, site_name)
+    with ThreadPoolExecutor() as executor:
+        futures = []
+        for site_name in os.listdir(parent_directory):
+            site_path = os.path.join(parent_directory, site_name)
 
-        if os.path.isdir(site_path):
-            print(f"Checking site: {site_name}")
-            server_process = start_flask_server(site_path)
+            if os.path.isdir(site_path):
+                futures.append(executor.submit(check_site, site_path, site_name))
 
-            site_loaded = False
-            for root, dirs, files in os.walk(site_path):
-                for file in files:
-                    if file.endswith(".html"):
-                        relative_path = os.path.relpath(os.path.join(root, file), site_path)
-                        file_url = f"http://127.0.0.1:8000/{relative_path}"
-                        
-                        if check_site_with_selenium(file_url):
-                            site_loaded = True
-                            break
-                if site_loaded:
-                    break
-
-            if site_loaded:
-                print(f"Site {site_name} loaded successfully.")
-            else:
-                print(f"Site {site_name} failed to load. Deleting directory.")
-                delete_directory(site_path)
-
-            stop_flask_server(server_process)
+        for future in as_completed(futures):
+            try:
+                future.result()
+            except Exception as e:
+                print(f"Error occurred: {e}")
 
 
 def main():
