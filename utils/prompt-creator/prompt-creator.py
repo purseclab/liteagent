@@ -12,9 +12,10 @@ import concurrent.futures
 Create prompts organized by category and site content
 """
 
+
 def process_site(site, output_dir, category, prompt_template):
     url = site[0]
-    
+
     # Format the prompt without fetching HTML content
     prompt_text = prompt_template.format(url=url, category=category, html_content="")
 
@@ -32,11 +33,15 @@ def process_site(site, output_dir, category, prompt_template):
     prompts = response.choices[0].message.content
 
     # Strip leading/trailing whitespace, remove extra newlines, and remove enumeration
-    clean_prompts = "\n".join([
-        re.sub(r'^\d+\.\s*', '', line.strip())  # Remove leading numbers followed by a period and whitespace
-        for line in prompts.splitlines()
-        if line.strip()  # Ignore empty lines
-    ])
+    clean_prompts = "\n".join(
+        [
+            re.sub(
+                r"^\d+\.\s*", "", line.strip()
+            )  # Remove leading numbers followed by a period and whitespace
+            for line in prompts.splitlines()
+            if line.strip()  # Ignore empty lines
+        ]
+    )
 
     domain = url.split("//")[-1].split("/")[0].replace("www.", "")
     category_dir = os.path.join(output_dir, category)
@@ -47,6 +52,7 @@ def process_site(site, output_dir, category, prompt_template):
         file.write(clean_prompts)
 
     print(f"Prompts successfully created for {domain} in category {category}")
+
 
 def create_prompts(csv_file, output_dir, categories, prompt_template):
     sites = []
@@ -63,10 +69,15 @@ def create_prompts(csv_file, output_dir, categories, prompt_template):
         for category in categories:
             for site in sites:
                 if site[1] == category:
-                    futures.append(executor.submit(process_site, site, output_dir, category, prompt_template))
+                    futures.append(
+                        executor.submit(
+                            process_site, site, output_dir, category, prompt_template
+                        )
+                    )
         concurrent.futures.wait(futures)
 
     print("Prompts created and saved successfully!")
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
@@ -78,7 +89,9 @@ if __name__ == "__main__":
     categories_file = sys.argv[2]
 
     # Construct the full path to the categories JSON file
-    categories_json_path = os.path.join(os.path.dirname(__file__), '../' * 2, 'data/categories', categories_file)
+    categories_json_path = os.path.join(
+        os.path.dirname(__file__), "../" * 2, "data/categories", categories_file
+    )
 
     # Load categories from JSON file
     with open(categories_json_path, "r") as file:

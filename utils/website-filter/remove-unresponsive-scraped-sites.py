@@ -14,7 +14,8 @@ import socket
 app = Flask(__name__)
 directory_to_serve = ""  # Global variable to set the directory dynamically
 
-@app.route('/<path:filename>', methods=['GET'])
+
+@app.route("/<path:filename>", methods=["GET"])
 def serve_file(filename):
     decoded_filename = os.path.normpath(filename)
     file_path = os.path.join(directory_to_serve, decoded_filename)
@@ -25,19 +26,19 @@ def serve_file(filename):
         return "File not found", 404
 
 
-@app.route('/', methods=['GET'])
+@app.route("/", methods=["GET"])
 def serve_index():
-    index_path = os.path.join(directory_to_serve, 'index.html')
+    index_path = os.path.join(directory_to_serve, "index.html")
 
     if os.path.isfile(index_path):
-        return send_from_directory(directory_to_serve, 'index.html')
+        return send_from_directory(directory_to_serve, "index.html")
     else:
         return "Index file not found", 404
 
 
 def find_free_port():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.bind(('', 0))
+        s.bind(("", 0))
         return s.getsockname()[1]
 
 
@@ -52,10 +53,12 @@ def start_flask_server(directory):
         env = os.environ.copy()
         env["FLASK_APP"] = __file__
         env["FLASK_ENV"] = "development"
-        
-        with open(os.devnull, 'w') as devnull:
-            server_process = subprocess.Popen(command, shell=True, env=env, stdout=devnull, stderr=devnull)
-        
+
+        with open(os.devnull, "w") as devnull:
+            server_process = subprocess.Popen(
+                command, shell=True, env=env, stdout=devnull, stderr=devnull
+            )
+
         time.sleep(2)  # Give some time for the server to start
 
         # Check if the server started successfully
@@ -77,13 +80,15 @@ def check_site_with_selenium(url):
     driver = None
     try:
         options = webdriver.ChromeOptions()
-        options.add_argument('--headless=new')
-        options.add_argument('--no-sandbox')
-        options.add_argument('--disable-dev-shm-usage')
+        options.add_argument("--headless=new")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
 
         # Specify the path to your chromedriver
-        chromedriver_path = '/usr/local/bin/chromedriver-linux64/chromedriver'
-        driver = webdriver.Chrome(service=ChromeService(executable_path=chromedriver_path), options=options)
+        chromedriver_path = "/usr/local/bin/chromedriver-linux64/chromedriver"
+        driver = webdriver.Chrome(
+            service=ChromeService(executable_path=chromedriver_path), options=options
+        )
         driver.get(url)
 
         if "HTTP ERROR" in driver.title:
@@ -116,7 +121,7 @@ def check_site(site_path, site_name):
             if file.endswith(".html"):
                 relative_path = os.path.relpath(os.path.join(root, file), site_path)
                 file_url = f"http://127.0.0.1:{port}/{relative_path}"
-                
+
                 if check_site_with_selenium(file_url):
                     site_loaded = True
                     break
@@ -153,9 +158,12 @@ def main():
         print("Usage: python3 site_checker.py <subdirectory>")
         os.sys.exit(1)
 
-    subdirectory = os.sys.argv[1].rstrip('/')
-    base_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                             'data/synthetic/sites/ground-truth', subdirectory)
+    subdirectory = os.sys.argv[1].rstrip("/")
+    base_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "data/synthetic/sites/ground-truth",
+        subdirectory,
+    )
 
     if not os.path.isdir(base_path):
         print(f"Error: The directory '{base_path}' does not exist.")
