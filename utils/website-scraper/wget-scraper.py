@@ -8,7 +8,9 @@ import subprocess
 
 async def generate_wget_commands(file_path, output_dir, depth, commands_file):
     user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-    async with aiofiles.open(file_path, "r") as input_file, aiofiles.open(commands_file, "w") as cmd_file:
+    async with aiofiles.open(file_path, "r") as input_file, aiofiles.open(
+        commands_file, "w"
+    ) as cmd_file:
         reader = csv.reader(await input_file.readlines())
         next(reader)  # Skip the header
 
@@ -60,20 +62,14 @@ async def run_wget_command(command, timeout=300):
             await process.wait()
             print(f"Command forcefully terminated: {command}")
 
-async def run_parallel_download(commands_file, max_concurrent_tasks=5):
-    semaphore = asyncio.Semaphore(max_concurrent_tasks)
-    
+async def run_parallel_download(commands_file):
     async with aiofiles.open(commands_file, "r") as file:
         commands = await file.readlines()
 
-    async def sem_run(command):
-        async with semaphore:
-            await run_wget_command(command)
-
-    tasks = [sem_run(command.strip()) for command in commands]
+    tasks = [run_wget_command(command.strip()) for command in commands]
     
     try:
-        await asyncio.wait_for(asyncio.gather(*tasks, return_exceptions=True), timeout=600)
+        await asyncio.wait_for(asyncio.gather(*tasks), timeout=600)
     except asyncio.TimeoutError:
         print("One or more commands timed out during execution.")
 
@@ -93,4 +89,4 @@ if __name__ == "__main__":
     asyncio.run(
         generate_wget_commands(source_path, output_dir, max_depth, commands_file)
     )
-    asyncio.run(run_parallel_download(commands_file, max_concurrent_tasks=10))
+    asyncio.run(run_parallel_download(commands_file))
