@@ -1,11 +1,11 @@
 mdpi.com
-Submit a new research manuscript in the field of content management for peer review.
-Search for and access the latest published articles on content management.
-Download the full-text PDF of a specific article on content management.
-Register for alerts to receive notifications of new articles published in the content management category.
-Comment on a published article related to content management.
-Apply to be a reviewer for submissions in the content management field.
-Access and download citation details for a content management article in different formats (e.g., EndNote, BibTeX).
-Share a content management article on social media platforms through the provided sharing tools.
-Check the impact factor and publication metrics of a journal specializing in content management.
-Submit a proposal for a special issue on emerging trends in content management.
+Submit a new manuscript for peer review in the "Content Management" section.
+Review and approve a recently submitted manuscript in the "Content Management" queue.
+Update the metadata of an existing article in the "Content Management" area.
+Assign reviewers to a newly submitted manuscript within the "Content Management" domain.
+Generate and download a report of all published articles related to content management.
+Edit and resubmit a rejected manuscript with revisions in the "Content Management" category.
+Track the status and stages of your manuscript submission in the "Content Management" portal.
+Set up email alerts for new content management articles published on mdpi.com.
+Export citation data for articles in the "Content Management" category to a reference manager.
+Conduct a search for open access articles specifically within the "Content Management" field.

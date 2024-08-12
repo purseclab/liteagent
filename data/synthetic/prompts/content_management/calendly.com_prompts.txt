@@ -1,11 +1,11 @@
 calendly.com
-Schedule a meeting to discuss the creation of a new blog post.
-Set up a recurring meeting for weekly content strategy sessions.
-Arrange a time for a video conference to plan social media content.
-Book an appointment to review analytics reports for the website.
-Reserve a slot for a brainstorming session on upcoming articles.
-Schedule a call to approve the editorial calendar for the next month.
-Plan a meeting to coordinate the publication schedule with the design team.
-Organize a time to train new team members on the content management system.
-Set an appointment for a quarterly content audit review.
-Arrange a feedback session to evaluate the performance of recently published content.
+Create a new event type titled "Monthly Content Planning Meeting" and set availability for the first Monday of each month.
+Edit the notification settings for an existing event type to include a reminder email 24 hours before the meeting.
+Update the branding section of your event type to upload a new logo for your "Content Creation Team" meetings.
+Set up a preferred meeting location for your event type and select "Zoom" for all "Weekly Content Review" meetings.
+Create a custom question for attendees asking them to provide their content calendar for review during "Quarterly Content Audit" meetings.
+Integrate your Calendly account with your existing Google Calendar to automatically sync "Editorial Team Check-in" events.
+Adjust the time zone settings for an event type to accommodate international team members for "Global Content Strategy Session."
+Set up a custom email confirmation that includes an agenda for your "Bi-Weekly Content Coordination Call."
+Generate and copy the scheduling link for your "Urgent Content Approval Requests" event type to share with team members.
+Export a CSV report of all bookings for the "Annual Content Review Summit" to analyze attendee data.

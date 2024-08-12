@@ -1,11 +1,11 @@
 sapo.pt
-Upload a new blog post with text, images, and tags.
-Schedule a blog post to be published at a future date.
-Edit an existing blog post to update its content.
-Delete a blog post that is no longer needed.
-Set up a new category for organizing blog posts.
-Change the blog's overall theme and template.
-Add a new user with author permissions to the blog.
-Create a draft blog post and save it for later editing.
-Review and approve comments submitted by readers on a blog post.
-Integrate social media sharing options on the blog.
+Create a new blog post and publish it to your SAPO Blogs account.
+Update the homepage layout of your website on SAPO Sites.
+Upload and organize media files in the content library on SAPO CMS.
+Add SEO metadata to an existing article in SAPO Articles.
+Install and activate a new theme for your site on SAPO Sites.
+Schedule a blog post to go live at a future date on SAPO Blogs.
+Embed a video into a published article on SAPO Articles.
+Create and customize a new contact form on your SAPO site.
+Set up category tags for better content organization in SAPO CMS.
+Generate a traffic report for your website using SAPO Analytics.

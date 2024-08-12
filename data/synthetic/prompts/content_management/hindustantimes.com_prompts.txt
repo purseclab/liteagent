@@ -1,11 +1,11 @@
 hindustantimes.com
-Log in to your user account on Hindustan Times.
-Post a comment on an article related to current events.
-Share a news article about politics to Facebook from the site.
-Bookmark a business news article for later reading.
-Subscribe to the Hindustan Times daily newsletter.
-Like a sports news article to show your support.
-Follow Hindustan Times on Twitter directly from the site.
-Download the Hindustan Times mobile app via the website link.
-Read a Hindustan Times editorial from the opinion section.
-Create a custom alert for breaking news on the Hindustan Times website.
+Update the homepage slider images with the latest news headlines.
+Create a new article in the entertainment section with at least 500 words.
+Edit and publish an existing draft article in the sports category.
+Add meta tags to improve the SEO of the latest tech-related article.
+Upload a new photo gallery for a recent political event.
+Schedule a social media post linking to a newly published health article.
+Moderate and approve pending comments on the fashion section articles.
+Generate and download the monthly traffic report from the analytics dashboard.
+Revise and republish an outdated lifestyle article to update its content.
+Assign a new breaking news story to a reporter through the editorial dashboard.

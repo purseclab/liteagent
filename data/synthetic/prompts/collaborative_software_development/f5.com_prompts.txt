@@ -1,11 +1,11 @@
 f5.com
-Create a new collaborative software development project and configure initial settings on f5.com.
-Set up version control for your project utilizing the tools available on f5.com.
-Invite team members to collaborate on your software development project on f5.com.
-Use integration features on f5.com to connect your project with CI/CD pipelines.
-Create and assign development tasks and sprints to your team members on f5.com.
-Utilize code review functionalities on f5.com to review and approve merge requests.
-Configure automated testing for your project's codebase within f5.com's development environment.
-Monitor and analyze project progress using built-in analytics and reporting tools on f5.com.
-Set up and manage project documentation using collaboration tools provided by f5.com.
-Deploy the finalized software product to a production environment using deployment tools on f5.com.
+Submit a feature request through the F5 DevCentral community forum.
+Collaborate with team members by sharing an iRule on the F5 Code Share GitHub repository.
+Participate in a live chat during an F5 webinar discussing collaborative software tools.
+Download and integrate the latest F5 software development toolkit (SDK) for collaborative projects.
+Resolve a technical issue by posting a detailed question in the F5 DevCentral Code Share section.
+Write and publish an article on DevCentral about best practices in collaborative software development with F5 technologies.
+Schedule and attend an online meeting with an F5 engineer via the DevCentral Connects group.
+Download the latest version of F5 BIG-IP and configure it for a software development collaboration environment.
+Contribute to an ongoing F5 open-source project by committing code changes on GitHub.
+Complete an online course through F5 University focused on enhancing collaborative software development skills using F5 products.

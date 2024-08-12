@@ -1,11 +1,11 @@
 ft.com
-Update the headline and subheadline for today's main article.
-Schedule the publication of a new feature article for tomorrow at 8 AM.
-Upload and format images for the financial market trends piece.
-Edit and add hyperlinked sources to the economic analysis post.
-Create and assign a new category for tech industry news.
-Draft a social media post to promote the top story of the day.
-Generate a report on the most-read articles in the last month.
-Optimize the search keywords for the latest opinion column.
-Approve and publish user comments on the recent business news article.
-Archive the older corporate earnings reports to the designated section.
+Upload and publish a news article on the content management system.
+Create and schedule a social media post for the latest financial news.
+Update the metadata for an existing article to improve SEO.
+Generate and download performance analytics for the top-performing articles.
+Edit and approve a user-submitted article in the content queue.
+Set up a content calendar for the upcoming month’s financial reports.
+Design and publish infographics to accompany a market analysis article.
+Create a new category for a special series of financial interviews.
+Assign a breaking news alert to be sent to all subscribers.
+Archive outdated articles from the home page to keep content relevant.

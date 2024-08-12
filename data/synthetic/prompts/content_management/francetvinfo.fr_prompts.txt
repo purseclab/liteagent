@@ -1,11 +1,11 @@
 francetvinfo.fr
-Update the homepage slider with the latest breaking news stories.
-Create a news article about the recent election results and publish it.
-Edit the sports section to include the latest game scores and summaries.
-Upload a new video segment to the entertainment section.
-Moderate and approve user comments on the latest political news article.
-Schedule social media posts to promote the top trending stories.
-Optimize the SEO settings for the newly published business article.
-Add new images to the photo gallery covering the recent weather events.
-Correct the grammatical errors in the last ten published articles.
-Update the news archive section with the articles from the past week.
+Upload a new article on the site's CMS.
+Update the homepage slideshow with the latest news images and headlines.
+Schedule a live stream for an upcoming TV show or event.
+Edit the metadata and keywords of existing articles for SEO optimization.
+Create and publish an interactive quiz related to current events.
+Generate and embed a video playlist for a specific news category.
+Change the featured article on the top banner of the homepage.
+Archive outdated content from the news section to keep it current.
+Translate an article from French to English and publish the bilingual version.
+Add social media sharing buttons to a newly published article.

@@ -1,11 +1,11 @@
 bol.com
-Search for and add a Dyson vacuum cleaner to your shopping cart.
-Create a customer account with your personal email.
-Filter and sort laptops by price from low to high and choose the cheapest one available.
-Find and purchase a Philips Hue starter kit.
-Review a recently bought book and rate it with 5 stars.
-Subscribe to the Bol.com newsletter.
-Locate and save a Samsung smartphone to your wishlist.
-Apply a discount coupon to a clothing item in the checkout process.
-Pre-order the latest PlayStation console.
-Track the shipping status of your most recent order.
+Search for a specific book title and add it to your shopping cart.
+Create an account and set up your billing information.
+Navigate to the electronics section and compare the features of two smartphones.
+Check the delivery status of an order using the order tracking feature.
+Write and submit a review for a recent purchase.
+Apply a discount code during checkout and verify the discounted price.
+Schedule a product return and print the return shipping label.
+Search for customer support contact information and initiate a chat with a representative.
+Use the wishlist feature to save a list of items you plan to buy later.
+Filter search results in the clothing section by size, color, and price range.

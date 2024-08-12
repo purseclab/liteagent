@@ -1,11 +1,11 @@
 independent.co.uk
-Log in to your Independent account and update your profile information.
-Write and submit a draft article for editorial review.
-Schedule a published article for future posting date and time.
-Edit an existing article to update its content and save changes.
-Upload multimedia content (images or videos) to be used in an article.
-Check website analytics to monitor the performance of your published content.
-Assign specific articles to different team members for writing or editing.
-Categorize and tag a new article for better search engine optimization.
-Respond to reader comments on a published article.
-Generate a content performance report for the last 30 days.
+Update the headline of an existing news article on independent.co.uk.
+Add a new author's bio and photo to the contributors' section.
+Schedule a breaking news update to be published tomorrow at 8 AM.
+Upload a new video segment to the multimedia section of the site.
+Modify the homepage layout to feature the latest trending news article.
+Change the featured image of a top story in the politics section.
+Publish a new opinion column with editor-approved formatting.
+Integrate social media share buttons into an upcoming lifestyle feature.
+Revise the metadata for an archived article to improve SEO performance.
+Insert appropriate tags and keywords for a newly published health article.

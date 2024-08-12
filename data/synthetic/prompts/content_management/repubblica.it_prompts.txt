@@ -1,11 +1,11 @@
 repubblica.it
-Create and schedule a new article for publication on the main news page.
-Update the featured image of an existing article in the Technology section.
-Edit the headline and subheadline of a published sports article.
-Assign a new category to an article currently listed under Politics.
-Add internal hyperlinks to related articles within a particular Health & Wellness piece.
-Upload and embed a new video in the Entertainment section's lead story.
-Modify the author attribution of an editorial piece in the Opinion section.
-Archive outdated articles from the Lifestyle section to keep content fresh.
-Enable or disable reader comments on a trending Business article.
-Correct typographical errors in the lead paragraph of a breaking news story.
+Upload a new article to the 'Culture' section of repubblica.it and add relevant images.
+Update the headline and subheadline of an existing article in the 'Politics' section.
+Add a video clip to an existing news story in the 'Sports' section.
+Create a new photo gallery for the 'Travel' section and write accompanying captions for each image.
+Edit the metadata of a published article in the 'Economy' section to improve its SEO.
+Schedule a new blog post for future publication in the 'Lifestyle' section.
+Translate an article in the 'World' section into Italian and publish it.
+Archive an outdated article from the 'Technology' section to the site's archive.
+Moderate and approve comments on a trending article in the 'Entertainment' section.
+Update the 'About Us' page with new team member bios and photographs.

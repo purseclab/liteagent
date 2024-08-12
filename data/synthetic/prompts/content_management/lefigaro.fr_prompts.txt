@@ -1,11 +1,11 @@
 lefigaro.fr
-Update the main article image for today's featured story.
-Schedule a blog post for publication next Monday at 8 AM.
-Create and publish a new gallery post with at least 10 images.
-Revise and format the breaking news section for easier readability.
-Add SEO keywords and meta descriptions to the top 5 most-read articles.
-Set up and activate a reader poll to gauge interest in upcoming news topics.
-Automatically post the latest sports news to the site's social media accounts.
-Draft and send out a newsletter with summaries of the week's top 10 stories.
-Edit the homepage layout to highlight a major political event happening today.
-Archive last month's articles into a new category for easy access.
+Log in to your Figaro account and update your personal information, including your email and password.
+Navigate to the "Opinions" section and submit a comment on an editorial piece.
+Create a new blog post on your personal Figaro blog, including at least one image and proper formatting.
+Curate a personalized reading list by saving at least five articles to your "Favorites" section.
+Share an article from Figaro on your social media account via the sharing options provided.
+Subscribe to a newsletter that interests you from the available options on the site.
+Moderate comments on an article you have posted, deleting any that violate community guidelines.
+Edit the tags and categories of an existing article you have previously published on Figaro.
+Set up push notifications for breaking news and updates related to your selected interests.
+Upload a profile picture to your Figaro account and verify that it displays correctly on your profile page.

@@ -1,11 +1,11 @@
 zoom.us
-Schedule a webinar and set up registration to collect attendee information.
-Create a recurring meeting for a content planning session and invite team members.
-Host a live streaming event on social media using Zoom integration.
-Set up and manage a Zoom Video Webinar to discuss latest content strategies.
-Record a meeting session for later content review and distribution.
-Enable and configure cloud recording settings for scheduled meetings.
-Utilize Zoom’s breakout room feature for content brainstorming sessions.
-Upload a recorded webinar to the Zoom cloud for team access and review.
-Share a pre-recorded video during a live Zoom meeting for content presentation.
-Configure webinar branding options with your logo and a customized registration form.
+Upload a presentation file for use in a webinar session.
+Create a new meeting agenda and add it to a recurring meeting.
+Edit the title and description of an upcoming Zoom webinar.
+Assign co-host privileges to a participant for an upcoming meeting.
+Schedule a Zoom meeting and generate a unique meeting ID for it.
+Set up and customize breakout rooms for an educational webinar.
+Upload a profile picture to personalize your Zoom account.
+Generate and download the attendance report from a past Zoom meeting.
+Configure waiting room settings for an upcoming meeting to ensure participants wait for the host.
+Create and publish a poll for gathering feedback during a live webinar.

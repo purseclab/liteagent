@@ -1,11 +1,11 @@
 yahoo.com
-Create a new article and publish it on Yahoo Content Management System (CMS).
-Edit an existing article to update its content and save the changes in Yahoo CMS.
-Upload a new image to the Yahoo CMS media library and add it to a specific article.
-Schedule a future publication date for an article in Yahoo CMS.
-Add tags and categorize an article to improve searchability within the Yahoo CMS.
-Track and review the performance metrics of an article using Yahoo CMS analytics.
-Collaborate with another content editor by sharing an article draft and enabling comments.
-Set up and automate social media sharing for a new article through Yahoo CMS.
-Create and publish a newsletter using Yahoo CMS email marketing tools.
-Archive an outdated article and remove it from the active content inventory in Yahoo CMS.
+Create a new email and organize it into a designated folder on Yahoo Mail.
+Upload and share a document using Yahoo's cloud storage service.
+Schedule an event and invite participants using Yahoo Calendar.
+Write and publish a personal blog post on Yahoo Blogs.
+Sync Yahoo Mail with your mobile device for seamless communication.
+Set up and configure Yahoo Mail filters to automatically sort incoming emails.
+Create a photo album and share it with friends on Yahoo Flickr.
+Customize the layout and widgets on your Yahoo homepage.
+Subscribe to news feeds based on your interests using Yahoo News.
+Set up and manage a Yahoo Group for a common interest or community.

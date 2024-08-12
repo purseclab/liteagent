@@ -1,11 +1,11 @@
 office365.com
-Schedule a collaborative coding session via Microsoft Teams with your development team.
-Create a shared OneNote notebook to document all project development milestones and meeting notes.
-Co-author a project timeline in Excel with your team, outlining key sprints and development phases.
-Set up a shared Planner board to assign and track development tasks among team members.
-Use OneDrive to upload and share the latest version of the software development project with your team.
-Collaboratively edit a project proposal document in Word, ensuring all team members contribute in real-time.
-Create a Yammer group for your development team to discuss ongoing project updates and share resources.
-Set a recurring calendar event in Outlook for weekly team standup meetings.
-Initiate a screen-sharing session in Teams to review code changes and debug live with your team.
-Share a PowerPoint presentation in Teams to outline the project’s architecture and design principles to your team.
+Create a shared Word document and invite team members to collaborate in real-time.
+Set up a Planner board with tasks for a new sprint and assign them to team members.
+Schedule a recurring weekly stand-up meeting using Outlook Calendar and Teams integration.
+Upload and version control a project specification document in a shared OneDrive folder.
+Initiate a Teams chat with a developer to discuss code review feedback.
+Create a PowerPoint presentation for the upcoming project review meeting and share it with the team for edits.
+Use OneNote to create a collaborative project notebook and share it with the development team.
+Create a project timeline using Excel and share it with the teams involved in the development.
+Use Teams to host a video meeting for a project status update and record the session for those who couldn't attend.
+Set up a Forms survey to gather feedback on the latest software release from the development team.

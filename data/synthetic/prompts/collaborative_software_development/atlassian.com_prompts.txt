@@ -1,11 +1,11 @@
 atlassian.com
-Create a new repository in Bitbucket for a collaborative software project.
-Set up Jira to track the progress of your software development tasks.
-Integrate Confluence with Jira to document project requirements and progress.
-Create a Kanban board in Jira to visualize your team's development workflow.
-Set up branch permissions in Bitbucket to enforce code review processes.
-Use Bamboo to configure automated builds and continuous integration for your software.
-Create user stories in Jira and assign them to team members.
-Link a Confluence page to a Jira issue for detailed documentation.
-Use Trello to create a detailed task list for your software project's sprints.
-Configure pull request templates in Bitbucket to standardize code reviews.
+Create a new repository in Bitbucket and share it with your team members for a new project.
+Set up continuous integration and deployment pipelines in Bamboo for your main development branch.
+Create and configure a Confluence space to document all aspects of your new software project.
+Add custom workflows and issue types in Jira to manage and track the development tasks of your software project.
+Implement code reviews in Bitbucket by setting up pull request reviewers and merge checks.
+Set up and integrate Jira Service Management with your development project for efficient issue handling and escalation.
+Use Trello to create a project board that outlines the sprint tasks and assign them to team members.
+Integrate Bitbucket with Jira to automatically link commits and branches to relevant Jira issues.
+Configure project tracking and reporting dashboards in Jira for real-time visibility into project progress.
+Organize a retrospective meeting using Confluence templates to gather team feedback and document improvement suggestions.

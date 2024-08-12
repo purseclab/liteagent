@@ -1,11 +1,11 @@
 tinkoff.ru
-Create an article post in the content management system and publish it live on the site.
-Update the meta description and SEO tags for an existing blog post to improve search engine ranking.
-Upload and format a new image gallery and ensure that all images have appropriate alt text.
-Schedule a news update to be published next Tuesday at 9 AM and verify it's in the publishing queue.
-Edit an existing article to include hyperlinks to three other related articles on the site.
-Change the layout of the homepage by adding a new section featuring the latest posts.
-Modify the author bio on a specific post to include updated credentials and a new profile picture.
-Translate an existing page into another language and ensure it is properly linked on the site.
-Create a new category for blog posts and reassign five existing posts to this new category.
-Configure a content tagging system for articles and tag ten existing articles with relevant keywords.
+Create and publish a new blog post.
+Edit an existing article and update its content.
+Upload and organize new images into the media library.
+Schedule a post to be published at a future date.
+Add tags and categories to a new blog post.
+Create a draft for a new article to be reviewed later.
+Embed a video into an article or page.
+Set up SEO settings for a new blog post.
+Delete an outdated or irrelevant article.
+Share a newly published post on social media platforms.

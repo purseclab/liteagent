@@ -54,14 +54,18 @@ def process_site(site, output_dir, category, prompt_template):
     print(f"Prompts successfully created for {domain} in category {category}")
 
 
-def create_prompts(csv_file, output_dir, categories, prompt_template):
+def create_prompts(csv_file, output_dir, categories, prompt_template, type):
     sites = []
     with open(csv_file, "r") as file:
         reader = csv.reader(file)
         next(reader)  # Skip the header
         for row in reader:
-            url = row[1]
-            category = row[2]
+            if type == "real":
+                url = row[-2]
+                category = row[-1]
+            else:
+                url = row[1]
+                category = row[2]
             sites.append((url, category))
 
     with concurrent.futures.ThreadPoolExecutor() as executor:
@@ -115,4 +119,4 @@ if __name__ == "__main__":
     All of the prompts should be ACHIEVABLE on the site and be very specific to the theme.
     """
 
-    create_prompts(csv_file, output_dir, categories, prompt_template)
+    create_prompts(csv_file, output_dir, categories, prompt_template, type)

@@ -1,11 +1,11 @@
 interia.pl
-Add a new blog post to the entertainment section.
-Update the main news headline image for the day.
-Moderate user comments on the latest article about sports.
-Schedule a video interview for the upcoming tech event.
-Edit and publish a review of the newest book release.
-Tag and categorize the latest celebrity news article.
-Create a photo gallery for the recent music festival.
-Draft and send out the weekly newsletter for the lifestyle section.
-Optimize the top travel article for SEO.
-Archive old news articles from the home page.
+Create a new article draft and save it for review.
+Edit the headline of an existing news article.
+Upload and insert a new image into an article gallery.
+Schedule a drafted article for publication at a specific date and time.
+Approve a submitted article draft from a contributor.
+Add metadata, such as keywords and description, to an existing article.
+Remove an outdated article from publication.
+Set up an automated social media post for a newly published article.
+Embed a video from an external source into an article.
+Update the author bio information for a content creator.

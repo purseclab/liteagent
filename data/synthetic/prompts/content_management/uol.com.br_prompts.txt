@@ -1,11 +1,11 @@
 uol.com.br
-Upload an article to the content management system's blog section.
-Update the featured image in an existing news article.
-Schedule a blog post to be published at a future date and time.
-Create and publish a new opinion piece in the editorial section.
-Edit the metadata settings for SEO optimization in a news article.
-Add a video to the multimedia section of a current event article.
-Translate an existing article into another language and publish it.
-Assign content categories to a newly uploaded piece of content.
-Conduct and publish a reader survey in an entertainment article.
-Delete an outdated article from the travel section of the site.
+Upload a new article to the UOL homepage.
+Edit the title of an existing article in the news section.
+Create and schedule a blog post for publication next week.
+Update the metadata for a featured news story.
+Approve a new user comment on an article.
+Archive an out-of-date article in the sports section.
+Add a photo gallery to a recent entertainment news post.
+Change the category of an article from lifestyle to health.
+Embed a video into a financial news article.
+Delete an old and irrelevant post from the tech section.

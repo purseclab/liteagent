@@ -1,11 +1,11 @@
 coinmarketcap.com
-Create an account and verify your email address on coinmarketcap.com.
-Update the bio and social media links in your profile settings.
-Create and publish a new blog post detailing the latest cryptocurrency trends.
-Add a new cryptocurrency to your personalized watchlist.
-Set up price alerts for your favorite cryptocurrencies.
-Respond to comments on your recently published articles.
-Reply to messages in your CoinMarketCap account inbox.
-Upload a new profile picture and update your account information.
-Edit and optimize the tags and SEO setting of your existing articles.
-Delete an outdated blog post from your content library.
+Log in to your CoinMarketCap account.
+Create a new watchlist for tracking specific cryptocurrencies.
+Add Bitcoin and Ethereum to your newly created watchlist.
+Remove a cryptocurrency from your existing watchlist.
+Update the profile picture and bio in your CoinMarketCap account.
+Write and publish a post in the CoinMarketCap community section.
+Comment on a news article within the CoinMarketCap blog.
+Upload a new banner image to your user profile.
+Subscribe to email updates for specific cryptocurrency price alerts.
+Edit and save changes to your portfolio details in the account settings.

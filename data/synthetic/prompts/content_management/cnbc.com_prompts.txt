@@ -1,11 +1,11 @@
 cnbc.com
-Login to your CNBC account and edit your profile information.
-Upload a new article to the CNBC website under the content management section.
-Update an existing article's headline and body text with the latest information.
-Add relevant tags and categories to an article to improve its searchability on CNBC.
-Schedule a pre-written article to be published at a specific date and time.
-Embed a CNBC video into a relevant article to enhance its multimedia content.
-Assign a newly published article to a specific author or contributor.
-Review and approve user comments on your articles before they go live on the site.
-Set up an alert to notify editors about any broken links within your published content.
-Generate and download a performance report of your published articles for the month.
+Create a new article about the latest stock market trends and publish it on CNBC.com.
+Update the metadata and keywords for existing articles to improve SEO rankings.
+Schedule a video interview with a financial analyst and upload it to the site.
+Curate and publish a daily market summary newsletter for subscribers.
+Add multimedia elements, such as charts and infographics, to an article about interest rate changes.
+Set up and configure A/B testing for different homepage layouts to analyze user engagement.
+Moderate and respond to user comments on a recent article about cryptocurrency.
+Optimize the loading speed of the homepage by compressing images and minifying scripts.
+Create and manage a content calendar for the editorial team focused on upcoming economic events.
+Generate and analyze a report on user engagement metrics for articles on real estate investment.

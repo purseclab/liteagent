@@ -1,11 +1,11 @@
 steampowered.com
-Create and customize a new Steam Community group for discussing your favorite game genres.
-Upload a custom avatar and background for your Steam profile.
-Post a detailed review with screenshots and video clips for a recently played game.
-Create a curated list of games under a specific theme, such as "Best Indie Games of 2023".
-Publish a Steam guide with step-by-step instructions on completing a tough level in a popular game.
-Set up a new discussion thread in a game's community hub and moderate the comments.
-Add custom tags to your game library to better organize your collection.
-Host a Steam Workshop item, such as a new weapon or character skin for a game you play.
-Schedule and manage a community event or game night for members of your Steam group.
-Update the description, rules, and announcements sections of your Steam Community group.
+Create a new game collection under the "Collections" tab in your library.
+Upload a new game guide for a game you own and make it public.
+Edit the store page of a Workshop item you created.
+Update your profile background image with a new theme from a game you own.
+Change the visibility settings of your game reviews to public.
+Add a new discussion topic in a game-specific discussion board.
+Update the tags for a game in your library to reflect your preferences.
+Modify and save the default controller configuration for a game.
+Post a new Steam Community Market listing for an item you want to sell.
+Create and publish a new Steam Curator list.

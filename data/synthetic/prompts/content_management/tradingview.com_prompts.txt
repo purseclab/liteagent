@@ -1,11 +1,11 @@
 tradingview.com
-Upload and organize market analysis videos in the media library.
-Create and schedule a blog post discussing current market trends.
-Design and publish a new trading strategy guide in the learning section.
-Update the homepage banner with a promotional offer for premium subscriptions.
-Edit and republish an outdated article with the latest market data.
-Generate and upload a weekly newsletter PDF to the resources page.
-Curate and feature top user-generated trading ideas on the main page.
-Moderate and approve comments on recent market analysis articles.
-Set up and configure content categories for easier navigation.
-Translate and publish a market report in a different language.
+Upload a new trading idea with a detailed analysis chart and description.
+Edit an existing published trading idea to update its analysis and predictions.
+Delete an old trading idea that is no longer relevant or accurate.
+Create a new script and publish it with a comprehensive explanation.
+Update an existing script with the latest market data and improvements.
+Add tags and categories to your trading ideas to improve their visibility.
+Manage the comments on your published ideas by responding to user feedback.
+Rearrange the order of published ideas in your profile for better organization.
+Set up and customize your public profile to showcase your trading history.
+Archive a trading idea that has reached its predicted outcome.

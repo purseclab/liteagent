@@ -1,11 +1,11 @@
 cnn.com
-Create a new article post from the latest news report in the CMS.
-Schedule an interview video to be published at a specific time.
-Edit an existing article to include updated facts from a recent press release.
-Organize the video library by categorizing recent uploads.
-Review and approve submitted user comments on a trending news article.
-Upload and format images for the daily top stories section.
-Update the featured story on the homepage with new content.
-Create a photo gallery for a recently covered live event.
-Adjust SEO settings for an article to improve search engine ranking.
-Publish breaking news as a push notification to mobile users.
+Upload a new article with images to the site's content management system.
+Edit the headline of an existing news article for clarity.
+Add tags to an article to improve its search engine optimization (SEO).
+Schedule a breaking news story to publish at a specific time.
+Delete an outdated article from the site’s archive.
+Update the author bio section for a contributing journalist.
+Embed a video clip into a new article.
+Create a new category for organizing articles on the site.
+Approve comments on a recent news story for public viewing.
+Revise the metadata for an article to improve its visibility on social media.

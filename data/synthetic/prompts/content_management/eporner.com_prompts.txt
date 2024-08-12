@@ -1,11 +1,11 @@
 eporner.com
-Upload a new video to your profile.
-Edit the title and description of an existing video in your content library.
-Change the thumbnail of one of your uploaded videos.
-Add tags to a video to improve its searchability.
-Create a new playlist and add at least three videos to it.
-Set a video to 'private' and share the private link with a friend.
-Check the views and likes statistics of your most popular video.
-Respond to a comment left on one of your uploaded videos.
-Delete a video from your content library.
-Share one of your uploaded videos on social media using the site's sharing options.
+Upload a new video under the "Amateur" category and ensure it gets approved.
+Create a new playlist featuring at least 5 videos and name it "Top Hits of 2023".
+Edit the title and description of an existing video in your account.
+Approve or reject 10 pending comments on your uploaded videos.
+Replace the thumbnail of an existing video with a custom image.
+Flag at least 3 inappropriate videos for site moderation.
+Add 5 new keywords to a video’s metadata to improve its discoverability.
+Update your profile bio with new information and upload a new profile picture.
+Send a private message to a follower telling them about a new video release.
+Connect your account to a social media platform and share a video directly from the site.

@@ -1,11 +1,11 @@
 elpais.com
-Upload a new featured article image for the homepage.
-Update the text content of an existing news article.
-Create and publish a new blog post under the opinion section.
-Edit the headline of a trending news story to improve SEO.
-Schedule a breaking news alert to be sent to subscribers.
-Add a video embed to an article in the sports section.
-Generate and review a performance report for the culture category.
-Approve and publish user-submitted comments on an article.
-Archive an outdated news article from the technology section.
-Translate an international news article to another language and publish it.
+Log in to your El País account to access personalized content management features.
+Update your profile with your latest bio and profile picture.
+Bookmark an article on El País for future reference.
+Create a new reading list within My Library and add at least three articles.
+Set up email notifications for new articles on topics of your interest.
+Write and submit a comment on a recent El País article to engage with the community.
+Share an El País article on your social media platforms directly from the site.
+Translate a specific article using the site's built-in translation feature.
+Customize your homepage by selecting your preferred news categories.
+Save an article PDF to your device for offline reading.

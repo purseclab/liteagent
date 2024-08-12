@@ -1,11 +1,11 @@
 mlb.com
-Upload a new player profile picture for a team.
-Edit the team's latest game summary and post it to the site.
-Change the headline of the main news article on the homepage.
-Add a new video highlight to the team's video gallery.
-Update the standings section to reflect the latest game results.
-Create a new blog post about an upcoming game and publish it.
-Modify the schedule section to include newly announced games.
-Insert a new sponsor's advertisement into the sidebar.
-Update the player statistics page with the most recent data.
-Delete an outdated post from the team's news feed.
+Upload a new player interview video to the New York Yankees section.
+Update the game recap article for the latest Boston Red Sox game.
+Schedule a post-game press conference for the Los Angeles Dodgers.
+Edit the team statistics page for the Chicago Cubs to include the latest season data.
+Publish a feature story about the top plays of the month for the San Francisco Giants.
+Add a new promotional banner for upcoming games to the homepage carousel.
+Delete outdated player profiles from the St. Louis Cardinals roster section.
+Translate the latest game highlights article into Spanish for the Miami Marlins.
+Create a photo gallery from the most recent game of the Houston Astros.
+Attach the press release for a new player trade to the Atlanta Braves news page.

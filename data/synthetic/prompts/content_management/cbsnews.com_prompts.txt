@@ -1,11 +1,11 @@
 cbsnews.com
-Upload an article on the COVID-19 pandemic with images.
-Edit the headline of an existing news article about the latest elections.
-Schedule the publication of a feature story on climate change for next Monday.
-Add a new segment to the site's health news section.
-Embed a video interview with a prominent public figure on the homepage.
-Create a photo gallery of the latest sports events.
-Update the metadata for an investigative report on financial fraud to improve SEO.
-Moderate and approve comments on a trending entertainment news article.
-Archive an outdated news story about a past natural disaster.
-Assign a new tech article to a staff writer for review and approval.
+Log in to your CBS News account and update your profile information.
+Write and submit a news article for editorial review.
+Edit an existing article to correct any typos or factual inaccuracies.
+Upload multimedia assets, such as photos or videos, to a news story.
+Schedule a news article to be published at a future date and time.
+Create and organize content tags for better article categorization.
+Monitor and respond to comments on your published articles.
+Generate a content performance report for the past week.
+Collaborate with another editor on a draft article using the shared workspace feature.
+Archive outdated news articles from the main content feed.

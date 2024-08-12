@@ -1,11 +1,11 @@
 cnet.com
-Publish a new review article on the latest smartphone release.
-Update the SEO settings of an existing article to improve search engine ranking.
-Edit and republish an article on the top tech gadgets of 2023.
-Upload and format a video review for a newly launched laptop.
-Create a new social media post to promote a recent tech article.
-Schedule an upcoming article on emerging AI technologies.
-Categorize and tag an article about cybersecurity best practices.
-Analyze the traffic analytics of a published article on smart home devices.
-Update the featured image of an article on the latest gaming consoles.
-Collaborate on a draft article about renewable energy technology trends.
+Create a new article on the latest smartphone release and publish it on CNET's content management system.
+Update an existing review on a popular gadget to include the latest firmware update information.
+Upload high-resolution images to the media library for a new tech product review.
+Schedule a post about upcoming tech events for the next month on CNET.
+Edit the SEO metadata for an article about home automation systems to improve search rankings.
+Format and publish a video review on the best laptops of 2023 to the video section.
+Tag and categorize a newly-uploaded article on smart home devices for easier navigation.
+Create a social media post for CNET's Facebook page promoting a recent article.
+Draft and save a newsletter highlighting the top tech news of the week for subscribers.
+Integrate customer feedback comments into an article and republish it with the updates.

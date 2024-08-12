@@ -1,11 +1,11 @@
 outlook.com
-Create and organize folders to categorize received emails based on project names or client names.
-Set up rules to automatically move incoming emails to specific folders based on predefined criteria.
-Create a new email signature with your company’s logo and contact information for professional communication.
-Schedule an email to be sent at a later date and time to ensure timely delivery of important information.
-Mark emails as flagged or set up custom categories for easy follow-up and prioritization.
-Set up an out-of-office auto-reply message to inform senders about your absence and provide alternate contact details.
-Create and save an email template for frequently sent messages to improve efficiency.
-Attach files directly from OneDrive or the computer to an email before sending to ensure all necessary documents are included.
-Share a calendar event including detailed meeting agenda and invite attendees via email.
-Manage and clear the clutter by archiving old emails into the archive folder to optimize mailbox space.
+Create a new folder to organize important emails in your Outlook.com inbox.
+Archive all emails older than one year to free up space.
+Set up an automatic email reply for when you're out of the office.
+Categorize your emails by assigning them color-coded labels for better organization.
+Move all spam emails to the junk folder to keep your inbox clean.
+Schedule an email to be sent at a later date and time.
+Create a rule to automatically sort incoming emails from a specific sender into a designated folder.
+Mark all unread promotional emails as read to declutter your inbox.
+Attach and send a large file using OneDrive through Outlook.com.
+Share your calendar with a colleague to coordinate meeting schedules.

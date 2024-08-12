@@ -1,11 +1,11 @@
 bbc.com
-Create an article draft about a breaking news event and save it for editorial review.
-Upload and embed an image gallery into an existing news story.
-Update the headline of a published article to reflect new developments in the story.
-Schedule a news article for publication at a future date and time.
-Add meta tags to an article to improve its search engine optimization (SEO).
-Edit the layout of the homepage to feature a trending news story.
-Create a new section for a special news series and populate it with relevant articles.
-Delete a redundant news article that is no longer relevant.
-Translate a published news article into another language and publish it on the site.
-Moderate and approve user comments on a popular news article.
+Update the homepage by adding a new featured article with an engaging headline.
+Schedule the publishing date and time for an upcoming news article and ensure it aligns with peak traffic times.
+Edit and optimize SEO metadata for an existing article to improve its search engine ranking.
+Upload and embed a new video segment into a relevant news article.
+Create and publish a photo gallery to accompany a breaking news story.
+Monitor and approve user comments on a controversial news article to ensure community guidelines are followed.
+Set up a content audit to review and update outdated articles on the site.
+Translate a top-performing article into another language and publish it in the appropriate section.
+Generate and analyze a traffic report for the sports section to determine the most popular articles.
+Implement A/B testing on article headlines to determine which version receives more clicks.

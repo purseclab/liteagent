@@ -1,11 +1,11 @@
 foxnews.com
-Update the headline for the top news story on the homepage.
-Publish an article covering a breaking news event in the politics section.
-Upload images to the gallery for a specific article in the entertainment category.
-Edit the content of an existing sports news article to include the latest scores.
-Schedule a social media post to promote a new article on the Fox News Facebook page.
-Approve and publish comments on the latest article in the technology section.
-Archive an outdated article from the health section and move it to the archives.
-Embed a new video in an ongoing news article in the World section.
-Tag a recently published article with relevant keywords for better SEO.
-Create a new author profile for a guest columnist in the opinion section.
+Upload a new article with a headline, body text, and images to the news section.
+Edit the bio of an existing columnist including a new photo and updated credentials.
+Schedule a news story for future publication with specific date and time.
+Create a photo gallery for a recent news event with captions for each image.
+Monitor and moderate user comments on a trending news article.
+Update the featured news banner on the homepage with the latest breaking news.
+Change the category of an existing article from Entertainment to Politics.
+Archive an old news article to the site's archive section.
+Generate an analytics report for the most-read articles of the past month.
+Set up a back-end workflow to automatically tag articles with relevant keywords.

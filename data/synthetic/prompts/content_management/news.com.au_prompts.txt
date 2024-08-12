@@ -1,11 +1,11 @@
 news.com.au
-Post a new article under the "Lifestyle" section and ensure it includes at least three relevant tags.
-Upload a high-resolution image gallery for the latest fashion event.
-Update the homepage carousel with the top five trending news articles.
-Approve or reject comments on the most recent articles to maintain site quality.
-Create and schedule social media posts for the "Entertainment" section to auto-publish at peak times.
-Add SEO meta descriptions to ten previously published articles to improve search ranking.
-Organize the "Health" section by updating outdated content with new information from recent studies.
-Embed a video interview in the "Technology" section and ensure autoplay is disabled.
-Generate a weekly newsletter for subscribers including top stories from various sections.
-Review and edit the draft of an upcoming editorial for clarity and compliance with site guidelines.
+Update the headline of the top news article to reflect the latest developments.
+Upload a new video segment to the entertainment section.
+Edit the lead paragraph of the sports article to be more engaging.
+Schedule a push notification for the most recent breaking news alert.
+Add a new high-resolution image to the travel article gallery.
+Publish a user-submitted opinion piece on the politics section.
+Correct any spelling errors in the recent technology blog post.
+Archive an outdated finance article from the homepage.
+Embed a new social media post into the lifestyle section.
+Create a poll for readers to vote on the current events topic of the week.

@@ -1,11 +1,11 @@
 corriere.it
-Publish an article on the latest political news and ensure it appears on the front page.
-Upload and format images and videos for a sports news story about a major league game.
-Edit and update an existing article on climate change with the latest statistics and research findings.
-Create and schedule social media posts for the top three news stories of the day on Corriere.it's Facebook and Twitter accounts.
-Edit the headline and summary of a breaking news article to improve its SEO performance and increase readership.
-Translate an international news article from English to Italian and publish it in the World News section.
-Write and publish a feature article on Italy's cultural heritage, complete with multimedia elements like slideshows and audio clips.
-Approve and respond to user comments on a trending article about economic developments.
-Set up and publish a newsletter summarizing the most important news articles of the week for Corriere.it subscribers.
-Archive a series of old articles on major historical events in a dedicated section for easier user access.
+Login to your account for managing content.
+Upload an article draft to the editorial backend.
+Edit the title and metadata of an existing article.
+Schedule a new article for publication next week.
+Add a featured image to an article.
+Move an article to the archived section.
+Update the homepage with the latest news articles.
+Assign a journalist to an upcoming event coverage.
+Check the article statistics for reader engagement.
+Approve an article pending review for publication.

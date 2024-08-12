@@ -1,11 +1,11 @@
 doubleverify.com
-Create and submit a detailed report analyzing the performance of your digital advertising campaigns.
-Set up a new content verification rule to monitor ad placements for brand safety.
-Generate a comprehensive ad fraud detection report for the last month.
-Update the list of allowed and blocked domains for your ad placements.
-Schedule daily email notifications for updates on content quality issues.
-Customize and save a dashboard that tracks real-time content engagement metrics.
-Run a site report to identify and rectify any instances of ads appearing on inappropriate content.
-Configure automatic alerts for when ad viewability drops below a certain threshold.
-Analyze the effectiveness of ad placements by comparing different content categories.
-Export a CSV file of recent ad traffic data for detailed offline analysis.
+Upload a new video content piece to the content management system and tag it appropriately for categorization.
+Update metadata for all blog posts in the health and wellness category to improve SEO performance.
+Schedule a post to be published on the corporate blog on the upcoming launch of a new product.
+Create and publish a new photo gallery showcasing behind-the-scenes shots from the latest company event.
+Archive outdated content related to last year's marketing campaign into a dedicated archive folder.
+Generate and download a performance report for all content related to the educational resources section.
+Upload a PDF version of the latest whitepaper and ensure it is properly linked in the research section.
+Assign user permissions to a new team member to allow them to edit the product descriptions section.
+Delete duplicate entries found in the FAQ section to enhance user experience and clarity.
+Embed social media links into the latest blog post to increase audience engagement and track click-through rates.

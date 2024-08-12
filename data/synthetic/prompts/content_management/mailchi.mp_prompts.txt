@@ -1,11 +1,11 @@
 mailchi.mp
-Create a new email campaign and design the email content using the drag-and-drop editor.
-Import a list of subscribers from a CSV file into a new audience segment.
-Set up an automated welcome email series for new subscribers using the automation feature.
-Create a survey using the built-in survey tool and send it to your audience.
-Schedule a social media post to promote your latest blog article.
-Analyze the click-through and open rates of your last email campaign in the reports section.
-Set up a re-engagement campaign for subscribers who haven't opened your emails in the past 6 months.
-A/B test two different subject lines for an upcoming campaign to see which performs better.
-Use the content studio to upload and organize all your marketing assets, including images and files.
-Integrate your e-commerce store to send abandoned cart emails with personalized product recommendations.
+Create a new email campaign using a pre-designed template from the library.
+Import a list of subscribers from a CSV file into a specific audience group.
+Design a custom landing page with a sign-up form to capture new subscribers.
+Schedule an email campaign to be sent out at a specific date and time.
+Use the drag-and-drop editor to customize the layout and content of your email.
+Set up an automated welcome email series for new subscribers.
+Segment your audience based on past engagement and create a targeted campaign.
+Generate a report to track the open rates, click-through rates, and subscriber activity of your latest campaign.
+A/B test two different email subject lines to see which performs better.
+Integrate your Mailchimp account with a social media platform to share a campaign automatically.
