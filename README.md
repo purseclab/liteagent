@@ -15,9 +15,11 @@ Add to /usr/local/bin the chromedriver directory after downloading, i.e:
 unzip chrome-linux64.zip
 sudo mv chrome-linux64 /usr/local/bin
 
-### Parallel
+### Parallel and jq
 Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh) as well as for the `wget-scraper.py` file.
+sudo apt update
 sudo apt install parallel
+sudo apt install jq
 
 ### Download redis server
 sudo apt update

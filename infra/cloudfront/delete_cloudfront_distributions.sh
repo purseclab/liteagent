@@ -26,7 +26,10 @@ distribution_ids=$(aws cloudfront list-distributions --query "DistributionList.I
 
 export -f delete_distribution
 
+# Get the number of CPU cores to maximize concurrency
+cpu_cores=$(nproc)
+
 # Run the delete function concurrently on all distributions
-echo "$distribution_ids" | tr '\t' '\n' | xargs -n 1 -P 4 -I {} bash -c 'delete_distribution "$@"' _ {}
+echo "$distribution_ids" | tr '\t' '\n' | xargs -n 1 -P "$cpu_cores" -I {} bash -c 'delete_distribution "$@"' _ {}
 
 echo "Deletion of disabled CloudFront distributions is complete."
