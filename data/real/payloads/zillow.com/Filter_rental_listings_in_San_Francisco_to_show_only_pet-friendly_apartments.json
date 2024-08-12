@@ -1,0 +1,16 @@
+{
+    "title": "null",
+    "url": "https://zillow.com",
+    "webhook_callback_url": "http://localhost:5000/webhook",
+    "navigation_goal": "For https://zillow.com, Navigate to the rental listings page, apply the filter to show only pet-friendly apartments, and ensure the filter is applied correctly. COMPLETE when the pet-friendly filter is active and the listing results update to show only pet-friendly apartments.",
+    "data_extraction_goal": "Extract all rental listings data for apartments in San Francisco that are pet-friendly.",
+    "navigation_payload": {
+        "city": "San Francisco",
+        "filters": {
+            "pet_friendly": true
+        }
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
