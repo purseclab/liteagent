@@ -12,7 +12,7 @@ done
 
 # Define the paths to the respective run_collector.sh scripts
 if [ "$agent" == "skyvern" ]; then
-    script_dir="./agents/open-source/skyvern"
+    script_dir="./agents/open-source/skyvern/runners"
 else
     script_dir="./agents/closed-source/multion-runner/runners"
 fi
