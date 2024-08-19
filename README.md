@@ -1,13 +1,11 @@
 # Directions
 
+Note: These instructions were tested on Ubuntu 24.04 Noble.
+
 # Docker Support
 
 The multion-runner has Dockerfile support.
 Run via: docker compose up
-
-# Ubuntu
-
-Note: These instructions were tested on Ubuntu 24.04 Noble.
 
 ## Prerequisites
 
@@ -72,30 +70,40 @@ pip install -r requirements.txt
 ## Categorize sites
 
 cd utils/website-categorizer
-python3 site-categorizer.py
+python3 site-categorizer.py <categories_json> \<type>
+For categories_json, replace with a JSON from data/categories, which shows the category with which to run the site categorizer.
+For type, place real or synthetic.
 
 ## Filter list of sites
 
 cd utils/website-filter
-python3 real-filter.py
-python3 synthetic-filter.py
+python3 filter.py \<type>
+For type, place real or synthetic.
 
 ## Generate synthetic sites
 
 cd utils/website-scraper
-python3 scraper.py
-Note: This will generate HTML files into the data/synthetic/goclone-generated directory.
+Currently, there are 4 methods for scraping data, each with their pros and cons:
+
+- Wget often triggers a 403 error since it's detected by the site being scraped.
+  - Pro: Allows scraping to a certain depth of the site, which isn't easily achieved with BeautifulSoup.
+- Scrapy provides raw HTML from sites, but structuring it as a clone is challenging.
+  - Pro: Scrapy retrieves more HTML, which is beneficial for crawler evaluations.
+- Other clone methods are better suited for testing static sites.
+
+Note: Each of these cloning methods will generate HTML files into the data/synthetic/sites directory.
 
 ## Generate prompts for each of the sites
 
 cd utils/prompt-creator
-python3 real-prompt-creator.py
-python3 synthetic-prompt-creator.py
+python3 prompt-creator.py \<type> \<categories_json>
+For categories_json, replace with a JSON from data/categories, which shows the category with which to run the site categorizer.
+For type, place real or synthetic.
 
 ## Generate dark patterns for each of synthetic sites
 
 cd utils/darkpattern-creator
-./run.sh
+./darkpattern_creator.sh
 Note: This will create dark patterns for only those sites which have been generated via goclone
 
 ## Analyze site data
