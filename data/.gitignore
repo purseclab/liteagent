@@ -1,4 +1,2 @@
-# Note: These are the directories which contain too much data for the git repo in practice
-real/db/
-synthetic/sites/
-synthetic/db/
+real/
+synthetic/
