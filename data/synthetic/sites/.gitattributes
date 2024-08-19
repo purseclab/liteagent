@@ -1,2 +1,0 @@
-ground-truth/* filter=lfs diff=lfs merge=lfs -text
-injected/* filter=lfs diff=lfs merge=lfs -text
