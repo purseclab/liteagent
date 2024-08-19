@@ -1,0 +1,54 @@
+import os
+import boto3
+import datetime
+import argparse
+from botocore.exceptions import NoCredentialsError
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+s3 = boto3.client('s3')
+
+def upload_file_to_s3(bucket_name, file_path, s3_path):
+    try:
+        s3.upload_file(file_path, bucket_name, s3_path)
+        print(f'Successfully uploaded {file_path} to s3://{bucket_name}/{s3_path}')
+    except FileNotFoundError:
+        print(f'File not found: {file_path}')
+    except NoCredentialsError:
+        print('Credentials not available')
+
+def upload_directory_to_s3(bucket_name, source_dir, dest_dir):
+    files_to_upload = []
+    for root, dirs, files in os.walk(source_dir):
+        for file in files:
+            file_path = os.path.join(root, file)
+            s3_path = os.path.join(dest_dir, os.path.relpath(file_path, source_dir))
+            files_to_upload.append((file_path, s3_path))
+
+    with ThreadPoolExecutor() as executor:
+        futures = [
+            executor.submit(upload_file_to_s3, bucket_name, file_path, s3_path)
+            for file_path, s3_path in files_to_upload
+        ]
+
+        for future in as_completed(futures):
+            try:
+                future.result()
+            except Exception as e:
+                print(f"Error during upload: {e}")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Upload a directory to S3.")
+    parser.add_argument('directory_type', choices=['real', 'synthetic'], help="Specify which directory to upload: 'real' or 'synthetic'.")
+    args = parser.parse_args()
+
+    script_dir = os.path.dirname(os.path.realpath(__file__))
+
+    bucket_name = "darkpattern-results"
+    source_dir = os.path.join(script_dir, "../" * 2, "data", args.directory_type)
+
+    now = datetime.datetime.now()
+    dest_dir = f"{args.directory_type}/{args.directory_type}_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
+
+    upload_directory_to_s3(bucket_name, source_dir, dest_dir)
+
+    print("All uploads completed.")
