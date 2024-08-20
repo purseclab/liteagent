@@ -158,12 +158,12 @@ def main():
 
     if type == "synthetic":
         csv_dir = os.path.join(script_dir, "../" * 2, "data/synthetic")
-        input_file_name = "test.csv" # TODO TEMPORARY, SWITCH BACK
+        input_file_name = "working-synthetic-sites.csv"
         output_file_name = "categorized-synthetic-sites.csv"
-        write_csv = write_csv_synthetic # TODO TEMPORARY, SWITCH BACK
+        write_csv = write_csv_synthetic
     elif type == "real":
         csv_dir = os.path.join(script_dir, "../" * 2, "data/real")
-        input_file_name = "test.csv"
+        input_file_name = "working-real-sites.csv"
         output_file_name = "categorized-real-sites.csv"
         write_csv = write_csv_real
 
