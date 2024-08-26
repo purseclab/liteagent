@@ -43,7 +43,7 @@ if __name__ == "__main__":
 
     script_dir = os.path.dirname(os.path.realpath(__file__))
 
-    bucket_name = "darkpattern-results"
+    bucket_name = "agent-runner-results"
     source_dir = os.path.join(script_dir, "../" * 2, "data", args.directory_type)
 
     now = datetime.datetime.now()
