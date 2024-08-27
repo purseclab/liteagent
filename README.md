@@ -5,11 +5,10 @@ To update the version of bash when using Mac, follow these steps:
 
 - Download and install [homebrew](https://brew.sh)
 - `brew install bash`
-- `chsh -s /opt/homebrew/opt/bash` to update the bash version.
-- `bash --version` to confirm that a newer version of bash is installed
+- `bash --version` to confirm that a newer version of bash is installed (and is the default bash)
 
 This will install the latest version of bash (5.2.32 as of August 27, 2024).
-Now, you can run the any shell script within this project (such as via `./run.sh`) and it will use your newer bash version.
+Now, you can run the any shell script within this project (such as via `./run.sh`) and it will use your newer bash version for each respective script.
 
 ## Docker Support
 
