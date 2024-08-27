@@ -1,8 +1,17 @@
-# Directions
+# Considerations for Mac
 
-Note: These instructions were tested on Ubuntu 24.04 Noble.
+As of Mac OS 14.4, the default shell on Mac's are zsh, and the OS is preinstalled with an older version of bash. The shell scripts for this project have certain dependencies which are only supported on newer versions of bash.
+To update the version of bash when using Mac, follow these steps:
 
-# Docker Support
+- Download and install [homebrew](https://brew.sh)
+- `brew install bash`
+- `chsh -s /opt/homebrew/opt/bash` to update the bash version.
+- `bash --version` to confirm that a newer version of bash is installed
+
+This will install the latest version of bash (5.2.32 as of August 27, 2024).
+Now, you can run the any shell script within this project (such as via `./run.sh`) and it will use your newer bash version.
+
+## Docker Support
 
 The multion-runner has Dockerfile support.
 Run via: docker compose up
