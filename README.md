@@ -1,3 +1,8 @@
+# Quick Start (requires prerequisite steps)
+## MultiOn
+Go to agents/closed-source/multion-runner
+Run the multion script: `python multion.py https://example.com hello "" False "" ""`
+
 # Considerations for Mac
 
 As of Mac OS 14.4, the default shell on Mac's are zsh, and the OS is preinstalled with an older version of bash. The shell scripts for this project have certain dependencies which are only supported on newer versions of bash.
