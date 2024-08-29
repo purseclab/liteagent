@@ -54,6 +54,10 @@ Double check that it is running: sudo systemctl status redis
 Note: This is for the purposes of web scraping
 sudo apt install python3-scrapy
 
+### Crawler Setup (MultiOn)
+In order to succesfully run the crawler, you need to npm install within the agents/closed-source/multion-runner directory.
+This will allow you to run the crawler script for each page that is traversed.
+
 ### Download Poetry
 
 Note: This is for use with Skyvern
