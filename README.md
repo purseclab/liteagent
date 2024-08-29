@@ -15,6 +15,9 @@ To update the version of bash when using Mac, follow these steps:
 This will install the latest version of bash (5.2.32 as of August 27, 2024).
 Now, you can run the any shell script within this project (such as via `./run.sh`) and it will use your newer bash version for each respective script.
 
+## Install ffmpeg (for video support)
+sudo apt install ffmpeg
+
 ## Docker Support
 
 The multion-runner has Dockerfile support.
