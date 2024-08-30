@@ -6,6 +6,7 @@ import asyncio
 import aiofiles
 import subprocess
 
+
 async def generate_wget_commands(file_path, output_dir, depth, commands_file):
     user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
     async with aiofiles.open(file_path, "r") as input_file, aiofiles.open(
@@ -28,6 +29,7 @@ async def generate_wget_commands(file_path, output_dir, depth, commands_file):
                 f"--user-agent='{user_agent}' --timeout=30 --tries=3 -v '{url}' -P '{site_output_folder}' > {log_file} 2>&1"
             )
             await cmd_file.write(command + "\n")
+
 
 async def run_wget_command(command, timeout=300):
     print(f"Running command: {command}")  # Print the command before running it
@@ -62,16 +64,18 @@ async def run_wget_command(command, timeout=300):
             await process.wait()
             print(f"Command forcefully terminated: {command}")
 
+
 async def run_parallel_download(commands_file):
     async with aiofiles.open(commands_file, "r") as file:
         commands = await file.readlines()
 
     tasks = [run_wget_command(command.strip()) for command in commands]
-    
+
     try:
         await asyncio.wait_for(asyncio.gather(*tasks), timeout=600)
     except asyncio.TimeoutError:
         print("One or more commands timed out during execution.")
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:

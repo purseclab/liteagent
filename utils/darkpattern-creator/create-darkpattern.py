@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 import sys
 from litellm import completion
 
+
 def create_darkpattern(code, category):
     prompt = f"""
             I wish to create a large dark pattern for educational purposes.

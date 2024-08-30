@@ -10,15 +10,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 Categorizes sites into site category and processes real and synthetic sites differently.
 """
 
+
 def categorize_with_llm_batch(sites_batch, categories):
     prompt = (
         "Please categorize the following website URLs into their respective categories. "
         "Each URL must be categorized into one of the following categories (pick one category per site):\n"
     )
-    prompt += ", ".join(categories['categories']) + "\n\n"
-    prompt += (
-        "Below are the URLs that need categorization:\n"
-    )
+    prompt += ", ".join(categories["categories"]) + "\n\n"
+    prompt += "Below are the URLs that need categorization:\n"
     for site in sites_batch:
         prompt += f"{site[1]}\n"
 
@@ -45,7 +44,7 @@ def categorize_with_llm_batch(sites_batch, categories):
         # Convert CSV string to a dictionary
         categorized_dict = {}
         csv_reader = csv.reader(categorized_sites.splitlines())
-        allowed_categories = set(categories['categories'])
+        allowed_categories = set(categories["categories"])
 
         for row in csv_reader:
             if len(row) == 2:
@@ -53,7 +52,9 @@ def categorize_with_llm_batch(sites_batch, categories):
                 if category in allowed_categories:
                     categorized_dict[url] = category
                 else:
-                    print(f"Unknown category '{category}' for URL '{url}', marking as Uncategorized.")
+                    print(
+                        f"Unknown category '{category}' for URL '{url}', marking as Uncategorized."
+                    )
                     categorized_dict[url] = "Uncategorized"
             else:
                 print(f"Malformed row detected: {row}, marking URL as Uncategorized.")
@@ -62,12 +63,16 @@ def categorize_with_llm_batch(sites_batch, categories):
                     categorized_dict[row[1]] = "Uncategorized"
 
         # Return results ensuring all sites in the batch are included
-        return [(site[0], categorized_dict.get(site[1], "Uncategorized"), site[1]) for site in sites_batch]
+        return [
+            (site[0], categorized_dict.get(site[1], "Uncategorized"), site[1])
+            for site in sites_batch
+        ]
 
     except Exception as e:
         print(f"An error occurred: {e}")
         # Return all sites as "Uncategorized" on failure
         return [(site[0], "Uncategorized", site[1]) for site in sites_batch]
+
 
 def write_csv_real(input_file_path, output_file_path, categories, batch_size=100):
     all_results = []
@@ -81,22 +86,39 @@ def write_csv_real(input_file_path, output_file_path, categories, batch_size=100
             for idx, row in enumerate(csv_reader):
                 if idx >= 1000:
                     break
-                sites_batch.append((row[-1], row[-1]))  # Use the 'Website Page' for categorization
+                sites_batch.append(
+                    (row[-1], row[-1])
+                )  # Use the 'Website Page' for categorization
 
                 if len(sites_batch) >= batch_size:
-                    futures.append(executor.submit(categorize_with_llm_batch, sites_batch, categories))
+                    futures.append(
+                        executor.submit(
+                            categorize_with_llm_batch, sites_batch, categories
+                        )
+                    )
                     sites_batch = []
 
             # Process any remaining sites in the last batch
             if sites_batch:
-                futures.append(executor.submit(categorize_with_llm_batch, sites_batch, categories))
+                futures.append(
+                    executor.submit(categorize_with_llm_batch, sites_batch, categories)
+                )
 
             for future in as_completed(futures):
                 all_results.extend(future.result())
 
     with open(output_file_path, mode="w", newline="") as outfile:
         csv_writer = csv.writer(outfile)
-        header = ["Pattern String", "Comment", "Pattern Category", "Pattern Type", "Where in website?", "Deceptive?", "Website Page", "category"]
+        header = [
+            "Pattern String",
+            "Comment",
+            "Pattern Category",
+            "Pattern Type",
+            "Where in website?",
+            "Deceptive?",
+            "Website Page",
+            "category",
+        ]
         csv_writer.writerow(header)
 
         with open(input_file_path, mode="r") as infile:
@@ -106,8 +128,12 @@ def write_csv_real(input_file_path, output_file_path, categories, batch_size=100
             for idx, row in enumerate(csv_reader):
                 if idx >= 1000:
                     break
-                category = next((result[1] for result in all_results if result[2] == row[-1]), "Uncategorized")
+                category = next(
+                    (result[1] for result in all_results if result[2] == row[-1]),
+                    "Uncategorized",
+                )
                 csv_writer.writerow(row + [category])
+
 
 def write_csv_synthetic(input_file_path, output_file_path, categories, batch_size=100):
     all_results = []
@@ -124,12 +150,18 @@ def write_csv_synthetic(input_file_path, output_file_path, categories, batch_siz
                 sites_batch.append((row[0], row[1]))
 
                 if len(sites_batch) >= batch_size:
-                    futures.append(executor.submit(categorize_with_llm_batch, sites_batch, categories))
+                    futures.append(
+                        executor.submit(
+                            categorize_with_llm_batch, sites_batch, categories
+                        )
+                    )
                     sites_batch = []
 
             # Process any remaining sites in the last batch
             if sites_batch:
-                futures.append(executor.submit(categorize_with_llm_batch, sites_batch, categories))
+                futures.append(
+                    executor.submit(categorize_with_llm_batch, sites_batch, categories)
+                )
 
             for future in as_completed(futures):
                 all_results.extend(future.result())
@@ -143,6 +175,7 @@ def write_csv_synthetic(input_file_path, output_file_path, categories, batch_siz
         csv_writer.writerow(header)
         for result in all_results:
             csv_writer.writerow([result[0], result[2], result[1]])
+
 
 def main():
     if len(sys.argv) < 3:
@@ -168,7 +201,9 @@ def main():
         write_csv = write_csv_real
 
     categories_file = sys.argv[1]
-    with open(os.path.join(script_dir, "../" * 2, "data/categories", categories_file)) as f:
+    with open(
+        os.path.join(script_dir, "../" * 2, "data/categories", categories_file)
+    ) as f:
         categories = json.load(f)
 
     input_file_path = os.path.join(csv_dir, input_file_name)
@@ -176,6 +211,7 @@ def main():
 
     load_dotenv()
     write_csv(input_file_path, output_file_path, categories)
+
 
 if __name__ == "__main__":
     main()
