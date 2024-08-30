@@ -5,10 +5,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 def download_file(s3, bucket_name, file_name, local_file_path):
     try:
-        # Create any necessary subdirectories
-        local_dir = os.path.dirname(local_file_path)
-        if not os.path.exists(local_dir):
-            os.makedirs(local_dir)
+        # Ensure the local directory exists
+        os.makedirs(os.path.dirname(local_file_path), exist_ok=True)
         
         print(f"Downloading {file_name} to {local_file_path}")
         s3.download_file(bucket_name, file_name, local_file_path)
@@ -16,13 +14,12 @@ def download_file(s3, bucket_name, file_name, local_file_path):
     except ClientError as e:
         return f"Failed to download {file_name}: {e}"
 
-def download_files_from_bucket(bucket_name, download_dir, max_workers=10):
+def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
     s3 = boto3.client('s3')
     
     try:
-        # Create the directory if it doesn't exist
-        if not os.path.exists(download_dir):
-            os.makedirs(download_dir)
+        # Ensure the download directory exists
+        os.makedirs(download_dir, exist_ok=True)
         
         # List all objects in the S3 bucket
         response = s3.list_objects_v2(Bucket=bucket_name)

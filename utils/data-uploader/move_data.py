@@ -5,6 +5,7 @@ import argparse
 from botocore.exceptions import NoCredentialsError
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+# Create a single S3 client and keep it in a global variable
 s3 = boto3.client('s3')
 
 def upload_file_to_s3(bucket_name, file_path, s3_path):
@@ -17,24 +18,25 @@ def upload_file_to_s3(bucket_name, file_path, s3_path):
         print('Credentials not available')
 
 def upload_directory_to_s3(bucket_name, source_dir, dest_dir):
-    files_to_upload = []
-    for root, dirs, files in os.walk(source_dir):
-        for file in files:
-            file_path = os.path.join(root, file)
-            s3_path = os.path.join(dest_dir, os.path.relpath(file_path, source_dir))
-            files_to_upload.append((file_path, s3_path))
+    # Collect all file paths to upload
+    files_to_upload = [
+        (os.path.join(root, file), os.path.join(dest_dir, os.path.relpath(os.path.join(root, file), source_dir)))
+        for root, _, files in os.walk(source_dir)
+        for file in files
+    ]
 
-    with ThreadPoolExecutor() as executor:
-        futures = [
-            executor.submit(upload_file_to_s3, bucket_name, file_path, s3_path)
+    # Increase the thread pool size for faster parallel uploads
+    with ThreadPoolExecutor(max_workers=32) as executor:
+        futures = {
+            executor.submit(upload_file_to_s3, bucket_name, file_path, s3_path): file_path
             for file_path, s3_path in files_to_upload
-        ]
+        }
 
         for future in as_completed(futures):
             try:
                 future.result()
             except Exception as e:
-                print(f"Error during upload: {e}")
+                print(f"Error during upload of {futures[future]}: {e}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Upload a directory to S3.")
