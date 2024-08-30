@@ -1,5 +1,7 @@
 # Quick Start (requires prerequisite steps)
+
 ## MultiOn
+
 Go to agents/closed-source/multion-runner
 Run the multion script: `python multion.py https://example.com hello "" False "" ""`
 
@@ -13,9 +15,11 @@ To update the version of bash when using Mac, follow these steps:
 - `bash --version` to confirm that a newer version of bash is installed (and is the default bash)
 
 This will install the latest version of bash (5.2.32 as of August 27, 2024).
+Also, change the shebang (line 1) to be: #!/opt/homebrew/bin/bash instead of #!/bin/bash
 Now, you can run the any shell script within this project (such as via `./run.sh`) and it will use your newer bash version for each respective script.
 
 ## Install ffmpeg (for video support)
+
 sudo apt install ffmpeg
 
 ## Docker Support
@@ -55,6 +59,7 @@ Note: This is for the purposes of web scraping
 sudo apt install python3-scrapy
 
 ### Crawler Setup (MultiOn)
+
 In order to succesfully run the crawler, you need to npm install within the agents/closed-source/multion-runner directory.
 This will allow you to run the crawler script for each page that is traversed.
 
