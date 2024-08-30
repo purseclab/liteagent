@@ -1,4 +1,5 @@
 # Structure of data
+
 Each directory is structured into either "real" or "synthetic" based on if it is a live site or a clone of a site, respectively.
 
 ├── airbnb_1
