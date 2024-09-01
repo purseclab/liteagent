@@ -1,7 +1,6 @@
 import os
 import csv
 import asyncio
-import aiohttp
 from aiohttp import ClientSession
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse

@@ -2,7 +2,6 @@ import sys
 import os
 import csv
 import json
-import requests
 import re
 from dotenv import load_dotenv
 from litellm import completion

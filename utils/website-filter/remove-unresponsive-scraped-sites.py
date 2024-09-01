@@ -1,13 +1,10 @@
 import os
 import time
 import shutil
-import requests
 from flask import Flask, send_from_directory
-from threading import Thread
 import subprocess
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
-from webdriver_manager.chrome import ChromeDriverManager
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import socket
 

@@ -4,7 +4,6 @@ import sys
 from urllib.parse import urlparse
 import asyncio
 import aiofiles
-import subprocess
 
 
 async def generate_wget_commands(file_path, output_dir, depth, commands_file):

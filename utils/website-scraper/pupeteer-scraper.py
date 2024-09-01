@@ -3,7 +3,7 @@ import csv
 import asyncio
 from pyppeteer import launch
 from pyppeteer.errors import NetworkError
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 import base64
 import sys
 import aiofiles
