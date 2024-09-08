@@ -39,6 +39,10 @@ Add to /usr/local/bin the chromedriver directory after downloading, i.e:
 unzip chrome-linux64.zip
 sudo mv chrome-linux64 /usr/local/bin
 
+### Playwright
+
+Do `playwright install` install dependencies for the playwright script.
+
 ### Parallel and jq
 
 Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh) as well as for the `wget-scraper.py` file.

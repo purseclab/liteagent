@@ -4,3 +4,6 @@
 [submodule "agents/open-source/skyvern"]
 	path = agents/open-source/skyvern
 	url = git@github.com:multion-devin/skyvern-runner.git
+[submodule "crawler"]
+	path = crawler
+	url = git@github.com:MULTI-ON/multion-artifacts.git
