@@ -1,13 +1,17 @@
 services:
-  multion-runner:
+  web_automation:
     build:
       context: ./agents/closed-source/multion-runner
       dockerfile: Dockerfile
+    container_name: web_automation_service
     volumes:
-      - ./agents:/app/agents
       - ./data:/app/data
-      - ./utils:/app/utils
     working_dir: /app/agents/closed-source/multion-runner
+    command: ["--site", "defaultsite.com", "--task", "default task"]
     environment:
-      - DISPLAY=:99
-    command: bash -c "ls -l /app/data/real/prompts && /app/agents/closed-source/multion-runner/runners/real/run_collector_auto_real_groundtruth_docker.sh"
+      CONDA_DEFAULT_ENV: collector
+      PATH: /opt/conda/envs/collector/bin:$PATH
+      DATA_PATH: /app/data
+      PYTHONPATH: /app
+    ports:
+      - "8000:8000"
