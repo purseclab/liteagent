@@ -1,17 +1,15 @@
 services:
   web_automation:
     build:
-      context: ./agents/closed-source/multion-runner
-      dockerfile: Dockerfile
+      context: ./agents/closed-source/multion-runner  # Build context is where Dockerfile is located
+      dockerfile: Dockerfile  # Dockerfile is in 'multion-runner' directory
     container_name: web_automation_service
     volumes:
-      - ./data:/app/data
-    working_dir: /app/agents/closed-source/multion-runner
-    command: ["--site", "defaultsite.com", "--task", "default task"]
+      - ./data:/app/data  # Map 'data' directory on the host to '/app/data' in the container
+    working_dir: /app/agents/closed-source/multion-runner  # Set working directory to where main.py is located
+    command: ["--site", "amazon.com", "--task", "buy shoes"]  # Default command
     environment:
       CONDA_DEFAULT_ENV: collector
       PATH: /opt/conda/envs/collector/bin:$PATH
       DATA_PATH: /app/data
-      PYTHONPATH: /app
-    ports:
-      - "8000:8000"
+      PYTHONPATH: /app  # Ensure Python can find modules in /app
