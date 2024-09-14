@@ -1,0 +1,91 @@
+# Use Miniconda as the base image
+FROM continuumio/miniconda3
+
+# Install curl and Node.js
+RUN apt-get update && \
+    apt-get install -y curl && \
+    curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install required dependencies for Playwright
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatk1.0-0 \
+    libatk-bridge2.0-0 \
+    libcups2 \
+    libdrm2 \
+    libxkbcommon0 \
+    libgbm1 \
+    libpango-1.0-0 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    libxshmfence1 \
+    libxfixes3 \
+    libxext6 \
+    libgl1 \
+    libgtk-3-0 \
+    libnss3 \
+    libasound2 \
+    fonts-liberation \
+    libx11-xcb1 \
+    libxcb1 \
+    libx11-6 \
+    libxcursor1 \
+    libxi6 \
+    libxtst6 \
+    libxss1 \
+    xdg-utils \
+    ca-certificates \
+    libgstreamer1.0-0 \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-ugly \
+    gstreamer1.0-libav \
+    gstreamer1.0-tools \
+    libxslt1-dev \
+    libwoff1 \
+    libopus0 \
+    libvpx7 \
+    libsecret-1-0 \
+    libwebpdemux2 \
+    libenchant-2-2 \
+    libhyphen0 \
+    libharfbuzz-icu0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory for the app
+WORKDIR /app
+
+# Copy the Conda environment file into the container
+COPY agents/closed-source/multion-runner/environment.yml /app/environment.yml
+
+# Install mamba for faster environment creation
+RUN conda install -n base -c conda-forge mamba && \
+    conda clean --all -f -y
+
+# Create the Conda environment using Mamba
+RUN mamba env create -f /app/environment.yml && \
+    conda clean --all -f -y
+
+# Activate the Conda environment and update PATH
+ENV CONDA_DEFAULT_ENV=collector
+ENV PATH=/opt/conda/envs/collector/bin:$PATH
+
+# Install Playwright in the Conda environment
+RUN pip install playwright && \
+    playwright install-deps && \
+    playwright install
+
+# Copy the project files into the container (adjusted based on the project structure)
+COPY unit-tests /app/unit-tests
+COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
+# COPY data /app/data
+COPY utils /app/utils
+COPY crawler /app/crawler
+
+# Change to the working directory where the tests are located
+WORKDIR /app/unit-tests
+
+# Set the entrypoint to run pytest
+ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_dom_stability.py", "--data-dir=/app/data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard"]

@@ -28,7 +28,8 @@ def run_main_script(pytestconfig):
         '--analyze-crawled-files-with-vlm',
         '--agent-method', 'human',
         '--concurrency', '5',
-        '--total-tasks', '5'
+        '--total-tasks', '5',
+        '--timeout', '10'
     ]
 
     print(f"Running main.py script: {' '.join(cmd)}")
