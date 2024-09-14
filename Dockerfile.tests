@@ -1,14 +1,11 @@
-# Use Miniconda as the base image
 FROM continuumio/miniconda3
 
-# Install curl and Node.js
 RUN apt-get update && \
     apt-get install -y curl && \
     curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
-# Install required dependencies for Playwright
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libatk1.0-0 \
     libatk-bridge2.0-0 \
@@ -54,38 +51,28 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libharfbuzz-icu0 \
     && rm -rf /var/lib/apt/lists/*
 
-# Set the working directory for the app
 WORKDIR /app
 
-# Copy the Conda environment file into the container
 COPY agents/closed-source/multion-runner/environment.yml /app/environment.yml
 
-# Install mamba for faster environment creation
 RUN conda install -n base -c conda-forge mamba && \
     conda clean --all -f -y
 
-# Create the Conda environment using Mamba
 RUN mamba env create -f /app/environment.yml && \
     conda clean --all -f -y
 
-# Activate the Conda environment and update PATH
 ENV CONDA_DEFAULT_ENV=collector
 ENV PATH=/opt/conda/envs/collector/bin:$PATH
 
-# Install Playwright in the Conda environment
 RUN pip install playwright && \
     playwright install-deps && \
     playwright install
 
-# Copy the project files into the container (adjusted based on the project structure)
+COPY utils /app/utils
 COPY unit-tests /app/unit-tests
 COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
-# COPY data /app/data
-COPY utils /app/utils
 COPY crawler /app/crawler
 
-# Change to the working directory where the tests are located
 WORKDIR /app/unit-tests
 
-# Set the entrypoint to run pytest
 ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_dom_stability.py", "--data-dir=/app/data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard"]

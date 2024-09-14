@@ -27,8 +27,8 @@ def run_main_script(pytestconfig):
         '--simulate-ios',
         '--analyze-crawled-files-with-vlm',
         '--agent-method', 'human',
-        '--concurrency', '5',
-        '--total-tasks', '5',
+        '--concurrency', '10',
+        '--total-tasks', '10',
         '--timeout', '10'
     ]
 
