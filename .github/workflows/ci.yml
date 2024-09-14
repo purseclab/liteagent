@@ -16,6 +16,17 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v2
 
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v1
+
+    - name: Cache Docker layers
+      uses: actions/cache@v2
+      with:
+        path: /tmp/.buildx-cache
+        key: ${{ runner.os }}-buildx-${{ github.sha }}
+        restore-keys: |
+          ${{ runner.os }}-buildx-
+
     - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v1
       with:
@@ -28,13 +39,19 @@ jobs:
       run: |
         aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 519888709441.dkr.ecr.us-east-1.amazonaws.com
 
-    - name: Pull Docker image from ECR
+    - name: Build and Push Docker image for multiple platforms
       run: |
-        docker pull 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest:latest
+        docker buildx build --platform linux/amd64,linux/arm64 \
+          -t 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest:latest \
+          --push .
+
+    - name: Pull Docker image from ECR for linux/amd64
+      run: |
+        docker pull --platform linux/amd64 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest:latest
 
     - name: Run Docker container and execute tests
       run: |
-        docker run --rm 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest:latest
+        docker run --platform linux/amd64 --rm 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest:latest
 
     - name: Check for test results
       if: failure()
