@@ -9,7 +9,7 @@ variable "aws_region" {
 }
 
 variable "repository_name" {
-  default = "crawler-pytest-repository"
+  default = "crawler-pytest"
 }
 
 resource "aws_ecr_repository" "my_repository" {

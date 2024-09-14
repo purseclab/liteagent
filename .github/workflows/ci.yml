@@ -30,11 +30,11 @@ jobs:
 
     - name: Pull Docker image from ECR
       run: |
-        docker pull 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest-repository:latest
+        docker pull 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest:latest
 
     - name: Run Docker container and execute tests
       run: |
-        docker run --rm 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest-repository:latest pytest --data-dir=/app/data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard
+        docker run --rm 519888709441.dkr.ecr.us-east-1.amazonaws.com/crawler-pytest:latest
 
     - name: Check for test results
       if: failure()
