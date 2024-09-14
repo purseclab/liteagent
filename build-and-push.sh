@@ -15,16 +15,26 @@ AWS_REGION="us-east-1"  # Change this to the same region set in your Terraform v
 # Get AWS account ID
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 
+# Ensure the ECR repository exists
+aws ecr describe-repositories --repository-names $(basename $REPO_URL) --region $AWS_REGION 2>/dev/null || \
+  aws ecr create-repository --repository-name $(basename $REPO_URL) --region $AWS_REGION
+
 # Login to ECR
 aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 
-# Build Docker image
-docker build -t crawler-pytest -f Dockerfile.tests .
+# Ensure Docker Buildx is available and create a builder instance if needed
+docker buildx inspect --bootstrap || docker buildx create --use
 
-# Tag the Docker image with the repository URL
+# Tag the Docker image with the correct repository URL
 docker tag crawler-pytest:latest $REPO_URL:latest
 
-# Push Docker image to ECR
-docker push $REPO_URL:latest
+# Build the Docker image for linux/amd64 and push it to ECR
+docker buildx build --platform linux/amd64 -t $REPO_URL:latest -f Dockerfile.tests --push .
 
-echo "Docker image has been pushed to ECR: $REPO_URL:latest"
+# Verify push success
+if [ $? -eq 0 ]; then
+  echo "Docker image has been successfully pushed to ECR: $REPO_URL:latest"
+else
+  echo "Docker push failed. Please check the logs for more information."
+  exit 1
+fi
