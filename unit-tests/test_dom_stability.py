@@ -29,7 +29,7 @@ def run_main_script(pytestconfig):
         '--agent-method', 'human',
         '--concurrency', '10',
         '--total-tasks', '10',
-        '--timeout', '10'
+        '--timeout', '1'
     ]
 
     print(f"Running main.py script: {' '.join(cmd)}")
