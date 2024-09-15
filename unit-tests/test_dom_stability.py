@@ -23,7 +23,7 @@ def run_main_script(pytestconfig):
     cmd = [
         sys.executable, main_script,
         '--site', 'https://topwork-ten.vercel.app/platform/dashboard/',
-        '--task', 'upwork',
+        '--task', 'DOM stability',
         '--simulate-ios',
         '--analyze-crawled-files-with-vlm',
         '--agent-method', 'human',

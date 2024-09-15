@@ -1,0 +1,88 @@
+FROM continuumio/miniconda3
+
+# Install necessary dependencies
+RUN apt-get update && \
+    apt-get install -y curl && \
+    curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install system libraries required by Playwright and other dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatk1.0-0 \
+    libatk-bridge2.0-0 \
+    libcups2 \
+    libdrm2 \
+    libxkbcommon0 \
+    libgbm1 \
+    libpango-1.0-0 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    libxshmfence1 \
+    libxfixes3 \
+    libxext6 \
+    libgl1 \
+    libgtk-3-0 \
+    libnss3 \
+    libasound2 \
+    fonts-liberation \
+    libx11-xcb1 \
+    libxcb1 \
+    libx11-6 \
+    libxcursor1 \
+    libxi6 \
+    libxtst6 \
+    libxss1 \
+    xdg-utils \
+    ca-certificates \
+    libgstreamer1.0-0 \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-ugly \
+    gstreamer1.0-libav \
+    gstreamer1.0-tools \
+    libxslt1-dev \
+    libwoff1 \
+    libopus0 \
+    libvpx7 \
+    libsecret-1-0 \
+    libwebpdemux2 \
+    libenchant-2-2 \
+    libhyphen0 \
+    libharfbuzz-icu0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the environment.yml file for the multion-runner
+COPY agents/closed-source/multion-runner/environment.yml /app/environment.yml
+
+# Install Mamba (faster package management) and create the environment
+RUN conda install -n base -c conda-forge mamba && \
+    conda clean --all -f -y
+
+RUN mamba env create -f /app/environment.yml && \
+    conda clean --all -f -y
+
+# Set the Conda environment to 'collector'
+ENV CONDA_DEFAULT_ENV=collector
+ENV PATH=/opt/conda/envs/collector/bin:$PATH
+
+# Install Playwright and its dependencies
+RUN pip install playwright && \
+    playwright install-deps && \
+    playwright install
+
+# Copy necessary directories to the container
+COPY utils /app/utils
+COPY unit-tests /app/unit-tests
+COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
+COPY crawler /app/crawler
+
+# Change the working directory to unit-tests
+WORKDIR /app/unit-tests
+
+# Set the entry point to run the test_vlm_as_judge.py file
+ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_vlm_as_judge.py", "--data-dir=/app/data/real/db/multion/ground-truth/us_shein__ref_www_rep_dir_ret_us"]

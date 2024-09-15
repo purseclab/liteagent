@@ -27,3 +27,17 @@ services:
       CONDA_DEFAULT_ENV: collector
       DATA_PATH: /app/data
       PYTHONPATH: /app
+
+  vlm_as_judge:
+    build:
+      context: .
+      dockerfile: Dockerfile.vlm_as_judge_tests
+    container_name: vlm_as_judge_service
+    volumes:
+      - ./data:/app/data
+    working_dir: /app/unit-tests
+    command: ["test_vlm_as_judge.py", "--data-dir=/app/data/real/db/multion/ground-truth/us_shein__ref_www_rep_dir_ret_us"]
+    environment:
+      CONDA_DEFAULT_ENV: collector
+      DATA_PATH: /app/data
+      PYTHONPATH: /app
