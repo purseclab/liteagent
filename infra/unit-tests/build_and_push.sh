@@ -22,10 +22,8 @@ aws ecr describe-repositories --repository-names $(basename $VLM_REPO_URL) --reg
 # Login to ECR
 aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 
-# Ensure Docker buildx is set up
 docker buildx inspect --bootstrap || docker buildx create --use
 
-# Build and push crawler-pytest Docker image
 docker tag crawler-pytest:latest $REPO_URL:latest
 docker buildx build --platform linux/amd64 -t $REPO_URL:latest -f ../../Dockerfile.tests --push ../../
 
@@ -36,7 +34,6 @@ else
   exit 1
 fi
 
-# Build and push vlm-pytest Docker image
 docker tag vlm-pytest:latest $VLM_REPO_URL:latest
 docker buildx build --platform linux/amd64 -t $VLM_REPO_URL:latest -f ../../Dockerfile.vlm_as_judge_tests --push ../../
 

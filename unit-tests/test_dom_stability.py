@@ -5,16 +5,12 @@ import difflib
 import pytest
 import subprocess
 
+HARDCODED_DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard'))
+
 @pytest.fixture(scope='session', autouse=True)
-def run_main_script(pytestconfig):
-    """Fixture that runs the main.py script before any tests are executed.
-
-    This fixture retrieves the data directory from command-line arguments,
-    constructs the path to main.py, and runs it with specified arguments.
-    """
-    data_dir = pytestconfig.getoption("data_dir")
-    assert data_dir, "No data directory provided! Use --data-dir to specify it."
-
+def run_main_script():
+    """Fixture that runs the main.py script before any tests are executed."""
+    
     script_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../agents/closed-source/multion-runner'))
     main_script = os.path.join(script_dir, 'main.py')
 
@@ -44,17 +40,7 @@ def run_main_script(pytestconfig):
     print(f"STDERR:\n{result.stderr}", file=sys.stderr)
 
 def read_json(file_path):
-    """Reads a JSON file from the given file path and returns its contents.
-
-    Args:
-        file_path (str): The path to the JSON file.
-
-    Returns:
-        dict or list: The parsed JSON content.
-
-    Raises:
-        ValueError: If the file is empty or contains invalid JSON.
-    """
+    """Reads a JSON file from the given file path and returns its contents."""
     with open(file_path, 'r', encoding='utf-8') as file:
         content = file.read()
         if not content.strip():
@@ -65,15 +51,7 @@ def read_json(file_path):
             raise ValueError(f"Invalid JSON in file {file_path}: {e}")
 
 def compare_json(json1, json2):
-    """Compares two JSON objects and returns their differences as a unified diff.
-
-    Args:
-        json1 (dict or list): The first JSON object.
-        json2 (dict or list): The second JSON object.
-
-    Returns:
-        list: A list of strings representing the differences.
-    """
+    """Compares two JSON objects and returns their differences as a unified diff."""
     json1_str = json.dumps(json1, indent=2, sort_keys=True)
     json2_str = json.dumps(json2, indent=2, sort_keys=True)
 
@@ -87,17 +65,10 @@ def compare_json(json1, json2):
     
     return diff
 
-def find_json_files(data_dir):
-    """Finds all crawl result JSON files in a directory tree.
-
-    Args:
-        data_dir (str): The root directory to search for JSON files.
-
-    Returns:
-        list: A list of file paths to the JSON files found.
-    """
+def find_json_files():
+    """Finds all crawl result JSON files in the hardcoded directory."""
     json_files = []
-    for dirpath, _, filenames in os.walk(data_dir):
+    for dirpath, _, filenames in os.walk(HARDCODED_DATA_DIR):
         for filename in filenames:
             if filename == "topwork-ten_vercel_app_platform_dashboard__page_0_crawl_result.json":
                 file_path = os.path.join(dirpath, filename)
@@ -107,43 +78,11 @@ def find_json_files(data_dir):
         print(f" - {file}")
     return json_files
 
-def pytest_addoption(parser):
-    """Defines custom command-line options for pytest.
+def test_compare_json_files():
+    """Compares multiple JSON crawl result files for differences."""
+    assert os.path.isdir(HARDCODED_DATA_DIR), f"Provided data directory does not exist: {HARDCODED_DATA_DIR}"
 
-    Adds the --data-dir option to specify the directory containing JSON files.
-    """
-    parser.addoption(
-        "--data-dir",
-        action="store",
-        default=None,
-        help="Directory containing JSON files to compare."
-    )
-
-@pytest.fixture
-def data_dir(pytestconfig):
-    """Retrieves the data directory from command-line arguments.
-
-    Args:
-        pytestconfig: Pytest configuration object.
-
-    Returns:
-        str: The data directory specified via --data-dir.
-    """
-    return pytestconfig.getoption("data_dir")
-
-def test_compare_json_files(data_dir):
-    """Compares multiple JSON crawl result files for differences.
-
-    Args:
-        data_dir (str): The directory containing the JSON files to compare.
-
-    Raises:
-        AssertionError: If not enough JSON files are found or differences exist between files.
-    """
-    assert data_dir, "No data directory provided! Use --data-dir to specify it."
-    assert os.path.isdir(data_dir), f"Provided data directory does not exist: {data_dir}"
-
-    json_files = find_json_files(data_dir)
+    json_files = find_json_files()
 
     assert len(json_files) >= 2, "Not enough JSON files to compare."
 
@@ -166,15 +105,7 @@ def test_compare_json_files(data_dir):
         )
 
 def remove_dynamic_fields(data, keys_to_remove):
-    """Recursively removes specified keys from a JSON object.
-
-    Args:
-        data (dict or list): The JSON object to process.
-        keys_to_remove (list): A list of keys to remove from the JSON object.
-
-    Returns:
-        dict or list: The JSON object with specified keys removed.
-    """
+    """Recursively removes specified keys from a JSON object."""
     if isinstance(data, dict):
         return {
             key: remove_dynamic_fields(value, keys_to_remove)

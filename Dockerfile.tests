@@ -75,4 +75,4 @@ COPY crawler /app/crawler
 
 WORKDIR /app/unit-tests
 
-ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_dom_stability.py", "--data-dir=/app/data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard"]
+ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_dom_stability.py"]
