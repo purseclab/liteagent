@@ -1,11 +1,13 @@
 FROM continuumio/miniconda3
 
+# Install necessary packages
 RUN apt-get update && \
-    apt-get install -y curl && \
+    apt-get install -y curl git && \ 
     curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
+# Install additional libraries
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libatk1.0-0 \
     libatk-bridge2.0-0 \
@@ -51,10 +53,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libharfbuzz-icu0 \
     && rm -rf /var/lib/apt/lists/*
 
+# Set up Git credentials (these will be passed at build time or runtime)
+ARG GIT_USER
+ARG GIT_TOKEN
+RUN git config --global url."https://${GIT_USER}:${GIT_TOKEN}@github.com/".insteadOf "https://github.com/"
+
 WORKDIR /app
 
+# Copy environment and set up Conda environment
 COPY agents/closed-source/multion-runner/environment.yml /app/environment.yml
-
 RUN conda install -n base -c conda-forge mamba && \
     conda clean --all -f -y
 
@@ -64,15 +71,21 @@ RUN mamba env create -f /app/environment.yml && \
 ENV CONDA_DEFAULT_ENV=collector
 ENV PATH=/opt/conda/envs/collector/bin:$PATH
 
+# Install Playwright dependencies
 RUN pip install playwright && \
     playwright install-deps && \
     playwright install
 
+# Copy directories and update submodules
 COPY utils /app/utils
 COPY unit-tests /app/unit-tests
 COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
 COPY crawler /app/crawler
 
+# Ensure submodule is up to date
+RUN git submodule update --init --recursive
+
 WORKDIR /app/unit-tests
 
+# Run unit tests
 ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_dom_stability.py"]
