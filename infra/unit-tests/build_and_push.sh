@@ -54,7 +54,7 @@ docker buildx build \
   --build-arg GIT_TOKEN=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 \
   --build-arg REPO_URL=github.com/MULTI-ON/multion-artifacts \
   --build-arg ARTIFACTS_GIT_TOKEN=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 \
-  -t vlm-test \
+  -t vlm-pytest \
   -f ../../Dockerfile.vlm_as_judge_tests --push ../../
 
 if [ $? -eq 0 ]; then
