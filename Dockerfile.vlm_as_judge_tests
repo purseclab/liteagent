@@ -1,3 +1,23 @@
+# First stage to clone the repository
+FROM continuumio/miniconda3 as builder
+
+# Install dependencies
+RUN apt-get update && \
+    apt-get install -y curl git && \
+    curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+# Define arguments for Git token and branch
+ARG ARTIFACTS_GIT_TOKEN
+ARG CRAWLER_BRANCH=main
+
+# Clone the repository using the token (this stays in the builder stage)
+RUN git clone --branch ${CRAWLER_BRANCH} https://${ARTIFACTS_GIT_TOKEN}@github.com/MULTI-ON/multion-artifacts.git crawler && \
+    # Remove the .git directory to avoid storing the token in the image
+    rm -rf crawler/.git
+
+# Second stage to create the final image
 FROM continuumio/miniconda3
 
 # Install necessary dependencies
@@ -56,6 +76,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Set the working directory
 WORKDIR /app
 
+# Copy the crawler directory from the builder stage
+COPY --from=builder /crawler /app/crawler
+
 # Copy the environment.yml file for the multion-runner
 COPY agents/closed-source/multion-runner/environment.yml /app/environment.yml
 
@@ -75,11 +98,10 @@ RUN pip install playwright && \
     playwright install-deps && \
     playwright install
 
-# Copy necessary directories to the container
+# Copy other necessary directories to the container
 COPY utils /app/utils
 COPY unit-tests /app/unit-tests
 COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
-COPY crawler /app/crawler
 
 # Change the working directory to unit-tests
 WORKDIR /app/unit-tests

@@ -1,8 +1,28 @@
+# First stage: Clone the repository with sensitive Git token
+FROM continuumio/miniconda3 as builder
+
+# Install necessary packages for cloning the repository
+RUN apt-get update && \
+    apt-get install -y curl git && \
+    curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+# Define arguments for Git token and branch
+ARG ARTIFACTS_GIT_TOKEN
+ARG CRAWLER_BRANCH=main
+
+# Clone the repository using the token (this stays in the builder stage)
+RUN git clone --branch ${CRAWLER_BRANCH} https://${ARTIFACTS_GIT_TOKEN}@github.com/MULTI-ON/multion-artifacts.git multion-artifacts && \
+    # Remove the .git directory to avoid storing the token in the image
+    rm -rf multion-artifacts/.git
+
+# Second stage: Final image without exposing sensitive information
 FROM continuumio/miniconda3
 
 # Install necessary packages
 RUN apt-get update && \
-    apt-get install -y curl git && \ 
+    apt-get install -y curl git && \
     curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
@@ -53,12 +73,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libharfbuzz-icu0 \
     && rm -rf /var/lib/apt/lists/*
 
-# Set up Git credentials (these will be passed at build time or runtime)
-ARG GIT_USER
-ARG GIT_TOKEN
-RUN git config --global url."https://${GIT_USER}:${GIT_TOKEN}@github.com/".insteadOf "https://github.com/"
-
 WORKDIR /app
+
+# Copy the cloned repository from the builder stage
+COPY --from=builder /multion-artifacts /app/multion-artifacts
 
 # Copy environment and set up Conda environment
 COPY agents/closed-source/multion-runner/environment.yml /app/environment.yml
@@ -76,14 +94,10 @@ RUN pip install playwright && \
     playwright install-deps && \
     playwright install
 
-# Copy directories and update submodules
+# Copy directories (excluding 'crawler')
 COPY utils /app/utils
 COPY unit-tests /app/unit-tests
 COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
-COPY crawler /app/crawler
-
-# Ensure submodule is up to date
-RUN git submodule update --init --recursive
 
 WORKDIR /app/unit-tests
 

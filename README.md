@@ -27,6 +27,7 @@ sudo apt install ffmpeg
 The multion-runner has Dockerfile support.
 Run via: `docker compose up \<service>`
 For example, for the VLM unit test, do `docker compose up vlm_as_judge`
+docker build --build-arg GIT_USER=devinat1 --build-arg GIT_TOKEN=\<GIT_TOKEN> -t stability-test -f Dockerfile.tests .
 
 ## Prerequisites
 
