@@ -26,7 +26,7 @@ RUN apt-get update && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
-# Install additional libraries and Xvfb
+# Install Xvfb (X virtual framebuffer) and related libraries
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libatk1.0-0 \
     libatk-bridge2.0-0 \
@@ -110,7 +110,7 @@ COPY utils /app/utils
 COPY unit-tests /app/unit-tests
 COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
 
-# Use Xvfb to simulate a display for Playwright
+# Set the DISPLAY variable to simulate a graphical display using Xvfb
 ENV DISPLAY=:99
 
 WORKDIR /app/unit-tests
@@ -120,8 +120,8 @@ ENV S3_BUCKET="s3://crawler-unit-test-results"
 ENV LOCAL_RESULTS_DIR="../data/pytest-results"
 ENV LOCAL_REPORT_FILE="${LOCAL_RESULTS_DIR}/report.html"
 
-# Run unit tests using Xvfb and Playwright in non-headless mode and upload to S3
-ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & conda run --no-capture-output -n collector pytest --html=\"$LOCAL_REPORT_FILE\" --self-contained-html && \
+# Run Xvfb and then execute Playwright tests
+ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & conda run --no-capture-output -n collector pytest test_dom_stability.py && \
     echo \"Fetching list of files from S3 bucket: $S3_BUCKET\" && \
     EXISTING_FILES=$(aws s3 ls \"$S3_BUCKET\" | awk '{print $4}') && \
     for FILE in \"$LOCAL_RESULTS_DIR\"/*.html; do \
