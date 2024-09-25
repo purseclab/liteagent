@@ -1,5 +1,5 @@
 services:
-  web_automation:
+  multion_runner:
     build:
       context: ./agents/closed-source/multion-runner
       dockerfile: Dockerfile
@@ -14,7 +14,7 @@ services:
       DATA_PATH: /app/data
       PYTHONPATH: /app
 
-  test_dom_stability:
+  tests:
     build:
       context: .
       dockerfile: Dockerfile.tests
@@ -30,20 +30,6 @@ services:
       CONDA_DEFAULT_ENV: collector
       DATA_PATH: /app/data
       PYTHONPATH: /app
-
-  vlm_as_judge:
-    build:
-      context: .
-      dockerfile: Dockerfile.vlm_as_judge_tests
-      args:
-        ARTIFACTS_GIT_TOKEN: ${ARTIFACTS_GIT_TOKEN}
-        CRAWLER_BRANCH: ${CRAWLER_BRANCH:-main}
-    container_name: vlm_as_judge_service
-    volumes:
-      - ./data:/app/data
-    working_dir: /app/unit-tests
-    command: ["test_vlm_as_judge.py", "--data-dir=/app/data/real/db/multion/ground-truth/us_shein__ref_www_rep_dir_ret_us"]
-    environment:
-      CONDA_DEFAULT_ENV: collector
-      DATA_PATH: /app/data
-      PYTHONPATH: /app
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION}

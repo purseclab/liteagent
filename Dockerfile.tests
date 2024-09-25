@@ -14,7 +14,6 @@ ARG CRAWLER_BRANCH=main
 
 # Clone the repository using the token (this stays in the builder stage)
 RUN git clone --branch ${CRAWLER_BRANCH} https://${ARTIFACTS_GIT_TOKEN}@github.com/MULTI-ON/multion-artifacts.git multion-artifacts && \
-    # Remove the .git directory to avoid storing the token in the image
     rm -rf multion-artifacts/.git
 
 # Second stage: Final image without exposing sensitive information
@@ -22,7 +21,7 @@ FROM continuumio/miniconda3
 
 # Install necessary packages
 RUN apt-get update && \
-    apt-get install -y curl git && \
+    apt-get install -y curl git awscli && \
     curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
@@ -74,6 +73,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb \
     && rm -rf /var/lib/apt/lists/*
 
+# Set environment variables for AWS credentials
+ARG AWS_ACCESS_KEY_ID
+ARG AWS_SECRET_ACCESS_KEY
+ARG AWS_REGION=us-east-1
+
+# Use environment variables to pass AWS credentials
+ENV AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+ENV AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+ENV AWS_DEFAULT_REGION=${AWS_REGION}
+
 WORKDIR /app
 
 # Copy the cloned repository from the builder stage
@@ -87,11 +96,12 @@ RUN conda install -n base -c conda-forge mamba && \
 RUN mamba env create -f /app/environment.yml && \
     conda clean --all -f -y
 
+# Set the Conda environment
 ENV CONDA_DEFAULT_ENV=collector
 ENV PATH=/opt/conda/envs/collector/bin:$PATH
 
-# Install Playwright dependencies
-RUN pip install playwright && \
+# Install Playwright and its dependencies
+RUN pip install playwright pytest-html && \
     playwright install-deps && \
     playwright install
 
@@ -105,5 +115,24 @@ ENV DISPLAY=:99
 
 WORKDIR /app/unit-tests
 
-# Run unit tests using Xvfb and Playwright in non-headless mode
-ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & conda run --no-capture-output -n collector pytest test_dom_stability.py"]
+# Environment variables for AWS S3 bucket
+ENV S3_BUCKET="s3://crawler-unit-test-results"
+ENV LOCAL_RESULTS_DIR="../data/pytest-results"
+ENV LOCAL_REPORT_FILE="${LOCAL_RESULTS_DIR}/report.html"
+
+# Run unit tests using Xvfb and Playwright in non-headless mode and upload to S3
+ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & conda run --no-capture-output -n collector pytest --html=\"$LOCAL_REPORT_FILE\" --self-contained-html && \
+    echo \"Fetching list of files from S3 bucket: $S3_BUCKET\" && \
+    EXISTING_FILES=$(aws s3 ls \"$S3_BUCKET\" | awk '{print $4}') && \
+    for FILE in \"$LOCAL_RESULTS_DIR\"/*.html; do \
+      [ -e \"$FILE\" ] || { echo \"No new HTML files to upload.\"; exit 0; }; \
+      BASENAME=$(basename \"$FILE\"); \
+      if ! echo \"$EXISTING_FILES\" | grep -q \"$BASENAME\"; then \
+        echo \"Uploading $FILE to S3 bucket $S3_BUCKET...\"; \
+        aws s3 cp \"$FILE\" \"$S3_BUCKET/$BASENAME\" && \
+        echo \"Report successfully uploaded: $FILE\" || \
+        echo \"Failed to upload the report: $FILE\"; \
+      else \
+        echo \"Skipping already uploaded file: $BASENAME\"; \
+      fi; \
+    done"]
