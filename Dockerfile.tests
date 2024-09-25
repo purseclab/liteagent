@@ -1,5 +1,5 @@
 # First stage: Clone the repository with sensitive Git token
-FROM continuumio/miniconda3 as builder
+FROM continuumio/miniconda3 AS builder
 
 # Install necessary packages for cloning the repository
 RUN apt-get update && \
@@ -27,7 +27,7 @@ RUN apt-get update && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
-# Install additional libraries
+# Install additional libraries and Xvfb
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libatk1.0-0 \
     libatk-bridge2.0-0 \
@@ -71,6 +71,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libenchant-2-2 \
     libhyphen0 \
     libharfbuzz-icu0 \
+    xvfb \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -99,7 +100,10 @@ COPY utils /app/utils
 COPY unit-tests /app/unit-tests
 COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
 
+# Use Xvfb to simulate a display for Playwright
+ENV DISPLAY=:99
+
 WORKDIR /app/unit-tests
 
-# Run unit tests
-ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_dom_stability.py"]
+# Run unit tests using Xvfb and Playwright in non-headless mode
+ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & conda run --no-capture-output -n collector pytest test_dom_stability.py"]

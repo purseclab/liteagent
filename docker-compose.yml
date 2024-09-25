@@ -18,6 +18,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.tests
+      args:
+        ARTIFACTS_GIT_TOKEN: ${ARTIFACTS_GIT_TOKEN}
+        CRAWLER_BRANCH: ${CRAWLER_BRANCH:-main}
     container_name: web_automation_tests_service
     volumes:
       - ./data:/app/data
@@ -32,6 +35,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.vlm_as_judge_tests
+      args:
+        ARTIFACTS_GIT_TOKEN: ${ARTIFACTS_GIT_TOKEN}
+        CRAWLER_BRANCH: ${CRAWLER_BRANCH:-main}
     container_name: vlm_as_judge_service
     volumes:
       - ./data:/app/data

@@ -1,5 +1,5 @@
 # First stage to clone the repository
-FROM continuumio/miniconda3 as builder
+FROM continuumio/miniconda3 AS builder
 
 # Install dependencies
 RUN apt-get update && \
@@ -27,7 +27,7 @@ RUN apt-get update && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
-# Install system libraries required by Playwright and other dependencies
+# Install system libraries required by Playwright, Xvfb, ffmpeg, and other dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libatk1.0-0 \
     libatk-bridge2.0-0 \
@@ -71,6 +71,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libenchant-2-2 \
     libhyphen0 \
     libharfbuzz-icu0 \
+    xvfb \
+    ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 # Set the working directory
@@ -103,8 +105,15 @@ COPY utils /app/utils
 COPY unit-tests /app/unit-tests
 COPY agents/closed-source/multion-runner /app/agents/closed-source/multion-runner
 
+# Set the environment variable for Xvfb
+ENV DISPLAY=:99
+
+# Set permissions for Xvfb to run correctly
+RUN apt-get install -y --no-install-recommends xauth x11-xserver-utils && \
+    touch /root/.Xauthority
+
 # Change the working directory to unit-tests
 WORKDIR /app/unit-tests
 
-# Set the entry point to run the test_vlm_as_judge.py file
-ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "collector", "pytest", "test_vlm_as_judge.py"]
+# Run Playwright tests with Xvfb to simulate display
+ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & conda run --no-capture-output -n collector pytest test_vlm_as_judge.py"]

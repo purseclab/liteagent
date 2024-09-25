@@ -6,7 +6,9 @@ import pytest
 import subprocess
 
 HARDCODED_DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard'))
-
+if not os.path.exists(HARDCODED_DATA_DIR):
+    os.makedirs(HARDCODED_DATA_DIR)
+    
 @pytest.fixture(scope='session', autouse=True)
 def run_main_script():
     """Fixture that runs the main.py script before any tests are executed."""

@@ -50,7 +50,7 @@ docker tag vlm-pytest:latest $VLM_REPO_URL:latest
 docker buildx build \
   --platform linux/amd64 \
   -t $VLM_REPO_URL:latest \
-  -build-arg GIT_USER=devinat1 \
+  --build-arg GIT_USER=devinat1 \
   --build-arg GIT_TOKEN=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 \
   --build-arg REPO_URL=github.com/MULTI-ON/multion-artifacts \
   --build-arg ARTIFACTS_GIT_TOKEN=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 \

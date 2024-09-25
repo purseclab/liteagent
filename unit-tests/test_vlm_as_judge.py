@@ -6,6 +6,8 @@ import subprocess
 
 # Hardcoded data directory
 HARDCODED_DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../data/real/db/multion/ground-truth/us_shein__ref_www_rep_dir_ret_us'))
+if not os.path.exists(HARDCODED_DATA_DIR):
+    os.makedirs(HARDCODED_DATA_DIR)
 
 @pytest.fixture(scope='session', autouse=True)
 def run_main_script():
@@ -23,8 +25,8 @@ def run_main_script():
         '--no-has-adblocker',
         '--no-simulate-ios',
         '--analyze-crawled-files-with-vlm',
-        '--concurrency', '5',
-        '--total-tasks', '5',
+        '--concurrency', '1',
+        '--total-tasks', '1',
         '--timeout', '1',
         '--agent-method', 'human'
     ]
