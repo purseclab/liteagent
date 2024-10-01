@@ -45,6 +45,9 @@ sudo mv chrome-linux64 /usr/local/bin
 
 Do `playwright install` install dependencies for the playwright script.
 
+### Site-One Crawler
+Download the terminal executable through the instructions herein: [SiteOne Crawler](https://crawler.siteone.io/)
+
 ### Parallel and jq
 
 Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh) as well as for the `wget-scraper.py` file.
