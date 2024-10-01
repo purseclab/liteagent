@@ -20,7 +20,7 @@ def upload_file_to_s3(bucket_name, file_path, s3_path):
 
 
 def upload_directory_to_s3(bucket_name, source_dir, dest_dir):
-    # Collect all file paths to upload
+    # Collect all file paths to upload, excluding user_data_ folders
     files_to_upload = [
         (
             os.path.join(root, file),
@@ -29,6 +29,7 @@ def upload_directory_to_s3(bucket_name, source_dir, dest_dir):
             ),
         )
         for root, _, files in os.walk(source_dir)
+        if "user_data_" not in os.path.relpath(root, source_dir)
         for file in files
     ]
 
