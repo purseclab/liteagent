@@ -25,13 +25,14 @@ async def get_domain(url):
 async def sanitize(value: str) -> str:
     value = re.sub(r"(https?://)|(www\.)|(\.com)", "", value)
     value = re.sub(r"[^\w\s-]", "_", value)
-    return value.rstrip("_").strip()
+    return value.rstrip("_").strip().rstrip("_").lstrip("_")
 
 async def generate_crawler_parameters(source_path, output_dir):
     with open(source_path, "r") as f:
         urls = [line.strip().split(",")[1] for line in f.readlines()[1:]]  # Assuming CSV file with URL in second column
     domains = [await get_domain(url) for url in urls]
-    output_dirs = [os.path.join(output_dir, await sanitize(domain)) for domain in domains]
+    sanitized_domains = [await sanitize(domain) for domain in domains]
+    output_dirs = [os.path.join(output_dir, sanitized_domain) for sanitized_domain in sanitized_domains]
     parameters = [(url, output_dir) for url, output_dir in zip(urls, output_dirs)]
     
     return parameters
