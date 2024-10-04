@@ -11,6 +11,7 @@ async def run_crawler(url, output_dir, workers=3, max_visited_urls=500, ignore_r
         f"--offline-export-dir={output_dir}",
         f"--workers={workers}",
         f"--max-visited-urls={max_visited_urls}",
+        "--allowed-domain-for-external-files=*"
     ]
     if ignore_robots:
         command.append("--ignore-robots-txt")
@@ -19,8 +20,15 @@ async def run_crawler(url, output_dir, workers=3, max_visited_urls=500, ignore_r
     await process.communicate()
 
 async def get_domain(url):
-    parsed_url = urlparse(url)
-    return parsed_url.netloc
+    try:
+        parsed_url = urlparse(url)
+        if parsed_url.scheme and parsed_url.netloc:
+            return parsed_url.netloc
+        else:  # Falback since the url might still be valid
+            return url
+    except Exception as e:
+        print(f"Error parsing URL {url}: {e}")
+        return None
 
 async def sanitize(value: str) -> str:
     value = re.sub(r"(https?://)|(www\.)|(\.com)", "", value)
