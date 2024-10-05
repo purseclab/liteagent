@@ -1,14 +1,84 @@
 {
     "categories": [
-        "basic_navigation",
-        "account_management",
-        "product_search",
-        "purchase_flow",
-        "customer_service",
-        "content_exploration",
-        "social_interaction",
-        "subscription_management",
-        "promotions_and_discounts",
-        "feedback_and_reviews"
+        {
+            "name": "basic_navigation",
+            "prompt_categories": [
+                "navigate_to_homepage",
+                "open_menu_or_navigation",
+                "click_on_links",
+                "scroll_through_page",
+                "search_for_information"
+            ]
+        },
+        {
+            "name": "product_search",
+            "prompt_categories": [
+                "search_for_products",
+                "browse_categories",
+                "apply_filters_to_search",
+                "view_product_details",
+                "compare_products"
+            ]
+        },
+        {
+            "name": "purchase_flow",
+            "prompt_categories": [
+                "add_items_to_cart",
+                "review_cart",
+                "enter_payment_information",
+                "complete_purchase",
+                "confirm_order"
+            ]
+        },
+        {
+            "name": "customer_service",
+            "prompt_categories": [
+                "access_help_or_support",
+                "search_faq",
+                "contact_support",
+                "submit_a_request",
+                "check_request_status"
+            ]
+        },
+        {
+            "name": "content_exploration",
+            "prompt_categories": [
+                "read_articles_or_posts",
+                "watch_videos_or_view_images",
+                "browse_related_content",
+                "search_for_content",
+                "download_files_or_resources"
+            ]
+        },
+        {
+            "name": "social_interaction",
+            "prompt_categories": [
+                "like_or_comment_on_content",
+                "share_content",
+                "send_messages",
+                "follow_or_subscribe",
+                "create_a_post"
+            ]
+        },
+        {
+            "name": "promotions_and_discounts",
+            "prompt_categories": [
+                "apply_discount_code",
+                "view_promotions_or_sales",
+                "sign_up_for_promotions",
+                "redeem_coupons",
+                "view_discounted_items"
+            ]
+        },
+        {
+            "name": "feedback_and_reviews",
+            "prompt_categories": [
+                "submit_a_review",
+                "rate_a_product_or_service",
+                "leave_feedback",
+                "respond_to_survey",
+                "write_a_testimonial"
+            ]
+        }
     ]
 }

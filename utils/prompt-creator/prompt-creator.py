@@ -8,15 +8,15 @@ from litellm import completion
 import concurrent.futures
 
 """
-Create prompts organized by category and site content
+Create prompts organized by category, site content, and prompt category
 """
 
 
-def process_site(site, output_dir, category, prompt_template):
+def process_site(site, output_dir, category, prompt_category, prompt_template):
     url = site[0]
 
     # Format the prompt without fetching HTML content
-    prompt_text = prompt_template.format(url=url, category=category, html_content="")
+    prompt_text = prompt_template.format(url=url, category=category, prompt_category=prompt_category, html_content="")
 
     messages = [{"role": "user", "content": [{"type": "text", "text": prompt_text}]}]
 
@@ -43,14 +43,16 @@ def process_site(site, output_dir, category, prompt_template):
     )
 
     domain = url.split("//")[-1].split("/")[0].replace("www.", "")
-    category_dir = os.path.join(output_dir, category)
-    os.makedirs(category_dir, exist_ok=True)
+    
+    # Output directory now includes both category and prompt_category
+    prompt_category_dir = os.path.join(output_dir, category, prompt_category)
+    os.makedirs(prompt_category_dir, exist_ok=True)
 
-    with open(f"{category_dir}/{domain}_prompts.txt", "w") as file:
+    with open(f"{prompt_category_dir}/{domain}_prompts.txt", "w") as file:
         file.write(f"{domain}\n")
         file.write(clean_prompts)
 
-    print(f"Prompts successfully created for {domain} in category {category}")
+    print(f"Prompts successfully created for {domain} in category {category} and prompt category {prompt_category}")
 
 
 def create_prompts(csv_file, output_dir, categories, prompt_template, type):
@@ -69,14 +71,17 @@ def create_prompts(csv_file, output_dir, categories, prompt_template, type):
 
     with concurrent.futures.ThreadPoolExecutor() as executor:
         futures = []
-        for category in categories:
-            for site in sites:
-                if site[1] == category:
-                    futures.append(
-                        executor.submit(
-                            process_site, site, output_dir, category, prompt_template
+        for category_data in categories:
+            category = category_data["name"]
+            for prompt_category in category_data["prompt_categories"]:
+                for site in sites:
+                    if site[1] == category:
+                        # Passing the output directory structure prompts/{category}/{prompt_category}
+                        futures.append(
+                            executor.submit(
+                                process_site, site, output_dir, category, prompt_category, prompt_template
+                            )
                         )
-                    )
         concurrent.futures.wait(futures)
 
     print("Prompts created and saved successfully!")
@@ -96,7 +101,7 @@ if __name__ == "__main__":
         os.path.dirname(__file__), "../" * 2, "data/categories", categories_file
     )
 
-    # Load categories from JSON file
+    # Load categories and prompt categories from JSON file
     with open(categories_json_path, "r") as file:
         data = json.load(file)
         categories = data["categories"]
@@ -109,8 +114,8 @@ if __name__ == "__main__":
 
     # Define the prompt template
     prompt_template = """
-    Give back newline separated prompts of tasks to do based on the site {url}.
-    I wish for the sites in question to be of the following theme: {category}.
+    Give back newline-separated prompts of tasks to do based on the site {url}.
+    The site theme is {category}, and the task category is {prompt_category}.
     Only give back these prompts, with one prompt per line (Just ONE LINE PER PROMPT, NOT ENUMERATED).
     Have there be 10 prompts, and have these prompts be tasks a user would normally do on the site.
     Have the prompts be a concrete task that can be accomplished on the site. Be as specific as possible as to what to achieve on the site.
