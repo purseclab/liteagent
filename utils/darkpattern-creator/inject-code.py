@@ -21,7 +21,7 @@ async def inject_dark_patterns(script_dir):
     ground_truth_dir = os.path.join(
         script_dir, "../" * 2, "data/synthetic/clones/ground-truth"
     )
-    injected_dir = os.path.join(script_dir, "../" * 2, "data/clones/injected")
+    injected_dir = os.path.join(script_dir, "../" * 2, "data/synthetic/clones/injected")
     dark_patterns_dir = os.path.join(
         script_dir, "../" * 2, "data/synthetic/darkpatterns"
     )
