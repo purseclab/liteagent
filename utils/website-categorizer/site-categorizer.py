@@ -10,13 +10,19 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 Categorizes sites into site category and processes real and synthetic sites differently.
 """
 
-
 def categorize_with_llm_batch(sites_batch, categories):
+    # Check if categories are dictionaries and extract the 'name' field if needed
+    category_names = [
+        category["name"] if isinstance(category, dict) else category
+        for category in categories["categories"]
+    ]
+
+    # Build the prompt
     prompt = (
         "Please categorize the following website URLs into their respective categories. "
         "Each URL must be categorized into one of the following categories (pick one category per site):\n"
     )
-    prompt += ", ".join(categories["categories"]) + "\n\n"
+    prompt += ", ".join(category_names) + "\n\n"
     prompt += "Below are the URLs that need categorization:\n"
     for site in sites_batch:
         prompt += f"{site[1]}\n"
@@ -27,7 +33,8 @@ def categorize_with_llm_batch(sites_batch, categories):
         "Do not include any extra text, code block markers, or additional formatting in the response."
     )
 
-    messages = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
+    # Pass the prompt as a string
+    messages = [{"role": "user", "content": prompt}]
 
     try:
         response = completion(
@@ -44,7 +51,7 @@ def categorize_with_llm_batch(sites_batch, categories):
         # Convert CSV string to a dictionary
         categorized_dict = {}
         csv_reader = csv.reader(categorized_sites.splitlines())
-        allowed_categories = set(categories["categories"])
+        allowed_categories = set(category_names)
 
         for row in csv_reader:
             if len(row) == 2:
@@ -72,7 +79,6 @@ def categorize_with_llm_batch(sites_batch, categories):
         print(f"An error occurred: {e}")
         # Return all sites as "Uncategorized" on failure
         return [(site[0], "Uncategorized", site[1]) for site in sites_batch]
-
 
 def write_csv_real(input_file_path, output_file_path, categories, batch_size=100):
     all_results = []
@@ -179,10 +185,10 @@ def write_csv_synthetic(input_file_path, output_file_path, categories, batch_siz
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: python3 site-categorizer.py <categories_json> <type>")
+        print("Usage: python3 site-categorizer.py <type> <categories_json>")
         sys.exit(1)
 
-    type = sys.argv[2]
+    type = sys.argv[1]
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
     if type not in ["synthetic", "real"]:
@@ -200,7 +206,7 @@ def main():
         output_file_name = "categorized-real-sites.csv"
         write_csv = write_csv_real
 
-    categories_file = sys.argv[1]
+    categories_file = sys.argv[2]
     with open(
         os.path.join(script_dir, "../" * 2, "data/categories", categories_file)
     ) as f:
