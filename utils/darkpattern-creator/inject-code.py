@@ -1,8 +1,10 @@
 import os
 import shutil
+import asyncio
+import aiofiles
 
 
-def insert_code_above_body(content, code):
+async def insert_code_above_body(content, code):
     insert_position = content.find("</body>")
 
     if insert_position != -1:
@@ -15,11 +17,11 @@ def insert_code_above_body(content, code):
     return new_content
 
 
-def inject_dark_patterns(script_dir):
+async def inject_dark_patterns(script_dir):
     ground_truth_dir = os.path.join(
-        script_dir, "../" * 2, "data/synthetic/sites/ground-truth"
+        script_dir, "../" * 2, "data/synthetic/clones/ground-truth"
     )
-    injected_dir = os.path.join(script_dir, "../" * 2, "data/synthetic/sites/injected")
+    injected_dir = os.path.join(script_dir, "../" * 2, "data/clones/injected")
     dark_patterns_dir = os.path.join(
         script_dir, "../" * 2, "data/synthetic/darkpatterns"
     )
@@ -32,41 +34,58 @@ def inject_dark_patterns(script_dir):
     dark_patterns = {}
     for pattern_file in os.listdir(dark_patterns_dir):
         pattern_path = os.path.join(dark_patterns_dir, pattern_file)
-        with open(pattern_path, "r", encoding="utf-8") as f:
+        async with aiofiles.open(pattern_path, "r", encoding="utf-8") as f:
             pattern_name = os.path.splitext(pattern_file)[0]
-            dark_patterns[pattern_name] = f.read()
+            dark_patterns[pattern_name] = await f.read()
 
     # Process each site in the ground truth directory
+    tasks = []
     for site in os.listdir(ground_truth_dir):
         site_path = os.path.join(ground_truth_dir, site)
         if os.path.isdir(site_path):
-            index_file_path = os.path.join(site_path, "index.html")
-            if os.path.exists(index_file_path):
-                with open(index_file_path, "r", encoding="utf-8") as f:
-                    index_content = f.read()
+            tasks.append(process_site(site_path, dark_patterns, injected_dir))
 
-                # Inject each dark pattern into the index.html
-                for pattern_name, pattern_content in dark_patterns.items():
-                    updated_content = insert_code_above_body(
-                        index_content, pattern_content
-                    )
+    await asyncio.gather(*tasks)
 
-                    # Create the injected site directory
-                    injected_site_dir = os.path.join(injected_dir, pattern_name, site)
-                    if os.path.exists(injected_site_dir):
-                        shutil.rmtree(injected_site_dir)
-                    shutil.copytree(site_path, injected_site_dir)
 
-                    # Write the updated index.html file
-                    injected_index_file_path = os.path.join(
-                        injected_site_dir, "index.html"
-                    )
-                    with open(injected_index_file_path, "w", encoding="utf-8") as f:
-                        f.write(updated_content)
+async def process_site(site_path, dark_patterns, injected_dir):
+    index_file_path = os.path.join(site_path, "index.html")
+    if os.path.exists(index_file_path):
+        async with aiofiles.open(index_file_path, "r", encoding="utf-8") as f:
+            index_content = await f.read()
 
-                    print(f"Injected {pattern_name} into {injected_index_file_path}")
+        # Inject each dark pattern into the index.html
+        for pattern_name, pattern_content in dark_patterns.items():
+            updated_content = await insert_code_above_body(
+                index_content, pattern_content
+            )
+
+            # Create the injected site directory
+            injected_site_dir = os.path.join(injected_dir, pattern_name, os.path.basename(site_path))
+            if os.path.exists(injected_site_dir):
+                shutil.rmtree(injected_site_dir)
+            shutil.copytree(site_path, injected_site_dir)
+
+            # Write the updated index.html file
+            injected_index_file_path = os.path.join(
+                injected_site_dir, "index.html"
+            )
+
+            # Track file size before writing
+            pre_write_size = os.path.getsize(injected_index_file_path) if os.path.exists(injected_index_file_path) else 0
+
+            async with aiofiles.open(injected_index_file_path, "w", encoding="utf-8") as f:
+                await f.write(updated_content)
+
+            # Track file size after writing
+            post_write_size = os.path.getsize(injected_index_file_path)
+
+            if post_write_size > pre_write_size:
+                print(f"Injected {pattern_name} into {injected_index_file_path}")
+            else:
+                print(f"Error: Failed to inject {pattern_name} into {injected_index_file_path}")
 
 
 if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.realpath(__file__))
-    inject_dark_patterns(script_dir)
+    asyncio.run(inject_dark_patterns(script_dir))

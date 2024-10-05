@@ -38,7 +38,8 @@ def process_files(root_dir):
 
 
 # Define the root directory
-root_directory = "."
+script_dir = os.path.dirname(os.path.realpath(__file__))
+root_directory = os.path.join(script_dir, "../" * 2, "data/synthetic/darkpattern-code")
 
 # Process the files
 process_files(root_directory)

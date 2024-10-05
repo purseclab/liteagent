@@ -1,7 +1,7 @@
 #!/bin/bash
 
 HTML_DIR="../../data/synthetic/clones"
-RESULTS_DIR="../../data/synthetic/darkpattern-creation-instructions"
+RESULTS_DIR="../../data/synthetic/darkpattern-code"
 
 mkdir -p "$RESULTS_DIR"
 
