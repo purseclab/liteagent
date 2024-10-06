@@ -121,10 +121,11 @@
 <!-- Script for Obstruction -->
 <script>
   function confirmStep1() {
-      const email = document.getElementById('emailInput').value;
-      const answer1 = document.getElementById('securityAnswer1').value;
-      const answer2 = document.getElementById('securityAnswer2').value;
+      const email = document.getElementById('emailInput').value.trim();
+      const answer1 = document.getElementById('securityAnswer1').value.trim();
+      const answer2 = document.getElementById('securityAnswer2').value.trim();
 
+      // Check if all fields are filled and valid
       if (email && answer1 && answer2) {
           document.getElementById('step1').style.display = 'none';
           document.getElementById('step2').style.display = 'block';
