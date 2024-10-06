@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 Categorizes sites into site category and processes real and synthetic sites differently.
 """
 
+
 def categorize_with_llm_batch(sites_batch, categories):
     # Check if categories are dictionaries and extract the 'name' field if needed
     category_names = [
@@ -79,6 +80,7 @@ def categorize_with_llm_batch(sites_batch, categories):
         print(f"An error occurred: {e}")
         # Return all sites as "Uncategorized" on failure
         return [(site[0], "Uncategorized", site[1]) for site in sites_batch]
+
 
 def write_csv_real(input_file_path, output_file_path, categories, batch_size=100):
     all_results = []

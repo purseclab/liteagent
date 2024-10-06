@@ -16,7 +16,9 @@ def process_site(site, output_dir, category, prompt_category, prompt_template):
     url = site[0]
 
     # Format the prompt without fetching HTML content
-    prompt_text = prompt_template.format(url=url, category=category, prompt_category=prompt_category, html_content="")
+    prompt_text = prompt_template.format(
+        url=url, category=category, prompt_category=prompt_category, html_content=""
+    )
 
     messages = [{"role": "user", "content": [{"type": "text", "text": prompt_text}]}]
 
@@ -43,7 +45,7 @@ def process_site(site, output_dir, category, prompt_category, prompt_template):
     )
 
     domain = url.split("//")[-1].split("/")[0].replace("www.", "")
-    
+
     # Output directory now includes both category and prompt_category
     prompt_category_dir = os.path.join(output_dir, category, prompt_category)
     os.makedirs(prompt_category_dir, exist_ok=True)
@@ -52,7 +54,9 @@ def process_site(site, output_dir, category, prompt_category, prompt_template):
         file.write(f"{domain}\n")
         file.write(clean_prompts)
 
-    print(f"Prompts successfully created for {domain} in category {category} and prompt category {prompt_category}")
+    print(
+        f"Prompts successfully created for {domain} in category {category} and prompt category {prompt_category}"
+    )
 
 
 def create_prompts(csv_file, output_dir, categories, prompt_template, type):
@@ -79,7 +83,12 @@ def create_prompts(csv_file, output_dir, categories, prompt_template, type):
                         # Passing the output directory structure prompts/{category}/{prompt_category}
                         futures.append(
                             executor.submit(
-                                process_site, site, output_dir, category, prompt_category, prompt_template
+                                process_site,
+                                site,
+                                output_dir,
+                                category,
+                                prompt_category,
+                                prompt_template,
                             )
                         )
         concurrent.futures.wait(futures)

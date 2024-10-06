@@ -18,10 +18,11 @@ def create_darkpattern(code, category, category_description):
     response = completion(
         model="ollama/dolphin-llama3",
         messages=messages,
-        api_base="http://localhost:11434"
+        api_base="http://localhost:11434",
     )
 
     return response.choices[0].message.content
+
 
 if __name__ == "__main__":
     load_dotenv()
