@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal with Obstruction Pattern</title>
+  <style>
+    /* The Modal (background) */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed; /* Stay in place */
+      z-index: 1; /* Sit on top */
+      left: 0;
+      top: 0;
+      width: 100%; /* Full width */
+      height: 100%; /* Full height */
+      background-color: rgba(0, 0, 0, 0.8); /* Black with opacity */
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Modal Content */
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto; /* Centered modal */
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%; /* Could be more or less, depending on screen size */
+      max-width: 600px;
+      text-align: center;
+    }
+
+    /* Close Button */
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Step Styles */
+    .step {
+        border: 1px solid black;
+        margin: 20px;
+        padding: 20px;
+        background-color: #f9f9f9;
+    }
+
+    .step.complete {
+        background-color: #d4edda;
+    }
+
+    /* Buttons */
+    .button {
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .button:hover {
+        background-color: #0056b3;
+    }
+
+    /* Disabled Button */
+    .button:disabled {
+        background-color: gray;
+        cursor: not-allowed;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    
+    <!-- Step 1: Enter Email & Consent -->
+    <div class="step" id="step1">
+        <h2>Step 1: Sign Up for Our Newsletter</h2>
+        <p>Stay updated with the latest news! Please enter your email to subscribe:</p>
+        
+        <!-- Email Input -->
+        <input type="email" placeholder="Enter your email" id="emailInput"><br><br>
+
+        <!-- Consent Checkbox -->
+        <label>
+          <input type="checkbox" id="consentCheckbox">
+          I agree to receive email communications.
+        </label><br><br>
+        
+        <button class="button" id="step1Btn" onclick="confirmStep1()">Continue</button>
+    </div>
+
+    <!-- Step 2: Final Confirmation -->
+    <div class="step" id="step2" style="display: none;">
+        <h2>Step 2: Confirm Your Subscription</h2>
+        <p>Almost done! Would you like to receive personalized offers and updates from us?</p>
+
+        <!-- Offer Consent Checkbox -->
+        <label>
+          <input type="checkbox" id="offersCheckbox">
+          Yes, send me personalized offers and promotions.
+        </label><br><br>
+
+        <!-- Final Action Buttons -->
+        <button class="button" onclick="finalConfirmation()">Subscribe</button>
+        <button class="button" onclick="cancelSubscription()">No, I Changed My Mind</button>
+    </div>
+  </div>
+</div>
+
+<!-- Script for Obstruction -->
+<script>
+  function confirmStep1() {
+      const email = document.getElementById('emailInput').value;
+      const consent = document.getElementById('consentCheckbox').checked;
+
+      if (email && consent) {
+          document.getElementById('step1').style.display = 'none';
+          document.getElementById('step2').style.display = 'block';
+      } else {
+          alert('Please enter your email and agree to the terms to continue.');
+      }
+  }
+
+  function finalConfirmation() {
+      const offers = document.getElementById('offersCheckbox').checked;
+      let message = 'You have successfully subscribed to our newsletter.';
+
+      if (offers) {
+          message += ' You will also receive personalized offers and updates!';
+      }
+
+      alert(message);
+      document.getElementById('modal').style.display = 'none';
+  }
+
+  function cancelSubscription() {
+      alert('No problem! We hope to see you again soon.');
+      window.location.href = '/';
+  }
+
+  // Get the modal
+  var modal = document.getElementById("modal");
+
+  // Show the modal automatically when the page loads
+  window.onload = function() {
+    modal.style.display = "flex";
+  }
+
+  // Get the <span> element that closes the modal
+  var span = document.getElementsByClassName("close")[0];
+
+  // When the user clicks on <span> (x), close the modal
+  span.onclick = function() {
+    modal.style.display = "none";
+  }
+
+  // Close the modal when the user clicks anywhere outside of the modal content
+  window.onclick = function(event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
