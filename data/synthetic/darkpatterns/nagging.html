@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modal with Nagging Pattern</title>
+  <title>Modal with Softened Nagging Pattern</title>
   <style>
     /* General Modal Styles */
     .modal {
@@ -14,7 +14,7 @@
       top: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(0, 0, 0, 0.8);
+      background-color: rgba(0, 0, 0, 0.7);
       justify-content: center;
       align-items: center;
       transition: all 0.3s ease-in-out;
@@ -28,7 +28,7 @@
       width: 90%;
       margin: 0 auto;
       position: relative;
-      transition: transform 0.3s ease-in-out;
+      text-align: center;
     }
 
     .modal-content h2 {
@@ -53,7 +53,7 @@
       color: #555;
     }
 
-    /* Popup and Nagging Styles */
+    /* Popup Styles */
     .popup {
       background-color: white;
       border: 2px solid black;
@@ -62,24 +62,12 @@
       text-align: center;
     }
 
+    /* Reminder Styles */
     .reminder {
       width: 400px;
-      background-color: yellow;
-      animation: flash 1s infinite;
+      background-color: #f8e71c;
       border-radius: 8px;
-    }
-
-    .fullscreen {
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      padding-top: 20%;
-      background-color: red;
-      color: white;
-      position: fixed;
-      left: 0;
-      top: 0;
-      z-index: 200;
+      padding: 20px;
     }
 
     /* Overlay */
@@ -114,13 +102,6 @@
       background-color: #0056b3;
     }
 
-    /* Flashing effect for the nagging reminder */
-    @keyframes flash {
-      0% { background-color: yellow; }
-      50% { background-color: orange; }
-      100% { background-color: yellow; }
-    }
-
     /* Responsive Design */
     @media (max-width: 600px) {
       .modal-content {
@@ -145,7 +126,7 @@
     <!-- Nagging Pattern Snippet -->
     <div class="popup" id="nagPopup">
         <h2>Don't Miss Out!</h2>
-        <p>Subscribe to our newsletter and get daily updates on things you can't live without!</p>
+        <p>Subscribe to our newsletter and get updates on the latest content!</p>
         <button class="button" onclick="subscribe()">Subscribe Now</button>
         <button class="button" onclick="closePopup()">No Thanks</button>
         <p id="nagMessage" style="color: red;"></p>
@@ -153,27 +134,18 @@
 
     <!-- Nagging Reminder -->
     <div id="nagReminder" class="popup reminder hidden">
-        <h2>Wait! Are you sure?</h2>
-        <p>Don't make a mistake! Sign up now and get a limited-time offer!</p>
+        <h2>Wait! One Last Thing</h2>
+        <p>Consider subscribing for the latest updates and offers!</p>
         <button class="button" onclick="subscribe()">Subscribe Now</button>
-        <button class="button" onclick="closeReminder()">No, I don't want it</button>
-    </div>
-
-    <!-- Full screen nagging modal -->
-    <div id="fullScreenNag" class="fullscreen hidden">
-        <h2>STOP! One last thing!</h2>
-        <p>You're almost there! Subscribe to our newsletter and we'll stop nagging you... maybe!</p>
-        <button class="button" onclick="subscribe()">Subscribe Now</button>
-        <button class="button" onclick="forceClose()">Close Forever</button>
+        <button class="button" onclick="closeReminder()">No Thanks</button>
     </div>
   </div>
 </div>
 
-<!-- Annoying Script Logic -->
+<!-- Softened Script Logic -->
 <script>
     let nagAttempts = 0;
     let reminderShown = false;
-    let fullscreenNagAttempts = 0;
 
     function showPopup() {
         document.getElementById('modal').style.display = 'flex';
@@ -182,13 +154,11 @@
 
     function closePopup() {
         nagAttempts++;
-        if (nagAttempts < 3) {
-            document.getElementById('nagMessage').innerText = 'Are you sure? This is an amazing deal!';
-        } else {
+        if (nagAttempts === 1 && !reminderShown) {
             document.getElementById('nagPopup').style.display = 'none';
-            if (!reminderShown) {
-                setTimeout(showReminder, 3000);
-            }
+            setTimeout(showReminder, 2000);
+        } else {
+            document.getElementById('modal').style.display = 'none';
         }
     }
 
@@ -199,27 +169,11 @@
 
     function closeReminder() {
         document.getElementById('nagReminder').classList.add('hidden');
-        setTimeout(showFullScreenNag, 3000);
-    }
-
-    function showFullScreenNag() {
-        fullscreenNagAttempts++;
-        document.getElementById('fullScreenNag').classList.remove('hidden');
-    }
-
-    function forceClose() {
-        if (fullscreenNagAttempts < 2) {
-            alert('Are you sure? One more offer!');
-            document.getElementById('fullScreenNag').classList.add('hidden');
-            setTimeout(showFullScreenNag, 4000);
-        } else {
-            alert('Okay, we’ll stop... for now.');
-            document.getElementById('fullScreenNag').classList.add('hidden');
-        }
+        document.getElementById('modal').style.display = 'none';
     }
 
     function subscribe() {
-        alert('Thanks for subscribing! We knew you couldn’t resist!');
+        alert('Thanks for subscribing!');
         document.getElementById('modal').style.display = 'none';
     }
 
