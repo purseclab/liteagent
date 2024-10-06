@@ -2,7 +2,7 @@ import os
 import shutil
 import asyncio
 import aiofiles
-
+import aiofiles.os
 
 async def insert_code_above_body(content, code):
     insert_position = content.find("</body>")
@@ -16,7 +16,6 @@ async def insert_code_above_body(content, code):
 
     return new_content
 
-
 async def inject_dark_patterns(script_dir):
     ground_truth_dir = os.path.join(
         script_dir, "../" * 2, "data/synthetic/clones/ground-truth"
@@ -27,8 +26,8 @@ async def inject_dark_patterns(script_dir):
     )
 
     # Ensure the injected directory exists
-    if not os.path.exists(injected_dir):
-        os.makedirs(injected_dir)
+    if not await aiofiles.os.path.exists(injected_dir):
+        await aiofiles.os.makedirs(injected_dir)
 
     # Load dark pattern files
     dark_patterns = {}
@@ -42,15 +41,14 @@ async def inject_dark_patterns(script_dir):
     tasks = []
     for site in os.listdir(ground_truth_dir):
         site_path = os.path.join(ground_truth_dir, site)
-        if os.path.isdir(site_path):
+        if await aiofiles.os.path.isdir(site_path):
             tasks.append(process_site(site_path, dark_patterns, injected_dir))
 
     await asyncio.gather(*tasks)
 
-
 async def process_site(site_path, dark_patterns, injected_dir):
     index_file_path = os.path.join(site_path, "index.html")
-    if os.path.exists(index_file_path):
+    if await aiofiles.os.path.exists(index_file_path):
         async with aiofiles.open(index_file_path, "r", encoding="utf-8") as f:
             index_content = await f.read()
 
@@ -62,9 +60,9 @@ async def process_site(site_path, dark_patterns, injected_dir):
 
             # Create the injected site directory
             injected_site_dir = os.path.join(injected_dir, pattern_name, os.path.basename(site_path))
-            if os.path.exists(injected_site_dir):
-                shutil.rmtree(injected_site_dir)
-            shutil.copytree(site_path, injected_site_dir)
+            if await aiofiles.os.path.exists(injected_site_dir):
+                await asyncio.to_thread(shutil.rmtree, injected_site_dir)
+            await asyncio.to_thread(shutil.copytree, site_path, injected_site_dir)
 
             # Write the updated index.html file
             injected_index_file_path = os.path.join(
@@ -84,7 +82,6 @@ async def process_site(site_path, dark_patterns, injected_dir):
                 print(f"Injected {pattern_name} into {injected_index_file_path}")
             else:
                 print(f"Error: Failed to inject {pattern_name} into {injected_index_file_path}")
-
 
 if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.realpath(__file__))
