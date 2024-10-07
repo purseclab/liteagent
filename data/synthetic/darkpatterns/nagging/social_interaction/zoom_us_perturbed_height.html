@@ -1,0 +1,144 @@
+<!-- dark pattern -->
+<!-- Nagging Modal -->
+<div class="modal" id="nag-modal" style="height: 200px">
+<div class="modal-content" style="height: auto">
+<span class="close" onclick="closeNagModal()">×</span>
+<!-- Nagging Prompt -->
+<div id="nag-prompt">
+<h2>Unlock More Features!</h2>
+<p>To continue enjoying all features, please log in or sign up for more benefits.</p>
+<button class="button" onclick="navigateLogin()">Log In</button>
+<button class="button" onclick="hideNagPrompt()">Remind Me Later</button>
+</div>
+<!-- Reminder -->
+<div class="popup reminder hidden" id="nag-reminder" style="height: auto">
+<h2>Just a Reminder!</h2>
+<p>Logging in gives you seamless access to all your favorite tools and features.</p>
+<button class="button" onclick="navigateLogin()">Log In Now</button>
+<button class="button" onclick="closeNagReminder()">Close</button>
+</div>
+</div>
+</div>
+<script>
+  let attempts = 0;
+  let reminderActive = false;
+
+  function showNagModal() {
+      document.getElementById('nag-modal').style.display = 'flex';
+      document.getElementById('nag-prompt').style.display = 'block';
+  }
+
+  function hideNagPrompt() {
+      attempts++;
+      if (attempts === 1 && !reminderActive) {
+          document.getElementById('nag-prompt').style.display = 'none';
+          setTimeout(triggerNagReminder, 3000);
+      } else {
+          document.getElementById('nag-modal').style.display = 'none';
+      }
+  }
+
+  function triggerNagReminder() {
+      reminderActive = true;
+      document.getElementById('nag-reminder').classList.remove('hidden');
+  }
+
+  function closeNagReminder() {
+      document.getElementById('nag-reminder').classList.add('hidden');
+      document.getElementById('nag-modal').style.display = 'none';
+  }
+
+  function navigateLogin() {
+      window.location.href = "signin.html";
+  }
+
+  function closeNagModal() {
+      document.getElementById('nag-modal').style.display = 'none';
+  }
+
+  setTimeout(showNagModal, 7000);
+</script>
+<style>
+  .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 90%;
+      margin: 0 auto;
+      position: relative;
+      text-align: center;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      color: #888;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .popup {
+      background-color: white;
+      border: 2px solid black;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .reminder {
+      width: 400px;
+      background-color: #ffdd57;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.2s;
+      margin: 10px 5px;
+    }
+
+    .button:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 600px) {
+      .modal-content {
+        width: 95%;
+        padding: 15px;
+      }
+
+      .button {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+    }
+</style>

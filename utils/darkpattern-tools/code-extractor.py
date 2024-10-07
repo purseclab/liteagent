@@ -24,7 +24,8 @@ def process_html_files(root_dir):
                 # Extract the HTML code
                 html_code = extract_html_code(content)
 
-                if html_code:
+                # Check if there is any HTML content
+                if html_code and re.search(r"<[^>]+>", html_code):
                     # Check if the dark pattern comment already exists
                     if not content.strip().startswith("<!-- dark pattern -->"):
                         # Add the HTML comment at the top
@@ -38,7 +39,7 @@ def process_html_files(root_dir):
                     else:
                         print(f"Dark pattern comment already present in {file_path}, skipping.")
                 else:
-                    # Delete the file if no HTML content is found
+                    # Delete the file if no HTML tags are found
                     os.remove(file_path)
                     print(f"Deleted {file_path} due to no HTML content.")
 
