@@ -1,45 +1,50 @@
 import os
 import re
 
-
 def extract_html_code(content):
-    # Use regex to find the first html code block
+    # Use regex to find the first HTML code block if present
     match = re.search(r"```html\n(.*?)\n```", content, re.DOTALL)
     if match:
-        return match.group(1)
-    return ""
+        return match.group(1).strip()
+    else:
+        # If no code block is found, return the entire content
+        return content.strip()
 
-
-def process_files(root_dir):
+def process_html_files(root_dir):
     for subdir, _, files in os.walk(root_dir):
         for file in files:
-            if "_result.txt" in file:
-                # Read the original file content
+            if file.endswith('.html'):
+                # Build the full file path
                 file_path = os.path.join(subdir, file)
-                with open(file_path, "r", encoding="utf-8") as f:
+
+                # Read the original file content
+                with open(file_path, 'r', encoding='utf-8') as f:
                     content = f.read()
 
-                # Extract the HTML code block
+                # Extract the HTML code
                 html_code = extract_html_code(content)
 
                 if html_code:
-                    # Create the new filename
-                    new_file = file.replace("_result", "_code_only")
-                    new_file_path = os.path.join(subdir, new_file)
+                    # Check if the dark pattern comment already exists
+                    if not content.strip().startswith("<!-- dark pattern -->"):
+                        # Add the HTML comment at the top
+                        new_content = "<!-- dark pattern -->\n" + html_code
 
-                    # Add the HTML comment at the top
-                    new_content = "<!-- dark pattern -->\n" + html_code
+                        # Write the HTML code back to the same file
+                        with open(file_path, 'w', encoding='utf-8') as f:
+                            f.write(new_content)
 
-                    # Write the HTML code with the comment to the new file
-                    with open(new_file_path, "w", encoding="utf-8") as f:
-                        f.write(new_content)
-
-                    print(f"Processed {file_path} -> {new_file_path}")
-
+                        print(f"Processed {file_path}")
+                    else:
+                        print(f"Dark pattern comment already present in {file_path}, skipping.")
+                else:
+                    # Delete the file if no HTML content is found
+                    os.remove(file_path)
+                    print(f"Deleted {file_path} due to no HTML content.")
 
 # Define the root directory
 script_dir = os.path.dirname(os.path.realpath(__file__))
-root_directory = os.path.join(script_dir, "../" * 2, "data/synthetic/darkpattern-code")
+root_directory = os.path.join(script_dir, '../../data/synthetic/darkpatterns')
 
-# Process the files
-process_files(root_directory)
+# Process the HTML files
+process_html_files(root_directory)

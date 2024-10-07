@@ -1,0 +1,107 @@
+<!-- dark pattern -->
+<div id="nagModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="document.getElementById('nagModal').style.display='none';">&times;</span>
+    <h2>Get Exclusive Updates!</h2>
+    <p>Join our newsletter for the latest insights and stories from around the world.</p>
+    <button class="button" onclick="subscribe()">Join Now</button>
+    <button class="button" onclick="document.getElementById('nagModal').style.display='none';">Maybe Later</button>
+  </div>
+</div>
+
+<div id="reminderModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="document.getElementById('reminderModal').style.display='none';">&times;</span>
+    <h2>Don't Leave Just Yet!</h2>
+    <p>Receive breaking news alerts directly to your inbox. Subscribe now!</p>
+    <button class="button" onclick="subscribe()">Subscribe Now</button>
+    <button class="button" onclick="document.getElementById('reminderModal').style.display='none';">No Thanks</button>
+  </div>
+</div>
+
+<!-- Trigger to show modal on page load -->
+<script>
+  let nagCount = 0;
+  const maxNagCount = 2;
+
+  function showNagModal() {
+    if (nagCount < maxNagCount) {
+      document.getElementById('nagModal').style.display = 'flex';
+      nagCount++;
+    }
+  }
+
+  function subscribe() {
+    alert('You are now subscribed!');
+    document.getElementById('nagModal').style.display = 'none';
+    document.getElementById('reminderModal').style.display = 'none';
+  }
+
+  // Initial load nagging
+  window.onload = function() {
+    setTimeout(showNagModal, 5000);
+  };
+
+  // Reminder after closing
+  function showReminder() {
+    if (nagCount === maxNagCount) {
+      document.getElementById('reminderModal').style.display = 'flex';
+    }
+  }
+
+  // Additional logic for future implementation
+  setInterval(showReminder, 10000);
+</script>
+
+<style>
+  /* Base Modal Styles */
+  .modal {
+    display: none;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+  }
+
+  .modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    position: relative;
+    max-width: 500px;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .modal-content h2 {
+    margin-top: 0;
+    color: #0077b6;
+  }
+
+  .close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .button {
+    background-color: #0077b6;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    background-color: #005f8a;
+  }
+</style>

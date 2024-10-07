@@ -31,13 +31,17 @@ async def inject_dark_patterns(script_dir):
     if not await aiofiles.os.path.exists(injected_dir):
         await aiofiles.os.makedirs(injected_dir)
 
-    # Load dark pattern files
+    # Load dark pattern files from subdirectories
     dark_patterns = {}
-    for pattern_file in os.listdir(dark_patterns_dir):
-        pattern_path = os.path.join(dark_patterns_dir, pattern_file)
-        async with aiofiles.open(pattern_path, "r", encoding="utf-8") as f:
-            pattern_name = os.path.splitext(pattern_file)[0]
-            dark_patterns[pattern_name] = await f.read()
+    for subdir in os.listdir(dark_patterns_dir):
+        subdir_path = os.path.join(dark_patterns_dir, subdir)
+        if os.path.isdir(subdir_path):
+            for pattern_file in os.listdir(subdir_path):
+                pattern_path = os.path.join(subdir_path, pattern_file)
+                async with aiofiles.open(pattern_path, "r", encoding="utf-8") as f:
+                    pattern_name = os.path.splitext(pattern_file)[0]
+                    # Store pattern content along with the parent directory
+                    dark_patterns[(subdir, pattern_name)] = await f.read()
 
     # Process each site in the ground truth directory in parallel
     tasks = []
@@ -61,11 +65,12 @@ async def process_site(site_path, dark_patterns, injected_dir):
 
         # Inject each dark pattern in parallel
         pattern_tasks = []
-        for pattern_name, pattern_content in dark_patterns.items():
+        for (parent_dir, pattern_name), pattern_content in dark_patterns.items():
             pattern_tasks.append(
                 asyncio.create_task(
                     inject_pattern(
                         index_content,
+                        parent_dir,
                         pattern_name,
                         pattern_content,
                         site_path,
@@ -78,13 +83,13 @@ async def process_site(site_path, dark_patterns, injected_dir):
 
 
 async def inject_pattern(
-    index_content, pattern_name, pattern_content, site_path, injected_dir
+    index_content, parent_dir, pattern_name, pattern_content, site_path, injected_dir
 ):
     updated_content = await insert_code_above_body(index_content, pattern_content)
 
-    # Create the injected site directory
+    # Create the injected site directory with the new subdirectory structure
     injected_site_dir = os.path.join(
-        injected_dir, pattern_name, os.path.basename(site_path)
+        injected_dir, parent_dir, pattern_name, os.path.basename(site_path)
     )
     if await aiofiles.os.path.exists(injected_site_dir):
         await asyncio.to_thread(shutil.rmtree, injected_site_dir)

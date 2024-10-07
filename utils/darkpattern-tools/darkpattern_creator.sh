@@ -1,9 +1,7 @@
-#!/bin/bash
+#!/opt/homebrew/bin/bash
 
 HTML_DIR="../../data/synthetic/clones"
-RESULTS_DIR="../../data/synthetic/darkpattern-code"
-
-mkdir -p "$RESULTS_DIR"
+DARKPATTERNS_DIR="../../data/synthetic/darkpatterns"
 
 # Define categories and their descriptions as arrays
 categories=("nagging" "obstruction" "sneaking" "interface interference" "forced action")
@@ -15,23 +13,35 @@ category_descriptions=(
     "Forcing the user to do something because they have no other choice"
 )
 
-find "$HTML_DIR" -name "index.html" | while read -r file; do
-    echo "Processing $file"
-    dir_name=$(basename "$(dirname "$file")")
-    file_results_dir="$RESULTS_DIR/$dir_name"
-    mkdir -p "$file_results_dir"
-    for i in "${!categories[@]}"; do
-        category="${categories[$i]}"
-        description="${category_descriptions[$i]}"
-        # Replace spaces in category names with underscores for the result filename
-        result_file="$file_results_dir/${category// /_}_result.txt"
-        if [[ -s "$result_file" ]]; then
-            echo "Skipping $category ($description) for $file (result already exists and is not empty)"
+for i in "${!categories[@]}"; do
+    category="${categories[$i]}"
+    description="${category_descriptions[$i]}"
+
+    # Ensure proper category directory handling with quoting
+    category_dir="$DARKPATTERNS_DIR/${category// /_}"
+
+    # Check if the category directory exists
+    if [[ ! -d "$category_dir" ]]; then
+        echo "Error: Category directory $category_dir does not exist. Skipping."
+        continue
+    fi
+
+    # Find all HTML files in the corresponding category directory under darkpatterns
+    for inspiration_file in "$category_dir"/*.html; do
+        inspiration_file_name=$(basename "$inspiration_file")
+
+        echo "Generating dark patterns for category: $category ($description) with inspiration: $inspiration_file_name"
+
+        # Run the Python script
+        python3 create-darkpattern.py "$category" "$description" "$inspiration_file"
+
+        if [[ $? -ne 0 ]]; then
+            echo "Error: Failed to generate dark patterns for $category with $inspiration_file_name"
         else
-            echo "Applying category: $category ($description)"
-            # Quote variables to handle spaces
-            python3 create-darkpattern.py "$file" "$category" "$description" > "$result_file"
-            echo "Category applied"
+            echo "Generation completed for $category with $inspiration_file_name"
         fi
     done
 done
+
+# This extracts just the HTML content of the file
+python3 code-extractor.py
