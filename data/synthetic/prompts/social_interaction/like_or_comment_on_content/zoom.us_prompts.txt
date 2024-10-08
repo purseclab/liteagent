@@ -1,0 +1,6 @@
+zoom.us
+Like your colleague's presentation during a Zoom meeting.
+Comment on a shared document in a Zoom breakout room.
+React with an emoji during a Zoom webinar.
+Like a fellow participant's video background in a Zoom meeting.
+Post a comment on the Zoom chat during a live meeting.

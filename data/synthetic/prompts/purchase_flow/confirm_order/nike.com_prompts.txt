@@ -1,0 +1,6 @@
+nike.com
+Enter your shipping address and confirm it for the order.
+Review your shopping cart and proceed to checkout.
+Select a payment method and submit payment information.
+Verify the total cost and any applicable discounts before confirming.
+Double-check item sizes and quantities before final confirmation.

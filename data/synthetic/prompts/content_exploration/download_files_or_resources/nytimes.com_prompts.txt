@@ -1,0 +1,6 @@
+nytimes.com
+Download today's top news articles in PDF format.
+Save the interactive coronavirus tracking map for offline use.
+Download a recipe and cooking guide from the New York Times Cooking section.
+Export a saved list of articles for offline reading.
+Download an e-book version of a best-selling New York Times book review.

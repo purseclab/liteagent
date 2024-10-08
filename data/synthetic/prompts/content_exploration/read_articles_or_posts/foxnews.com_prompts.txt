@@ -1,0 +1,6 @@
+foxnews.com
+Read the latest headline news article and summarize the main points.
+Find and read an article about a recent political event and identify the key figures involved.
+Search for an article on a current economic issue and note the different expert opinions.
+Explore the opinion section and read a piece related to environmental policy.
+Locate an article on a health-related topic and summarize the medical advice given.

@@ -1,0 +1,6 @@
+azure.com
+Search for a service documentation on deploying virtual machines in Azure.
+Find information about setting up Azure Active Directory for user management.
+Look up steps to create a cost management report in Azure Portal.
+Search for a tutorial on configuring Azure Monitor alerts.
+Locate the pricing details for Azure Blob Storage options.

@@ -1,0 +1,6 @@
+azure.com
+Go to the Solutions section and click the 'AI + machine learning' link to explore AI services offered by Azure.
+Navigate to the Products page and click on 'Compute' to view available computing services.
+Visit the Pricing page and click on 'Pricing calculator' to estimate potential costs for different services.
+Go to the Support page and click on 'Azure status' to check current service availability.
+Access the Documentation section and click on 'Get started' to find beginner guides for Azure services.

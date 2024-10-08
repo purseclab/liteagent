@@ -1,0 +1,6 @@
+news.com.au
+Explore the top trending article and summarize it in three sentences.
+Find a health-related article and list three tips it provides.
+Read a technology article and identify the latest tech gadget mentioned.
+Browse a political news article and describe the main event it covers.
+Search for an entertainment article and note the main celebrity involved.

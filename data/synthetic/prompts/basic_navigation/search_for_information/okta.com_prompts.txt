@@ -1,0 +1,6 @@
+okta.com
+Search for the documentation on setting up single sign-on for Microsoft 365.
+Locate the user guide for configuring multi-factor authentication.
+Find the API reference for building an Okta integration.
+Search for Okta's pricing options information.
+Look up how to add a new application to your Okta dashboard.

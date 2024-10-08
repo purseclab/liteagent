@@ -1,0 +1,6 @@
+apnews.com
+Download a full article in PDF format from the latest breaking news section.
+Download the latest photo gallery related to a current news event into a zip file.
+Download a video interview with a politician discussing a recent policy change.
+Download an infographic showing the results of a recent public opinion poll.
+Download a podcast episode focusing on recent economic developments.

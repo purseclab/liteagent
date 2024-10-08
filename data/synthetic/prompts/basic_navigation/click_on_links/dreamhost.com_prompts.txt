@@ -1,0 +1,6 @@
+dreamhost.com
+Find and click the link to log into your DreamHost account.
+Navigate to the domain registration page and click on the link to register a new domain.
+Go to the web hosting section and click on the link to explore shared hosting plans.
+Click the link to view the VPS hosting options within the hosting services page.
+Find the link to the support section and click to submit a support ticket.

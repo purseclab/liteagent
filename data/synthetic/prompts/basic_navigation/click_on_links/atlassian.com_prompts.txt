@@ -1,0 +1,6 @@
+atlassian.com
+Click on the 'Products' menu and select 'Jira Software' to learn more about its features.
+Navigate to the 'Pricing' section from the top menu and explore different pricing plans for Trello.
+Click on the 'Solutions' tab and choose 'Agile & DevOps' to read a case study about a specific company.
+Find the 'Resources' section from the main navigation and download an ebook related to project management.
+From the 'Support' dropdown, click on 'Documentation' and search for setup guides about Bitbucket.

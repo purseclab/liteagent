@@ -1,0 +1,6 @@
+outlook.com
+Access your email inbox by opening the navigation menu and selecting "Inbox."
+Navigate to the "Sent Items" folder through the menu and view your sent emails.
+Open the "Drafts" folder from the navigation menu to review your draft emails.
+Use the navigation menu to access the "Junk Email" folder and check for spam messages.
+Go to the "Deleted Items" folder via the navigation menu to review previously deleted emails.

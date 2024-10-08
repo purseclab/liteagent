@@ -1,0 +1,6 @@
+cnn.com
+Download the latest breaking news summary in PDF format.
+Save the full transcript of the recent political interview in a text file.
+Download the weekly photo gallery of world events in a zip file.
+Save the latest weather update summary as a PDF report.
+Download an interactive map on the recent conflict area in a sharable format.

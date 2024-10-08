@@ -1,0 +1,6 @@
+outlook.com
+Click on the 'New message' button to start composing a new email.
+Navigate to your inbox and click on an unread email to open it.
+Find and click on the 'Sent Items' folder to view your sent emails.
+Click on the 'Calendar' icon to open and view your calendar events.
+Navigate to the 'Junk Email' folder and click on an email to mark it as 'Not Junk'.

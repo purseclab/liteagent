@@ -1,0 +1,6 @@
+corriere.it
+Find the latest news about the Italian Premier League and summarize the key highlights.
+Locate an in-depth article on climate change and extract three critical points discussed.
+Search for and read a feature story about a recent cultural event in Italy.
+Explore the business section and identify the most recent trends in the Italian economy.
+Find an opinion piece regarding upcoming political elections in Italy and identify the author's main argument.

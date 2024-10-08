@@ -1,0 +1,6 @@
+dreamhost.com
+Access the domain registration section to check if a domain name is available.
+Navigate to the hosting plans page to compare shared hosting and VPS options.
+Open the menu to locate and view the WordPress hosting features.
+Access the webmail login through the client portal navigation.
+Use the navigation to find the support center and search for SSH access tutorials.

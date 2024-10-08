@@ -1,0 +1,6 @@
+okta.com
+Click on the "Sign In" link to successfully log into your Okta account.
+Navigate to the "Admin" link and access the Okta Admin Dashboard.
+Click on the "Users" tab and locate the "Add User" button to successfully add a new user.
+Find the "Applications" link and successfully integrate a new app into your Okta dashboard.
+Navigate to the "Settings" page and update your account security settings.

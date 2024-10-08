@@ -1,0 +1,6 @@
+yahoo.com
+Download the latest weather report PDF for your city from Yahoo Weather.
+Save a high-resolution image from the featured news article on Yahoo News.
+Export your Yahoo Finance portfolio to a CSV file for offline analysis.
+Download the trending Yahoo Sports game schedule in iCal format.
+Save a Yahoo Entertainment movie review article as a PDF.

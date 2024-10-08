@@ -1,0 +1,6 @@
+coinmarketcap.com
+Visit the 'Cryptocurrencies' section and find the top 10 coins by market capitalization.
+Explore the 'Exchanges' section and identify the top 5 exchanges by trade volume.
+Check the price history of Bitcoin for the past 6 months and note significant fluctuations.
+Search for the 'NFT' category and find the top 3 projects based on market cap.
+Examine the 'Trending' page to identify at least two coins that have recently surged in popularity.

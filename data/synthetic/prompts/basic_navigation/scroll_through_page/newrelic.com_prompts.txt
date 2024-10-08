@@ -1,0 +1,6 @@
+newrelic.com
+Explore the New Relic homepage to find the main features for infrastructure monitoring.
+Scroll down the "Solutions" page to identify at least three industries that New Relic serves.
+Navigate through the New Relic pricing page to find the cost of the "Standard" plan.
+Visit the "Resources" section and scroll to find a whitepaper related to application performance.
+Browse the "Why New Relic?" page to find a customer success story involving a tech company.

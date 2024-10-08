@@ -1,0 +1,6 @@
+optimizely.com
+Search for how to set up an A/B test using Optimizely's platform.
+Find a guide on integrating Optimizely with Google Analytics for enhanced data tracking.
+Locate step-by-step instructions on personalizing user experiences using Optimizely.
+Look up the process for targeting specific audience segments in Optimizely experiments.
+Find information on Optimizely's pricing plans and compare the features of each.

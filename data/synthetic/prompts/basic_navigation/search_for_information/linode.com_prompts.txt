@@ -1,0 +1,6 @@
+linode.com
+Search for information about how to resize a Linode instance.
+Find the documentation on setting up a Firewall on Linode.
+Locate details on Linode's pricing structure for a specific plan.
+Identify the steps to deploy a marketplace app directly on Linode.
+Discover how to create and manage backups for Linode servers.

@@ -1,0 +1,6 @@
+outlook.com
+Search for an email from a specific sender in your inbox using the search bar.
+Locate a message that contains an attachment by entering relevant keywords in the search bar.
+Find all emails received in the last week by using the search filter options.
+Look up emails in your "Sent" folder from a specific month using the search functionality.
+Search for emails that have been marked as important to review them.

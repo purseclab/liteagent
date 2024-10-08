@@ -1,0 +1,6 @@
+zoom.us
+Send a congratulatory message to a colleague after the meeting ends.
+Invite a friend to join a Zoom call by sending them a link via chat.
+Send a thank you message to the host for organizing the meeting in the chat section.
+Message your team leader to confirm attendance at the next Zoom meeting.
+Send a reminder message to all participants five minutes before the scheduled Zoom meeting.

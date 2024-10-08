@@ -1,0 +1,6 @@
+zoom.us
+Share your screen to present a PowerPoint presentation during a live call.
+Upload a pre-recorded video to your Zoom cloud storage for your team to view later.
+Use the Zoom chat feature to send a link to a relevant document during a meeting.
+Host a webinar and record it, then share the recorded link with all participants afterward.
+Use the virtual background feature during a meeting to share an image related to your topic.

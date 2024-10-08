@@ -1,0 +1,6 @@
+stripe.com
+Enter your credit card information to finalize your purchase on the checkout page.
+Review your shopping cart items and proceed to the payment step to complete the purchase.
+Verify your billing and shipping information, then confirm the purchase transaction.
+Apply a discount code at checkout and complete your payment process.
+Select a payment method for your subscription plan and finalize the purchase.

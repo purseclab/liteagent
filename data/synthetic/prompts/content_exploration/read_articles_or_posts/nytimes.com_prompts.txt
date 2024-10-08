@@ -1,0 +1,6 @@
+nytimes.com
+Read today's top news article from the front page of nytimes.com.
+Explore the "World" section and read the latest article about international politics.
+Visit the "Opinion" section and read a featured columnist's latest opinion piece.
+Find and read a feature article from the "Technology" section.
+Go to the "Business" section and read the most recent article on the stock market.

@@ -1,0 +1,6 @@
+interia.pl
+Explore the latest celebrity news articles and summarize the main highlights.
+Find an article about a recent sports event and note down the final scores.
+Browse through the travel section and list three top destinations recommended for this year.
+Locate and read a lifestyle article on health and fitness, then extract three workout tips mentioned.
+Search for financial advice articles and compile a list of five investment tips for beginners.

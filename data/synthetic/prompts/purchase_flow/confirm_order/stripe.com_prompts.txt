@@ -1,0 +1,6 @@
+stripe.com
+Review and confirm your order details before proceeding to payment.
+Verify your shipping address and confirm for delivery.
+Confirm the selected payment method before completing the purchase.
+Double-check the items in your cart and confirm the order quantities.
+Ensure all promotional codes are applied before confirming the order.

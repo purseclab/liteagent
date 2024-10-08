@@ -1,0 +1,6 @@
+linode.com
+Open the main navigation menu to access Linode's product offerings.
+Locate the billing information section through the navigation menu.
+Access the support options through the main navigation bar.
+Navigate to the Linode Manager by using the site’s main navigation.
+Open the navigation menu to find Linode's API documentation.

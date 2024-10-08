@@ -1,0 +1,6 @@
+hotmail.com
+Scroll through your inbox to find the last unread email.
+Scroll through your sent folder to check if a specific email was successfully sent.
+Scroll through the list of junk emails to confirm any legitimate emails are mistakenly marked as junk.
+Scroll through the drafts folder to locate a draft email you saved for later completion.
+Scroll through your deleted items to verify if the email you accidentally deleted is still recoverable.

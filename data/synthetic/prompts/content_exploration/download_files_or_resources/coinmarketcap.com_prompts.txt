@@ -1,0 +1,6 @@
+coinmarketcap.com
+Download the historical price data for Bitcoin in CSV format.
+Access and save a detailed report on the top 10 cryptocurrencies by market capitalization.
+Export a list of all current cryptocurrency exchanges along with their trading volumes.
+Download the complete data set of the top gainers for the last 24 hours.
+Save the full list of cryptocurrencies that offer staking rewards.

@@ -1,0 +1,6 @@
+interia.pl
+Search for the latest news on international politics and read a full article on a specific event.
+Find a weather forecast for Warsaw and take note of the temperature and precipitation predictions for today.
+Locate a sports section and read about the latest match results in the Polish football league.
+Browse the finance section and identify the latest stock market trends affecting the Polish economy.
+Search for a recipe in the cooking section and write down the ingredients needed for the dish.

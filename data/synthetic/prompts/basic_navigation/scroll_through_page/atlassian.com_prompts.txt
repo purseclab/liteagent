@@ -1,0 +1,6 @@
+atlassian.com
+Explore the homepage to find out the latest product updates from Atlassian.
+Scroll down the features page to compare Jira Software plans and pricing.
+Navigate to the Trello product page and locate the customer stories section.
+Read through the Confluence solutions page to understand how it supports remote work.
+Locate the integrations page to identify tools that can be integrated with Bitbucket.

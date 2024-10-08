@@ -1,0 +1,6 @@
+airbnb.com
+Enter your credit card details to complete the reservation process for your selected accommodation.
+Update your billing address for the payment method currently linked to your Airbnb account.
+Add a new payment method by entering your PayPal account information to secure your booking.
+Verify and confirm the total amount, including fees, before submitting your payment information.
+Remove a previously used credit card from your payment options and enter a new one to proceed.

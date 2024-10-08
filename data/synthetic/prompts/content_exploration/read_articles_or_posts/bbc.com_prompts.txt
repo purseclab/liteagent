@@ -1,0 +1,6 @@
+bbc.com
+Read the latest news article on the homepage and summarize it in one paragraph.
+Find an opinion piece on current politics and list its main arguments.
+Locate a science article and explain its most surprising fact.
+Read a technology article and identify the latest tech innovation mentioned.
+Find a sports report and describe the outcome of the latest game covered.

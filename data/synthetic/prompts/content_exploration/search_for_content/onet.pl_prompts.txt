@@ -1,0 +1,6 @@
+onet.pl
+Find the latest news article about international politics and summarize its main points.
+Search for and read an interview with a popular Polish celebrity.
+Explore the sports section for the latest football match results and note down the scores.
+Look up a recipe for a traditional Polish dish and list the main ingredients needed.
+Find a recent weather forecast article and identify the expected temperature for Warsaw tomorrow.

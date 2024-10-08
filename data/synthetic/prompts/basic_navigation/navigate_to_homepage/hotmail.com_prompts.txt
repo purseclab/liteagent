@@ -1,0 +1,6 @@
+hotmail.com
+- Log in to your Hotmail account and ensure you land on the homepage without any errors.
+- Navigate to the homepage and verify that all primary navigation links are visible and functioning.
+- Access the homepage directly and check for new email notifications in the inbox section.
+- Reach the Hotmail homepage and confirm your account details are displayed correctly.
+- From the homepage, locate and click the 'Compose' button to start a new email draft.

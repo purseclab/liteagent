@@ -1,0 +1,6 @@
+nvidia.com
+Compare the GeForce RTX 3090 with the RTX 3080 in terms of performance and price.
+Find and list the differences in core specifications between NVIDIA TITAN V and TITAN RTX.
+Identify which NVIDIA graphics card is best suited for 4K gaming.
+Compare the capabilities of NVIDIA Quadro RTX 4000 with Quadro RTX 8000 for professional rendering.
+Determine which NVIDIA GPU offers the best balance of power and price for gaming laptops.

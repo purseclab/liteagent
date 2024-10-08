@@ -1,0 +1,6 @@
+linode.com
+Scroll through the documentation section and find the guide on setting up a LAMP stack on Ubuntu.
+Scroll to the section on pricing, and identify the cost of an entry-level compute instance.
+Scroll through the Linode blog and locate an article about managing MySQL databases.
+Scroll down the features page to find details about Linode's data backup options.
+Scroll through the marketplace section and find a one-click app that supports WordPress installation.

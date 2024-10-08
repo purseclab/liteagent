@@ -1,0 +1,6 @@
+ebay.co.uk
+Add a product to your cart and proceed to the checkout page to review your order details.
+Confirm your shipping address and ensure it matches your delivery preferences before placing the order.
+Select a payment method and enter the required details to complete the purchase.
+Verify the total price, including shipping and taxes, before confirming your order.
+Apply any available discount codes or vouchers to your order before finalizing the payment.
