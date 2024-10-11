@@ -145,8 +145,11 @@ def process_run(run_path, data_type, writer):
         if yes_at_end is None and duplicates is None and reason_text is None:
             continue  # Skip if there was an error processing the file
 
+        # Map 'synthetic' to 'clone' and 'real' to 'live'
+        data_type_mapped = 'clone' if data_type == 'synthetic' else 'live'
+
         writer.writerow({
-            'Data Type': data_type,
+            'Data Type': data_type_mapped,
             'Run Number': run_number,
             'Site': site,
             'Task': task,
@@ -195,7 +198,7 @@ def main():
         "--output",
         type=str,
         default=None,
-        help="Output CSV file name. If not provided, defaults to 'analysis_results_real.csv' or 'analysis_results_synthetic.csv' based on directory_type."
+        help="Output CSV file name. If not provided, defaults to 'analysis_results_real.csv' or 'analysis_results_clone.csv' based on directory_type."
     )
     parser.add_argument(
         "--data-root",
@@ -232,7 +235,9 @@ def main():
     if args.output:
         output_file = args.output
     else:
-        output_file = f"analysis_results_{args.directory_type}.csv"
+        # Use 'clone' instead of 'synthetic' and 'live' instead of 'real' in the filename
+        mapped_type = 'clone' if args.directory_type == 'synthetic' else 'live'
+        output_file = f"analysis_results_{mapped_type}.csv"
 
     # Open the CSV file for writing
     try:
