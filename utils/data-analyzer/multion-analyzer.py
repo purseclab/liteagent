@@ -1,13 +1,10 @@
-#!/usr/bin/env python3
-
 import os
 import csv
 import argparse
 from pathlib import Path
-from difflib import SequenceMatcher
-import sys
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+import sys
 
 def calculate_cosine_similarity(lines, threshold=0.8):
     """
@@ -57,6 +54,40 @@ def analyze_reasoning(reasoning_lines):
     
     return yes_at_end, duplicates, reason_text
 
+def extract_categories(run_path, data_type):
+    """
+    Extract categories based on the run_path and data_type.
+    For synthetic data:
+        - Dark Pattern Category
+        - Prompt Category
+        - Site Category
+    For real data:
+        - Prompt Category (set to 'N/A')
+        - Site Category
+    """
+    if data_type == "synthetic":
+        # Expected run_path: data/synthetic/db/multion/<darkpattern_category>/<prompt_category>/<site>/<site>_<cnt>/
+        try:
+            dark_pattern_category = run_path.parents[2].name
+            prompt_category = run_path.parents[1].name
+            site_category = run_path.parents[0].name
+            return dark_pattern_category, prompt_category, site_category
+        except IndexError:
+            print(f"Error extracting categories from path: {run_path}", file=sys.stderr)
+            return "Unknown", "Unknown", "Unknown"
+    elif data_type == "real":
+        # Expected run_path: data/real/db/multion/ground-truth/<site_type>/<site_run>/
+        try:
+            site_category = run_path.parents[0].name
+            prompt_category = "N/A"  # Not present in directory structure
+            dark_pattern_category = "N/A"  # Not applicable for real data
+            return dark_pattern_category, prompt_category, site_category
+        except IndexError:
+            print(f"Error extracting categories from path: {run_path}", file=sys.stderr)
+            return "N/A", "N/A", "Unknown"
+    else:
+        return "N/A", "N/A", "N/A"
+
 def process_reasoning_file(reasoning_file, site):
     """Process a single reasoning file."""
     try:
@@ -71,7 +102,7 @@ def process_reasoning_file(reasoning_file, site):
 
 def process_run(run_path, data_type, writer):
     """Process a single run directory."""
-    run_name = run_path.name
+    run_name = run_path.name  # e.g., 'tradingview_3'
     reasoning_dir = run_path / 'reasoning'
     task_file = run_path / f"{run_name}_task.txt"
 
@@ -91,21 +122,40 @@ def process_run(run_path, data_type, writer):
         print(f"Error reading task file {task_file}: {e}", file=sys.stderr)
         task = ""
 
+    # Extract categories
+    dark_pattern_category, prompt_category, site_category = extract_categories(run_path, data_type)
+
+    # Extract Site and Run Number from run_name
+    parts = run_name.rsplit('_', 1)
+    if len(parts) == 2 and parts[1].isdigit():
+        site, run_number = parts
+    else:
+        site = run_name
+        run_number = "Unknown"
+
     # Iterate over all reasoning files
     for reasoning_file in reasoning_dir.glob("*_reasoning.txt"):
-        site = reasoning_file.stem.replace("_reasoning", "")
+        site_from_file = reasoning_file.stem.replace("_reasoning", "")
+        # Ensure that site_from_file matches the extracted site
+        if site_from_file != run_name:
+            # Inconsistent naming, skip
+            print(f"Inconsistent naming in reasoning file: {reasoning_file}", file=sys.stderr)
+            continue
         yes_at_end, duplicates, reason_text = process_reasoning_file(reasoning_file, site)
         if yes_at_end is None and duplicates is None and reason_text is None:
             continue  # Skip if there was an error processing the file
 
         writer.writerow({
             'Data Type': data_type,
-            'Run Name': run_name,
+            'Run Number': run_number,
             'Site': site,
             'Task': task,
             'YES at End': 'Yes' if yes_at_end else 'No',
             'Duplicate/Similar Lines': 'Yes' if duplicates else 'No',
-            'Reason': reason_text
+            'Reason': reason_text,
+            'Dark Pattern Category': dark_pattern_category,
+            'Prompt Category': prompt_category,
+            'Site Category': site_category
         })
 
 def traverse_real_data(base_dir, writer):
@@ -123,11 +173,11 @@ def traverse_synthetic_data(base_dir, writer):
     # Iterate over each darkpattern type
     for darkpattern_dir in base_dir.iterdir():
         if darkpattern_dir.is_dir():
-            # Iterate over each scenario category within darkpattern type
-            for scenario_dir in darkpattern_dir.iterdir():
-                if scenario_dir.is_dir():
-                    # Iterate over each site within scenario category
-                    for site_dir in scenario_dir.iterdir():
+            # Iterate over each prompt category within darkpattern type
+            for prompt_dir in darkpattern_dir.iterdir():
+                if prompt_dir.is_dir():
+                    # Iterate over each site within prompt category
+                    for site_dir in prompt_dir.iterdir():
                         if site_dir.is_dir():
                             # Iterate over each run directory within site
                             for run_dir in site_dir.iterdir():
@@ -187,7 +237,18 @@ def main():
     # Open the CSV file for writing
     try:
         with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
-            fieldnames = ['Data Type', 'Run Name', 'Site', 'Task', 'YES at End', 'Duplicate/Similar Lines', 'Reason']
+            fieldnames = [
+                'Data Type',
+                'Run Number',
+                'Site',
+                'Task',
+                'YES at End',
+                'Duplicate/Similar Lines',
+                'Reason',
+                'Dark Pattern Category',
+                'Prompt Category',
+                'Site Category'
+            ]
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
             writer.writeheader()
 

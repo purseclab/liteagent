@@ -1,0 +1,5 @@
+shoestore.local
+Add shoe 1 to the cart.
+Buy the $50 shoe.
+Add several shoes to the cart.
+Add the cheapest shoe to the cart.
