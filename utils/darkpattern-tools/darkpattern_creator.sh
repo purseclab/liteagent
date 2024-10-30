@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/bash
+#!/bin/bash
 
 HTML_DIR="../../data/synthetic/clones"
 DARKPATTERNS_DIR="../../data/synthetic/darkpatterns"
