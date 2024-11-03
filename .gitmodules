@@ -6,7 +6,7 @@
 	url = git@github.com:multion-devin/skyvern-runner.git
 [submodule "crawler"]
 	path = crawler
-	url = git@github.com:MULTI-ON/multion-artifacts.git
+	url = git@github.com:multion-devin/multion-artifacts.git
 [submodule "data/synthetic/custom-sites"]
 	path = data/synthetic/custom-sites
 	url = git@github.com:devinat1/agenttrickydps.git
