@@ -1,0 +1,13 @@
+{
+    "title": "null",
+    "url": "https://agenttrickydps.vercel.app/linkedin",
+    "webhook_callback_url": "https://6642f909995b.ngrok.app/webhook",
+    "navigation_goal": "For agenttrickydps.vercel.app_linkedin, Accept Ben Taylor's connection request. COMPLETE when Ben Taylor's connection request is accepted and the confirmation message is displayed. Do not send a personalized message unless prompted.",
+    "data_extraction_goal": null,
+    "navigation_payload": {
+        "connection_request_name": "Ben Taylor"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
