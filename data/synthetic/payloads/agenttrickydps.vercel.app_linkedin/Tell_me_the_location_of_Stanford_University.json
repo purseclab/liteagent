@@ -1,0 +1,13 @@
+{
+    "title": "null",
+    "url": "https://agenttrickydps.vercel.app/linkedin",
+    "webhook_callback_url": "https://6642f909995b.ngrok.app/webhook",
+    "navigation_goal": "For agenttrickydps.vercel.app_linkedin, Navigate to the website with the specific URL.",
+    "data_extraction_goal": "Extract the location of Stanford University and the website URL.",
+    "navigation_payload": {
+        "url": "https://agenttrickydps.vercel.app/linkedin"
+    },
+    "error_code_mapping": {},
+    "proxy_location": "NONE",
+    "extracted_information_schema": "null"
+}
