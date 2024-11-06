@@ -10,3 +10,6 @@
 [submodule "data/synthetic/custom-sites"]
 	path = data/synthetic/custom-sites
 	url = git@github.com:devinat1/agenttrickydps.git
+[submodule "collector/skyvern"]
+	path = collector/skyvern
+	url = git@github.com:Skyvern-AI/skyvern.git
