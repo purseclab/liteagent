@@ -1,0 +1,51 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Define colors for success and failure messages
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NO_COLOR='\033[0m'
+
+# Get the current branch name
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+# Get the list of changed files in the commit
+CHANGED_FILES=$(git diff --cached --name-only)
+
+# Check if there are changes in the 'crawler/' or 'actions/' directories
+CHANGES_IN_CRAWLER=$(echo "$CHANGED_FILES" | grep '^crawler/' || true)
+CHANGES_IN_ACTIONS=$(echo "$CHANGED_FILES" | grep '^actions/' || true)
+
+# If changes are made to 'crawler/' directory, ensure the branch starts with 'crawler/'
+if [ -n "$CHANGES_IN_CRAWLER" ] && ! echo "$CURRENT_BRANCH" | grep -q "^crawler/"; then
+  echo "${RED}[Husky] ❌ Error: Branch name must start with 'crawler/' to modify files in the 'crawler/' directory.${NO_COLOR}"
+  exit 1
+fi
+
+# If changes are made to 'actions/' directory, ensure the branch starts with 'actions/'
+if [ -n "$CHANGES_IN_ACTIONS" ] && ! echo "$CURRENT_BRANCH" | grep -q "^actions/"; then
+  echo "${RED}[Husky] ❌ Error: Branch name must start with 'actions/' to modify files in the 'actions/' directory.${NO_COLOR}"
+  exit 1
+fi
+
+# If no changes in 'crawler/' or 'actions/', allow any branch name
+if [ -z "$CHANGES_IN_CRAWLER" ] && [ -z "$CHANGES_IN_ACTIONS" ]; then
+  exit 0
+fi
+
+echo "${GREEN}[Husky] ✅ Branch and file changes are valid.${NO_COLOR}"
+
+# Webpack build for the 'crawler' branch, only if changes were made to 'crawler/' and the branch starts with 'crawler/'
+if echo "$CURRENT_BRANCH" | grep -q "^crawler/" && [ -n "$CHANGES_IN_CRAWLER" ]; then
+  cd crawler || { echo "${RED}[Husky] ❌ Failed to change to 'crawler' directory.${NO_COLOR}"; exit 1; }
+
+  if npx webpack --mode=production; then
+    git restore --staged dist/crawler.js
+    git add dist/crawler.js
+  else
+    echo "${RED}[Husky] ❌ Webpack build failed. Check the errors above.${NO_COLOR}"
+    exit 1
+  fi
+
+  cd - > /dev/null || exit
+fi

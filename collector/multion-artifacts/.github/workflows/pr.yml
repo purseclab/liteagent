@@ -1,0 +1,53 @@
+name: Enforce PR Rules
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Validate PR branch naming and file changes
+        run: |
+          # Get the source branch name
+          BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+
+          # Check if there are changes in 'crawler/' or 'actions/' directories
+          CHANGES_IN_CRAWLER=$(git diff --name-only HEAD^ HEAD | grep "^crawler/" || true)
+          CHANGES_IN_ACTIONS=$(git diff --name-only HEAD^ HEAD | grep "^actions/" || true)
+
+          # If there are changes in 'crawler/', ensure the branch starts with 'crawler/'
+          if [ -n "$CHANGES_IN_CRAWLER" ]; then
+            if ! echo "$BRANCH_NAME" | grep -q "^crawler/"; then
+              echo "Error: Branches making changes to 'crawler/' must start with 'crawler/'."
+              exit 1
+            fi
+          fi
+
+          # If there are changes in 'actions/', ensure the branch starts with 'actions/'
+          if [ -n "$CHANGES_IN_ACTIONS" ]; then
+            if ! echo "$BRANCH_NAME" | grep -q "^actions/"; then
+              echo "Error: Branches making changes to 'actions/' must start with 'actions/'."
+              exit 1
+            fi
+          fi
+
+          # Allow branches not starting with 'crawler/' or 'actions/' if there are no changes in those directories
+          if [ -z "$CHANGES_IN_CRAWLER" ] && [ -z "$CHANGES_IN_ACTIONS" ]; then
+            echo "No changes in 'crawler/' or 'actions/' directories. Allowing PR from any branch."
+            exit 0
+          fi
+
+          # Ensure that only branches starting with 'crawler/' or 'actions/' can be merged into 'main'
+          if ! echo "$BRANCH_NAME" | grep -qE "^crawler/|^actions/"; then
+            echo "Error: Only branches starting with 'crawler/' or 'actions/' can be merged into 'main' if changes to those directories are made."
+            exit 1
+          fi
+
+      - name: Complete PR Validation
+        run: echo "PR validation passed."

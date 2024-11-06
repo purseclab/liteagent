@@ -1,0 +1,45 @@
+name: Release Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      branchName:
+        description: "Branch Name to Release"
+        required: true
+        default: "main"
+
+permissions:
+  contents: write
+
+jobs:
+  create_release:
+    runs-on: ubuntu-latest
+ 
+    steps:
+      # Checkout the repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.branchName }}
+
+      # Set the release tag name dynamically based on the branch name
+      - name: Set release tag name
+        id: set_tag_name
+        run: |
+          if [[ "${{ github.event.inputs.branchName }}" == crawler* ]]; then
+            echo "tag_name=crawler-v${{ github.run_number }}" >> $GITHUB_ENV
+          else
+            echo "tag_name=v${{ github.run_number }}" >> $GITHUB_ENV
+          fi
+        shell: bash
+
+      # Create a new release using the dynamically set tag name
+      - name: Create Release
+        id: create_release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ env.tag_name }}
+          name: "Release from ${{ github.event.inputs.branchName }}"
+          body: "Release based on branch: ${{ github.event.inputs.branchName }}."
+        env:
+          GITHUB_TOKEN: ${{ secrets.ACTIONS_ARTIFACTS_TOKEN }}

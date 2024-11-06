@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "jsdom": "^24.1.1",
+    "rrweb": "^2.0.0-alpha.4",
+    "rrweb-player": "^1.0.0-alpha.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testMatch": [
+      "<rootDir>/**/*.test.js"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+echo "Commit-msg hook triggered"
+
+# Define colors for success and failure messages
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NO_COLOR='\033[0m'
+
+# Check commit message format
+echo "${GREEN}[Husky] Checking commit message format...${NO_COLOR}"
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat $1)
+
+if ! echo "$COMMIT_MSG" | grep -Eq '(^(feat|fix|docs|style|refactor|perf|test|chore)(\([a-z0-9-]+\))?: .{1,150}$|^Merge branch.*)'; then
+  echo "${RED}[Husky] ❌ Commit message format invalid. Use format: type(scope): subject.${NO_COLOR}"
+  echo "${RED}Possible commit message types:${NO_COLOR}"
+  echo "${RED}- feat: A new feature${NO_COLOR}"
+  echo "${RED}- fix: A bug fix${NO_COLOR}"
+  echo "${RED}- docs: Documentation only changes${NO_COLOR}"
+  echo "${RED}- style: Code formatting or white-space changes${NO_COLOR}"
+  echo "${RED}- refactor: Code changes that don't add features or fix bugs${NO_COLOR}"
+  echo "${RED}- perf: Code change that improves performance${NO_COLOR}"
+  echo "${RED}- test: Adding or updating tests${NO_COLOR}"
+  echo "${RED}- chore: Changes to the build process or auxiliary tools${NO_COLOR}"
+  exit 1
+fi
+
+echo "${GREEN}[Husky] ✅ Commit message format valid.${NO_COLOR}"

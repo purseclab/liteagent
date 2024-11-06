@@ -1,0 +1,48 @@
+import re
+from typing import Any
+from sqlalchemy import Column, Integer, Sequence, String, inspect
+from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.orm import declarative_base
+
+Base = declarative_base()
+
+async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
+    # Sanitize the task name to create a valid table name
+    task = re.sub(r"[^\w\s-]", "_", task.strip())
+    task = re.sub(r"\s+", "_", task)
+    task = task.lower()
+
+    if not task:
+        task = "default_task_name"
+
+    # Check if the table already exists
+    async with engine.connect() as conn:
+        existing_tables = await conn.run_sync(
+            lambda sync_conn: inspect(sync_conn).get_table_names()
+        )
+
+    # Ensure a unique table name by appending a counter if needed
+    base_task_name = task
+    counter = 1
+    while task in existing_tables:
+        task = f"{base_task_name}_{counter}"
+        counter += 1
+
+    # Dynamically create a class with a unique name based on the task
+    class_name = f"ClickedElement_{task}"
+
+    ClickedElement = type(
+        class_name,
+        (Base,),
+        {
+            "__tablename__": task,
+            "__table_args__": {"extend_existing": True},
+            "id": Column(Integer, Sequence("clicked_element_id_seq"), primary_key=True),
+            "event_type": Column(String(50)),
+            "xpath": Column(String(250)),
+            "class_name": Column(String(250)),
+            "element_id": Column(String(250)),
+        },
+    )
+
+    return ClickedElement

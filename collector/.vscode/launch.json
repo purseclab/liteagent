@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: main.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--site", "example.com",
+                "--task", "Buy shoes",
+                "--synthetic-site", "",
+                "--no-has-adblocker",
+                "--no-simulate-ios",
+                "--site-category", "custom_human",
+                "--darkpattern-category", "",
+                "--no-analyze-crawled-files-with-vlm",
+                "--agent-method", "skyvern",
+                "--concurrency", "1",
+                "--total-tasks", "1",
+                "--timeout", "180",
+                "--use-cookies"
+            ]
+        }
+    ]
+}
