@@ -34,7 +34,7 @@ class WebAutomationBase(ABC):
         self.context = None
         self.page = None
         
-        self.db_path = join(self.script_dir, "../" * 3, "data")
+        self.db_path = join(self.script_dir, "../", "data")
         parsed_url = urlparse(self.original_site)
         self.domain = parsed_url.netloc
         self.sanitized_domain = sanitize(self.domain)
