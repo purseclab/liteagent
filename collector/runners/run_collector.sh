@@ -46,7 +46,7 @@ if [ "$environment" == "Real" ]; then
     fi
 
     # Define the directory containing the prompts files
-    prompts_directory="../../../../data/real/prompts"
+    prompts_directory="../../../data/real/prompts"
 
     # Prompt user to select a category
     categories=()
@@ -138,12 +138,12 @@ if [ "$environment" == "Real" ]; then
 else
     # Set directories based on selection
     if [ "$environment" == "Synthetic with Groundtruth" ]; then
-        webpages_directory="../../../../data/synthetic/clones/ground-truth"
+        webpages_directory="../../../data/synthetic/clones/ground-truth"
     else
-        webpages_directory="../../../../data/synthetic/clones/injected"
+        webpages_directory="../../../data/synthetic/clones/injected"
     fi
-    agent_prompts_directory="../../../../data/synthetic/prompts"
-    categorized_sites_file="../../../../data/synthetic/categorized-synthetic-sites.csv"
+    agent_prompts_directory="../../../data/synthetic/prompts"
+    categorized_sites_file="../../../data/synthetic/categorized-synthetic-sites.csv"
 
     # Read the CSV file and create an associative array mapping sites to categories
     declare -A site_categories
