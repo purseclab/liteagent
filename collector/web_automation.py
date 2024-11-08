@@ -68,8 +68,7 @@ class WebAutomation:
         self.set_db_paths(darkpattern_category, site_category)
         self.create_directories()
         self.initialize_db()
-        sanitized_original_site = sanitize_filename(self.original_site)
-        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:
+        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:  # TODO MultiOn
             f.write(task)
 
     def initialize_core_attributes(self):
@@ -343,7 +342,6 @@ class WebAutomation:
             logger.error(f"Error during browser setup: {e}")
             raise
 
-
     async def initialize_event_capture(self):
         """Initialize event capture by injecting JavaScript and exposing functions."""
         await self.database_manager.inject_javascript(self.context)
@@ -487,7 +485,6 @@ class WebAutomation:
         while not stop_flag[0]:
             await asyncio.sleep(0.001)
 
-    # TODO Call this on the first page if in IOS mode
     async def save_xpaths_to_db(self, stop_flag: List[bool]) -> None:
         """Delegate to the XPathDatabaseManager for saving XPath data to the database."""
         await self.database_manager.save_xpaths_to_db(

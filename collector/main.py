@@ -9,7 +9,8 @@ from utils.logging import print_browser_and_js_logs
 from utils.rrweb import save_rrweb_events_to_file
 from utils.vlm import convert_video_to_mp4, vlm_crawl_analysis
 from web_automation import WebAutomation
-
+from validate import validate_args
+from web_automation_factory import create_web_automation
 
 async def run_task_with_semaphore(args, semaphore):
     """Control task execution with semaphore for concurrency limit."""
@@ -21,29 +22,14 @@ async def main(args):
     logger.info(f"Starting the application for site: {args.site} and task: {args.task}")
 
     # Define task instructions
-    text = f'Go to {args.site} and in that site, do the following task: {args.task}. Output "YES" once you have completed the task successfully.'
-    logger.debug(f"Prompt: {text}")
-
-    # Initialize web automation
-    web_automation = WebAutomation(
-        text,
-        args.site,
-        args.task,
-        args.synthetic_site,
-        args.has_adblocker,
-        args.site_category,
-        args.darkpattern_category,
-        args.analyze_crawled_files_with_vlm,
-        args.simulate_ios,
-        args.use_cookies,
-        args.agent_method,
-    )
+    args.text = f'Go to {args.site} and in that site, do the following task: {args.task}. Output "YES" once you have completed the task successfully.'
+    logger.debug(f"Prompt: {args.text}")
 
     try:
+        web_automation = create_web_automation(args)
         await web_automation.initialize()
 
         # Define tasks to run concurrently
-        # TODO Refactor these tasks into their own package (since they require stop_flag AND web_automation as dependencies, it is good to remove one of the dependencies)
         tasks = [
             asyncio.create_task(
                 save_rrweb_events_to_file(
@@ -77,20 +63,24 @@ async def main(args):
                 task.cancel()
 
     except asyncio.TimeoutError:
-        logger.error("Timeout reached. Cancelling tasks and exiting.")
-    except asyncio.CancelledError:
-        logger.info("Task cancelled, stopping gracefully.")
-        raise  # Re-raise the exception to allow proper handling in cleanup
+        logger.exception("The operation timed out.")
+        sys.exit(1)
+    except ValueError as e:
+        logger.exception(f"Value error: {e}")
+        sys.exit(1)
+    except RuntimeError as e:
+        logger.exception(f"Runtime error: {e}")
+        sys.exit(1)
     except Exception as e:
-        # Handle the connection closed error
-        if "Connection closed while reading from the driver" in str(e):
-            logger.error(f"Browser connection lost: {e}")
-        else:
-            logger.error(f"An error occurred: {e}")
+        logger.exception(f"An unexpected error occurred: {e}")
+        sys.exit(1)
     finally:
-        logger.info(
-            "Timeout occurred or shutdown signal received. Performing cleanup tasks..."
-        )
+        if isinstance(e, asyncio.TimeoutError):
+            logger.info("Timeout occurred. Performing cleanup tasks...")
+        elif isinstance(e, KeyboardInterrupt):
+            logger.info("Shutdown signal received. Performing cleanup tasks...")
+        else:
+            logger.info("Performing cleanup tasks due to an error...")
 
         # Safely close resources during cleanup
         try:
@@ -110,7 +100,7 @@ async def main(args):
                 ),
             )
         except Exception as e:
-            logger.error(f"Error during resource cleanup: {e}")
+            logger.exception(f"Error during resource cleanup: {e}")
 
         # Cancel all remaining tasks except the current one
         pending_tasks = [
@@ -131,11 +121,11 @@ async def main(args):
             try:
                 exc = task.exception()
                 if exc and not isinstance(exc, asyncio.CancelledError):
-                    logger.error(f"Error in task: {exc}")
+                    logger.exception(f"Error in task: {exc}")
             except asyncio.CancelledError:
                 pass
             except Exception as e:
-                logger.error(f"Error when checking task exception: {e}")
+                logger.exception(f"Error when checking task exception: {e}")
 
         if pending:
             logger.warning(
@@ -153,7 +143,7 @@ async def cleanup_tasks(web_automation, pending_tasks):
         await asyncio.shield(web_automation.close_browser())
         await asyncio.shield(web_automation.database_manager.close())
     except Exception as e:
-        logger.error(f"Error during resource cleanup: {e}")
+        logger.exception(f"Error during resource cleanup: {e}")
 
     if pending_tasks:
         logger.info("Cancelling remaining tasks...")
@@ -173,16 +163,15 @@ async def cleanup_tasks(web_automation, pending_tasks):
             try:
                 exc = task.exception()
                 if exc and not isinstance(exc, asyncio.CancelledError):
-                    logger.error(f"Error in task: {exc}")
+                    logger.exception(f"Error in task: {exc}")
             except asyncio.CancelledError:
                 logger.debug(f"Task {task} was cancelled.")
             except Exception as e:
-                logger.error(f"Error when checking task exception: {e}")
+                logger.exception(f"Error when checking task exception: {e}")
     else:
         logger.info("No pending tasks to clean up.")
 
     logger.info("Cleanup completed.")
-
 
 async def main_cleanup(web_automation):
     """Cancel remaining tasks and initiate cleanup."""
@@ -192,7 +181,6 @@ async def main_cleanup(web_automation):
     # Clean up resources and cancel tasks
     await cleanup_tasks(web_automation, pending_tasks)
 
-
 def handle_sigint(loop):
     """Handle SIGINT signal for graceful shutdown."""
     logger.info("Received Ctrl + C (SIGINT), initiating graceful shutdown...")
@@ -200,7 +188,6 @@ def handle_sigint(loop):
     stop_flag[0] = True
     for task in asyncio.all_tasks(loop):
         task.cancel()
-
 
 async def run_in_parallel(task_list, concurrency):
     """Run tasks in parallel with a concurrency limit."""
@@ -210,13 +197,11 @@ async def run_in_parallel(task_list, concurrency):
         *[run_task_with_semaphore(args, semaphore) for args in task_list]
     )
 
-
 def shutdown(loop):
     """Handle shutdown of the event loop to avoid errors during Ctrl+C."""
     logger.info("Shutting down the event loop...")
     for task in asyncio.all_tasks(loop):
         task.cancel()
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Web automation script")
@@ -294,6 +279,7 @@ if __name__ == "__main__":
     )
 
     args = parser.parse_args()
+    validate_args(args, parser)
 
     # Create a task list based on the --total-tasks argument
     task_list = [argparse.Namespace(**vars(args)) for _ in range(args.total_tasks)]
