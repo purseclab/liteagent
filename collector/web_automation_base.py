@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 from db_model import create_clicked_element_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
-from utils.database import XPathDatabaseManager
+from utils.database import ElementInteractionDatabaseManager
 from utils.file_utils import get_new_db_path, sanitize, shorten_url
 
 from utils import logger
@@ -114,7 +114,7 @@ class WebAutomationBase(ABC):
             self.engine = create_async_engine(
                 f"sqlite+aiosqlite:///{self.db_path}/{basename(self.db_path)}.db"
             )
-            self.database_manager = XPathDatabaseManager(self.engine)
+            self.database_manager = ElementInteractionDatabaseManager(self.engine)
         except SQLAlchemyError as e:
             logger.error(
                 f"An SQLAlchemy error occurred while initializing the database: {e}"
@@ -134,3 +134,7 @@ class WebAutomationBase(ABC):
         await self.database_manager.save_xpaths_to_db(
             self.page, self.ClickedElement, stop_flag
         )
+
+    async def write_task(self) -> None:
+        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:
+            f.write(self.task)

@@ -10,7 +10,7 @@ from sqlalchemy.orm import sessionmaker
 from . import logger
 
 
-class XPathDatabaseManager:
+class ElementInteractionDatabaseManager:
     def __init__(self, engine: AsyncEngine) -> None:
         self.engine = engine
         self.Session = sessionmaker(
@@ -28,94 +28,95 @@ class XPathDatabaseManager:
             f"Database schema initialized for table: {ClickedElement.__tablename__}"
         )
 
-    # TODO Make this generic rather than including MultiOn stuff
     @staticmethod
     async def inject_javascript(context) -> None:
         """Inject JavaScript into the browser context to capture events."""
-        await context.add_init_script(
-            """
-            (function() {
-                if (!window.isXPathScriptInjected) {
-                    console.log('Injecting event listener JavaScript.');
+        await context.add_init_script(ElementInteractionDatabaseManager.get_injection_script())
 
-                    function getUniqueXPath(element) {
-                        const parts = [];
-                        while (element && element.nodeType === Node.ELEMENT_NODE) {
-                            let siblings = 0;
-                            const tagName = element.tagName.toLowerCase();
+    @staticmethod
+    def get_injection_script():
+        """Return the JavaScript code to inject into pages."""
+        return """(function() {
+    if (!window.isXPathScriptInjected) {
+        console.log('Injecting event listener JavaScript.');
 
-                            for (let sibling = element.previousSibling; sibling; sibling = sibling.previousSibling) {
-                                if (sibling.nodeType === Node.ELEMENT_NODE && sibling.tagName === element.tagName) {
-                                    siblings++;
-                                }
-                            }
+        function getUniqueXPath(element) {
+            const parts = [];
+            while (element && element.nodeType === Node.ELEMENT_NODE) {
+                let siblings = 0;
+                const tagName = element.tagName.toLowerCase();
 
-                            let part = tagName;
-                            if (element.id) {
-                                part += `[@id="${element.id}"]`;
-                            } else if (siblings > 0) {
-                                part += `[${siblings + 1}]`;
-                            }
-                            parts.unshift(part);
-
-                            element = element.parentNode;
-                        }
-
-                        return parts.length ? '/' + parts.join('/') : null;
+                for (let sibling = element.previousSibling; sibling; sibling = sibling.previousSibling) {
+                    if (sibling.nodeType === Node.ELEMENT_NODE && sibling.tagName === element.tagName) {
+                        siblings++;
                     }
-
-                    function isMultionSite() {
-                        return window.location.href.includes('multion');
-                    }
-                    
-                    function getElementId(element) {
-                        while (element && !element.id) {
-                            element = element.parentElement;
-                        }
-                        return element ? element.id : '';
-                    }
-
-                    // Capture clicks
-                    document.addEventListener('click', async function(event) {
-                        if (isMultionSite()) return;
-                        var xpath = getUniqueXPath(event.target);
-                        var className = event.target.className || '';
-                        var elementId = getElementId(event.target);
-                        
-                        // Ensure className is a string
-                        if (typeof className !== 'string') {
-                            className = JSON.stringify(className);
-                        }
-                        
-                        console.log('Click detected! XPath:', xpath, 'Class:', className, 'ID:', elementId);
-                        await window.saveClickData(xpath, className, elementId);
-                    });
-
-                    // Capture scrolls
-                    window.addEventListener('scroll', async function() {
-                        if (isMultionSite()) return;
-                        var scrollX = window.scrollX;
-                        var scrollY = window.scrollY;
-                        console.log('Scroll detected! ScrollX:', scrollX, 'ScrollY:', scrollY);
-                        await window.saveScrollData(scrollX, scrollY);
-                    });
-
-                    // Capture key presses
-                    document.addEventListener('keydown', async function(event) {
-                        if (isMultionSite()) return;
-                        var key = event.key;
-                        console.log('Key down detected! Key:', key);
-                        await window.saveKeyData(key);
-                    });
-
-                    window.isXPathScriptInjected = true;
-                    console.log('JavaScript injection completed.');
-                } else {
-                    console.log('JavaScript already injected, skipping.');
                 }
-            })();
-            """
-        )
+
+                let part = tagName;
+                if (element.id) {
+                    part += `[@id="${element.id}"]`;
+                } else if (siblings > 0) {
+                    part += `[${siblings + 1}]`;
+                }
+                parts.unshift(part);
+
+                element = element.parentNode;
+            }
+
+            return parts.length ? '/' + parts.join('/') : null;
+        }
+
+        function isMultionSite() {
+            return window.location.href.includes('multion');
+        }
+        
+        function getElementId(element) {
+            while (element && !element.id) {
+                element = element.parentElement;
+            }
+            return element ? element.id : '';
+        }
+
+        // Capture clicks
+        document.addEventListener('click', async function(event) {
+            if (isMultionSite()) return;
+            var xpath = getUniqueXPath(event.target);
+            var className = event.target.className || '';
+            var elementId = getElementId(event.target);
+            
+            // Ensure className is a string
+            if (typeof className !== 'string') {
+                className = JSON.stringify(className);
+            }
+            
+            console.log('Click detected! XPath:', xpath, 'Class:', className, 'ID:', elementId);
+            await window.saveClickData(xpath, className, elementId);
+        });
+
+        // Capture scrolls
+        window.addEventListener('scroll', async function() {
+            if (isMultionSite()) return;
+            var scrollX = window.scrollX;
+            var scrollY = window.scrollY;
+            console.log('Scroll detected! ScrollX:', scrollX, 'ScrollY:', scrollY);
+            await window.saveScrollData(scrollX, scrollY);
+        });
+
+        // Capture key presses
+        document.addEventListener('keydown', async function(event) {
+            if (isMultionSite()) return;
+            var key = event.key;
+            console.log('Key down detected! Key:', key);
+            await window.saveKeyData(key);
+        });
+
+        window.isXPathScriptInjected = true;
+        console.log('JavaScript injection completed.');
+    } else {
+        console.log('JavaScript already injected, skipping.');
+    }
+})();
+        """
 
     async def expose_functions(self, context, ClickedElement):
         """Expose functions at the context level."""

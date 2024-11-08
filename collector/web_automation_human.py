@@ -120,10 +120,6 @@ class WebAutomationHuman(WebAutomationBase):
             self.save_xpaths_to_db(stop_flag),
         ]
 
-    async def write_task(self) -> None:
-        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:
-            f.write(self.task)
-
     async def initialize_event_capture(self):
         """Initialize event capture by injecting JavaScript and exposing functions."""
         await self.database_manager.inject_javascript(self.context)

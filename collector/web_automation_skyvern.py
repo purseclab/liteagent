@@ -1,8 +1,8 @@
 import asyncio
 import json
 import time
-from os import getenv, makedirs
-from os.path import dirname, exists, join
+from os import getenv, makedirs, getcwd
+from os.path import dirname, exists, join, basename, isfile
 from typing import List
 
 import litellm
@@ -14,6 +14,7 @@ from utils.error_handler import AgentException
 from utils.file_utils import sanitize
 from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from web_automation_base import WebAutomationBase
+import subprocess
 
 from utils import logger
 
@@ -47,11 +48,19 @@ class SkyvernWebAutomation(WebAutomationBase):
         self.payload_path = self.generate_payload_path()
         self.file_path = self.generate_file_path()
         makedirs(dirname(self.file_path), exist_ok=True)
+        self.skyvern_path = join(self.script_dir, "agents/skyvern")
 
+    # TODO This is not exactly an initialize script (can be renamed to "run" or __call__)
     async def initialize(self):
         try:
+            await self.write_task()
             await self.initialize_redis()
-            await self.setup_skyvern()
+            payload = await self.setup_skyvern()
+            await self.run_skyvern()
+            await asyncio.sleep(20)  # Necessary to wait for Skyvern to spin up
+            res = self.send_request(payload)
+            logger.debug(f"Skyvern response: {res}")
+
             await self.setup_browser()
             await self.setup_db()
             await self.initialize_event_capture()
@@ -80,12 +89,20 @@ class SkyvernWebAutomation(WebAutomationBase):
             )
 
             print(f"Payload: {json.dumps(payload, indent=2)}")
-
+            
             self.save_payload_to_file(payload)
 
-        # Send the request
-        res = self.send_request(payload)
-        print(res)
+        return payload
+
+    async def run_skyvern(self):
+        try:
+            process = subprocess.Popen(
+                ["./run_skyvern.sh"],
+                cwd=self.skyvern_path
+            )
+            logger.info("Started run_skyvern.sh script successfully.")
+        except subprocess.CalledProcessError as e:
+            logger.error(f"Failed to execute run_skyvern.sh: {e}")
 
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
@@ -114,13 +131,12 @@ class SkyvernWebAutomation(WebAutomationBase):
             self.context = await self.browser.new_context()
             logger.info("Created a new browser context.")
 
-        retry_attempts = 3
+        retry_attempts = 5
         for attempt in range(retry_attempts):
             pages = self.context.pages
             if pages:
                 self.page = pages[0]
-                self.page.reload()  # This is a hotfix to ensure the database listeners listens
-                logger.info("Using existing page.")
+                logger.info("Performed hard reload of the page.")
                 break
             else:
                 logger.info(f"No pages found. Retrying {attempt + 1}/{retry_attempts}...")
@@ -129,7 +145,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error("Failed to retrieve pages after multiple attempts.")
 
     async def close_browser(self):
-        # TODO You may also have to close the Skyvern running process
         try:
             if self.context:
                 await self.context.close()
@@ -137,9 +152,11 @@ class SkyvernWebAutomation(WebAutomationBase):
                 await self.browser.close()
             if self.playwright:
                 await self.playwright.stop()
-            logger.info("Browser closed.")
+            # Kill process on port 8000
+            subprocess.run(["fuser", "-k", "8000/tcp"])
+            logger.info("Browser closed and process on port 8000 killed.")
         except Exception as e:
-            logger.error(f"Error while closing the browser: {e}")
+            logger.error(f"Error while closing the browser or killing the process: {e}")
 
     def create_agent_specific_directories(self) -> None:
         pass
@@ -165,9 +182,51 @@ class SkyvernWebAutomation(WebAutomationBase):
         self.initial_count = 0
 
     async def initialize_event_capture(self):
-        """Initialize event capture by injecting JavaScript and exposing functions."""
-        await self.database_manager.inject_javascript(self.context)
-        await self.database_manager.expose_functions(self.context, self.ClickedElement)
+        """Initialize event capture by exposing functions and injecting JavaScript."""
+        await self.expose_functions(self.page)
+        await self.inject_listener(self.page)
+
+        # Inject listener into new frames as they are attached or navigated
+        self.page.on('frameattached', lambda frame: asyncio.create_task(self.frame_added(frame)))
+        self.page.on('framenavigated', lambda frame: asyncio.create_task(self.frame_navigated(frame)))
+
+    async def expose_functions(self, page_or_frame):
+        """Expose functions to the page or frame."""
+        await page_or_frame.expose_binding(
+            "saveClickData",
+            lambda source, xpath, class_name, element_id: asyncio.create_task(
+                self.database_manager.save_click_data(xpath, class_name, element_id, self.ClickedElement)
+            ),
+        )
+        await page_or_frame.expose_binding(
+            "saveScrollData",
+            lambda source, scrollX, scrollY: asyncio.create_task(
+                self.database_manager.save_scroll_data(scrollX, scrollY, self.ClickedElement)
+            ),
+        )
+        await page_or_frame.expose_binding(
+            "saveKeyData",
+            lambda source, key: asyncio.create_task(
+                self.database_manager.save_key_data(key, self.ClickedElement)
+            ),
+        )
+
+    async def inject_listener(self, page_or_frame):
+        """Inject the event listener into a page or frame using add_script_tag."""
+        try:
+            injection_script = self.database_manager.get_injection_script()
+            await page_or_frame.add_script_tag(content=injection_script)
+            logger.info(f"Injected event listener into page/frame: {page_or_frame.url}")
+        except Exception as e:
+            logger.error(f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}")
+
+    async def frame_added(self, frame):
+        await self.expose_functions(frame)
+        await self.inject_listener(frame)
+
+    async def frame_navigated(self, frame):
+        await self.expose_functions(frame)
+        await self.inject_listener(frame)
 
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url
@@ -197,16 +256,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             except Exception as e:
                 logger.error(f"Exception during page load monitoring: {e}")
             await asyncio.sleep(0.1)
-
-    def send_request(self, payload):
-        headers = {
-            "Content-Type": "application/json",
-            "x-api-key": getenv("X_API_KEY"),
-        }
-        response = requests.post(
-            "http://localhost:8000/api/v1/tasks", json=payload, headers=headers
-        )
-        return response.json()
 
     def send_request(self, payload):
         headers = {
