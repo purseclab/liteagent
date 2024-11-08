@@ -76,8 +76,6 @@ if [ ${#sites[@]} -eq 0 ]; then
     exit 1
 fi
 
-concurrency=1
-total_tasks=1
 timeout=180
 
 for site in "${sites[@]}"; do
