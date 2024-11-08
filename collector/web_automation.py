@@ -67,7 +67,9 @@ class WebAutomation:
         self.set_db_paths(darkpattern_category, site_category)
         self.create_directories()
         self.initialize_db()
-        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:  # TODO MultiOn
+        with open(
+            join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w"
+        ) as f:  # TODO MultiOn
             f.write(task)
 
     def initialize_core_attributes(self):
@@ -148,7 +150,7 @@ class WebAutomation:
         except Exception as e:
             logger.error(f"Error during login process: {e}")
             raise AgentException("Login failed")
-        
+
         retry_attempts = 3
         for attempt in range(retry_attempts):
             try:
@@ -159,10 +161,12 @@ class WebAutomation:
                 break
             except PlaywrightTimeoutError:
                 if attempt < retry_attempts - 1:
-                    logger.info(f"No popup to close, retrying... ({attempt + 1}/{retry_attempts})")
+                    logger.info(
+                        f"No popup to close, retrying... ({attempt + 1}/{retry_attempts})"
+                    )
                 else:
                     logger.info("No popup to close after multiple attempts.")
-                    
+
         await asyncio.sleep(1)
         await self.input_text_and_submit()
 
@@ -206,12 +210,14 @@ class WebAutomation:
     async def open_site(self, site: str) -> None:
         try:
             # Ensure the URL has a scheme
-            if not site.startswith(('http://', 'https://')):
-                site = 'http://' + site
-    
+            if not site.startswith(("http://", "https://")):
+                site = "http://" + site
+
             if self.use_cookies:
                 sanitized_site = sanitize_filename(site)
-                await load_cookies(self.browser, sanitized_site, self.page.context, self.cookies_dir)
+                await load_cookies(
+                    self.browser, sanitized_site, self.page.context, self.cookies_dir
+                )
             await self.page.goto(site)
         except PlaywrightTimeoutError:
             logger.warning(f"Timeout while loading the site: {site}")
@@ -252,7 +258,9 @@ class WebAutomation:
             if self.agent_method == "skyvern":
                 # Connect to the existing Chromium browser via CDP
                 cdp_endpoint = "http://localhost:9222"  # Ensure this matches the port used by Skyvern
-                self.browser = await self.playwright.chromium.connect_over_cdp(cdp_endpoint)
+                self.browser = await self.playwright.chromium.connect_over_cdp(
+                    cdp_endpoint
+                )
                 logger.info(f"Connected to browser via CDP at {cdp_endpoint}")
 
                 # Retrieve existing browser contexts
@@ -304,15 +312,15 @@ class WebAutomation:
 
                 # Launch the browser with persistent context, custom user agent, and video recording
                 user_agent_strings = [
-                    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.2227.0 Safari/537.36',
-                    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36',
-                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.3497.92 Safari/537.36',
-                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36',
-                    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-                    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Safari/605.1.15',
-                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 13_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Safari/605.1.15',
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.2227.0 Safari/537.36",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36",
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.3497.92 Safari/537.36",
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Safari/605.1.15",
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Safari/605.1.15",
                 ]
 
                 user_agent = random.choice(user_agent_strings)
@@ -325,7 +333,13 @@ class WebAutomation:
                     user_agent=user_agent,
                 )
 
-                crawl_js_path = join(self.script_dir, "multion-artifacts", "crawler", "dist", "crawler.js")
+                crawl_js_path = join(
+                    self.script_dir,
+                    "multion-artifacts",
+                    "crawler",
+                    "dist",
+                    "crawler.js",
+                )
                 await self.init_processor(self.browser, crawl_js_path)
 
                 self.browser.on(
@@ -371,7 +385,10 @@ class WebAutomation:
                     current_url = new_url
                     logger.info(f"Page navigated to: {new_url}")
                     await save_cookies(
-                        self.browser, self.original_site, self.page.context, self.cookies_dir
+                        self.browser,
+                        self.original_site,
+                        self.page.context,
+                        self.cookies_dir,
                     )
                     await self.scrape_with_scrapy(page_counter, new_url)
                     page_counter += 1
@@ -503,4 +520,3 @@ class WebAutomation:
             logger.info("Browser closed.")
         except Exception as e:
             logger.error(f"Error while closing the browser: {e}")
-

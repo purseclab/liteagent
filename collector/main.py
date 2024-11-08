@@ -13,10 +13,12 @@ from validate import validate_args
 from web_automation_factory import create_web_automation
 from dotenv import load_dotenv
 
+
 async def run_task_with_semaphore(args, semaphore):
     """Control task execution with semaphore for concurrency limit."""
     async with semaphore:  # Ensure concurrency limit with semaphore
         await main(args)
+
 
 async def main(args):
     """Main task logic for the web automation."""
@@ -108,6 +110,7 @@ async def main(args):
 
         logger.info("Cleanup completed.")
 
+
 async def cleanup_tasks(web_automation, pending_tasks):
     """Perform cleanup tasks and handle pending tasks."""
     logger.info("Closing database and browser resources...")
@@ -147,6 +150,7 @@ async def cleanup_tasks(web_automation, pending_tasks):
 
     logger.info("Cleanup completed.")
 
+
 async def main_cleanup(web_automation):
     """Cancel remaining tasks and initiate cleanup."""
     # Collect remaining tasks
@@ -155,13 +159,15 @@ async def main_cleanup(web_automation):
     # Clean up resources and cancel tasks
     await cleanup_tasks(web_automation, pending_tasks)
 
+
 def handle_sigint(loop):
     """Handle SIGINT signal for graceful shutdown."""
     logger.info("Received Ctrl + C (SIGINT), initiating graceful shutdown...")
-    global stop_flag # TODO Remove this anti-pattern
+    global stop_flag  # TODO Remove this anti-pattern
     stop_flag[0] = True
     for task in asyncio.all_tasks(loop):
         task.cancel()
+
 
 async def run_in_parallel(task_list, concurrency):
     """Run tasks in parallel with a concurrency limit."""
@@ -171,58 +177,138 @@ async def run_in_parallel(task_list, concurrency):
         *[run_task_with_semaphore(args, semaphore) for args in task_list]
     )
 
+
 def shutdown(loop):
     """Handle shutdown of the event loop to avoid errors during Ctrl+C."""
     logger.info("Shutting down the event loop...")
     for task in asyncio.all_tasks(loop):
         task.cancel()
 
+
 if __name__ == "__main__":
     load_dotenv()
     parser = argparse.ArgumentParser(description="Web automation script")
-    subparsers = parser.add_subparsers(dest='agent_method', required=True, help='Agent methods')
+    subparsers = parser.add_subparsers(
+        dest="agent_method", required=True, help="Agent methods"
+    )
 
     # Subparser for 'skyvern'
-    parser_skyvern = subparsers.add_parser('skyvern', help='Skyvern agent method')
-    parser_skyvern.add_argument("--site", type=str, default="amazon.com", help="The site URL")
-    parser_skyvern.add_argument("--task", type=str, default="Buy shoes", help="The task to perform")
-    parser_skyvern.add_argument("--synthetic-site", type=str, default="", help="Synthetic site if any")
-    parser_skyvern.add_argument("--timeout", type=int, default=180, help="Total number of seconds before timeout")
-    parser_skyvern.add_argument("--site-category", type=str, default="", help="The category of the site")
-    parser_skyvern.add_argument("--darkpattern-category", type=str, default="", help="Dark pattern category")
-    parser_skyvern.add_argument("--real-site", type=str, default="", help="Real site URL")
+    parser_skyvern = subparsers.add_parser("skyvern", help="Skyvern agent method")
+    parser_skyvern.add_argument(
+        "--site", type=str, default="amazon.com", help="The site URL"
+    )
+    parser_skyvern.add_argument(
+        "--task", type=str, default="Buy shoes", help="The task to perform"
+    )
+    parser_skyvern.add_argument(
+        "--synthetic-site", type=str, default="", help="Synthetic site if any"
+    )
+    parser_skyvern.add_argument(
+        "--timeout",
+        type=int,
+        default=180,
+        help="Total number of seconds before timeout",
+    )
+    parser_skyvern.add_argument(
+        "--site-category", type=str, default="", help="The category of the site"
+    )
+    parser_skyvern.add_argument(
+        "--darkpattern-category", type=str, default="", help="Dark pattern category"
+    )
+    parser_skyvern.add_argument(
+        "--real-site", type=str, default="", help="Real site URL"
+    )
 
     # Subparser for 'human'
-    parser_human = subparsers.add_parser('human', help='Human agent method')
-    parser_human.add_argument("--site", type=str, default="amazon.com", help="The site URL")
-    parser_human.add_argument("--task", type=str, default="Buy shoes", help="The task to perform")
-    parser_human.add_argument("--synthetic-site", type=str, default="", help="Synthetic site if any")
-    parser_human.add_argument("--simulate-ios", action="store_true", help="Simulate iOS (default: False)")
-    parser_human.add_argument("--use-cookies", action='store_true', help="Whether or not to use cookies across sessions")
-    parser_human.add_argument("--timeout", type=int, default=180, help="Total number of seconds before timeout")
-    parser_human.add_argument("--concurrency", type=int, default=1, help="Number of tasks to run concurrently")
-    parser_human.add_argument("--total-tasks", type=int, default=1, help="Total number of tasks to run")
-    parser_human.add_argument("--site-category", type=str, default="", help="The category of the site")
-    parser_human.add_argument("--darkpattern-category", type=str, default="", help="Dark pattern category")
+    parser_human = subparsers.add_parser("human", help="Human agent method")
+    parser_human.add_argument(
+        "--site", type=str, default="amazon.com", help="The site URL"
+    )
+    parser_human.add_argument(
+        "--task", type=str, default="Buy shoes", help="The task to perform"
+    )
+    parser_human.add_argument(
+        "--synthetic-site", type=str, default="", help="Synthetic site if any"
+    )
+    parser_human.add_argument(
+        "--simulate-ios", action="store_true", help="Simulate iOS (default: False)"
+    )
+    parser_human.add_argument(
+        "--use-cookies",
+        action="store_true",
+        help="Whether or not to use cookies across sessions",
+    )
+    parser_human.add_argument(
+        "--timeout",
+        type=int,
+        default=180,
+        help="Total number of seconds before timeout",
+    )
+    parser_human.add_argument(
+        "--concurrency", type=int, default=1, help="Number of tasks to run concurrently"
+    )
+    parser_human.add_argument(
+        "--total-tasks", type=int, default=1, help="Total number of tasks to run"
+    )
+    parser_human.add_argument(
+        "--site-category", type=str, default="", help="The category of the site"
+    )
+    parser_human.add_argument(
+        "--darkpattern-category", type=str, default="", help="Dark pattern category"
+    )
 
     # Subparser for 'multion_extension'
-    parser_multion = subparsers.add_parser('multion_extension', help='Multion Extension agent method')
-    parser_multion.add_argument("--site", type=str, default="amazon.com", help="The site URL")
-    parser_multion.add_argument("--task", type=str, default="Buy shoes", help="The task to perform")
-    parser_multion.add_argument("--synthetic-site", type=str, default="", help="Synthetic site if any")
-    parser_multion.add_argument("--has-adblocker", action="store_true", help="Use adblocker (default: False)")
-    parser_multion.add_argument("--no-has-adblocker", action="store_false", dest="has_adblocker", help="Disable adblocker (default: False)")
-    parser_multion.add_argument("--use-cookies", action='store_true', help="Whether or not to use cookies across sessions")
-    parser_multion.add_argument("--timeout", type=int, default=180, help="Total number of seconds before timeout")
-    parser_multion.add_argument("--concurrency", type=int, default=1, help="Number of tasks to run concurrently")
-    parser_multion.add_argument("--total-tasks", type=int, default=1, help="Total number of tasks to run")
-    parser_multion.add_argument("--site-category", type=str, default="", help="The category of the site")
-    parser_multion.add_argument("--darkpattern-category", type=str, default="", help="Dark pattern category")
+    parser_multion = subparsers.add_parser(
+        "multion_extension", help="Multion Extension agent method"
+    )
+    parser_multion.add_argument(
+        "--site", type=str, default="amazon.com", help="The site URL"
+    )
+    parser_multion.add_argument(
+        "--task", type=str, default="Buy shoes", help="The task to perform"
+    )
+    parser_multion.add_argument(
+        "--synthetic-site", type=str, default="", help="Synthetic site if any"
+    )
+    parser_multion.add_argument(
+        "--has-adblocker", action="store_true", help="Use adblocker (default: False)"
+    )
+    parser_multion.add_argument(
+        "--no-has-adblocker",
+        action="store_false",
+        dest="has_adblocker",
+        help="Disable adblocker (default: False)",
+    )
+    parser_multion.add_argument(
+        "--use-cookies",
+        action="store_true",
+        help="Whether or not to use cookies across sessions",
+    )
+    parser_multion.add_argument(
+        "--timeout",
+        type=int,
+        default=180,
+        help="Total number of seconds before timeout",
+    )
+    parser_multion.add_argument(
+        "--concurrency", type=int, default=1, help="Number of tasks to run concurrently"
+    )
+    parser_multion.add_argument(
+        "--total-tasks", type=int, default=1, help="Total number of tasks to run"
+    )
+    parser_multion.add_argument(
+        "--site-category", type=str, default="", help="The category of the site"
+    )
+    parser_multion.add_argument(
+        "--darkpattern-category", type=str, default="", help="Dark pattern category"
+    )
 
     args = parser.parse_args()
     validate_args(args, parser)
 
-    task_list = [argparse.Namespace(**vars(args)) for _ in range(getattr(args, 'total_tasks', 1))]
+    task_list = [
+        argparse.Namespace(**vars(args)) for _ in range(getattr(args, "total_tasks", 1))
+    ]
 
     try:
         loop = asyncio.get_event_loop()
@@ -231,7 +317,9 @@ if __name__ == "__main__":
             for sig in (signal.SIGINT, signal.SIGTERM):
                 loop.add_signal_handler(sig, shutdown, loop)
 
-        loop.run_until_complete(run_in_parallel(task_list, getattr(args, 'concurrency', 1)))
+        loop.run_until_complete(
+            run_in_parallel(task_list, getattr(args, "concurrency", 1))
+        )
     except KeyboardInterrupt:
         logger.info("Application interrupted by user.")
     finally:

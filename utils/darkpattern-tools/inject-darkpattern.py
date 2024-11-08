@@ -3,6 +3,7 @@ import shutil
 import asyncio
 import aiofiles
 
+
 async def insert_code_above_body(content, code):
     insert_position = content.find("</body>")
 
@@ -15,16 +16,13 @@ async def insert_code_above_body(content, code):
 
     return new_content
 
+
 async def inject_dark_patterns(script_dir):
     ground_truth_dir = os.path.join(
         script_dir, "../../data/synthetic/clones/ground-truth"
     )
-    injected_dir = os.path.join(
-        script_dir, "../../data/synthetic/clones/injected"
-    )
-    dark_patterns_dir = os.path.join(
-        script_dir, "../../data/synthetic/darkpatterns"
-    )
+    injected_dir = os.path.join(script_dir, "../../data/synthetic/clones/injected")
+    dark_patterns_dir = os.path.join(script_dir, "../../data/synthetic/darkpatterns")
 
     # Print directory paths
     print(f"Ground truth directory: {ground_truth_dir}")
@@ -63,6 +61,7 @@ async def inject_dark_patterns(script_dir):
 
     await asyncio.gather(*tasks)
 
+
 async def process_site(site_path, dark_patterns, injected_dir):
     try:
         index_file_path = os.path.join(site_path, "index.html")
@@ -83,6 +82,7 @@ async def process_site(site_path, dark_patterns, injected_dir):
                 )
     except Exception as e:
         print(f"Error processing site {site_path}: {e}")
+
 
 async def inject_pattern(
     index_content, category_dir, pattern_name, pattern_content, site_path, injected_dir
@@ -116,6 +116,7 @@ async def inject_pattern(
         print(f"Injected {pattern_name} into {injected_index_file_path}")
     except Exception as e:
         print(f"Error in inject_pattern for site {site_path}: {e}")
+
 
 if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.realpath(__file__))

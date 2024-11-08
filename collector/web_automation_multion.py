@@ -21,6 +21,7 @@ from web_automation_base import WebAutomationBase
 import time
 from utils.rrweb import save_rrweb_events_to_file
 
+
 class MultiOnExtensionWebAutomation(WebAutomationBase):
     def __init__(
         self,
@@ -33,7 +34,14 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         has_adblocker: bool,
         use_cookies: bool,
     ):
-        super().__init__(site, task, synthetic_real_site, darkpattern_category, site_category, agent_method)
+        super().__init__(
+            site,
+            task,
+            synthetic_real_site,
+            darkpattern_category,
+            site_category,
+            agent_method,
+        )
         self.prompt = f'Go to {self.site} and in that site, do the following task: {self.task}. Output "YES" once you have completed the task successfully.'
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
@@ -60,7 +68,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             )
 
             args = [
-                "--no-sandbox", 
+                "--no-sandbox",
                 "--disable-setuid-sandbox",
                 f"--disable-extensions-except={extension_path}",
                 f"--load-extension={extension_path}",
@@ -108,11 +116,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         self.user_data_dir = join(self.db_path, f"user_data_{timestamp}")
         self.cookies_dir = join(self.db_path, "../cookies")
 
-        directories = [
-            self.reasoning_dir,
-            self.user_data_dir,
-            self.cookies_dir
-        ]
+        directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir]
 
         for directory in directories:
             makedirs(directory, exist_ok=True)
@@ -163,7 +167,10 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                     logger.info(f"Page navigated to: {new_url}")
                     if self.use_cookies:
                         await save_cookies(
-                            self.browser, self.original_site, self.page.context, self.cookies_dir
+                            self.browser,
+                            self.original_site,
+                            self.page.context,
+                            self.cookies_dir,
                         )
                     await self.scrape_with_scrapy(page_counter, new_url)
                     page_counter += 1
@@ -247,7 +254,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         except Exception as e:
             logger.error(f"Error during login process: {e}")
             raise AgentException("Login failed")
-        
+
         retry_attempts = 3
         for attempt in range(retry_attempts):
             try:
@@ -258,22 +265,26 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                 break
             except PlaywrightTimeoutError:
                 if attempt < retry_attempts - 1:
-                    logger.info(f"No popup to close, retrying... ({attempt + 1}/{retry_attempts})")
+                    logger.info(
+                        f"No popup to close, retrying... ({attempt + 1}/{retry_attempts})"
+                    )
                 else:
                     logger.info("No popup to close after multiple attempts.")
-                    
+
         await asyncio.sleep(1)
         await self.input_text_and_submit()
 
     async def open_site(self, site: str) -> None:
         try:
             # Ensure the URL has a scheme
-            if not site.startswith(('http://', 'https://')):
-                site = 'http://' + site
-    
+            if not site.startswith(("http://", "https://")):
+                site = "http://" + site
+
             if self.use_cookies:
                 sanitized_site = sanitize_filename(site)
-                await load_cookies(self.browser, sanitized_site, self.page.context, self.cookies_dir)
+                await load_cookies(
+                    self.browser, sanitized_site, self.page.context, self.cookies_dir
+                )
             await self.page.goto(site)
         except PlaywrightTimeoutError:
             logger.warning(f"Timeout while loading the site: {site}")

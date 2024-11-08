@@ -169,11 +169,13 @@ class XPathDatabaseManager:
                         event_type="click",
                         xpath=xpath,
                         class_name=str(class_name),  # Ensure class_name is a string
-                        element_id=element_id
+                        element_id=element_id,
                     )
                     session.add(clicked_element)
                     await session.commit()
-            logger.info(f"Saved clicked element: XPath={xpath}, Class={class_name}, ID={element_id}")
+            logger.info(
+                f"Saved clicked element: XPath={xpath}, Class={class_name}, ID={element_id}"
+            )
 
         await self._retry_with_backoff(operation)
 
@@ -213,7 +215,9 @@ class XPathDatabaseManager:
 
         await self._retry_with_backoff(operation)
 
-    async def save_xpaths_to_db(self, page: Page, ClickedElement: Any, stop_flag: List[bool]) -> None:
+    async def save_xpaths_to_db(
+        self, page: Page, ClickedElement: Any, stop_flag: List[bool]
+    ) -> None:
         self.session = self.Session()
 
         # Remove injection and exposure from here since it's done in setup_browser

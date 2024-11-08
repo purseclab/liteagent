@@ -41,7 +41,7 @@ async def save_cookies(
         # Ensure the cookies directory exists
         if not os.path.exists(cookies_dir):
             os.makedirs(cookies_dir)
-        
+
         # Sanitize the URL for filename
         sanitized_url = sanitize_filename(url)
         # Save cookies to the cookies directory if the file does not already exist

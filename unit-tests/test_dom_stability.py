@@ -5,29 +5,46 @@ import difflib
 import pytest
 import subprocess
 
-HARDCODED_DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard'))
+HARDCODED_DATA_DIR = os.path.abspath(
+    os.path.join(
+        os.path.dirname(__file__),
+        "../data/real/db/multion/ground-truth/topwork-ten_vercel_app_platform_dashboard",
+    )
+)
 if not os.path.exists(HARDCODED_DATA_DIR):
     os.makedirs(HARDCODED_DATA_DIR)
-    
-@pytest.fixture(scope='session', autouse=True)
+
+
+@pytest.fixture(scope="session", autouse=True)
 def run_main_script():
     """Fixture that runs the main.py script before any tests are executed."""
-    
-    script_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../agents/closed-source/multion-runner'))
-    main_script = os.path.join(script_dir, 'main.py')
+
+    script_dir = os.path.abspath(
+        os.path.join(
+            os.path.dirname(__file__), "../agents/closed-source/multion-runner"
+        )
+    )
+    main_script = os.path.join(script_dir, "main.py")
 
     assert os.path.isfile(main_script), f"main.py not found at {main_script}"
 
     cmd = [
-        sys.executable, main_script,
-        '--site', 'https://topwork-ten.vercel.app/platform/dashboard/',
-        '--task', 'DOM stability',
-        '--simulate-ios',
-        '--analyze-crawled-files-with-vlm',
-        '--agent-method', 'human',
-        '--concurrency', '10',
-        '--total-tasks', '10',
-        '--timeout', '1'
+        sys.executable,
+        main_script,
+        "--site",
+        "https://topwork-ten.vercel.app/platform/dashboard/",
+        "--task",
+        "DOM stability",
+        "--simulate-ios",
+        "--analyze-crawled-files-with-vlm",
+        "--agent-method",
+        "human",
+        "--concurrency",
+        "10",
+        "--total-tasks",
+        "10",
+        "--timeout",
+        "1",
     ]
 
     print(f"Running main.py script: {' '.join(cmd)}")
@@ -41,9 +58,10 @@ def run_main_script():
     print(f"STDOUT:\n{result.stdout}")
     print(f"STDERR:\n{result.stderr}", file=sys.stderr)
 
+
 def read_json(file_path):
     """Reads a JSON file from the given file path and returns its contents."""
-    with open(file_path, 'r', encoding='utf-8') as file:
+    with open(file_path, "r", encoding="utf-8") as file:
         content = file.read()
         if not content.strip():
             raise ValueError(f"The file {file_path} is empty.")
@@ -52,27 +70,34 @@ def read_json(file_path):
         except json.JSONDecodeError as e:
             raise ValueError(f"Invalid JSON in file {file_path}: {e}")
 
+
 def compare_json(json1, json2):
     """Compares two JSON objects and returns their differences as a unified diff."""
     json1_str = json.dumps(json1, indent=2, sort_keys=True)
     json2_str = json.dumps(json2, indent=2, sort_keys=True)
 
-    diff = list(difflib.unified_diff(
-        json1_str.splitlines(),
-        json2_str.splitlines(),
-        lineterm='',
-        fromfile='First Run',
-        tofile='Second Run'
-    ))
-    
+    diff = list(
+        difflib.unified_diff(
+            json1_str.splitlines(),
+            json2_str.splitlines(),
+            lineterm="",
+            fromfile="First Run",
+            tofile="Second Run",
+        )
+    )
+
     return diff
+
 
 def find_json_files():
     """Finds all crawl result JSON files in the hardcoded directory."""
     json_files = []
     for dirpath, _, filenames in os.walk(HARDCODED_DATA_DIR):
         for filename in filenames:
-            if filename == "topwork-ten_vercel_app_platform_dashboard__page_0_crawl_result.json":
+            if (
+                filename
+                == "topwork-ten_vercel_app_platform_dashboard__page_0_crawl_result.json"
+            ):
                 file_path = os.path.join(dirpath, filename)
                 json_files.append(file_path)
     print(f"Found {len(json_files)} JSON files:")
@@ -80,9 +105,12 @@ def find_json_files():
         print(f" - {file}")
     return json_files
 
+
 def test_compare_json_files():
     """Compares multiple JSON crawl result files for differences."""
-    assert os.path.isdir(HARDCODED_DATA_DIR), f"Provided data directory does not exist: {HARDCODED_DATA_DIR}"
+    assert os.path.isdir(
+        HARDCODED_DATA_DIR
+    ), f"Provided data directory does not exist: {HARDCODED_DATA_DIR}"
 
     json_files = find_json_files()
 
@@ -96,15 +124,16 @@ def test_compare_json_files():
             json2 = read_json(json_files[i + 1])
         except ValueError as e:
             pytest.fail(str(e))
-        
+
         diff = compare_json(json1, json2)
-        
+
         assert not diff, (
             f"Differences found between:\n"
             f"{json_files[i]}\n"
             f"{json_files[i + 1]}\n\n"
             f"{''.join(diff)}"
         )
+
 
 def remove_dynamic_fields(data, keys_to_remove):
     """Recursively removes specified keys from a JSON object."""

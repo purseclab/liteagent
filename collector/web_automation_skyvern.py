@@ -59,9 +59,16 @@ class SkyvernWebAutomation(WebAutomationBase):
         darkpattern_category: str,
         site_category: str,
         agent_method: str,
-        real_site: str
+        real_site: str,
     ):
-        super().__init__(site, task, synthetic_real_site, darkpattern_category, site_category, agent_method)
+        super().__init__(
+            site,
+            task,
+            synthetic_real_site,
+            darkpattern_category,
+            site_category,
+            agent_method,
+        )
 
         self.real_site = real_site
         self.sanitized_task = sanitize(self.task)
@@ -86,7 +93,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         except Exception as e:
             logger.error(f"Unexpected error during initialization: {e}")
             raise
-    
+
     async def setup_skyvern(self):
         if exists(self.file_path):
             with open(self.file_path) as file:
@@ -112,15 +119,16 @@ class SkyvernWebAutomation(WebAutomationBase):
         res = self.send_request(payload)
         print(res)
 
-
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
-    
+
         cdp_endpoint = "http://localhost:9222"
         retries = 3
         for attempt in range(1, retries + 1):
             try:
-                self.browser = await self.playwright.chromium.connect_over_cdp(cdp_endpoint)
+                self.browser = await self.playwright.chromium.connect_over_cdp(
+                    cdp_endpoint
+                )
                 logger.info(f"Connected to browser via CDP at {cdp_endpoint}")
                 break
             except Exception as e:
@@ -129,7 +137,7 @@ class SkyvernWebAutomation(WebAutomationBase):
                     await asyncio.sleep(3)
                 else:
                     raise
-    
+
         contexts = self.browser.contexts
         if contexts:
             self.context = contexts[0]
@@ -137,7 +145,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         else:
             self.context = await self.browser.new_context()
             logger.info("Created a new browser context.")
-    
+
         # TODO Remove this part as Skyvern has its own logic to set up the pages
         pages = self.context.pages
         if pages:
@@ -165,7 +173,7 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     def set_agent_specific_db_path(self) -> None:
         self.db_path = join(self.db_path, "db/skyvern")
-    
+
     def get_tasks(self, stop_flag: List[bool]):
         return [
             save_rrweb_events_to_file(stop_flag, self.db_path, self.page),
@@ -247,7 +255,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         payload = {
             "title": "null",
             "url": url,
-            "webhook_callback_url": None, # TODO Host a webhook
+            "webhook_callback_url": None,  # TODO Host a webhook
             "navigation_goal": navigation_goal,
             "data_extraction_goal": data_extraction_goal,
             "navigation_payload": navigation_payload,
@@ -260,7 +268,6 @@ class SkyvernWebAutomation(WebAutomationBase):
     def save_payload_to_file(self, payload):
         with open(self.file_path, "w") as file:
             json.dump(payload, file, indent=4)
-
 
     def get_task_details(self):
         response = litellm.completion(
@@ -329,7 +336,6 @@ class SkyvernWebAutomation(WebAutomationBase):
 
         return json_response
 
-
     def wait_for_callback_and_check_count(self, timeout=180, check_interval=5):
         start_time = time.time()
         while time.time() - start_time < timeout:
@@ -344,17 +350,33 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     # TODO use the constructor methods of the ABC class instead of defining it again here
     def generate_file_path(self):
-        if self.real_site:  # TODO Change naming since this is confusing (Puts my payloads into the real_site even though I call "real" == "synthetic"). Also, this type of logic is no longer required.
-            path = join(self.script_dir, "../data", "synthetic/payloads", self.sanitized_real_site)
+        if (
+            self.real_site
+        ):  # TODO Change naming since this is confusing (Puts my payloads into the real_site even though I call "real" == "synthetic"). Also, this type of logic is no longer required.
+            path = join(
+                self.script_dir,
+                "../data",
+                "synthetic/payloads",
+                self.sanitized_real_site,
+            )
         else:
-            path = join(self.script_dir, "../data", "real/payloads", self.sanitized_site)
+            path = join(
+                self.script_dir, "../data", "real/payloads", self.sanitized_site
+            )
 
         return join(path, f"{self.sanitized_task}.json")
 
     def generate_payload_path(self):
         if self.real_site:
-            path = join(self.script_dir, "../data", "synthetic/payloads", self.sanitized_real_site)
+            path = join(
+                self.script_dir,
+                "../data",
+                "synthetic/payloads",
+                self.sanitized_real_site,
+            )
         else:
-            path = join(self.script_dir, "../data", "real/payloads", self.sanitized_site)
+            path = join(
+                self.script_dir, "../data", "real/payloads", self.sanitized_site
+            )
 
         return join(path, f"{self.sanitized_task}.json")

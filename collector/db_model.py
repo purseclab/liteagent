@@ -6,6 +6,7 @@ from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
 
+
 async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
     # Sanitize the task name to create a valid table name
     task = re.sub(r"[^\w\s-]", "_", task.strip())

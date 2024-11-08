@@ -21,6 +21,7 @@ from web_automation_base import WebAutomationBase
 import time
 from utils.rrweb import save_rrweb_events_to_file
 
+
 class WebAutomationHuman(WebAutomationBase):
     def __init__(
         self,
@@ -32,9 +33,16 @@ class WebAutomationHuman(WebAutomationBase):
         agent_method: str,
         simulate_ios: bool,
         has_adblocker: bool,
-        use_cookies: bool
+        use_cookies: bool,
     ):
-        super().__init__(site, task, synthetic_real_site, darkpattern_category, site_category, agent_method)
+        super().__init__(
+            site,
+            task,
+            synthetic_real_site,
+            darkpattern_category,
+            site_category,
+            agent_method,
+        )
         self.simulate_ios = simulate_ios
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
@@ -60,7 +68,7 @@ class WebAutomationHuman(WebAutomationBase):
             self.playwright = await async_playwright().start()
 
             args = [
-                "--no-sandbox", 
+                "--no-sandbox",
                 "--disable-setuid-sandbox",
             ]
             user_agent = random.choice(consts.user_agent_strings)
@@ -100,11 +108,7 @@ class WebAutomationHuman(WebAutomationBase):
         self.user_data_dir = join(self.db_path, f"user_data_{timestamp}")
         self.cookies_dir = join(self.db_path, "../cookies")
 
-        directories = [
-            self.reasoning_dir,
-            self.user_data_dir,
-            self.cookies_dir
-        ]
+        directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir]
 
         for directory in directories:
             makedirs(directory, exist_ok=True)
@@ -143,7 +147,10 @@ class WebAutomationHuman(WebAutomationBase):
                     logger.info(f"Page navigated to: {new_url}")
                     if self.use_cookies:
                         await save_cookies(
-                            self.browser, self.original_site, self.page.context, self.cookies_dir
+                            self.browser,
+                            self.original_site,
+                            self.page.context,
+                            self.cookies_dir,
                         )
                     await self.scrape_with_scrapy(page_counter, new_url)
                     page_counter += 1
@@ -194,12 +201,14 @@ class WebAutomationHuman(WebAutomationBase):
     async def open_site(self, site: str) -> None:
         try:
             # Ensure the URL has a scheme
-            if not site.startswith(('http://', 'https://')):
-                site = 'http://' + site
-    
+            if not site.startswith(("http://", "https://")):
+                site = "http://" + site
+
             if self.use_cookies:
                 sanitized_site = sanitize_filename(site)
-                await load_cookies(self.browser, sanitized_site, self.page.context, self.cookies_dir)
+                await load_cookies(
+                    self.browser, sanitized_site, self.page.context, self.cookies_dir
+                )
             await self.page.goto(site)
         except PlaywrightTimeoutError:
             logger.warning(f"Timeout while loading the site: {site}")

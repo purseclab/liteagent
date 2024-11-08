@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from typing import List
 from db_model import create_clicked_element_class
 
+
 class WebAutomationBase(ABC):
     def __init__(
         self,
@@ -33,7 +34,7 @@ class WebAutomationBase(ABC):
         self.browser = None
         self.context = None
         self.page = None
-        
+
         self.db_path = join(self.script_dir, "../", "data")
         parsed_url = urlparse(self.original_site)
         self.domain = parsed_url.netloc
@@ -79,7 +80,7 @@ class WebAutomationBase(ABC):
         """Set up database paths based on common conditions."""
         if darkpattern_category:
             self.db_path = join(self.db_path, darkpattern_category)
-        elif getattr(self, 'has_adblocker', False):
+        elif getattr(self, "has_adblocker", False):
             self.db_path = join(self.db_path, "adblocked")
         else:
             self.db_path = join(self.db_path, "ground-truth")
@@ -91,7 +92,7 @@ class WebAutomationBase(ABC):
             self.db_path = join(self.db_path, "synthetic")
         else:
             self.db_path = join(self.db_path, "real")
-        
+
         self.set_agent_specific_db_path()
 
     def create_directories(self):
@@ -99,10 +100,7 @@ class WebAutomationBase(ABC):
         self.db_path = get_new_db_path(self.db_path)
         self.video_dir = join(self.db_path, "video")
 
-        directories = [
-            self.video_dir,
-            dirname(self.db_path)
-        ]
+        directories = [self.video_dir, dirname(self.db_path)]
         for directory in directories:
             makedirs(directory, exist_ok=True)
 
