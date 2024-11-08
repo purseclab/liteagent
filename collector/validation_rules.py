@@ -1,6 +1,3 @@
-
-# TODO Merge together the site and task into the same parameter
-
 VALIDATION_RULES = {
     'skyvern': {
         'required': ['site', 'task'],

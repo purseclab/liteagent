@@ -36,7 +36,7 @@ def setup_logger(name: str) -> logging.Logger:
     logs_dir = os.path.join(root_dir, "logs")
     os.makedirs(logs_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    log_file = os.path.join(logs_dir, f"multion-{timestamp}.log")
+    log_file = os.path.join(logs_dir, f"shovels-{timestamp}.log")
     fh = logging.FileHandler(log_file)
     fh.setFormatter(formatter)
     logger.addHandler(fh)
