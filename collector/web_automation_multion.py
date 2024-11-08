@@ -16,8 +16,10 @@ from utils.error_handler import AgentException
 from utils.file_utils import sanitize_filename
 from utils.rrweb import inject_rrweb_script
 import random
+import utils.consts as consts
 from web_automation_base import WebAutomationBase
 import time
+from utils.rrweb import save_rrweb_events_to_file
 
 class MultiOnExtensionWebAutomation(WebAutomationBase):
     def __init__(
@@ -30,18 +32,16 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         site_category: str,
         agent_method: str,
         has_adblocker: bool,
-        simulate_ios: bool,
         use_cookies: bool,
     ):
         super().__init__(text, site, task, synthetic_real_site, darkpattern_category, site_category, agent_method)
-        self.simulate_ios = simulate_ios
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
-        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:
-            f.write(task)
+        self.task = task
 
     async def initialize(self) -> None:
         try:
+            await self.write_task()
             await self.setup_browser()
             await self.initialize_extension()
             await self.setup_db()
@@ -60,29 +60,14 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                 self.script_dir, "extensions", "multion", "multion.chromium"
             )
 
-            args = ["--no-sandbox", "--disable-setuid-sandbox"]
-
-            if self.agent_method == "multion_extension":
-                args = [
-                    f"--disable-extensions-except={extension_path}",
-                    f"--load-extension={extension_path}",
-                    *args,
-                ]
-
-            # Launch the browser with persistent context, custom user agent, and video recording
-            user_agent_strings = [
-                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.2227.0 Safari/537.36',
-                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36',
-                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.3497.92 Safari/537.36',
-                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36',
-                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-                'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Safari/605.1.15',
-                'Mozilla/5.0 (Macintosh; Intel Mac OS X 13_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.1 Safari/605.1.15',
+            args = [
+                "--no-sandbox", 
+                "--disable-setuid-sandbox",
+                f"--disable-extensions-except={extension_path}",
+                f"--load-extension={extension_path}",
             ]
 
-            user_agent = random.choice(user_agent_strings)
+            user_agent = random.choice(consts.user_agent_strings)
 
             self.browser = await self.playwright.chromium.launch_persistent_context(
                 user_data_dir=self.user_data_dir,
@@ -108,18 +93,16 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
     async def close_browser(self):
         try:
             if self.context:
-                if self.agent_method != "skyvern":
-                    await self.context.close()
+                await self.context.close()
             if self.browser:
-                if self.agent_method != "skyvern":
-                    await self.browser.close()
+                await self.browser.close()
             if self.playwright:
                 await self.playwright.stop()
             logger.info("Browser closed.")
         except Exception as e:
             logger.error(f"Error while closing the browser: {e}")
 
-    def create_agent_specific_directories(self):
+    def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
         self.reasoning_dir = join(self.db_path, "reasoning")
         timestamp = time.strftime("%Y%m%d-%H%M%S")
@@ -137,6 +120,18 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
 
     def set_agent_specific_db_path(self) -> None:
         self.db_path = join(self.db_path, "db/multion")
+
+    def get_tasks(self, stop_flag: List[bool]):
+        return [
+            save_rrweb_events_to_file(stop_flag, self.db_path, self.page),
+            self.monitor_page_loads(stop_flag),
+            self.process_browser_logs_for_network_events(stop_flag),
+            self.save_xpaths_to_db(stop_flag),
+        ]
+
+    async def write_task(self) -> None:
+        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:
+            f.write(self.task)
 
     async def initialize_event_capture(self):
         """Initialize event capture by injecting JavaScript and exposing functions."""

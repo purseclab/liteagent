@@ -13,7 +13,7 @@
                 "--synthetic-site", "",
                 "--site-category", "custom_human",
                 "--darkpattern-category", "",
-                "--agent-method", "multion_extension",
+                "--agent-method", "human",
                 "--concurrency", "1",
                 "--total-tasks", "1",
                 "--timeout", "180",

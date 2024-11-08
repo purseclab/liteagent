@@ -70,6 +70,12 @@ class WebAutomationBase(ABC):
     @abstractmethod
     def set_agent_specific_db_path(self) -> None:
         """Make db path specific to the agent method"""
+        pass
+
+    @abstractmethod
+    def get_tasks(self, stop_flag: List[bool]):
+        """Get coroutines to run specific to the agent method"""
+        pass
 
     def set_db_paths(self, darkpattern_category: str, site_category: str):
         """Set up database paths based on common conditions."""

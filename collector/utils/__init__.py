@@ -1,3 +1,3 @@
 from . import logging
 
-logger = logging.setup_logger(name="multion")
+logger = logging.setup_logger(name="shovels")

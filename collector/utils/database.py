@@ -29,6 +29,7 @@ class XPathDatabaseManager:
             f"Database schema initialized for table: {ClickedElement.__tablename__}"
         )
 
+    # TODO Make this generic rather than including MultiOn stuff
     @staticmethod
     async def inject_javascript(context) -> None:
         """Inject JavaScript into the browser context to capture events."""

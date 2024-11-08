@@ -29,19 +29,8 @@ async def main(args):
         web_automation = create_web_automation(args)
         await web_automation.initialize()
 
-        # Define tasks to run concurrently
-        tasks = [
-            asyncio.create_task(
-                save_rrweb_events_to_file(
-                    stop_flag, web_automation.db_path, web_automation.page
-                )
-            ),
-            asyncio.create_task(web_automation.monitor_page_loads(stop_flag)),
-            asyncio.create_task(
-                web_automation.process_browser_logs_for_network_events(stop_flag)
-            ),
-            asyncio.create_task(web_automation.save_xpaths_to_db(stop_flag)),
-        ]
+        task_coroutines = web_automation.get_tasks(stop_flag)
+        tasks = [asyncio.create_task(coroutine) for coroutine in task_coroutines]
 
         # Set a timeout handler for the task
         if platform.system() != "Windows":  # No SIGALRM on Windows
@@ -87,18 +76,6 @@ async def main(args):
             # Use shield to ensure critical cleanup tasks are not cancelled
             await asyncio.shield(web_automation.close_browser())
             await asyncio.shield(web_automation.database_manager.close())
-            await asyncio.gather(
-                convert_video_to_mp4(web_automation.video_dir, web_automation.db_path),
-                (
-                    vlm_crawl_analysis(
-                        web_automation.crawls_dir,
-                        web_automation.comparison_dir,
-                        web_automation.screenshots_taken_at_crawl_time_dir,
-                    )
-                    if args.analyze_crawled_files_with_vlm
-                    else asyncio.sleep(0)
-                ),
-            )
         except Exception as e:
             logger.exception(f"Error during resource cleanup: {e}")
 
