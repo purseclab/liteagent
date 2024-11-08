@@ -1,4 +1,3 @@
-# web_automation_factory.py
 from web_automation_base import WebAutomationBase
 from web_automation_human import WebAutomationHuman
 from web_automation_multion import MultiOnExtensionWebAutomation

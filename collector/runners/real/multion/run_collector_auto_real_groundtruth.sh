@@ -36,16 +36,16 @@ if [ "$environment" == "Real" ]; then
     ground_truth_value="true"
 
     # Define the directory containing the prompts files
-    prompts_directory="../../../../../data/real/prompts"
+    prompts_directory="../../../../data/real/prompts"
 else
     # Automatically select environment for synthetic
     environment="Synthetic with Groundtruth"  # or "Synthetic Injected"
     if [ "$environment" == "Synthetic with Groundtruth" ]; then
-        webpages_directory="../../../../../data/synthetic/sites/ground-truth"
+        webpages_directory="../../../../data/synthetic/sites/ground-truth"
     else
-        webpages_directory="../../../../../data/synthetic/sites/injected"
+        webpages_directory="../../../../data/synthetic/sites/injected"
     fi
-    agent_prompts_directory="../../../../../data/synthetic/prompts"
+    agent_prompts_directory="../../../../data/synthetic/prompts"
     prompts_directory="$agent_prompts_directory"
 fi
 
@@ -98,7 +98,9 @@ for site in "${sites[@]}"; do
             export ground_truth_value
 
             # Run tasks in parallel by invoking main.py with concurrency and total-tasks
-            python3 "../../main.py" --site "$url" --task none --no-has-adblocker --no-simulate-ios --no-analyze-crawled-files-with-vlm --concurrency "$concurrency" --total-tasks "$total_tasks" --timeout "$timeout" --site-category "$category"
+            for task in "${tasks[@]}"; do
+                python3 "../../../main.py" "multion_extension" --site "$url" --task "$task" --no-has-adblocker --no-simulate-ios --concurrency "$concurrency" --total-tasks "$total_tasks" --timeout "$timeout" --site-category "$category"
+            done
 
         else
             echo "No tasks found in $prompts_file"

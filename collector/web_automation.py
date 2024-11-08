@@ -17,7 +17,6 @@ import utils.config as _
 from db_model import create_clicked_element_class
 from utils import logger
 from utils.cookies import load_cookies, save_cookies
-from utils.crawler import run_crawler
 from utils.database import XPathDatabaseManager
 from utils.error_handler import AgentException
 from utils.file_utils import get_new_db_path, sanitize, sanitize_filename, shorten_url
