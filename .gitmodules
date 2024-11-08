@@ -1,6 +1,3 @@
-[submodule "multion"]
-	path = agents/closed-source/multion-runner
-	url = git@github.com:multion-devin/multion-runner.git
 [submodule "agents/open-source/skyvern"]
 	path = agents/open-source/skyvern
 	url = git@github.com:multion-devin/skyvern-runner.git
