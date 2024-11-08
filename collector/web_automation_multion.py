@@ -1,25 +1,23 @@
 import asyncio
 import json
+import random
+import time
 from os import getenv, makedirs
 from os.path import basename, join
 from typing import List
 
+import utils.consts as consts
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from scrapy.http import HtmlResponse
 from scrapy.selector import Selector
-
-import utils.config as _
-from utils import logger
 from utils.cookies import load_cookies, save_cookies
 from utils.error_handler import AgentException
 from utils.file_utils import sanitize_filename
-from utils.rrweb import inject_rrweb_script
-import random
-import utils.consts as consts
+from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from web_automation_base import WebAutomationBase
-import time
-from utils.rrweb import save_rrweb_events_to_file
+
+from utils import logger
 
 
 class MultiOnExtensionWebAutomation(WebAutomationBase):

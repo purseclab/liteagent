@@ -1,8 +1,9 @@
-import os
-import sys
 import json
-import pytest
+import os
 import subprocess
+import sys
+
+import pytest
 
 # Hardcoded data directory
 HARDCODED_DATA_DIR = os.path.abspath(

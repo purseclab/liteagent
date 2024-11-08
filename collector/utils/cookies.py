@@ -1,13 +1,11 @@
 import json
+import os
 from os.path import exists, join
-from urllib.parse import urlparse
 
 from playwright.async_api import Browser, BrowserContext
+from utils.file_utils import sanitize_filename
 
 from . import logger
-import json
-import os
-from utils.file_utils import sanitize_filename
 
 
 async def load_cookies(

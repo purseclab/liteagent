@@ -1,5 +1,4 @@
 import asyncio
-import time
 from sqlite3 import OperationalError
 from typing import Any, List
 

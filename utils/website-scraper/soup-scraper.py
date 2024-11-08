@@ -1,11 +1,12 @@
-import os
-import csv
 import asyncio
+import base64
+import csv
+import os
+import sys
+from urllib.parse import urljoin, urlparse
+
 from aiohttp import ClientSession
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin, urlparse
-import base64
-import sys
 
 
 # Ensure the URL has a scheme (http/https)

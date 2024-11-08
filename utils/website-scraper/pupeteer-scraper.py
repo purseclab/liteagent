@@ -1,12 +1,13 @@
-import os
-import csv
 import asyncio
+import base64
+import csv
+import os
+import sys
+from urllib.parse import urlparse
+
+import aiofiles
 from pyppeteer import launch
 from pyppeteer.errors import NetworkError
-from urllib.parse import urlparse
-import base64
-import sys
-import aiofiles
 
 
 # Ensure the URL has a scheme (http/https)

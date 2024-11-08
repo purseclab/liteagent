@@ -1,53 +1,21 @@
-from web_automation_base import WebAutomationBase
 import asyncio
 import json
+import time
 from os import getenv, makedirs
-from os.path import basename, dirname, join, realpath, exists
+from os.path import dirname, exists, join
 from typing import List
 
-from pathlib import Path
-from playwright.async_api import TimeoutError as PlaywrightTimeoutError
-from playwright.async_api import async_playwright
-from scrapy.http import HtmlResponse
-from scrapy.selector import Selector
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.ext.asyncio import create_async_engine
-from urllib.parse import urlparse
-
-import redis
-from os.path import join
-import requests
-import utils.config as _
-from db_model import create_clicked_element_class
-from utils import logger
-from utils.cookies import load_cookies, save_cookies
-from utils.crawler import run_crawler
-from utils.database import XPathDatabaseManager
-from utils.error_handler import AgentException
-from utils.rrweb import inject_rrweb_script
-import time
-import random
-import asyncio
-from utils.rrweb import save_rrweb_events_to_file
-import json
-from os import getenv, makedirs
-from os.path import basename, join
-from typing import List
-
-from playwright.async_api import TimeoutError as PlaywrightTimeoutError
-from playwright.async_api import async_playwright
-
-import utils.config as _
-from utils import logger
-import utils.consts as consts
-from utils.error_handler import AgentException
-from utils.rrweb import inject_rrweb_script
-import random
-from web_automation_base import WebAutomationBase
-import time
-from utils.rrweb import save_rrweb_events_to_file
 import litellm
+import redis
+import requests
+from playwright.async_api import TimeoutError as PlaywrightTimeoutError
+from playwright.async_api import async_playwright
+from utils.error_handler import AgentException
 from utils.file_utils import sanitize
+from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
+from web_automation_base import WebAutomationBase
+
+from utils import logger
 
 
 class SkyvernWebAutomation(WebAutomationBase):

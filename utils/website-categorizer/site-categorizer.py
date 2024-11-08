@@ -1,10 +1,11 @@
 import csv
-import os
 import json
-from litellm import completion
-from dotenv import load_dotenv
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from dotenv import load_dotenv
+from litellm import completion
 
 """
 Categorizes sites into site category and processes real and synthetic sites differently.

@@ -1,9 +1,10 @@
-import os
-import sys
-import json
 import difflib
-import pytest
+import json
+import os
 import subprocess
+import sys
+
+import pytest
 
 HARDCODED_DATA_DIR = os.path.abspath(
     os.path.join(

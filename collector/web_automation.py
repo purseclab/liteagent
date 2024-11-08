@@ -1,28 +1,28 @@
 import asyncio
 import json
+import random
+import time
 from os import getenv, makedirs
 from os.path import basename, dirname, join, realpath
-from typing import List
-
 from pathlib import Path
+from typing import List
+from urllib.parse import urlparse
+
+from db_model import create_clicked_element_class
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from scrapy.http import HtmlResponse
 from scrapy.selector import Selector
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
-from urllib.parse import urlparse
-
-import utils.config as _
-from db_model import create_clicked_element_class
-from utils import logger
 from utils.cookies import load_cookies, save_cookies
 from utils.database import XPathDatabaseManager
 from utils.error_handler import AgentException
-from utils.file_utils import get_new_db_path, sanitize, sanitize_filename, shorten_url
+from utils.file_utils import (get_new_db_path, sanitize, sanitize_filename,
+                              shorten_url)
 from utils.rrweb import inject_rrweb_script
-import time
-import random
+
+from utils import logger
 
 
 class WebAutomation:

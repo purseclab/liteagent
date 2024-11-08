@@ -1,6 +1,7 @@
-import boto3
 import json
 import sys
+
+import boto3
 
 
 def get_top_level_directories(bucket_name, subdirectory):

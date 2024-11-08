@@ -1,17 +1,16 @@
 import argparse
 import asyncio
-import sys
 import platform
 import signal
-from utils import logger
+import sys
+
+from dotenv import load_dotenv
 from utils.error_handler import stop_flag, timeout_handler
 from utils.logging import print_browser_and_js_logs
-from utils.rrweb import save_rrweb_events_to_file
-from utils.vlm import convert_video_to_mp4, vlm_crawl_analysis
-from web_automation import WebAutomation
 from validate import validate_args
 from web_automation_factory import create_web_automation
-from dotenv import load_dotenv
+
+from utils import logger
 
 
 async def run_task_with_semaphore(args, semaphore):

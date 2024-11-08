@@ -1,9 +1,9 @@
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
 import os
 import sys
-from math import ceil
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
 
 
 def load_data(real_csv_path, synthetic_csv_path):

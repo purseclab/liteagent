@@ -1,5 +1,5 @@
-import os
 import csv
+import os
 import subprocess
 import sys
 from urllib.parse import urlparse

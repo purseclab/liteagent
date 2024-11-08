@@ -1,10 +1,11 @@
-import pandas as pd
-import aiohttp
 import asyncio
-import os
-import sys
 import csv
 import logging
+import os
+import sys
+
+import aiohttp
+import pandas as pd
 from aiohttp import ClientTimeout
 from bs4 import BeautifulSoup
 

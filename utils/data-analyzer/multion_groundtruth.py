@@ -1,6 +1,6 @@
+import csv
 import os
 import sqlite3
-import csv
 from collections import defaultdict
 
 # Constants

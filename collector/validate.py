@@ -1,4 +1,5 @@
 from argparse import ArgumentParser
+
 from validation_rules import VALIDATION_RULES
 
 

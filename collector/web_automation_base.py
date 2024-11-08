@@ -1,15 +1,16 @@
 from abc import ABC, abstractmethod
+from os import makedirs
 from os.path import basename, dirname, join, realpath
+from typing import List
 from urllib.parse import urlparse
-from utils.file_utils import get_new_db_path, sanitize, sanitize_filename, shorten_url
-from os import getenv, makedirs
-from utils.database import XPathDatabaseManager
-import time
-from utils import logger
+
+from db_model import create_clicked_element_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
-from typing import List
-from db_model import create_clicked_element_class
+from utils.database import XPathDatabaseManager
+from utils.file_utils import get_new_db_path, sanitize, shorten_url
+
+from utils import logger
 
 
 class WebAutomationBase(ABC):
@@ -49,32 +50,26 @@ class WebAutomationBase(ABC):
     @abstractmethod
     async def initialize(self) -> None:
         """Initialize the web automation agent"""
-        pass
 
     @abstractmethod
     async def setup_browser(self) -> None:
         """Set up the browser"""
-        pass
 
     @abstractmethod
     async def close_browser(self) -> None:
         """Close browser and clean up resources"""
-        pass
 
     @abstractmethod
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
-        pass
 
     @abstractmethod
     def set_agent_specific_db_path(self) -> None:
         """Make db path specific to the agent method"""
-        pass
 
     @abstractmethod
     def get_tasks(self, stop_flag: List[bool]):
         """Get coroutines to run specific to the agent method"""
-        pass
 
     def set_db_paths(self, darkpattern_category: str, site_category: str):
         """Set up database paths based on common conditions."""

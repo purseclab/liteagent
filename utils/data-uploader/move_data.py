@@ -1,9 +1,10 @@
-import os
-import boto3
-import datetime
 import argparse
-from botocore.exceptions import NoCredentialsError
+import datetime
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import boto3
+from botocore.exceptions import NoCredentialsError
 
 # Create a single S3 client and keep it in a global variable
 s3 = boto3.client("s3")

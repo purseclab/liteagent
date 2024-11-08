@@ -1,7 +1,8 @@
-import boto3
 import os
-from botocore.exceptions import NoCredentialsError, ClientError
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import boto3
+from botocore.exceptions import ClientError, NoCredentialsError
 
 
 def download_file(s3, bucket_name, file_name, local_file_path):

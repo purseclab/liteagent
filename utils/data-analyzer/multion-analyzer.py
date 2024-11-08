@@ -1,10 +1,10 @@
-import os
-import csv
 import argparse
+import csv
+import sys
 from pathlib import Path
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-import sys
 
 
 def calculate_cosine_similarity(lines, threshold=0.8):

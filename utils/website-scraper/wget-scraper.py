@@ -1,8 +1,9 @@
-import os
+import asyncio
 import csv
+import os
 import sys
 from urllib.parse import urlparse
-import asyncio
+
 import aiofiles
 
 

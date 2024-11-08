@@ -2,7 +2,6 @@ from web_automation_base import WebAutomationBase
 from web_automation_human import WebAutomationHuman
 from web_automation_multion import MultiOnExtensionWebAutomation
 from web_automation_skyvern import SkyvernWebAutomation
-from utils.error_handler import AgentException
 
 
 def create_web_automation(args) -> WebAutomationBase:
