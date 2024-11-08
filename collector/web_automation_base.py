@@ -14,7 +14,6 @@ from db_model import create_clicked_element_class
 class WebAutomationBase(ABC):
     def __init__(
         self,
-        text: str,
         site: str,
         task: str,
         synthetic_real_site: str,
@@ -22,9 +21,8 @@ class WebAutomationBase(ABC):
         site_category: str,
         agent_method: str,
     ):
-        self.text = text
         self.original_site = site
-        self.site = site
+        self.site = site  # TODO Have better naming for this, since the self.site becomes the sanitized site, causing bugs
         self.script_dir = dirname(realpath(__file__))
         self.task = task
         self.synthetic_real_site = synthetic_real_site  # TODO Unnecessary argument

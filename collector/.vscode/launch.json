@@ -8,16 +8,13 @@
             "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "args": [
-                "--site", "example.com",
-                "--task", "Buy shoes",
+                "skyvern",                    
+                "--site", "ubereats.com",
+                "--task", "Buy some fries",
                 "--synthetic-site", "",
                 "--site-category", "custom_human",
                 "--darkpattern-category", "",
-                "--agent-method", "human",
-                "--concurrency", "1",
-                "--total-tasks", "1",
-                "--timeout", "180",
-                "--use-cookies"
+                "--timeout", "180"
             ]
         }
     ]

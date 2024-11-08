@@ -24,7 +24,6 @@ from utils.rrweb import save_rrweb_events_to_file
 class WebAutomationHuman(WebAutomationBase):
     def __init__(
         self,
-        text: str,
         site: str,
         task: str,
         synthetic_real_site: str,
@@ -35,11 +34,10 @@ class WebAutomationHuman(WebAutomationBase):
         has_adblocker: bool,
         use_cookies: bool
     ):
-        super().__init__(text, site, task, synthetic_real_site, darkpattern_category, site_category, agent_method)
+        super().__init__(site, task, synthetic_real_site, darkpattern_category, site_category, agent_method)
         self.simulate_ios = simulate_ios
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
-        self.task = task
 
     async def initialize(self) -> None:
         try:

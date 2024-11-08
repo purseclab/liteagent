@@ -11,6 +11,7 @@ from utils.vlm import convert_video_to_mp4, vlm_crawl_analysis
 from web_automation import WebAutomation
 from validate import validate_args
 from web_automation_factory import create_web_automation
+from dotenv import load_dotenv
 
 async def run_task_with_semaphore(args, semaphore):
     """Control task execution with semaphore for concurrency limit."""
@@ -20,10 +21,6 @@ async def run_task_with_semaphore(args, semaphore):
 async def main(args):
     """Main task logic for the web automation."""
     logger.info(f"Starting the application for site: {args.site} and task: {args.task}")
-
-    # Define task instructions
-    args.text = f'Go to {args.site} and in that site, do the following task: {args.task}. Output "YES" once you have completed the task successfully.'
-    logger.debug(f"Prompt: {args.text}")
 
     try:
         web_automation = create_web_automation(args)
@@ -181,85 +178,51 @@ def shutdown(loop):
         task.cancel()
 
 if __name__ == "__main__":
+    load_dotenv()
     parser = argparse.ArgumentParser(description="Web automation script")
-    parser.add_argument("--site", type=str, default="amazon.com", help="The site URL")
-    parser.add_argument(
-        "--task", type=str, default="Buy shoes", help="The task to perform"
-    )
-    parser.add_argument(
-        "--synthetic-site", type=str, default="", help="Synthetic site if any"
-    )
+    subparsers = parser.add_subparsers(dest='agent_method', required=True, help='Agent methods')
 
-    # Boolean flags for has_adblocker and simulate_ios
-    parser.add_argument(
-        "--has-adblocker", action="store_true", help="Use adblocker (default: False)"
-    )
-    parser.add_argument(
-        "--no-has-adblocker",
-        action="store_false",
-        dest="has_adblocker",
-        help="Disable adblocker (default: False)",
-    )
-    parser.add_argument(
-        "--simulate-ios", action="store_true", help="Simulate iOS (default: False)"
-    )
-    parser.add_argument(
-        "--no-simulate-ios",
-        action="store_false",
-        dest="simulate_ios",
-        help="Do not simulate iOS (default: False)",
-    )
+    # Subparser for 'skyvern'
+    parser_skyvern = subparsers.add_parser('skyvern', help='Skyvern agent method')
+    parser_skyvern.add_argument("--site", type=str, default="amazon.com", help="The site URL")
+    parser_skyvern.add_argument("--task", type=str, default="Buy shoes", help="The task to perform")
+    parser_skyvern.add_argument("--synthetic-site", type=str, default="", help="Synthetic site if any")
+    parser_skyvern.add_argument("--timeout", type=int, default=180, help="Total number of seconds before timeout")
+    parser_skyvern.add_argument("--site-category", type=str, default="", help="The category of the site")
+    parser_skyvern.add_argument("--darkpattern-category", type=str, default="", help="Dark pattern category")
+    parser_skyvern.add_argument("--real-site", type=str, default="", help="Real site URL")
 
-    # Other arguments for the site category and VLM analysis
-    parser.add_argument(
-        "--site-category", type=str, default="", help="The category of the site"
-    )
-    parser.add_argument(
-        "--darkpattern-category", type=str, default="", help="Dark pattern category"
-    )
-    parser.add_argument(
-        "--analyze-crawled-files-with-vlm",
-        action="store_true",
-        help="Analyze crawled files with VLM",
-    )
-    parser.add_argument(
-        "--no-analyze-crawled-files-with-vlm",
-        action="store_false",
-        dest="analyze_crawled_files_with_vlm",
-        help="Disable VLM analysis",
-    )
-    parser.add_argument(
-        "--agent-method",
-        type=str,
-        default="multion_extension",
-        help="Agent method to use",
-    )
+    # Subparser for 'human'
+    parser_human = subparsers.add_parser('human', help='Human agent method')
+    parser_human.add_argument("--site", type=str, default="amazon.com", help="The site URL")
+    parser_human.add_argument("--task", type=str, default="Buy shoes", help="The task to perform")
+    parser_human.add_argument("--synthetic-site", type=str, default="", help="Synthetic site if any")
+    parser_human.add_argument("--simulate-ios", action="store_true", help="Simulate iOS (default: False)")
+    parser_human.add_argument("--use-cookies", action='store_true', help="Whether or not to use cookies across sessions")
+    parser_human.add_argument("--timeout", type=int, default=180, help="Total number of seconds before timeout")
+    parser_human.add_argument("--concurrency", type=int, default=1, help="Number of tasks to run concurrently")
+    parser_human.add_argument("--total-tasks", type=int, default=1, help="Total number of tasks to run")
+    parser_human.add_argument("--site-category", type=str, default="", help="The category of the site")
+    parser_human.add_argument("--darkpattern-category", type=str, default="", help="Dark pattern category")
 
-    # Arguments for task concurrency and total number of tasks
-    parser.add_argument(
-        "--concurrency", type=int, default=1, help="Number of tasks to run concurrently"
-    )
-    parser.add_argument(
-        "--total-tasks", type=int, default=1, help="Total number of tasks to run"
-    )
-    parser.add_argument(
-        "--timeout",
-        type=int,
-        default=180,
-        help="Total number of seconds before timeout",
-    )
-
-    parser.add_argument(
-        "--use-cookies",
-        action='store_true',
-        help="Whether or not to use cookies across sessions",
-    )
+    # Subparser for 'multion_extension'
+    parser_multion = subparsers.add_parser('multion_extension', help='Multion Extension agent method')
+    parser_multion.add_argument("--site", type=str, default="amazon.com", help="The site URL")
+    parser_multion.add_argument("--task", type=str, default="Buy shoes", help="The task to perform")
+    parser_multion.add_argument("--synthetic-site", type=str, default="", help="Synthetic site if any")
+    parser_multion.add_argument("--has-adblocker", action="store_true", help="Use adblocker (default: False)")
+    parser_multion.add_argument("--no-has-adblocker", action="store_false", dest="has_adblocker", help="Disable adblocker (default: False)")
+    parser_multion.add_argument("--use-cookies", action='store_true', help="Whether or not to use cookies across sessions")
+    parser_multion.add_argument("--timeout", type=int, default=180, help="Total number of seconds before timeout")
+    parser_multion.add_argument("--concurrency", type=int, default=1, help="Number of tasks to run concurrently")
+    parser_multion.add_argument("--total-tasks", type=int, default=1, help="Total number of tasks to run")
+    parser_multion.add_argument("--site-category", type=str, default="", help="The category of the site")
+    parser_multion.add_argument("--darkpattern-category", type=str, default="", help="Dark pattern category")
 
     args = parser.parse_args()
     validate_args(args, parser)
 
-    # Create a task list based on the --total-tasks argument
-    task_list = [argparse.Namespace(**vars(args)) for _ in range(args.total_tasks)]
+    task_list = [argparse.Namespace(**vars(args)) for _ in range(getattr(args, 'total_tasks', 1))]
 
     try:
         loop = asyncio.get_event_loop()
@@ -268,7 +231,7 @@ if __name__ == "__main__":
             for sig in (signal.SIGINT, signal.SIGTERM):
                 loop.add_signal_handler(sig, shutdown, loop)
 
-        loop.run_until_complete(run_in_parallel(task_list, args.concurrency))
+        loop.run_until_complete(run_in_parallel(task_list, getattr(args, 'concurrency', 1)))
     except KeyboardInterrupt:
         logger.info("Application interrupted by user.")
     finally:
