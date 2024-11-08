@@ -114,14 +114,19 @@ class SkyvernWebAutomation(WebAutomationBase):
             self.context = await self.browser.new_context()
             logger.info("Created a new browser context.")
 
-        # TODO Remove this part as Skyvern has its own logic to set up the pages
-        pages = self.context.pages
-        if pages:
-            self.page = pages[0]
-            logger.info("Using existing page.")
+        retry_attempts = 3
+        for attempt in range(retry_attempts):
+            pages = self.context.pages
+            if pages:
+                self.page = pages[0]
+                self.page.reload()  # This is a hotfix to ensure the database listeners listens
+                logger.info("Using existing page.")
+                break
+            else:
+                logger.info(f"No pages found. Retrying {attempt + 1}/{retry_attempts}...")
+                asyncio.sleep(10)
         else:
-            self.page = await self.context.new_page()
-            logger.info("Opened a new page.")
+            logger.error("Failed to retrieve pages after multiple attempts.")
 
     async def close_browser(self):
         # TODO You may also have to close the Skyvern running process

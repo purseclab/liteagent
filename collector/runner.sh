@@ -1,23 +1,5 @@
 #!/bin/bash
 
-# Ensure killing of all processes previously created
-pids=$(lsof -t -i:5001)
-
-# Debugging output to see what pids contains
-echo "PIDs on port 5001: $pids"
-
-# Check if the variable is non-empty
-if [ -n "$pids" ]; then
-    # Kill each PID individually
-    for pid in $pids; do
-        echo "Killing process with PID: $pid"
-        kill "$pid"
-    done
-    echo "All processes on port 5001 have been killed."
-else
-    echo "No processes found on port 5001."
-fi
-
 # Function to handle interrupt signal
 cleanup() {
     echo "Cleaning up..."
@@ -34,10 +16,8 @@ agent_method="${1:-multion_extension}"
 # Shift positional parameters to access other arguments if needed
 shift
 
-# Define the directory containing the prompts files
 prompts_directory="../data/real/prompts"
 
-# Create an array of categories based on the directories
 categories=()
 for category_dir in "$prompts_directory"/*; do
     category=$(basename "$category_dir")
