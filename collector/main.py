@@ -230,6 +230,15 @@ if __name__ == "__main__":
         "--synthetic-site", type=str, default="", help="Synthetic site if any"
     )
     parser_human.add_argument(
+        "--has-adblocker", action="store_true", help="Use adblocker (default: False)"
+    )
+    parser_human.add_argument(
+        "--no-has-adblocker",
+        action="store_false",
+        dest="has_adblocker",
+        help="Disable adblocker (default: False)",
+    )
+    parser_human.add_argument(
         "--simulate-ios", action="store_true", help="Simulate iOS (default: False)"
     )
     parser_human.add_argument(

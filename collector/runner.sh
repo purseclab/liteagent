@@ -28,8 +28,14 @@ cleanup() {
 # Trap the interrupt signal (Ctrl+C)
 trap cleanup SIGINT
 
+# Set agent_method to the first argument or default to 'multion_extension'
+agent_method="${1:-multion_extension}"
+
+# Shift positional parameters to access other arguments if needed
+shift
+
 # Define the directory containing the prompts files
-prompts_directory="../../../../../data/real/prompts"
+prompts_directory="../data/real/prompts"
 
 # Create an array of categories based on the directories
 categories=()
@@ -89,7 +95,7 @@ for site in "${sites[@]}"; do
             for task in "${tasks[@]}"; do
                 echo "Running task: $task"
                 
-                python3 "../../main.py" --agent-method "human" --site "$url" --task "$task" --no-has-adblocker --no-simulate-ios --no-analyze-crawled-files-with-vlm --concurrency "$concurrency" --total-tasks "$total_tasks" --timeout "$timeout" --site-category "$category"
+                python3 "main.py" "$agent_method" --site "$url" --task "$task" --timeout "$timeout" --site-category "$category" "$@"
             done
 
         else
