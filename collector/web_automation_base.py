@@ -85,8 +85,8 @@ class WebAutomationBase(ABC):
 
     def create_directories(self):
         """Create necessary directories for database"""
-        makedirs(self.db_directory_path, exist_ok=True)
         self.db_directory_path = get_new_db_path(self.db_directory_path)
+        makedirs(self.db_directory_path, exist_ok=True)
         self.video_dir = join(self.db_directory_path, "video")
         makedirs(self.video_dir, exist_ok=True)
 

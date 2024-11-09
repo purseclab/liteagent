@@ -18,21 +18,29 @@ def sanitize_filename(url: str) -> str:
     sanitized_url = re.sub(r"[^\w\-]", "_", sanitized_url)
     return sanitized_url[:100]
 
-
 def get_new_db_path(db_directory_path: str) -> str:
-    dirname, basename = path.split(db_directory_path)
+    dirname, basename = os.path.split(db_directory_path)
+
+    # Ensure the dirname exists
+    if not os.path.exists(dirname):
+        os.makedirs(dirname)
 
     pattern = re.escape(basename) + r"_(\d+)"
     max_num = 0
 
-    for file in listdir(dirname):
+    for file in os.listdir(dirname):
         match = re.match(pattern, file)
         if match:
             num = int(match.group(1))
             max_num = max(max_num, num)
-    new_db_path = path.join(dirname, basename, f"run_{max_num + 1}")
+    
+    new_db_path = os.path.join(dirname, f"{basename}_{max_num + 1}")
+    
+    # Ensure the new directory is created
+    if not os.path.exists(new_db_path):
+        os.makedirs(new_db_path)
+    
     return new_db_path
-
 
 def shorten_url(long_url):
     api_url = f"http://tinyurl.com/api-create.php?url={long_url}"
