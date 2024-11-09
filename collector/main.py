@@ -11,6 +11,7 @@ from validate import validate_args
 from web_automation_factory import create_web_automation
 
 from utils import logger
+from utils.file_utils import convert_video_to_mp4
 
 
 async def run_task_with_semaphore(args, semaphore):
@@ -51,63 +52,19 @@ async def main(args):
 
     except asyncio.TimeoutError:
         logger.exception("The operation timed out.")
-        sys.exit(1)
+        raise
     except ValueError as e:
         logger.exception(f"Value error: {e}")
-        sys.exit(1)
+        raise
     except RuntimeError as e:
         logger.exception(f"Runtime error: {e}")
-        sys.exit(1)
+        raise
     except Exception as e:
         logger.exception(f"An unexpected error occurred: {e}")
-        sys.exit(1)
+        raise
     finally:
-        if isinstance(e, asyncio.TimeoutError):
-            logger.info("Timeout occurred. Performing cleanup tasks...")
-        elif isinstance(e, KeyboardInterrupt):
-            logger.info("Shutdown signal received. Performing cleanup tasks...")
-        else:
-            logger.info("Performing cleanup tasks due to an error...")
-
-        # Safely close resources during cleanup
-        try:
-            # Use shield to ensure critical cleanup tasks are not cancelled
-            await asyncio.shield(web_automation.close_browser())
-            await asyncio.shield(web_automation.database_manager.close())
-        except Exception as e:
-            logger.exception(f"Error during resource cleanup: {e}")
-
-        # Cancel all remaining tasks except the current one
-        pending_tasks = [
-            t for t in asyncio.all_tasks() if t is not asyncio.current_task()
-        ]
-
-        # Cancel tasks in a controlled manner
-        for task in pending_tasks:
-            task.cancel()
-
-        # Wait for all tasks to finish with a timeout to avoid hanging
-        done, pending = await asyncio.wait(
-            pending_tasks, timeout=5, return_when=asyncio.ALL_COMPLETED
-        )
-
-        # Log any exceptions during task completion
-        for task in done:
-            try:
-                exc = task.exception()
-                if exc and not isinstance(exc, asyncio.CancelledError):
-                    logger.exception(f"Error in task: {exc}")
-            except asyncio.CancelledError:
-                pass
-            except Exception as e:
-                logger.exception(f"Error when checking task exception: {e}")
-
-        if pending:
-            logger.warning(
-                f"Some tasks did not finish within the timeout: {len(pending)}"
-            )
-
-        logger.info("Cleanup completed.")
+        # Call cleanup_tasks instead of duplicating cleanup code
+        await cleanup_tasks(web_automation, [])
 
 
 async def cleanup_tasks(web_automation, pending_tasks):
@@ -115,9 +72,9 @@ async def cleanup_tasks(web_automation, pending_tasks):
     logger.info("Closing database and browser resources...")
 
     try:
-        # Properly close the browser and database
         await asyncio.shield(web_automation.close_browser())
         await asyncio.shield(web_automation.database_manager.close())
+        await asyncio.shield(convert_video_to_mp4(web_automation.video_dir, web_automation.db_directory_path))
     except Exception as e:
         logger.exception(f"Error during resource cleanup: {e}")
 
