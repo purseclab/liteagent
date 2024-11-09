@@ -186,6 +186,8 @@ def shutdown(loop):
 
 if __name__ == "__main__":
     load_dotenv()
+
+    # TODO Move the parsers logic into its own file
     parser = argparse.ArgumentParser(description="Web automation script")
     subparsers = parser.add_subparsers(
         dest="agent_method", required=True, help="Agent methods"
@@ -198,9 +200,6 @@ if __name__ == "__main__":
     )
     parser_skyvern.add_argument(
         "--task", type=str, default="Buy shoes", help="The task to perform"
-    )
-    parser_skyvern.add_argument(
-        "--synthetic-site", type=str, default="", help="Synthetic site if any"
     )
     parser_skyvern.add_argument(
         "--timeout",
@@ -225,9 +224,6 @@ if __name__ == "__main__":
     )
     parser_human.add_argument(
         "--task", type=str, default="Buy shoes", help="The task to perform"
-    )
-    parser_human.add_argument(
-        "--synthetic-site", type=str, default="", help="Synthetic site if any"
     )
     parser_human.add_argument(
         "--has-adblocker", action="store_true", help="Use adblocker (default: False)"

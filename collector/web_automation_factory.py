@@ -14,7 +14,6 @@ def create_web_automation(args) -> WebAutomationBase:
                 darkpattern_category=args.darkpattern_category,
                 use_cookies=args.use_cookies,
                 agent_method=agent_method,
-                synthetic_real_site=args.synthetic_site,
                 has_adblocker=args.has_adblocker,
                 site_category=args.site_category,
             )
@@ -25,7 +24,6 @@ def create_web_automation(args) -> WebAutomationBase:
                 darkpattern_category=args.darkpattern_category,
                 use_cookies=args.use_cookies,
                 agent_method=agent_method,
-                synthetic_real_site=args.synthetic_site,
                 has_adblocker=args.has_adblocker,
                 simulate_ios=args.simulate_ios,
                 site_category=args.site_category,
@@ -36,7 +34,6 @@ def create_web_automation(args) -> WebAutomationBase:
                 task=args.task,
                 darkpattern_category=args.darkpattern_category,
                 agent_method=agent_method,
-                synthetic_real_site=args.synthetic_site,
                 site_category=args.site_category,
                 real_site=args.real_site,
             )

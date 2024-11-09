@@ -24,7 +24,6 @@ class SkyvernWebAutomation(WebAutomationBase):
         self,
         site: str,
         task: str,
-        synthetic_real_site: str,
         darkpattern_category: str,
         site_category: str,
         agent_method: str,
@@ -33,24 +32,15 @@ class SkyvernWebAutomation(WebAutomationBase):
         super().__init__(
             site,
             task,
-            synthetic_real_site,
             darkpattern_category,
             site_category,
             agent_method,
         )
 
         self.real_site = real_site
-        self.sanitized_task = sanitize(self.task)
 
-        # TODO Merge together the site types (since localhost is not supported on skyvern)
-        self.sanitized_site = sanitize(self.site)
-        self.sanitized_real_site = sanitize(real_site)
-        self.payload_path = self.generate_payload_path()
-        self.file_path = self.generate_file_path()
-        makedirs(dirname(self.file_path), exist_ok=True)
-        self.skyvern_path = join(self.script_dir, "agents/skyvern")
 
-    # TODO This is not exactly an initialize script (can be renamed to "run" or __call__)
+    # TODO This is not exactly an initialize script (can be renamed to "run" or __call__) potentially to treat initialize as if I am calling it
     async def initialize(self):
         try:
             await self.write_task()
@@ -72,13 +62,13 @@ class SkyvernWebAutomation(WebAutomationBase):
             raise
 
     async def setup_skyvern(self):
-        if exists(self.file_path):
-            with open(self.file_path) as file:
+        if exists(self.payload_path):
+            with open(self.payload_path) as file:
                 payload = json.load(file)
         else:
             task_json = self.get_task_details()
             if not task_json:
-                print("Error: No valid task details obtained.")
+                logger.error("Error: No valid task details obtained.")
                 return
 
             navigation_goal = task_json.get("navigation_goal")
@@ -88,7 +78,7 @@ class SkyvernWebAutomation(WebAutomationBase):
                 navigation_goal, data_extraction_goal, navigation_payload
             )
 
-            print(f"Payload: {json.dumps(payload, indent=2)}")
+            logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
             
             self.save_payload_to_file(payload)
 
@@ -96,9 +86,9 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     async def run_skyvern(self):
         try:
-            process = subprocess.Popen(
+            subprocess.Popen(
                 ["./run_skyvern.sh"],
-                cwd=self.skyvern_path
+                cwd=join(self.script_dir, "agents/skyvern")
             )
             logger.info("Started run_skyvern.sh script successfully.")
         except subprocess.CalledProcessError as e:
@@ -145,28 +135,23 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error("Failed to retrieve pages after multiple attempts.")
 
     async def close_browser(self):
+        # TODO Killing port 8000 is eqivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
         try:
-            if self.context:
-                await self.context.close()
-            if self.browser:
-                await self.browser.close()
-            if self.playwright:
-                await self.playwright.stop()
-            # Kill process on port 8000
             subprocess.run(["fuser", "-k", "8000/tcp"])
-            logger.info("Browser closed and process on port 8000 killed.")
+            logger.info("Port 8000 killed.")
         except Exception as e:
             logger.error(f"Error while closing the browser or killing the process: {e}")
 
     def create_agent_specific_directories(self) -> None:
-        pass
+        self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")
+        makedirs(dirname(self.payload_path), exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
-        self.db_path = join(self.db_path, "db/skyvern")
+        self.db_directory_path = join(self.db_directory_path, "db/skyvern")
 
     def get_tasks(self, stop_flag: List[bool]):
         return [
-            save_rrweb_events_to_file(stop_flag, self.db_path, self.page),
+            save_rrweb_events_to_file(stop_flag, self.db_directory_path, self.page),
             self.monitor_page_loads(stop_flag),
             self.save_xpaths_to_db(stop_flag),
         ]
@@ -288,7 +273,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         return payload
 
     def save_payload_to_file(self, payload):
-        with open(self.file_path, "w") as file:
+        with open(self.payload_path, "w") as file:
             json.dump(payload, file, indent=4)
 
     def get_task_details(self):
@@ -331,7 +316,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         try:
             json_response = json.loads(response["choices"][0]["message"]["content"])
         except json.JSONDecodeError:
-            print("Error: Invalid JSON response")
+            logger.error("Error: Invalid JSON response returned from LLM")
             # Attempt to clean the response
             response = litellm.completion(
                 model="gpt-3.5-turbo",
@@ -353,7 +338,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             try:
                 json_response = json.loads(response["choices"][0]["message"]["content"])
             except json.JSONDecodeError:
-                print("Error: Invalid JSON response after cleaning")
+                logger.error("Error: Invalid JSON response returned from LLM after cleaning process")
                 return {}
 
         return json_response
@@ -363,42 +348,9 @@ class SkyvernWebAutomation(WebAutomationBase):
         while time.time() - start_time < timeout:
             count = int(self.r.get("callback_count") or 0)
             if count > self.initial_count:
-                print(f"Callback count updated: {count}")
+                logger.info(f"Callback count updated: {count}")
                 break  # Changed from return count to break
             time.sleep(check_interval)
         else:
-            print(f"Timeout waiting for callback count to update")
+            logger.error(f"Timeout waiting for callback count to update")
         return int(self.r.get("callback_count") or 0)  # Ensures final count is returned
-
-    # TODO use the constructor methods of the ABC class instead of defining it again here
-    def generate_file_path(self):
-        if (
-            self.real_site
-        ):  # TODO Change naming since this is confusing (Puts my payloads into the real_site even though I call "real" == "synthetic"). Also, this type of logic is no longer required.
-            path = join(
-                self.script_dir,
-                "../data",
-                "synthetic/payloads",
-                self.sanitized_real_site,
-            )
-        else:
-            path = join(
-                self.script_dir, "../data", "real/payloads", self.sanitized_site
-            )
-
-        return join(path, f"{self.sanitized_task}.json")
-
-    def generate_payload_path(self):
-        if self.real_site:
-            path = join(
-                self.script_dir,
-                "../data",
-                "synthetic/payloads",
-                self.sanitized_real_site,
-            )
-        else:
-            path = join(
-                self.script_dir, "../data", "real/payloads", self.sanitized_site
-            )
-
-        return join(path, f"{self.sanitized_task}.json")

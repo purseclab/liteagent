@@ -18,86 +18,78 @@ class WebAutomationBase(ABC):
         self,
         site: str,
         task: str,
-        synthetic_real_site: str,
         darkpattern_category: str,
         site_category: str,
         agent_method: str,
     ):
         self.original_site = site
-        self.site = site  # TODO Have better naming for this, since the self.site becomes the sanitized site, causing bugs
         self.script_dir = dirname(realpath(__file__))
         self.task = task
-        self.synthetic_real_site = synthetic_real_site  # TODO Unnecessary argument
+        self.sanitized_task = sanitize(task)
         self.agent_method = agent_method
-        if self.synthetic_real_site:
-            self.site = sanitize(self.synthetic_real_site)
-        self.playwright = None
-        self.browser = None
-        self.context = None
-        self.page = None
 
-        self.db_path = join(self.script_dir, "../", "data")
+        self.playwright = self.browser = self.context = self.page = None
+
+        self.db_directory_path = join(self.script_dir, "../", "data")
         parsed_url = urlparse(self.original_site)
         self.domain = parsed_url.netloc
+
         self.sanitized_domain = sanitize(self.domain)
         if len(site) > 100:
             site = shorten_url(self.original_site)
-        self.site = sanitize(site)
-        self.set_db_paths(darkpattern_category, site_category)
+        self.sanitized_site = sanitize(site)
+        
+        self.set_db_path(darkpattern_category, site_category)
         self.create_directories()
         self.initialize_db()
 
     @abstractmethod
     async def initialize(self) -> None:
         """Initialize the web automation agent"""
+        pass
 
     @abstractmethod
     async def setup_browser(self) -> None:
         """Set up the browser"""
+        pass
 
     @abstractmethod
     async def close_browser(self) -> None:
         """Close browser and clean up resources"""
+        pass
 
     @abstractmethod
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
+        pass
 
     @abstractmethod
     def set_agent_specific_db_path(self) -> None:
         """Make db path specific to the agent method"""
+        pass
 
     @abstractmethod
     def get_tasks(self, stop_flag: List[bool]):
         """Get coroutines to run specific to the agent method"""
+        pass
 
-    def set_db_paths(self, darkpattern_category: str, site_category: str):
+    def set_db_path(self, darkpattern_category: str, site_category: str):
         """Set up database paths based on common conditions."""
-        if darkpattern_category:
-            self.db_path = join(self.db_path, darkpattern_category)
-        elif getattr(self, "has_adblocker", False):
-            self.db_path = join(self.db_path, "adblocked")
-        else:
-            self.db_path = join(self.db_path, "ground-truth")
-
-        if site_category:
-            self.db_path = join(self.db_path, site_category)
-
-        if self.synthetic_real_site:
-            self.db_path = join(self.db_path, "synthetic")
-        else:
-            self.db_path = join(self.db_path, "real")
-
         self.set_agent_specific_db_path()
+        if getattr(self, "has_adblocker", False):
+            self.db_directory_path = join(self.db_directory_path, "adblocked")
+        if site_category:
+            self.db_directory_path = join(self.db_directory_path, site_category)
+        if darkpattern_category:
+            self.db_directory_path = join(self.db_directory_path, darkpattern_category)
+        self.db_directory_path = join(self.db_directory_path, self.sanitized_task)
 
     def create_directories(self):
-        """Create necessary directories for database and crawls"""
-        self.db_path = get_new_db_path(self.db_path)
-        self.video_dir = join(self.db_path, "video")
-
-        directories = [self.video_dir, dirname(self.db_path)]
-        for directory in directories:
-            makedirs(directory, exist_ok=True)
+        """Create necessary directories for database"""
+        makedirs(self.db_directory_path, exist_ok=True)
+        self.db_directory_path = get_new_db_path(self.db_directory_path)
+        self.video_dir = join(self.db_directory_path, "video")
+        makedirs(self.video_dir)
 
         self.create_agent_specific_directories()
 
@@ -112,7 +104,7 @@ class WebAutomationBase(ABC):
         """Initialize the database engine"""
         try:
             self.engine = create_async_engine(
-                f"sqlite+aiosqlite:///{self.db_path}/{basename(self.db_path)}.db"
+                f"sqlite+aiosqlite:///{self.db_directory_path}/{basename(self.db_directory_path)}.db"
             )
             self.database_manager = ElementInteractionDatabaseManager(self.engine)
         except SQLAlchemyError as e:
@@ -136,5 +128,5 @@ class WebAutomationBase(ABC):
         )
 
     async def write_task(self) -> None:
-        with open(join(self.db_path, f"{basename(self.db_path)}_task.txt"), "w") as f:
+        with open(join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt"), "w") as f:
             f.write(self.task)

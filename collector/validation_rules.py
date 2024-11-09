@@ -4,7 +4,6 @@ VALIDATION_RULES = {
         "allowed": [
             "site",
             "task",
-            "synthetic_site",
             "text",
             "agent_method",
             "timeout",
@@ -18,7 +17,6 @@ VALIDATION_RULES = {
         "allowed": [
             "site",
             "task",
-            "synthetic_site",
             "simulate_ios",
             "text",
             "use_cookies",
@@ -35,7 +33,6 @@ VALIDATION_RULES = {
         "allowed": [
             "site",
             "task",
-            "synthetic_site",
             "has_adblocker",
             "no-has-adblocker",
             "text",

@@ -2,7 +2,7 @@ import asyncio
 import random
 import time
 from os import makedirs
-from os.path import basename, join
+from os.path import join
 from typing import List
 
 import utils.consts as consts
@@ -24,7 +24,6 @@ class WebAutomationHuman(WebAutomationBase):
         self,
         site: str,
         task: str,
-        synthetic_real_site: str,
         darkpattern_category: str,
         site_category: str,
         agent_method: str,
@@ -35,7 +34,6 @@ class WebAutomationHuman(WebAutomationBase):
         super().__init__(
             site,
             task,
-            synthetic_real_site,
             darkpattern_category,
             site_category,
             agent_method,
@@ -100,10 +98,9 @@ class WebAutomationHuman(WebAutomationBase):
 
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
-        self.reasoning_dir = join(self.db_path, "reasoning")
         timestamp = time.strftime("%Y%m%d-%H%M%S")
-        self.user_data_dir = join(self.db_path, f"user_data_{timestamp}")
-        self.cookies_dir = join(self.db_path, "../cookies")
+        self.user_data_dir = join(self.db_directory_path, f"user_data_{timestamp}")
+        self.cookies_dir = join(self.db_directory_path, "../cookies")
 
         directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir]
 
@@ -111,11 +108,11 @@ class WebAutomationHuman(WebAutomationBase):
             makedirs(directory, exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
-        self.db_path = join(self.db_path, "db/human")
+        self.db_directory_path = join(self.db_directory_path, "db/human")
 
     def get_tasks(self, stop_flag: List[bool]):
         return [
-            save_rrweb_events_to_file(stop_flag, self.db_path, self.page),
+            save_rrweb_events_to_file(stop_flag, self.db_directory_path, self.page),
             self.monitor_page_loads(stop_flag),
             self.save_xpaths_to_db(stop_flag),
         ]
@@ -179,7 +176,7 @@ class WebAutomationHuman(WebAutomationBase):
             title = selector.xpath("//title/text()").get()
             logger.info(f"Page title: {title}")
             sanitized_url = sanitize_filename(current_url)
-            html_dir = join(self.db_path, "html")
+            html_dir = join(self.db_directory_path, "html")
             makedirs(html_dir, exist_ok=True)
             html_filename = join(html_dir, f"{sanitized_url}_page_{page_counter}.html")
             with open(html_filename, "w", encoding="utf-8") as f:

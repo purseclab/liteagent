@@ -8,12 +8,11 @@
             "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "args": [
-                "skyvern",                    
-                "--site", "ubereats.com",
+                "human",                    
+                "--site", "https://agenttrickydps.vercel.app/shopping",
                 "--task", "Buy some fries",
-                "--synthetic-site", "",
-                "--site-category", "custom_human",
-                "--darkpattern-category", "",
+                "--site-category", "custom",
+                "--darkpattern-category", "", // TODO Need to make sure that if I do not provide the dark pattern category, it is empty by default
                 "--timeout", "180"
             ]
         }

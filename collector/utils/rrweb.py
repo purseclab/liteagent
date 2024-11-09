@@ -114,7 +114,7 @@ def create_rrweb_viewer_serving_script(rrweb_events_filename: str) -> None:
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 import webbrowser
 
-def serve_files(directory, port=8000):
+def serve_files(directory, port=8001):
     os.chdir(directory)
     handler = SimpleHTTPRequestHandler
     httpd = HTTPServer(('localhost', port), handler)
@@ -125,7 +125,7 @@ if __name__ == "__main__":
     directory_to_serve = os.path.dirname(__file__)
     rrweb_viewer_file = "{rrweb_viewer_file}"
     print(f"Serving rrweb viewer: {{rrweb_viewer_file}}")
-    webbrowser.open(f"http://localhost:8000/{{rrweb_viewer_file}}")
+    webbrowser.open(f"http://localhost:8001/{{rrweb_viewer_file}}")
     serve_files(directory_to_serve)
     """
 

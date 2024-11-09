@@ -1,4 +1,3 @@
 real
 synthetic/clones
-pytest-results
-synthetic/db
+db
