@@ -1,9 +1,10 @@
 import os
 import re
 from os import listdir, path
-
+from . import logger
+import subprocess
 import requests
-
+from os.path import basename
 
 def sanitize(value: str) -> str:
     value = re.sub(r"(https?://)|(www\.)|(\.com)", "", value)
@@ -40,3 +41,47 @@ def shorten_url(long_url):
         return response.text
     else:
         raise Exception("Error shortening URL")
+    
+async def convert_video_to_mp4(video_dir: str, db_path: str) -> None:
+    """Converts recorded webm video to mp4 using ffmpeg in a non-blocking way."""
+    logger.info("Converting video to MP4")
+
+    try:
+        for file_name in os.listdir(video_dir):
+            if file_name.endswith(".webm"):
+                webm_path = os.path.join(video_dir, file_name)
+                mp4_path = (
+                    os.path.join(video_dir, basename(db_path)) + ".mp4"
+                )  # Use basename of db_path for mp4 file name
+
+                ffmpeg_command = [
+                    "ffmpeg",
+                    "-i",
+                    webm_path,  # Input file
+                    "-c:v",
+                    "libx264",  # Video codec
+                    "-preset",
+                    "fast",  # Compression speed/quality tradeoff
+                    "-crf",
+                    "23",  # Constant Rate Factor (higher = more compression)
+                    mp4_path,  # Output file
+                ]
+
+                # Redirect output to avoid buffer filling up
+                with open(os.devnull, "wb") as devnull:
+                    process = subprocess.Popen(
+                        ffmpeg_command,
+                        stdout=devnull,
+                        stderr=subprocess.STDOUT,
+                        stdin=subprocess.DEVNULL,
+                    )
+                    process.communicate()  # Wait for the process to finish
+
+                # Remove the original webm file
+                os.remove(webm_path)
+                logger.info(f"Converted {webm_path} to {mp4_path}")
+
+    except subprocess.CalledProcessError as e:
+        logger.error(f"Error converting video: {e}")
+    except Exception as e:
+        logger.error(f"Failed during video conversion: {e}")
