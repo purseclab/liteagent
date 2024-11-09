@@ -25,7 +25,7 @@ async def main(args):
 
     try:
         web_automation = create_web_automation(args)
-        await web_automation.initialize()
+        await web_automation()
 
         task_coroutines = web_automation.get_tasks(stop_flag)
         tasks = [asyncio.create_task(coroutine) for coroutine in task_coroutines]

@@ -39,9 +39,7 @@ class SkyvernWebAutomation(WebAutomationBase):
 
         self.real_site = real_site
 
-
-    # TODO This is not exactly an initialize script (can be renamed to "run" or __call__) potentially to treat initialize as if I am calling it
-    async def initialize(self):
+    async def __call__(self):
         try:
             await self.write_task()
             await self.initialize_redis()

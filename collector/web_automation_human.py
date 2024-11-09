@@ -42,7 +42,7 @@ class WebAutomationHuman(WebAutomationBase):
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
 
-    async def initialize(self) -> None:
+    async def __call__(self) -> None:
         try:
             # TODO Make it such that order of calling these is not as sensitive
             await self.write_task()
@@ -102,7 +102,7 @@ class WebAutomationHuman(WebAutomationBase):
         self.user_data_dir = join(self.db_directory_path, f"user_data_{timestamp}")
         self.cookies_dir = join(self.db_directory_path, "../cookies")
 
-        directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir]
+        directories = [self.user_data_dir, self.cookies_dir]
 
         for directory in directories:
             makedirs(directory, exist_ok=True)

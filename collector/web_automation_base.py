@@ -44,8 +44,7 @@ class WebAutomationBase(ABC):
         self.initialize_db()
 
     @abstractmethod
-    async def initialize(self) -> None:
-        """Initialize the web automation agent"""
+    async def __call__(self) -> None:
         pass
 
     @abstractmethod
@@ -89,7 +88,7 @@ class WebAutomationBase(ABC):
         makedirs(self.db_directory_path, exist_ok=True)
         self.db_directory_path = get_new_db_path(self.db_directory_path)
         self.video_dir = join(self.db_directory_path, "video")
-        makedirs(self.video_dir)
+        makedirs(self.video_dir, exist_ok=True)
 
         self.create_agent_specific_directories()
 

@@ -42,7 +42,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
 
-    async def initialize(self) -> None:
+    async def __call__(self) -> None:
         try:
             await self.write_task()
             await self.setup_browser()
