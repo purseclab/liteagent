@@ -119,7 +119,7 @@ async def main_cleanup(web_automation):
 def handle_sigint(loop):
     """Handle SIGINT signal for graceful shutdown."""
     logger.info("Received Ctrl + C (SIGINT), initiating graceful shutdown...")
-    global stop_flag  # TODO Remove this anti-pattern
+    global stop_flag  # TODO Remove this anti-pattern (use a set and not a global)
     stop_flag[0] = True
     for task in asyncio.all_tasks(loop):
         task.cancel()
