@@ -8,6 +8,7 @@ from typing import List
 import litellm
 import redis
 import requests
+from flask import Flask, jsonify, request  # Added Flask imports
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from utils.error_handler import AgentException
@@ -18,6 +19,7 @@ import subprocess
 
 from utils import logger
 
+app = Flask(__name__)  # Initialized Flask app
 
 class SkyvernWebAutomation(WebAutomationBase):
     def __init__(
@@ -41,6 +43,7 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     async def __call__(self):
         try:
+            self.start_webhook_server()  # Start the webhook server
             await self.write_task()
             await self.initialize_redis()
             payload = await self.initialize_skyvern_payload()
@@ -268,7 +271,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         payload = {
             "title": "null",
             "url": url,
-            "webhook_callback_url": None,  # TODO Host a webhook
+            "webhook_callback_url": "http://localhost:5000/webhook",  # Updated callback URL
             "navigation_goal": navigation_goal,
             "data_extraction_goal": data_extraction_goal,
             "navigation_payload": navigation_payload,
@@ -361,3 +364,50 @@ class SkyvernWebAutomation(WebAutomationBase):
         else:
             logger.error(f"Timeout waiting for callback count to update")
         return int(self.r.get("callback_count") or 0)  # Ensures final count is returned
+
+    def start_webhook_server(self):
+        """Start the Flask webhook server in a separate thread."""
+        from threading import Thread
+
+        # Pass db_directory_path to Flask app config
+        app.config['DB_DIRECTORY_PATH'] = self.db_directory_path
+
+        @app.route("/webhook", methods=["POST"])
+        def webhook():
+            try:
+                raw_data = request.data.decode("utf-8", errors="replace")
+                print("Raw request data:", raw_data)
+
+                # Print headers and other request details
+                print("Request headers:", request.headers)
+                print("Content-Length header:", request.headers.get("Content-Length"))
+                print("Length of raw data:", len(raw_data))
+
+                if request.content_type != "application/json":
+                    print("Invalid content type:", request.content_type)
+                    return jsonify({"error": "Invalid content type"}), 400
+                try:
+                    data = json.loads(raw_data)
+                    print("Webhook data:", data)
+                except json.JSONDecodeError as e:
+                    print("JSON decode error:", str(e))
+                    return jsonify({"status": "Bad Request", "error": str(e)}), 400
+
+                # Save response data to reasoning.txt in db_directory_path
+                reasoning_file_path = join(app.config['DB_DIRECTORY_PATH'], 'reasoning.txt')
+                with open(reasoning_file_path, 'w') as f:
+                    json.dump(data, f, indent=4)
+
+                return jsonify({"status": "success"}), 200
+
+            except Exception as e:
+                print("Exception occurred:", str(e))
+                return jsonify({"error": str(e)}), 500
+
+        def run_flask_app():
+            app.run(host="0.0.0.0", port=5000)
+
+        self.webhook_thread = Thread(target=run_flask_app)
+        self.webhook_thread.daemon = True
+        self.webhook_thread.start()
+        print("Webhook server started.")
