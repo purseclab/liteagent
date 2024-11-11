@@ -10,3 +10,4 @@ override.tf.json
 .terraform/
 terraform.tfstate.backup
 .terraform.lock.hcl
+logs

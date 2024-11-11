@@ -45,7 +45,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             await self.initialize_redis()
             payload = await self.initialize_skyvern_payload()
             await self.run_skyvern()
-            await asyncio.sleep(20)  # Necessary to wait for Skyvern to spin up
+            await asyncio.sleep(60)  # Necessary to wait for Skyvern to spin up
             res = self.send_request(payload)
             logger.debug(f"Skyvern response: {res}")
 
@@ -107,7 +107,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             except Exception as e:
                 logger.error(f"Attempt {attempt} failed to connect to CDP: {e}")
                 if attempt < retries:
-                    await asyncio.sleep(3)
+                    await asyncio.sleep(10)
                 else:
                     raise
 
@@ -133,10 +133,18 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error("Failed to retrieve pages after multiple attempts.")
 
     async def close_browser(self):
-        # TODO Killing port 8000 is eqivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
+        # TODO Killing port 8000 is equivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
         try:
             subprocess.run(["fuser", "-k", "8000/tcp"])
             logger.info("Port 8000 killed.")
+            
+            # Wait for port 8000 to be released
+            while True:
+                result = subprocess.run(["fuser", "8000/tcp"], capture_output=True, text=True)
+                if result.returncode != 0:
+                    logger.info("Port 8000 is now free.")
+                    break
+                time.sleep(1)
         except Exception as e:
             logger.error(f"Error while closing the browser or killing the process: {e}")
 
