@@ -43,7 +43,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         try:
             await self.write_task()
             await self.initialize_redis()
-            payload = await self.setup_skyvern()
+            payload = await self.initialize_skyvern_payload()
             await self.run_skyvern()
             await asyncio.sleep(20)  # Necessary to wait for Skyvern to spin up
             res = self.send_request(payload)
@@ -59,7 +59,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error(f"Unexpected error during initialization: {e}")
             raise
 
-    async def setup_skyvern(self):
+    async def initialize_skyvern_payload(self):
         if exists(self.payload_path):
             with open(self.payload_path) as file:
                 payload = json.load(file)
@@ -285,6 +285,7 @@ class SkyvernWebAutomation(WebAutomationBase):
                 Give the results as a JSON result. Only give the JSON in your output.
                 The navigation payload is the user's details needed to achieve the task. Pass this in JSON format. Skyvern will map this information to the questions on the screen in real-time
                 The data extraction goal is the user's goal for data extraction, which is nullable if the task is only for navigation. It should be a string.
+                Note that for the navigation goal, do not add too much extra information! That is, do not deviate or add extra information to the original task!
                 Have the output be in this form:
                 {{
                     "navigation_goal": "Your navigation goal here",
@@ -317,7 +318,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error("Error: Invalid JSON response returned from LLM")
             # Attempt to clean the response
             response = litellm.completion(
-                model="gpt-3.5-turbo",
+                model="gpt-4o-mini",
                 messages=[
                     {
                         "role": "system",
