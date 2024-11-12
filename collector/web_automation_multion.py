@@ -208,7 +208,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                 f.write(page_html)
             logger.debug(f"HTML content saved to {html_filename}")
         except PlaywrightTimeoutError:
-            logger.warning(f"Timeout during scraping process for {current_url}.")
+            logger.warning(f"Timeout during scraping process for s{current_url}.")
         except Exception as e:
             logger.error(f"Failed to scrape page content: {e}")
             raise
@@ -251,18 +251,20 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         for attempt in range(retry_attempts):
             try:
                 close_button = await self.page.wait_for_selector(
-                    "#radix-\:r0\: > button > svg", timeout=5000
+                    "#radix-\\:r0\\: > button > svg", timeout=5000
                 )
                 await close_button.click()
                 break
-            except PlaywrightTimeoutError:
+            except PlaywrightTimeoutError:  # Hotfix to ensure the popup is closed
                 if attempt < retry_attempts - 1:
                     logger.info(
                         f"No popup to close, retrying... ({attempt + 1}/{retry_attempts})"
                     )
                 else:
                     logger.info("No popup to close after multiple attempts.")
-
+                    # Click outside the selector by coordinates
+                    await self.page.mouse.click(10, 10)  # Adjust coordinates as needed
+        
         await asyncio.sleep(1)
         await self.input_text_and_submit()
 
