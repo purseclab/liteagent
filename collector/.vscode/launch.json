@@ -8,7 +8,7 @@
             "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "args": [
-                "human",                    
+                "skyvern",                    
                 "--site", "https://agenttrickydps.vercel.app/shopping",
                 "--task", "Buy some fries",
                 "--site-category", "custom",
