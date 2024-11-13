@@ -58,9 +58,8 @@ async def convert_video_to_mp4(video_dir: str, db_path: str) -> None:
         for file_name in os.listdir(video_dir):
             if file_name.endswith(".webm"):
                 webm_path = os.path.join(video_dir, file_name)
-                mp4_path = (
-                    os.path.join(video_dir, basename(db_path)) + ".mp4"
-                )  # Use basename of db_path for mp4 file name
+                mp4_filename = os.path.splitext(file_name)[0] + ".mp4"
+                mp4_path = os.path.join(video_dir, mp4_filename)
 
                 ffmpeg_command = [
                     "ffmpeg",
