@@ -47,7 +47,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             await self.initialize_redis()
             payload = await self.initialize_skyvern_payload()
             await self.run_skyvern()
-            await asyncio.sleep(60)  # Necessary to wait for Skyvern to spin up
+            await asyncio.sleep(40)  # Necessary to wait for Skyvern to spin up
             res = self.send_request(payload)
             logger.debug(f"Skyvern response: {res}")
 
