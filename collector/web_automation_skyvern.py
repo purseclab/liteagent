@@ -270,7 +270,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         payload = {
             "title": "null",
             "url": url,
-            "webhook_callback_url": "https://30cb11c6696a.ngrok.app/webhook",
+            "webhook_callback_url": getenv("SKYVERN_WEBHOOK_CALLBACK_URL", None),
             "navigation_goal": navigation_goal,
             "data_extraction_goal": data_extraction_goal,
             "navigation_payload": navigation_payload,
