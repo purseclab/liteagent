@@ -88,7 +88,8 @@ class SkyvernWebAutomation(WebAutomationBase):
         try:
             subprocess.Popen(
                 ["./run_skyvern.sh"],
-                cwd=join(self.script_dir, "agents/skyvern")
+                cwd=join(self.script_dir, "agents/skyvern"),
+                close_fds=True
             )
             logger.info("Started run_skyvern.sh script successfully.")
         except subprocess.CalledProcessError as e:
