@@ -188,19 +188,19 @@ class SkyvernWebAutomation(WebAutomationBase):
         """Expose functions to the page or frame."""
         await page_or_frame.expose_binding(
             "saveClickData",
-            lambda source, xpath, class_name, element_id: asyncio.create_task(
+            lambda xpath, class_name, element_id: asyncio.create_task(
                 self.database_manager.save_click_data(xpath, class_name, element_id, self.ClickedElement)
             ),
         )
-        await page_or_frame.expose_binding(
+        await page_or_frame.expose_function(
             "saveScrollData",
-            lambda source, scrollX, scrollY: asyncio.create_task(
+            lambda scrollX, scrollY: asyncio.create_task(
                 self.database_manager.save_scroll_data(scrollX, scrollY, self.ClickedElement)
             ),
         )
-        await page_or_frame.expose_binding(
+        await page_or_frame.expose_function(
             "saveKeyData",
-            lambda source, key: asyncio.create_task(
+            lambda key: asyncio.create_task(
                 self.database_manager.save_key_data(key, self.ClickedElement)
             ),
         )
