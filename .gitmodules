@@ -4,3 +4,6 @@
 [submodule "collector/agents/skyvern"]
 	path = collector/agents/skyvern
 	url = git@github.com:devinat1/skyvern.git
+[submodule "collector/agents/webarena"]
+	path = collector/agents/webarena
+	url = git@github.com:devinat1/webarena.git
