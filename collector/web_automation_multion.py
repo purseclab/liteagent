@@ -87,6 +87,8 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
 
             self.context = self.browser
             self.page = self.browser.pages[0]
+            await self.page.bring_to_front()
+            await self.context.tracing.start(screenshots=True, snapshots=True)
 
         except Exception as e:
             await self.close_browser()
@@ -96,6 +98,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
     async def close_browser(self):
         try:
             if self.context:
+                await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
                 await self.context.close()
             if self.browser:
                 await self.browser.close()
@@ -111,8 +114,9 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         timestamp = time.strftime("%Y%m%d-%H%M%S")
         self.user_data_dir = join(self.db_directory_path, f"user_data_{timestamp}")
         self.cookies_dir = join(self.db_directory_path, "../cookies")
+        self.trace_dir = join(self.db_directory_path, "trace")
 
-        directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir]
+        directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir, self.trace_dir]
 
         for directory in directories:
             makedirs(directory, exist_ok=True)
@@ -325,7 +329,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             logger.error("Page object is None, cannot set up network event listener.")
 
         while not stop_flag[0]:
-            await asyncio.sleep(0.001)
+            await asyncio.sleep(0.0001)
 
     def write_to_reasoning(self, reasoning: str) -> None:
         """Write reasoning steps taken by the agent"""
