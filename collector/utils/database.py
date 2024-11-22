@@ -120,21 +120,21 @@ class ElementInteractionDatabaseManager:
 
     async def expose_functions(self, context, ClickedElement):
         """Expose functions at the context level."""
-        await context.expose_binding(
+        await context.expose_function(
             "saveClickData",
-            lambda source, xpath, class_name, element_id: asyncio.create_task(
+            lambda xpath, class_name, element_id: asyncio.create_task(
                 self.save_click_data(xpath, class_name, element_id, ClickedElement)
             ),
         )
-        await context.expose_binding(
+        await context.expose_function(
             "saveScrollData",
-            lambda source, scrollX, scrollY: asyncio.create_task(
+            lambda scrollX, scrollY: asyncio.create_task(
                 self.save_scroll_data(scrollX, scrollY, ClickedElement)
             ),
         )
-        await context.expose_binding(
+        await context.expose_function(
             "saveKeyData",
-            lambda source, key: asyncio.create_task(
+            lambda key: asyncio.create_task(
                 self.save_key_data(key, ClickedElement)
             ),
         )
@@ -219,8 +219,6 @@ class ElementInteractionDatabaseManager:
         self, page: Page, ClickedElement: Any, stop_flag: List[bool]
     ) -> None:
         self.session = self.Session()
-
-        # Remove injection and exposure from here since it's done in setup_browser
 
         try:
             while not stop_flag[0]:

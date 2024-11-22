@@ -144,7 +144,7 @@ class WebArenaWebAutomation(WebAutomationBase):
 
     async def expose_functions(self, page_or_frame):
         """Expose functions to the page or frame."""
-        await page_or_frame.expose_binding(
+        await page_or_frame.expose_function(
             "saveClickData",
             lambda xpath, class_name, element_id: asyncio.create_task(
                 self.database_manager.save_click_data(xpath, class_name, element_id, self.ClickedElement)
