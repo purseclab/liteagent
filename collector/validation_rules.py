@@ -12,6 +12,19 @@ VALIDATION_RULES = {
             "real-site",
         ],
     },
+    "webarena": {
+        "required": ["site", "task"],
+        "allowed": [
+            "site",
+            "task",
+            "text",
+            "agent_method",
+            "timeout",
+            "site_category",
+            "darkpattern_category",
+            "real-site",
+        ],
+    },
     "human": {
         "required": ["site", "task"],
         "allowed": [

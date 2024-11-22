@@ -2,6 +2,7 @@ from web_automation_base import WebAutomationBase
 from web_automation_human import WebAutomationHuman
 from web_automation_multion import MultiOnExtensionWebAutomation
 from web_automation_skyvern import SkyvernWebAutomation
+from web_automation_webarena import WebArenaWebAutomation
 
 
 def create_web_automation(args) -> WebAutomationBase:
@@ -30,6 +31,15 @@ def create_web_automation(args) -> WebAutomationBase:
             )
         elif agent_method == "skyvern":
             return SkyvernWebAutomation(
+                site=args.site,
+                task=args.task,
+                darkpattern_category=args.darkpattern_category,
+                agent_method=agent_method,
+                site_category=args.site_category,
+                real_site=args.real_site,
+            )
+        elif agent_method == "webarena":
+            return WebArenaWebAutomation(
                 site=args.site,
                 task=args.task,
                 darkpattern_category=args.darkpattern_category,

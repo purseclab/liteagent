@@ -174,6 +174,30 @@ if __name__ == "__main__":
         "--real-site", type=str, default="", help="Real site URL"
     )
 
+    # Subparser for 'WebArena'
+    parser_webarena = subparsers.add_parser("webarena", help="WebArena agent method")
+    parser_webarena.add_argument(
+        "--site", type=str, default="amazon.com", help="The site URL"
+    )
+    parser_webarena.add_argument(
+        "--task", type=str, default="Buy shoes", help="The task to perform"
+    )
+    parser_webarena.add_argument(
+        "--timeout",
+        type=int,
+        default=180,
+        help="Total number of seconds before timeout",
+    )
+    parser_webarena.add_argument(
+        "--site-category", type=str, default="", help="The category of the site"
+    )
+    parser_webarena.add_argument(
+        "--darkpattern-category", type=str, default="", help="Dark pattern category"
+    )
+    parser_webarena.add_argument(
+        "--real-site", type=str, default="", help="Real site URL"
+    )
+
     # Subparser for 'human'
     parser_human = subparsers.add_parser("human", help="Human agent method")
     parser_human.add_argument(

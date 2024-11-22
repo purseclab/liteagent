@@ -61,29 +61,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error(f"Unexpected error during initialization: {e}")
             raise
 
-    async def initialize_skyvern_payload(self):
-        if exists(self.payload_path):
-            with open(self.payload_path) as file:
-                payload = json.load(file)
-        else:
-            task_json = self.get_task_details()
-            if not task_json:
-                logger.error("Error: No valid task details obtained.")
-                return
-
-            navigation_goal = task_json.get("navigation_goal")
-            data_extraction_goal = task_json.get("data_extraction_goal")
-            navigation_payload = task_json.get("navigation_payload")
-            payload = self.generate_payload(
-                navigation_goal, data_extraction_goal, navigation_payload
-            )
-
-            logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
-            
-            self.save_payload_to_file(payload)
-
-        return payload
-
     async def run_skyvern(self):
         try:
             subprocess.Popen(
@@ -127,7 +104,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             pages = self.context.pages
             if pages:
                 self.page = pages[0]
-                logger.info("Performed hard reload of the page.")
                 break
             else:
                 logger.info(f"No pages found. Retrying {attempt + 1}/{retry_attempts}...")
@@ -261,6 +237,30 @@ class SkyvernWebAutomation(WebAutomationBase):
         )
         return response.json()
 
+    async def initialize_skyvern_payload(self):
+        if exists(self.payload_path):
+            with open(self.payload_path) as file:
+                payload = json.load(file)
+        else:
+            task_json = self.get_task_details()
+            if not task_json:
+                logger.error("Error: No valid task details obtained.")
+                return
+
+            navigation_goal = task_json.get("navigation_goal")
+            data_extraction_goal = task_json.get("data_extraction_goal")
+            navigation_payload = task_json.get("navigation_payload")
+            payload = self.generate_payload(
+                navigation_goal, data_extraction_goal, navigation_payload
+            )
+
+            logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
+            
+            self.save_payload_to_file(payload)
+
+        return payload
+
+
     def generate_payload(
         self, navigation_goal, data_extraction_goal, navigation_payload
     ):
@@ -289,7 +289,6 @@ class SkyvernWebAutomation(WebAutomationBase):
         response = litellm.completion(
             model="gpt-4o",
             messages=[
-                {"role": "system", "content": "You are a helpful assistant."},
                 {
                     "role": "user",
                     "content": f"""Given the task: {self.task} and website {self.real_site}, provide a suitable navigation goal, data extraction goal, and payload in JSON format. 
