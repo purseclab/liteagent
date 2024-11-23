@@ -47,7 +47,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             await self.initialize_redis()
             payload = await self.initialize_skyvern_payload()
             await self.run_skyvern()
-            await asyncio.sleep(40)  # Necessary to wait for Skyvern to spin up
+            await asyncio.sleep(30)  # Necessary to wait for Skyvern to spin up
             res = self.send_request(payload)
             logger.debug(f"Skyvern response: {res}")
 
@@ -112,6 +112,9 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error("Failed to retrieve pages after multiple attempts.")
 
     async def close_browser(self):
+        if self.database_manager:
+            await self.database_manager.save_to_file(self.original_site)
+            
         # TODO Killing port 8000 is equivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
         try:
             subprocess.run(["fuser", "-k", "8000/tcp"])
@@ -164,8 +167,8 @@ class SkyvernWebAutomation(WebAutomationBase):
         """Expose functions to the page or frame."""
         await page_or_frame.expose_function(
             "saveClickData",
-            lambda xpath, class_name, element_id: asyncio.create_task(
-                self.database_manager.save_click_data(xpath, class_name, element_id, self.ClickedElement)
+            lambda selector, class_name, element_id, url: asyncio.create_task(
+                self.database_manager.save_click_data(selector, class_name, element_id, url, self.ClickedElement)
             ),
         )
         await page_or_frame.expose_function(
