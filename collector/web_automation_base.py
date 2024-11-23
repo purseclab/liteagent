@@ -38,7 +38,7 @@ class WebAutomationBase(ABC):
         if len(site) > 100:
             site = shorten_url(self.original_site)
         self.sanitized_site = sanitize(site)
-        
+
         self.set_db_path(darkpattern_category, site_category)
         self.create_directories()
         self.initialize_db()
@@ -105,7 +105,9 @@ class WebAutomationBase(ABC):
             self.engine = create_async_engine(
                 f"sqlite+aiosqlite:///{self.db_directory_path}/{basename(self.db_directory_path)}.db"
             )
-            self.database_manager = ElementInteractionDatabaseManager(self.engine)
+            self.database_manager = ElementInteractionDatabaseManager(
+                self.engine, output_file=join(self.db_directory_path, "recorded_test.py")
+            )
         except SQLAlchemyError as e:
             logger.error(
                 f"An SQLAlchemy error occurred while initializing the database: {e}"

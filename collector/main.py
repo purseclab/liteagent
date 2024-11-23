@@ -17,12 +17,14 @@ from utils.file_utils import convert_video_to_mp4
 async def run_task_with_semaphore(args, semaphore):
     """Control task execution with semaphore for concurrency limit."""
     async with semaphore:  # Ensure concurrency limit with semaphore
-        await main(args)
+        await main_task(args)
 
 
-async def main(args):
+async def main_task(args):
     """Main task logic for the web automation."""
     logger.info(f"Starting the application for site: {args.site} and task: {args.task}")
+
+    web_automation = None  # Initialize to None for safety
 
     try:
         web_automation = create_web_automation(args)
@@ -42,7 +44,8 @@ async def main(args):
         # Monitor the task loop and print logs
         while not stop_flag[0]:
             await asyncio.sleep(0.5)
-            print_browser_and_js_logs(web_automation.page)
+            if web_automation and hasattr(web_automation, 'page'):
+                print_browser_and_js_logs(web_automation.page)
 
         # Stop remaining tasks when stop_flag is set
         if stop_flag[0]:
@@ -72,9 +75,10 @@ async def cleanup_tasks(web_automation, pending_tasks):
     logger.info("Closing database and browser resources...")
 
     try:
-        await asyncio.shield(web_automation.close_browser())
-        await asyncio.shield(web_automation.database_manager.close())
-        await asyncio.shield(convert_video_to_mp4(web_automation.video_dir, web_automation.db_directory_path))
+        if web_automation:
+            await asyncio.shield(web_automation.database_manager.close())
+            await asyncio.shield(web_automation.close_browser())
+            await asyncio.shield(convert_video_to_mp4(web_automation.video_dir, web_automation.db_directory_path))
     except Exception as e:
         logger.exception(f"Error during resource cleanup: {e}")
 
@@ -130,7 +134,8 @@ async def run_in_parallel(task_list, concurrency):
     semaphore = asyncio.Semaphore(concurrency)  # Control concurrency level
     # Run all tasks with the concurrency limit
     await asyncio.gather(
-        *[run_task_with_semaphore(args, semaphore) for args in task_list]
+        *[run_task_with_semaphore(args, semaphore) for args in task_list],
+        return_exceptions=True  # To handle exceptions without stopping all tasks
     )
 
 

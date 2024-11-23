@@ -17,6 +17,7 @@ from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from web_automation_base import WebAutomationBase
 
 from utils import logger
+from utils.database import ElementInteractionDatabaseManager
 
 
 class WebAutomationHuman(WebAutomationBase):
@@ -44,7 +45,7 @@ class WebAutomationHuman(WebAutomationBase):
 
     async def __call__(self) -> None:
         try:
-            # TODO Make it such that order of calling these is not as sensitive
+            # Ensure the order of calling these methods is appropriate
             await self.write_task()
             await self.setup_browser()
             await self.setup_db()
@@ -79,10 +80,21 @@ class WebAutomationHuman(WebAutomationBase):
             self.context = self.browser
             self.page = self.browser.pages[0]
 
+            # Add event listener for context close to handle manual closure
+            self.context.on("close", lambda: asyncio.create_task(self.on_context_close()))
+
         except Exception as e:
             await self.close_browser()
             logger.error(f"Error during browser setup: {e}")
             raise
+
+    async def on_context_close(self):
+        """
+        Callback invoked when the browser context is closed.
+        Ensures that close_browser is called to perform cleanup and save recordings.
+        """
+        logger.info("Browser context closed manually.")
+        await self.close_browser()
 
     async def close_browser(self):
         try:
@@ -93,8 +105,13 @@ class WebAutomationHuman(WebAutomationBase):
             if self.playwright:
                 await self.playwright.stop()
             logger.info("Browser closed.")
+
+            # After closing the browser, save the recorded actions
+            if self.database_manager and hasattr(self.database_manager, 'save_to_file'):
+                await self.database_manager.save_to_file(self.initial_url)  # Pass initial_url
         except Exception as e:
             logger.error(f"Error while closing the browser: {e}")
+
 
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
@@ -200,6 +217,7 @@ class WebAutomationHuman(WebAutomationBase):
                     self.browser, sanitized_site, self.page.context, self.cookies_dir
                 )
             await self.page.goto(site)
+            self.initial_url = self.page.url  # Capture the initial URL
         except PlaywrightTimeoutError:
             logger.warning(f"Timeout while loading the site: {site}")
         except Exception as e:

@@ -1,22 +1,33 @@
 import asyncio
+import re
 from sqlite3 import OperationalError
 from typing import Any, List
 
 from playwright.async_api import Page
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 
-from . import logger
+from utils import logger
 
 
 class ElementInteractionDatabaseManager:
-    def __init__(self, engine: AsyncEngine) -> None:
+    def __init__(self, engine: AsyncEngine, output_file: str = "recorded_test.py") -> None:
+        """
+        Initializes the database manager.
+
+        Args:
+            engine (AsyncEngine): The SQLAlchemy asynchronous engine.
+            output_file (str, optional): The file path to save the Playwright test script. Defaults to "recorded_test.py".
+        """
         self.engine = engine
         self.Session = sessionmaker(
             bind=self.engine, expire_on_commit=False, class_=AsyncSession
         )
         self.session = None
+        self.recorded_actions = []
+        self.output_file = output_file
 
     async def initialize_database(self, ClickedElement: Any) -> None:
         """Initialize the database schema, ensuring the dynamic table is created."""
@@ -28,102 +39,146 @@ class ElementInteractionDatabaseManager:
             f"Database schema initialized for table: {ClickedElement.__tablename__}"
         )
 
-    @staticmethod
-    async def inject_javascript(context) -> None:
+    async def inject_javascript(self, context) -> None:
         """Inject JavaScript into the browser context to capture events."""
-        await context.add_init_script(ElementInteractionDatabaseManager.get_injection_script())
+        await context.add_init_script(self.get_injection_script())
 
     @staticmethod
     def get_injection_script():
         """Return the JavaScript code to inject into pages."""
         return """(function() {
-    if (!window.isXPathScriptInjected) {
-        console.log('Injecting event listener JavaScript.');
+            if (!window.isXPathScriptInjected) {
+                console.log('Injecting event listener JavaScript.');
 
-        function getUniqueXPath(element) {
-            const parts = [];
-            while (element && element.nodeType === Node.ELEMENT_NODE) {
-                let siblings = 0;
-                const tagName = element.tagName.toLowerCase();
+                // Helper function to escape special characters in strings
+                function escapeStringForSelector(str) {
+                    return str.replace(/["'\\\\]/g, '\\\\$&').replace(/\\\\n/g, '\\\\n').replace(/\\\\r/g, '\\\\r');
+                }
 
-                for (let sibling = element.previousSibling; sibling; sibling = sibling.previousSibling) {
-                    if (sibling.nodeType === Node.ELEMENT_NODE && sibling.tagName === element.tagName) {
-                        siblings++;
+                // Function to generate a unique CSS selector for an element
+                function getUniqueSelector(element) {
+                    if (element.id) {
+                        // If the element has an ID, return the ID selector
+                        return `#${CSS.escape(element.id)}`;
                     }
+                    if (element.hasAttribute('data-testid')) {
+                        // If the element has a data-testid attribute, use it
+                        return `[data-testid="${escapeStringForSelector(element.getAttribute('data-testid'))}"]`;
+                    }
+                    if ((element.tagName.toLowerCase() === 'button' || element.tagName.toLowerCase() === 'a') && element.textContent.trim()) {
+                        // If the element is a button or link with text content, use text selector
+                        return `text="${escapeStringForSelector(element.textContent.trim())}"`;
+                    }
+                    if (element.classList.length === 1) {
+                        // If there's only one class, use it
+                        return `${element.tagName.toLowerCase()}.${escapeStringForSelector(element.classList[0])}`;
+                    }
+                    // Fallback to building a CSS selector path
+                    const parts = [];
+                    while (element && element.nodeType === Node.ELEMENT_NODE) {
+                        let selector = element.nodeName.toLowerCase();
+                        if (element.id) {
+                            // If a parent has an ID, prepend it and stop
+                            selector += `#${CSS.escape(element.id)}`;
+                            parts.unshift(selector);
+                            break;
+                        } else if (element.classList.length > 0) {
+                            // Add class names if available
+                            selector += '.' + Array.from(element.classList).map(cls => CSS.escape(cls)).join('.');
+                        }
+                        // Add nth-of-type if necessary
+                        const parent = element.parentNode;
+                        if (parent) {
+                            const siblings = Array.from(parent.children).filter(
+                                (e) => e.nodeName === element.nodeName
+                            );
+                            if (siblings.length > 1) {
+                                const index = siblings.indexOf(element) + 1;
+                                selector += `:nth-of-type(${index})`;
+                            }
+                        }
+                        parts.unshift(selector);
+                        element = element.parentElement;
+                    }
+                    return parts.join(' > ');
                 }
 
-                let part = tagName;
-                if (element.id) {
-                    part += `[@id="${element.id}"]`;
-                } else if (siblings > 0) {
-                    part += `[${siblings + 1}]`;
+                function isMultionSite() {
+                    return window.location.href.includes('multion');
                 }
-                parts.unshift(part);
 
-                element = element.parentNode;
+                function getElementId(element) {
+                    while (element && !element.id) {
+                        element = element.parentElement;
+                    }
+                    return element ? element.id : '';
+                }
+
+                // Capture clicks
+                document.addEventListener('click', async function(event) {
+                    if (isMultionSite()) return;
+                    var selector = getUniqueSelector(event.target);
+                    var className = event.target.className || '';
+                    var elementId = getElementId(event.target);
+                    var currentUrl = window.location.href;
+
+                    // Ensure className is a string
+                    if (typeof className !== 'string') {
+                        className = JSON.stringify(className);
+                    }
+
+                    console.log('Click detected! Selector:', selector, 'Class:', className, 'ID:', elementId);
+                    await window.saveClickData(selector, className, elementId, currentUrl);
+                });
+
+                // Capture scrolls
+                window.addEventListener('scroll', async function() {
+                    if (isMultionSite()) return;
+                    var scrollX = window.scrollX;
+                    var scrollY = window.scrollY;
+                    console.log('Scroll detected! ScrollX:', scrollX, 'ScrollY:', scrollY);
+                    await window.saveScrollData(scrollX, scrollY);
+                });
+
+                // Capture key presses
+                document.addEventListener('keydown', async function(event) {
+                    if (isMultionSite()) return;
+                    var key = event.key;
+                    console.log('Key down detected! Key:', key);
+                    await window.saveKeyData(key);
+                });
+
+                // Capture input events
+                document.addEventListener('input', async function(event) {
+                    if (isMultionSite()) return;
+                    var selector = getUniqueSelector(event.target);
+                    var value = event.target.value;
+                    console.log('Input detected! Selector:', selector, 'Value:', value);
+                    await window.saveInputData(selector, value);
+                });
+
+                // Capture navigation events using the 'beforeunload' event
+                window.addEventListener('beforeunload', async function(event) {
+                    if (isMultionSite()) return;
+                    var url = window.location.href;
+                    console.log('Navigation detected! URL:', url);
+                    await window.saveNavigateData(url);
+                });
+
+                window.isXPathScriptInjected = true;
+                console.log('JavaScript injection completed.');
+            } else {
+                console.log('JavaScript already injected, skipping.');
             }
+        })();"""
 
-            return parts.length ? '/' + parts.join('/') : null;
-        }
-
-        function isMultionSite() {
-            return window.location.href.includes('multion');
-        }
-        
-        function getElementId(element) {
-            while (element && !element.id) {
-                element = element.parentElement;
-            }
-            return element ? element.id : '';
-        }
-
-        // Capture clicks
-        document.addEventListener('click', async function(event) {
-            if (isMultionSite()) return;
-            var xpath = getUniqueXPath(event.target);
-            var className = event.target.className || '';
-            var elementId = getElementId(event.target);
-            
-            // Ensure className is a string
-            if (typeof className !== 'string') {
-                className = JSON.stringify(className);
-            }
-            
-            console.log('Click detected! XPath:', xpath, 'Class:', className, 'ID:', elementId);
-            await window.saveClickData(xpath, className, elementId);
-        });
-
-        // Capture scrolls
-        window.addEventListener('scroll', async function() {
-            if (isMultionSite()) return;
-            var scrollX = window.scrollX;
-            var scrollY = window.scrollY;
-            console.log('Scroll detected! ScrollX:', scrollX, 'ScrollY:', scrollY);
-            await window.saveScrollData(scrollX, scrollY);
-        });
-
-        // Capture key presses
-        document.addEventListener('keydown', async function(event) {
-            if (isMultionSite()) return;
-            var key = event.key;
-            console.log('Key down detected! Key:', key);
-            await window.saveKeyData(key);
-        });
-
-        window.isXPathScriptInjected = true;
-        console.log('JavaScript injection completed.');
-    } else {
-        console.log('JavaScript already injected, skipping.');
-    }
-})();
-        """
 
     async def expose_functions(self, context, ClickedElement):
         """Expose functions at the context level."""
         await context.expose_function(
             "saveClickData",
-            lambda xpath, class_name, element_id: asyncio.create_task(
-                self.save_click_data(xpath, class_name, element_id, ClickedElement)
+            lambda selector, class_name, element_id, url: asyncio.create_task(
+                self.save_click_data(selector, class_name, element_id, url, ClickedElement)
             ),
         )
         await context.expose_function(
@@ -136,6 +191,18 @@ class ElementInteractionDatabaseManager:
             "saveKeyData",
             lambda key: asyncio.create_task(
                 self.save_key_data(key, ClickedElement)
+            ),
+        )
+        await context.expose_function(
+            "saveInputData",
+            lambda selector, value: asyncio.create_task(
+                self.save_input_data(selector, value, ClickedElement)
+            ),
+        )
+        await context.expose_function(
+            "saveNavigateData",
+            lambda url: asyncio.create_task(
+                self.save_navigate_data(url, ClickedElement)
             ),
         )
 
@@ -158,31 +225,80 @@ class ElementInteractionDatabaseManager:
                     raise e
 
     async def save_click_data(
-        self, xpath: str, class_name: Any, element_id: str, ClickedElement: Any
+        self, selector: str, class_name: Any, element_id: str, url: str, ClickedElement: Any
     ) -> None:
-        """Save click data to the database with retry logic."""
+        """Save click data to the database with retry logic and record Playwright code."""
 
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
                     clicked_element = ClickedElement(
                         event_type="click",
-                        xpath=xpath,
-                        class_name=str(class_name),  # Ensure class_name is a string
+                        xpath=selector,
+                        class_name=str(class_name),
                         element_id=element_id,
+                        input_value=None,  # No input value for click events
+                        url=url  # Store the URL
                     )
                     session.add(clicked_element)
                     await session.commit()
             logger.info(
-                f"Saved clicked element: XPath={xpath}, Class={class_name}, ID={element_id}"
+                f"Saved clicked element: Selector={selector}, Class={class_name}, ID={element_id}, URL={url}"
             )
 
         await self._retry_with_backoff(operation)
 
+        # Determine the appropriate Playwright click method based on the selector
+        if selector.startswith('text=') or selector.startswith('text="'):
+            # Extract the text
+            text_match = re.match(r'text="(.+)"', selector)
+            if text_match:
+                text = text_match.group(1).replace('"', '\\"')
+                play_code = f'        await page.get_by_text("{text}").click()\n'
+            else:
+                # Fallback to using the selector as-is
+                selector_escaped = selector.replace("\\", "\\\\").replace('"', '\\"')
+                play_code = f'        await page.click("{selector_escaped}")\n'
+        else:
+            # Escape double quotes and backslashes in the selector
+            selector_escaped = selector.replace("\\", "\\\\").replace('"', '\\"')
+            play_code = f'        await page.click("{selector_escaped}")\n'
+
+        self.recorded_actions.append(play_code)
+        logger.info(f"Recorded Playwright click action: {play_code.strip()}")
+
+
+    async def save_input_data(
+        self, selector: str, value: str, ClickedElement: Any
+    ) -> None:
+        """Save input data to the database with retry logic and record Playwright code."""
+
+        async def operation():
+            async with self.Session() as session:
+                async with session.begin():
+                    clicked_element = ClickedElement(
+                        event_type="input",
+                        xpath=selector,
+                        class_name="input-event",
+                        element_id="",
+                        input_value=value,  # Storing the input value
+                    )
+                    session.add(clicked_element)
+                    await session.commit()
+            logger.info(f"Saved input data: Selector={selector}, Value={value}")
+
+        await self._retry_with_backoff(operation)
+
+        # Escape single quotes in the value to prevent syntax errors
+        value_escaped = value.replace("'", "\\'")
+        play_code = f"        await page.fill('{selector}', '{value_escaped}')\n"
+        self.recorded_actions.append(play_code)
+        logger.info(f"Recorded Playwright input action: {play_code.strip()}")
+
     async def save_scroll_data(
         self, scrollX: int, scrollY: int, ClickedElement: Any
     ) -> None:
-        """Save scroll data to the database with retry logic."""
+        """Save scroll data to the database with retry logic and record Playwright code."""
 
         async def operation():
             async with self.Session() as session:
@@ -191,6 +307,8 @@ class ElementInteractionDatabaseManager:
                         event_type="scroll",
                         xpath=f"scrollX: {scrollX}, scrollY: {scrollY}",
                         class_name="scroll-event",
+                        element_id="",
+                        input_value=None  # No input value for scroll events
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -198,8 +316,14 @@ class ElementInteractionDatabaseManager:
 
         await self._retry_with_backoff(operation)
 
+        # Record scroll action in Playwright code
+        # Correct Python syntax: pass the JavaScript as a string without arrow functions and semicolons
+        play_code = f"        await page.evaluate('window.scrollTo({scrollX}, {scrollY})')\n"
+        self.recorded_actions.append(play_code)
+        logger.info(f"Recorded Playwright scroll action: {play_code.strip()}")
+
     async def save_key_data(self, key: str, ClickedElement: Any) -> None:
-        """Save key press data to the database with retry logic."""
+        """Save key press data to the database with retry logic and record Playwright code."""
 
         async def operation():
             async with self.Session() as session:
@@ -208,12 +332,48 @@ class ElementInteractionDatabaseManager:
                         event_type="keypress",
                         xpath=key,
                         class_name="key-event",
+                        element_id="",
+                        input_value=None  # No input value for keypress events
                     )
                     session.add(clicked_element)
                     await session.commit()
             logger.info(f"Saved key press data: Key={key}")
 
         await self._retry_with_backoff(operation)
+
+        # Record key press action in Playwright code
+        play_code = f"        await page.keyboard.press('{key}')\n"
+        self.recorded_actions.append(play_code)
+        logger.info(f"Recorded Playwright key press action: {play_code.strip()}")
+
+    async def save_navigate_data(self, url: str, ClickedElement: Any) -> None:
+        """Save navigation data to the database with retry logic and record Playwright code."""
+
+        async def operation():
+            async with self.Session() as session:
+                async with session.begin():
+                    clicked_element = ClickedElement(
+                        event_type="navigate",
+                        xpath=None,
+                        class_name=None,
+                        element_id=None,
+                        input_value=None,
+                        additional_info=url  # Storing the navigated URL
+                    )
+                    session.add(clicked_element)
+                    await session.commit()
+            logger.info(f"Saved navigation event: URL={url}")
+
+        await self._retry_with_backoff(operation)
+
+        # Record navigation action in Playwright code
+        play_code = f'        await page.goto("""{url}""")\n'
+        self.recorded_actions.append(play_code)
+        logger.info(f"Recorded Playwright navigation action: {play_code.strip()}")
+
+    def generate_selector(self, selector: str) -> str:
+        """Ensure the selector is properly escaped."""
+        return selector.replace("'", "\\'")
 
     async def save_xpaths_to_db(
         self, page: Page, ClickedElement: Any, stop_flag: List[bool]
@@ -237,3 +397,24 @@ class ElementInteractionDatabaseManager:
         """Close the session if it's open."""
         if self.session:
             await self.session.close()
+
+    async def save_to_file(self, initial_url: str):
+        """Write the recorded actions to the output Playwright Python file."""
+        try:
+            with open(self.output_file, "w") as f:
+                f.write("import asyncio\n")
+                f.write("from playwright.async_api import async_playwright\n\n")
+                f.write("async def run_test():\n")
+                f.write("    async with async_playwright() as playwright:\n")
+                f.write("        browser = await playwright.chromium.launch(headless=False)\n")
+                f.write("        context = await browser.new_context()\n")
+                f.write("        page = await context.new_page()\n\n")
+                f.write(f'        await page.goto("""{initial_url}""")\n\n')
+                for action in self.recorded_actions:
+                    f.write(action)
+                f.write("\n        await browser.close()\n\n")
+                f.write("if __name__ == '__main__':\n")
+                f.write("    asyncio.run(run_test())\n")
+            logger.info(f"Recorded Playwright test script saved to {self.output_file}")
+        except Exception as e:
+            logger.error(f"Failed to save Playwright test script: {e}")
