@@ -409,7 +409,8 @@ class ElementInteractionDatabaseManager:
                 f.write("        browser = await playwright.chromium.launch(headless=False)\n")
                 f.write("        context = await browser.new_context()\n")
                 f.write("        page = await context.new_page()\n\n")
-                f.write(f'        await page.goto("""{initial_url}""")\n\n')
+                escaped_url = initial_url.replace('"', '\\"')
+                f.write(f'        await page.goto("{escaped_url}")\n\n')
                 for action in self.recorded_actions:
                     f.write(action)
                 f.write("\n        await browser.close()\n\n")
