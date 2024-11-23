@@ -117,7 +117,8 @@ class WebArenaWebAutomation(WebAutomationBase):
 
     # TODO Make sure that there is no way to close the browser for webarena
     async def close_browser(self):
-        pass
+        if self.database_manager:  # TODO This is not clean code since it is a side effect of closing the browser, but it works
+            await self.database_manager.save_to_file(self.original_site)
 
     def create_agent_specific_directories(self) -> None:
         self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")
@@ -146,8 +147,8 @@ class WebArenaWebAutomation(WebAutomationBase):
         """Expose functions to the page or frame."""
         await page_or_frame.expose_function(
             "saveClickData",
-            lambda xpath, class_name, element_id: asyncio.create_task(
-                self.database_manager.save_click_data(xpath, class_name, element_id, self.ClickedElement)
+            lambda selector, class_name, element_id, url: asyncio.create_task(
+                self.database_manager.save_click_data(selector, class_name, element_id, url, self.ClickedElement)
             ),
         )
         await page_or_frame.expose_function(
@@ -273,7 +274,7 @@ class WebArenaWebAutomation(WebAutomationBase):
     Given the task: "{self.task}" and website: "{self.real_site}", generate a JSON object with the following structure:
     {{
         "instantiation_dict": {{instantiation_dict}},
-        "intent_template": "Go to {{section}} and tell me if my vitals are normal.",
+        "intent_template": "{{intent_template}}", // Example: Go to {{section}} and tell me if my vitals are normal (but it should be customized based on the site itself)
         "intent": "{{intent}}",
         "eval": {{
             "eval_types": ["string_match"],
