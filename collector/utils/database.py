@@ -366,11 +366,6 @@ class ElementInteractionDatabaseManager:
 
         await self._retry_with_backoff(operation)
 
-        # Record navigation action in Playwright code
-        play_code = f'        await page.goto("""{url}""")\n'
-        self.recorded_actions.append(play_code)
-        logger.info(f"Recorded Playwright navigation action: {play_code.strip()}")
-
     def generate_selector(self, selector: str) -> str:
         """Ensure the selector is properly escaped."""
         return selector.replace("'", "\\'")
