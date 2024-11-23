@@ -44,7 +44,6 @@ class SkyvernWebAutomation(WebAutomationBase):
         try:
             self.start_webhook_server()  # Start the webhook server
             await self.write_task()
-            await self.initialize_redis()
             payload = await self.initialize_skyvern_payload()
             await self.run_skyvern()
             await asyncio.sleep(30)  # Necessary to wait for Skyvern to spin up
@@ -143,16 +142,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             self.monitor_page_loads(stop_flag),
             self.save_xpaths_to_db(stop_flag),
         ]
-
-    async def initialize_redis(self):
-        """Initialize redis instance, which will be used as a counter to track webhooks from Skyvern"""
-        self.redis_instance = redis.StrictRedis(
-            host=getenv("REDIS_HOST", "localhost"),
-            port=int(getenv("REDIS_PORT", 6379)),
-            password=getenv("REDIS_PASSWORD", None),
-            decode_responses=True,
-        )
-        self.initial_count = 0
 
     async def initialize_event_capture(self):
         """Initialize event capture by exposing functions and injecting JavaScript."""
