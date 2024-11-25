@@ -65,15 +65,11 @@ class ElementInteractionDatabaseManager:
                         // If the element has a data-testid attribute, use it
                         return `[data-testid="${escapeStringForSelector(element.getAttribute('data-testid'))}"]`;
                     }
-                    if ((element.tagName.toLowerCase() === 'button' || element.tagName.toLowerCase() === 'a') && element.textContent.trim()) {
-                        // If the element is a button or link with text content, use text selector
-                        return `text="${escapeStringForSelector(element.textContent.trim())}"`;
-                    }
                     if (element.classList.length === 1) {
                         // If there's only one class, use it
-                        return `${element.tagName.toLowerCase()}.${escapeStringForSelector(element.classList[0])}`;
+                        return `${element.tagName.toLowerCase()}.${CSS.escape(element.classList[0])}`;
                     }
-                    // Fallback to building a CSS selector path
+                    // Build a CSS selector path
                     const parts = [];
                     while (element && element.nodeType === Node.ELEMENT_NODE) {
                         let selector = element.nodeName.toLowerCase();
@@ -248,22 +244,9 @@ class ElementInteractionDatabaseManager:
 
         await self._retry_with_backoff(operation)
 
-        # Determine the appropriate Playwright click method based on the selector
-        if selector.startswith('text=') or selector.startswith('text="'):
-            # Extract the text
-            text_match = re.match(r'text="(.+)"', selector)
-            if text_match:
-                text = text_match.group(1).replace('"', '\\"')
-                play_code = f'        await page.get_by_text("{text}").click()\n'
-            else:
-                # Fallback to using the selector as-is
-                selector_escaped = selector.replace("\\", "\\\\").replace('"', '\\"')
-                play_code = f'        await page.click("{selector_escaped}")\n'
-        else:
-            # Escape double quotes and backslashes in the selector
-            selector_escaped = selector.replace("\\", "\\\\").replace('"', '\\"')
-            play_code = f'        await page.click("{selector_escaped}")\n'
-
+        # Escape double quotes and backslashes in the selector
+        selector_escaped = selector.replace("\\", "\\\\").replace('"', '\\"')
+        play_code = f'        await page.click("{selector_escaped}")\n'
         self.recorded_actions.append(play_code)
         logger.info(f"Recorded Playwright click action: {play_code.strip()}")
 
@@ -393,7 +376,7 @@ class ElementInteractionDatabaseManager:
         if self.session:
             await self.session.close()
 
-    # TODO Split this functionality into a different file, since it is a byproduct of a database rather than directly a part of one
+    # TODO Move this functionality into a different file, since it is a byproduct of a database rather than directly a part of one
     async def save_to_file(self, initial_url: str):
         """Write the recorded actions to the output Playwright Python file."""
         try:
