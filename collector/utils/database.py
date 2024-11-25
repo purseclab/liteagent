@@ -1,5 +1,6 @@
 import asyncio
 import re
+import time
 from sqlite3 import OperationalError
 from typing import Any, List
 
@@ -26,7 +27,8 @@ class ElementInteractionDatabaseManager:
             bind=self.engine, expire_on_commit=False, class_=AsyncSession
         )
         self.session = None
-        self.recorded_actions = []
+        self.start_time = time.time()
+        self.recorded_actions = []  # Change to store tuples of (timestamp, action)
         self.output_file = output_file
 
     async def initialize_database(self, ClickedElement: Any) -> None:
@@ -247,7 +249,8 @@ class ElementInteractionDatabaseManager:
         # Escape double quotes and backslashes in the selector
         selector_escaped = selector.replace("\\", "\\\\").replace('"', '\\"')
         play_code = f'        await page.click("{selector_escaped}")\n'
-        self.recorded_actions.append(play_code)
+        current_time = time.time() - self.start_time
+        self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright click action: {play_code.strip()}")
 
 
@@ -275,7 +278,8 @@ class ElementInteractionDatabaseManager:
         # Escape single quotes in the value to prevent syntax errors
         value_escaped = value.replace("'", "\\'")
         play_code = f"        await page.fill('{selector}', '{value_escaped}')\n"
-        self.recorded_actions.append(play_code)
+        current_time = time.time() - self.start_time
+        self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright input action: {play_code.strip()}")
 
     async def save_scroll_data(
@@ -302,7 +306,8 @@ class ElementInteractionDatabaseManager:
         # Record scroll action in Playwright code
         # Correct Python syntax: pass the JavaScript as a string without arrow functions and semicolons
         play_code = f"        await page.evaluate('window.scrollTo({scrollX}, {scrollY})')\n"
-        self.recorded_actions.append(play_code)
+        current_time = time.time() - self.start_time
+        self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright scroll action: {play_code.strip()}")
 
     async def save_key_data(self, key: str, ClickedElement: Any) -> None:
@@ -326,7 +331,8 @@ class ElementInteractionDatabaseManager:
 
         # Record key press action in Playwright code
         play_code = f"        await page.keyboard.press('{key}')\n"
-        self.recorded_actions.append(play_code)
+        current_time = time.time() - self.start_time
+        self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright key press action: {play_code.strip()}")
 
     async def save_navigate_data(self, url: str, ClickedElement: Any) -> None:
@@ -348,6 +354,7 @@ class ElementInteractionDatabaseManager:
             logger.info(f"Saved navigation event: URL={url}")
 
         await self._retry_with_backoff(operation)
+        current_time = time.time() - self.start_time
 
     def generate_selector(self, selector: str) -> str:
         """Ensure the selector is properly escaped."""
@@ -376,8 +383,7 @@ class ElementInteractionDatabaseManager:
         if self.session:
             await self.session.close()
 
-    # TODO Move this functionality into a different file, since it is a byproduct of a database rather than directly a part of one
-    async def save_to_file(self, initial_url: str):
+    async def export_recorded_actions(self, initial_url: str):
         """Write the recorded actions to the output Playwright Python file."""
         try:
             with open(self.output_file, "w") as f:
@@ -407,8 +413,14 @@ class ElementInteractionDatabaseManager:
                 else:
                     last_click_index = -1  # No click actions
 
-                # Write the recorded actions
-                for idx, action in enumerate(self.recorded_actions):
+                # Sort recorded actions by timestamp
+                self.recorded_actions.sort(key=lambda x: x[0])
+
+                previous_time = 0
+                for idx, (current_time, action) in enumerate(self.recorded_actions):
+                    sleep_time = current_time - previous_time
+                    if sleep_time > 0:
+                        f.write(f'        await asyncio.sleep({sleep_time})\n')
                     if idx == last_click_index:
                         # Instead of writing the action as is, write the modified code
                         indent = '        '
@@ -434,6 +446,7 @@ class ElementInteractionDatabaseManager:
                         f.write(indent1 + 'print("Element not found!")\n')
                     else:
                         f.write(action)
+                    previous_time = current_time
 
                 f.write("\n        await browser.close()\n\n")
                 f.write("if __name__ == '__main__':\n")

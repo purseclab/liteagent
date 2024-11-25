@@ -135,7 +135,7 @@ class WebAutomationBase(ABC):
 
     async def save_playwright_autogen(self):
         if self.database_manager:
-            await self.database_manager.save_to_file(self.original_site)
+            await self.database_manager.export_recorded_actions(self.original_site)
             await generate_pytest(self.db_directory_path)
         else:
             logger.error("No database manager active, so not saving playwright autogen")
