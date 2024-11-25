@@ -147,7 +147,7 @@ class WebAutomationHuman(WebAutomationBase):
                 if new_url != current_url:
                     current_url = new_url
                     logger.info(f"Page navigated to: {new_url}")
-                    if self.use_cookies:
+                    if self.use_cookies:  # TODO This may not be the best place to save cookies since it can only happen after the first page is traversed to
                         await save_cookies(
                             self.browser,
                             self.original_site,

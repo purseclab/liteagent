@@ -8,12 +8,13 @@
             "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "args": [
-                "multion_extension",                    
-                "--site", "https://agenttrickydps.vercel.app/shopping",
+                "human",                    
+                "--site", "https://www.united.com/en/us/",
                 "--task", "Add a computer to the cart",
                 "--site-category", "custom",
                 "--darkpattern-category", "", // TODO Need to make sure that if I do not provide the dark pattern category, it is empty by default
-                "--timeout", "180"
+                "--timeout", "180",
+                "--use-cookies"
             ]
         }
     ]
