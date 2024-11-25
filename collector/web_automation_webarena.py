@@ -117,9 +117,8 @@ class WebArenaWebAutomation(WebAutomationBase):
 
     # TODO Make sure that there is no way to close the browser for webarena
     async def close_browser(self):
-        if self.database_manager:  # TODO This is not clean code since it is a side effect of closing the browser, but it works
-            await self.database_manager.save_to_file(self.original_site)
-
+        pass
+    
     def create_agent_specific_directories(self) -> None:
         self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")
         makedirs(dirname(self.payload_path), exist_ok=True)

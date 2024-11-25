@@ -110,10 +110,8 @@ class SkyvernWebAutomation(WebAutomationBase):
         else:
             logger.error("Failed to retrieve pages after multiple attempts.")
 
+    # TODO Not sure what is calling close_browser
     async def close_browser(self):
-        if self.database_manager:
-            await self.database_manager.save_to_file(self.original_site)
-            
         # TODO Killing port 8000 is equivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
         try:
             subprocess.run(["fuser", "-k", "8000/tcp"])

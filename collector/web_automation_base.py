@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 from utils.database import ElementInteractionDatabaseManager
 from utils.file_utils import get_new_db_path, sanitize, shorten_url
+from utils.playwright_eval import generate_pytest
 
 from utils import logger
 
@@ -106,7 +107,7 @@ class WebAutomationBase(ABC):
                 f"sqlite+aiosqlite:///{self.db_directory_path}/{basename(self.db_directory_path)}.db"
             )
             self.database_manager = ElementInteractionDatabaseManager(
-                self.engine, output_file=join(self.db_directory_path, "recorded_test.py")
+                self.engine, output_file=join(self.db_directory_path, "playwright_autogen.py")
             )
         except SQLAlchemyError as e:
             logger.error(
@@ -131,3 +132,10 @@ class WebAutomationBase(ABC):
     async def write_task(self) -> None:
         with open(join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt"), "w") as f:
             f.write(self.task)
+
+    async def save_playwright_autogen(self):
+        if self.database_manager:
+            await self.database_manager.save_to_file(self.original_site)
+            await generate_pytest(self.db_directory_path)
+        else:
+            logger.error("No database manager active, so not saving playwright autogen")

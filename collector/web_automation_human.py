@@ -17,7 +17,6 @@ from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from web_automation_base import WebAutomationBase
 
 from utils import logger
-from utils.database import ElementInteractionDatabaseManager
 
 
 class WebAutomationHuman(WebAutomationBase):
@@ -105,10 +104,6 @@ class WebAutomationHuman(WebAutomationBase):
             if self.playwright:
                 await self.playwright.stop()
             logger.info("Browser closed.")
-
-            # After closing the browser, save the recorded actions
-            if self.database_manager and hasattr(self.database_manager, 'save_to_file'):
-                await self.database_manager.save_to_file(self.initial_url)  # Pass initial_url
         except Exception as e:
             logger.error(f"Error while closing the browser: {e}")
 

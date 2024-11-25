@@ -78,6 +78,7 @@ async def cleanup_tasks(web_automation, pending_tasks):
         if web_automation:
             await asyncio.shield(web_automation.database_manager.close())
             await asyncio.shield(web_automation.close_browser())
+            await asyncio.shield(web_automation.save_playwright_autogen())
             await asyncio.shield(convert_video_to_mp4(web_automation.video_dir, web_automation.db_directory_path))
     except Exception as e:
         logger.exception(f"Error during resource cleanup: {e}")

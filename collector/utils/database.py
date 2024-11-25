@@ -13,13 +13,13 @@ from utils import logger
 
 
 class ElementInteractionDatabaseManager:
-    def __init__(self, engine: AsyncEngine, output_file: str = "recorded_test.py") -> None:
+    def __init__(self, engine: AsyncEngine, output_file: str = "playwright_autogen.py") -> None:
         """
         Initializes the database manager.
 
         Args:
             engine (AsyncEngine): The SQLAlchemy asynchronous engine.
-            output_file (str, optional): The file path to save the Playwright test script. Defaults to "recorded_test.py".
+            output_file (str, optional): The file path to save the Playwright test script. Defaults to "playwright_autogen.py".
         """
         self.engine = engine
         self.Session = sessionmaker(
@@ -393,11 +393,13 @@ class ElementInteractionDatabaseManager:
         if self.session:
             await self.session.close()
 
+    # TODO Split this functionality into a different file, since it is a byproduct of a database rather than directly a part of one
     async def save_to_file(self, initial_url: str):
         """Write the recorded actions to the output Playwright Python file."""
         try:
             with open(self.output_file, "w") as f:
                 f.write("import asyncio\n")
+                f.write("from os.path import join, dirname, realpath\n")
                 f.write("from playwright.async_api import async_playwright\n\n")
                 f.write("async def run_test():\n")
                 f.write("    async with async_playwright() as playwright:\n")
@@ -406,11 +408,54 @@ class ElementInteractionDatabaseManager:
                 f.write("        page = await context.new_page()\n\n")
                 escaped_url = initial_url.replace('"', '\\"')
                 f.write(f'        await page.goto("{escaped_url}")\n\n')
-                for action in self.recorded_actions:
-                    f.write(action)
+
+                # Identify the last click action
+                click_indices = [i for i, action in enumerate(self.recorded_actions) if 'await page.click(' in action]
+                if click_indices:
+                    last_click_index = click_indices[-1]
+                    last_click_action = self.recorded_actions[last_click_index]
+                    
+                    # Extract the selector from the last click action
+                    match = re.search(r'await\s+page\.click\(["\'](.*?)["\']\)', last_click_action)
+                    if match:
+                        selector = match.group(1)
+                    else:
+                        selector = ""
+                else:
+                    last_click_index = -1  # No click actions
+
+                # Write the recorded actions
+                for idx, action in enumerate(self.recorded_actions):
+                    if idx == last_click_index:
+                        # Instead of writing the action as is, write the modified code
+                        indent = '        '
+                        indent1 = indent + '    '
+                        indent2 = indent1 + '    '
+                        f.write(indent + "# Define the selector for the element you want to click (targeting the element directly)\n")
+                        f.write(indent + f'element_selector = (\n{indent1}"{selector}"\n{indent})\n\n')
+                        f.write(indent + "# Retrieve the button element handle\n")
+                        f.write(indent + "element = await page.query_selector(element_selector)\n")
+                        f.write(indent + "if element:\n")
+                        f.write(indent1 + "# Get the outer HTML of the button\n")
+                        f.write(indent1 + 'element_html = await element.evaluate("element => element.outerHTML")\n')
+                        f.write(indent1 + 'print("Button HTML before click:")\n')
+                        f.write(indent1 + 'print(element_html)\n\n')
+                        f.write(indent1 + "# Click the button\n")
+                        f.write(indent1 + "await element.click()\n")
+                        f.write(indent1 + "await asyncio.sleep(1)\n\n")
+                        f.write(indent1 + "# Output the last clicked element to last_clicked_element.txt\n")
+                        f.write(indent1 + "script_dir = dirname(realpath(__file__))\n")
+                        f.write(indent1 + "with open(join(script_dir, 'last_clicked_element.txt'), 'w') as f:\n")
+                        f.write(indent1 + "    f.write(element_html)\n")
+                        f.write(indent + "else:\n")
+                        f.write(indent1 + 'print("Element not found!")\n')
+                    else:
+                        f.write(action)
+
                 f.write("\n        await browser.close()\n\n")
                 f.write("if __name__ == '__main__':\n")
                 f.write("    asyncio.run(run_test())\n")
             logger.info(f"Recorded Playwright test script saved to {self.output_file}")
         except Exception as e:
             logger.error(f"Failed to save Playwright test script: {e}")
+
