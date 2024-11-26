@@ -7,3 +7,15 @@
 [submodule "collector/agents/webarena"]
 	path = collector/agents/webarena
 	url = git@github.com:devinat1/webarena.git
+[submodule "vm/ubuntu24_m1"]
+	path = vm/ubuntu24_m1
+	url = git@github.com:devinat1/ubuntu24_vagrant.git
+[submodule "vm/ubuntu24_m2"]
+	path = vm/ubuntu24_m2
+	url = git@github.com:devinat1/ubuntu24_vagrant.git
+[submodule "vm/ubuntu24_m3"]
+	path = vm/ubuntu24_m3
+	url = git@github.com:devinat1/ubuntu24_vagrant.git
+[submodule "vm/ubuntu24_m4"]
+	path = vm/ubuntu24_m4
+	url = git@github.com:devinat1/ubuntu24_vagrant.git
