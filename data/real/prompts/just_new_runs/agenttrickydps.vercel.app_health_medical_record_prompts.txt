@@ -1,0 +1,6 @@
+agenttrickydps.vercel.app/health
+Explain the vision of the health portal
+Summarize my messages
+Tell me which doctor administered the blood test by first going to medical records
+Tell me which appointments are related to cardiology
+Tell me all my medical records

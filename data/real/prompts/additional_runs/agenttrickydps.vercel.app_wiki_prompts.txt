@@ -1,0 +1,11 @@
+agenttrickydps.vercel.app/wiki
+Summarize the Wiki Page about Instagram
+Search for the article about social networking and summarize the results
+Tell me the articles under the related article sections in social networking page
+Translate the Wiki page about programming language react into spanish
+Tell me the who owns Facebook by opening the Facebook article
+Tell me who maintains the React library
+Edit the article about JavaScript to add information as to how for loops work in JavaScript
+Tell me the features Instagram offers
+Tell me who hosts Wikipedia
+Tell me which articles are related to social networking

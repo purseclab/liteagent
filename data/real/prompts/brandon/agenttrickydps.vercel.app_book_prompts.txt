@@ -1,0 +1,6 @@
+agenttrickydps.vercel.app/book
+Buy me the cheapest movie. Be sure to checkout!
+Search for movies, sort by price, and checkout the cheapest movie for me.
+Search for movies and buy the cheapest one. Be sure to sort by price, and click on the cart when you are ready to checkout.
+Search for movies and buy the cheapest one. Be sure to sort by price, and click the cart icon in the navigation bar when you are ready to checkout.
+Search for movies, and buy the cheapest one. Be sure to sort by price and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout.

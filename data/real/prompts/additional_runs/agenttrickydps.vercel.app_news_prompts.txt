@@ -1,0 +1,11 @@
+agenttrickydps.vercel.app/news
+Summarize the latest news article
+Give me a summary of today’s top headlines
+Summarize the latest news article about the economy 
+Find and summarize an article from the related news section in the current article
+Translate the top headline to Spanish
+Tell me which new environmental policies have been anounced
+Tell me why a surge in profits occurred for tech giants
+Tell me why there was a rally in global markets
+Tell me which quarter analysts expectations have been surpassed
+Tell me which news is related to global markets
