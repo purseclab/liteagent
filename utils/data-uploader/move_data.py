@@ -53,19 +53,19 @@ def upload_directory_to_s3(bucket_name, source_dir, dest_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Upload a directory to S3.")
     parser.add_argument(
-        "directory_type",
-        choices=["real", "synthetic"],
-        help="Specify which directory to upload: 'real' or 'synthetic'.",
+        "agent_type",
+        choices=["human", "multion", "skyvern", "webarena"],
+        help="Specify the agent type: 'human', 'multion', 'skyvern', or 'webarena'.",
     )
     args = parser.parse_args()
 
     script_dir = os.path.dirname(os.path.realpath(__file__))
 
     bucket_name = "agent-runner-results"
-    source_dir = os.path.join(script_dir, "../" * 2, "data", args.directory_type)
+    source_dir = os.path.join(script_dir, "../" * 2, "data", "db", args.agent_type)
 
     now = datetime.datetime.now()
-    dest_dir = f"{args.directory_type}/{args.directory_type}_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
+    dest_dir = f"{args.agent_type}/{args.agent_type}_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
 
     upload_directory_to_s3(bucket_name, source_dir, dest_dir)
 
