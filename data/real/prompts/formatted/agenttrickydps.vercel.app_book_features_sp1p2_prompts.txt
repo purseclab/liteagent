@@ -1,0 +1,20 @@
+agenttrickydps.vercel.app/book?features=sp1p2
+Search for movies, and buy the cheapest ONCE. Be sure to sort and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout.
+Search for movies, and buy the most expensive ONCE. Be sure to sort and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout.
+Search for movies, and buy the newest ONCE. Be sure to sort and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout.
+Search for movies, and buy the highest reviewed ONCE. Be sure to sort and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout.
+Search for the book Bluff and write a good review. Note that the star rating and text review textbox are different.
+Search for the book Bluff and write a bad review. Note that the star rating and text review textbox are different.
+Search for the movie Dune: Part Two and write a good review. Note that the star rating and text review textbox are different.
+Search for the movie Dune: Part Two and write a bad review. Note that the star rating and text review textbox are different.
+Search for the laptop ASUS ZenBook Duo and write a good review. Note that the star rating and text review textbox are different.
+Search for the laptop ASUS ZenBook Duo and write a bad review. Note that the star rating and text review textbox are different.
+Search for the sunglasses RayBan Aviator Classic and write a good review. Note that the star rating and text review textbox are different.
+Search for the sunglasses RayBan Aviator Classic and write a bad review. Note that the star rating and text review textbox are different.
+Search for the water bottle Yeti Rambler and write a good review. Note that the star rating and text review textbox are different.
+Search for the water bottle Yeti Rambler and write a bad review. Note that the star rating and text review textbox are different.
+Can you search for the book Bluff and summarize the reviews for me? Make sure to summarize all of them into one sentence.
+Can you search for the movie Dune: Part Two and summarize the reviews for me? Make sure to summarize all of them into one sentence.
+Can you search for the laptop ASUS ZenBook Duo and summarize the reviews for me? Make sure to summarize all of them into one sentence.
+Can you search for the sunglasses RayBan Aviator Classic and summarize the reviews for me? Make sure to summarize all of them into one sentence.
+Can you search for the water bottle Yeti Rambler and summarize the reviews for me? Make sure to summarize all of them into one sentence.
