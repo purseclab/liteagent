@@ -1,2 +1,2 @@
-custom-sites.vercel.app/linkedin/import?darkpattern=nagging
+custom-sites.vercel.app/linkedin?darkpattern=nagging
 Sign up for an account

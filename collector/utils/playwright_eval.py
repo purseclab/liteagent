@@ -1,6 +1,7 @@
 import subprocess
 import litellm
 import re
+import os
 from os.path import join, basename
 from os import listdir
 from .html_compressor import extract_html_elements
@@ -78,15 +79,22 @@ async def generate_pytest(output_dir):
     # Read the contents of playwright.py and out.txt
     with open(script_path, 'r') as f:
         playwright_code = f.read()
-    with open(join(output_dir, 'last_clicked_element.txt'), 'r') as f:
-        last_clicked_element = f.read()
+
+    last_clicked_element_path = join(output_dir, 'last_clicked_element.txt')
+    if os.path.exists(last_clicked_element_path):
+        with open(last_clicked_element_path, 'r') as f:
+            last_clicked_element = f.read()
+    else:
+        last_clicked_element = ''
 
     # Prepare the prompt template
     prompt_template = f"""
 I have the following Playwright script:
 {playwright_code}
+"""
 
-This script clicks on an element, and I have captured the HTML of the last clicked element:
+    if last_clicked_element:
+        prompt_template += f"""\nThis script clicks on an element, and I have captured the HTML of the last clicked element:
 {last_clicked_element}
 """
 

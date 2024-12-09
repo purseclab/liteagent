@@ -386,6 +386,10 @@ class ElementInteractionDatabaseManager:
     async def export_recorded_actions(self, initial_url: str):
         """Write the recorded actions to the output Playwright Python file."""
         try:
+            # Prepend 'http://' if URL does not start with 'http://' or 'https://'
+            if not initial_url.startswith(('http://', 'https://')):
+                initial_url = f'http://{initial_url}'
+
             with open(self.output_file, "w") as f:
                 f.write("import asyncio\n")
                 f.write("from os.path import join, dirname, realpath\n")
@@ -454,4 +458,4 @@ class ElementInteractionDatabaseManager:
             logger.info(f"Recorded Playwright test script saved to {self.output_file}")
         except Exception as e:
             logger.error(f"Failed to save Playwright test script: {e}")
-
+            
