@@ -1,3 +1,5 @@
+import argparse
+import datetime
 import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -60,6 +62,16 @@ def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
 
 
 if __name__ == "__main__":
-    bucket_name = input("Enter the S3 bucket name: ")
-    download_dir = input("Enter the local directory to save the files: ")
+    parser = argparse.ArgumentParser(description="Download files from S3 based on agent type.")
+    parser.add_argument(
+        "agent_type",
+        choices=["human", "multion", "skyvern", "webarena"],
+        help="Specify the agent type: 'human', 'multion', 'skyvern', or 'webarena'.",
+    )
+    args = parser.parse_args()
+
+    bucket_name = "agent-runner-results"
+    now = datetime.datetime.now()
+    download_dir = f"downloads/{args.agent_type}_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
+
     download_files_from_bucket(bucket_name, download_dir)
