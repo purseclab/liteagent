@@ -60,13 +60,20 @@ class WebArenaWebAutomation(WebAutomationBase):
         try:
             # Activate the conda environment
             conda_env = getenv('WEBARENA_CONDA_ENV')
-        
+            python_executable = join(conda_env, 'bin', 'python')
+
             # Run the Python script
-            script_cmd = f"{conda_env} run.py --payload_path {self.payload_path} --db_directory_path {self.db_directory_path}"
+            script_cmd = [
+                python_executable,
+                "run.py",
+                "--payload_path",
+                self.payload_path,
+                "--db_directory_path",
+                self.db_directory_path
+            ]
             subprocess.Popen(
                 script_cmd,
                 cwd=join(self.script_dir, "agents/webarena"),
-                shell=True,
                 close_fds=True
             )
             logger.info("WebArena started successfully.")
