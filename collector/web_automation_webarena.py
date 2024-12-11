@@ -262,6 +262,7 @@ class WebArenaWebAutomation(WebAutomationBase):
             payload = self.generate_payload(
                 intent_template, instantiation_dict, intent, intent_template, eval
             )
+            payload["intent"] = intent
 
             logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
             
