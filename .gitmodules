@@ -1,6 +1,3 @@
-[submodule "data/synthetic/custom-sites"]
-	path = data/synthetic/custom-sites
-	url = git@github.com:devinat1/agenttrickydps.git
 [submodule "collector/agents/skyvern"]
 	path = collector/agents/skyvern
 	url = git@github.com:devinat1/skyvern.git
@@ -10,3 +7,6 @@
 [submodule "vm/ubuntu22_04_m1"]
 	path = vm/ubuntu22_04_m1
 	url = git@github.com:devinat1/ubuntu22_vagrant.git
+[submodule "sites"]
+	path = sites
+	url = git@github.com:devinat1/agenttrickydps.git
