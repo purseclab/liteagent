@@ -56,7 +56,7 @@ if [ ${#sites[@]} -eq 0 ]; then
     exit 1
 fi
 
-timeout=300
+timeout=180
 
 for site in "${sites[@]}"; do
     prompts_file="$prompts_directory/$category/${site}_prompts.txt"

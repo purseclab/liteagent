@@ -49,7 +49,12 @@ def shorten_url(long_url):
         return response.text
     else:
         raise Exception("Error shortening URL")
-    
+
+def handle_screencast_frame(self, frame):
+    self.frames.append(frame['data'])
+    self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
+
+
 async def convert_video_to_mp4(video_dir: str, db_path: str) -> None:
     """Converts recorded webm video to mp4 using ffmpeg in a non-blocking way."""
     logger.info("Converting video to MP4")

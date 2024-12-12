@@ -47,6 +47,7 @@ class WebArenaWebAutomation(WebAutomationBase):
             await asyncio.sleep(10)  # Necessary to wait for WebArena to spin up
 
             await self.setup_browser()
+            await self.start_cdp_recording()
             await self.setup_db()
             await self.initialize_event_capture()
         except AgentException as e:

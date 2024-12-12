@@ -47,6 +47,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             await self.write_task()
             await self.setup_browser()
             await self.initialize_extension()
+            await self.start_cdp_recording()
             await self.setup_db()
             await self.initialize_event_capture()
         except AgentException as e:
@@ -76,7 +77,6 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                 user_data_dir=self.user_data_dir,
                 headless=False,
                 args=args,
-                record_video_dir=self.video_dir,
                 user_agent=user_agent,
             )
 

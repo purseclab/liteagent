@@ -12,6 +12,8 @@ from utils.file_utils import get_new_db_path, sanitize, shorten_url
 from utils.playwright_eval import generate_pytest
 
 from utils import logger
+import cv2
+import numpy as np
 
 
 class WebAutomationBase(ABC):
@@ -132,6 +134,42 @@ class WebAutomationBase(ABC):
     async def write_task(self) -> None:
         with open(join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt"), "w") as f:
             f.write(self.task)
+
+    # TODO Move CDP related logic to its own package (either MP4 or file_utils)
+    async def start_cdp_recording(self):
+        self.cdp_client = await self.context.new_cdp_session(self.page)
+        await self.cdp_client.send('Page.startScreencast', {
+            'format': 'jpeg',
+            'quality': 100,
+            'everyNthFrame': 1
+        })
+        self.frames = []
+        self.cdp_client.on('Page.screencastFrame', self.handle_screencast_frame)
+
+    def handle_screencast_frame(self, frame):
+        self.frames.append(frame['data'])
+        self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
+
+    async def stop_cdp_recording(self):
+        await self.cdp_client.send('Page.stopScreencast')
+        # Save frames to a video file
+        self.save_frames_to_video()
+
+    def save_frames_to_video(self):
+        if not self.frames:
+            logger.error("No frames to save to video")
+            return
+
+        video_path = join(self.video_dir, f"{basename(self.db_directory_path)}.mp4")
+        height, width, _ = self.frames[0].shape
+        video_writer = cv2.VideoWriter(video_path, cv2.VideoWriter_fourcc(*'mp4v'), 10, (width, height))
+
+        for frame in self.frames:
+            frame = cv2.cvtColor(np.array(frame), cv2.COLOR_RGB2BGR)
+            video_writer.write(frame)
+
+        video_writer.release()
+        logger.info(f"Video saved to {video_path}")
 
     async def save_playwright_autogen(self):
         if self.database_manager:

@@ -51,6 +51,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.debug(f"Skyvern response: {res}")
 
             await self.setup_browser()
+            await self.start_cdp_recording()
             await self.setup_db()
             await self.initialize_event_capture()
         except AgentException as e:
