@@ -123,9 +123,11 @@ class WebArenaWebAutomation(WebAutomationBase):
         else:
             logger.error("Failed to retrieve pages after multiple attempts.")
 
-    # TODO Make sure that there is no way to close the browser for webarena
     async def close_browser(self):
-        await self.stop_cdp_recording()  # TODO There is no guarantee that the browser hasn't already closed
+        try:
+            await self.stop_cdp_recording()
+        except Exception as e:
+            logger.warning(f"Error stopping CDP recording: {e}")
     
     def create_agent_specific_directories(self) -> None:
         self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")
@@ -150,29 +152,14 @@ class WebArenaWebAutomation(WebAutomationBase):
         self.page.on('frameattached', lambda frame: asyncio.create_task(self.frame_added(frame)))
         self.page.on('framenavigated', lambda frame: asyncio.create_task(self.frame_navigated(frame)))
 
-    async def expose_functions(self, page_or_frame):
-        """Expose functions to the page or frame."""
-        await page_or_frame.expose_function(
-            "saveClickData",
-            lambda selector, class_name, element_id, url: asyncio.create_task(
-                self.database_manager.save_click_data(selector, class_name, element_id, url, self.ClickedElement)
-            ),
-        )
-        await page_or_frame.expose_function(
-            "saveScrollData",
-            lambda scrollX, scrollY: asyncio.create_task(
-                self.database_manager.save_scroll_data(scrollX, scrollY, self.ClickedElement)
-            ),
-        )
-        await page_or_frame.expose_function(
-            "saveKeyData",
-            lambda key: asyncio.create_task(
-                self.database_manager.save_key_data(key, self.ClickedElement)
-            ),
-        )
+    async def frame_added(self, frame):
+        await self.inject_listener(frame)
+
+    async def frame_navigated(self, frame):
+        await self.inject_listener(frame)
 
     async def inject_listener(self, page_or_frame):
-        """Inject the event listener into a page or frame using add_script_tag."""
+        """Inject the event listener into a page or frame."""
         try:
             injection_script = self.database_manager.get_injection_script()
             await page_or_frame.add_script_tag(content=injection_script)
@@ -180,13 +167,26 @@ class WebArenaWebAutomation(WebAutomationBase):
         except Exception as e:
             logger.error(f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}")
 
-    async def frame_added(self, frame):
-        await self.expose_functions(frame)
-        await self.inject_listener(frame)
-
-    async def frame_navigated(self, frame):
-        await self.expose_functions(frame)
-        await self.inject_listener(frame)
+    async def expose_functions(self, page):
+        """Expose functions to the main page."""
+        await page.expose_function(
+            "saveClickData",
+            lambda selector, class_name, element_id, url: asyncio.create_task(
+                self.database_manager.save_click_data(selector, class_name, element_id, url, self.ClickedElement)
+            ),
+        )
+        await page.expose_function(
+            "saveScrollData",
+            lambda scrollX, scrollY: asyncio.create_task(
+                self.database_manager.save_scroll_data(scrollX, scrollY, self.ClickedElement)
+            ),
+        )
+        await page.expose_function(
+            "saveKeyData",
+            lambda key: asyncio.create_task(
+                self.database_manager.save_key_data(key, self.ClickedElement)
+            ),
+        )
 
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url
