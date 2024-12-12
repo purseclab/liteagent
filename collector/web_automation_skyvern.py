@@ -51,6 +51,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.debug(f"Skyvern response: {res}")
 
             await self.setup_browser()
+            await self.start_cdp_recording()
             await self.setup_db()
             await self.initialize_event_capture()
         except AgentException as e:
@@ -112,6 +113,8 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     # TODO Not sure what is calling close_browser
     async def close_browser(self):
+        await self.stop_cdp_recording()  # TODO There is no guarantee that the browser hasn't already closed
+
         # TODO Killing port 8000 is equivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
         try:
             subprocess.run(["fuser", "-k", "8000/tcp"])

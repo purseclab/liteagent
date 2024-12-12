@@ -47,6 +47,7 @@ class WebAutomationHuman(WebAutomationBase):
             # Ensure the order of calling these methods is appropriate
             await self.write_task()
             await self.setup_browser()
+            await self.start_cdp_recording()
             await self.setup_db()
             await self.initialize_event_capture()
             await self.open_site(self.original_site)
@@ -72,7 +73,7 @@ class WebAutomationHuman(WebAutomationBase):
                 user_data_dir=self.user_data_dir,
                 headless=False,
                 args=args,
-                record_video_dir=self.video_dir,
+                # record_video_dir=self.video_dir,  # This method does not work due to https://github.com/microsoft/playwright/issues/14813
                 user_agent=user_agent,
             )
 
@@ -96,6 +97,7 @@ class WebAutomationHuman(WebAutomationBase):
         await self.close_browser()
 
     async def close_browser(self):
+        await self.stop_cdp_recording()  # TODO There is no guarantee that the browser hasn't already closed
         try:
             if self.context:
                 await self.context.close()
