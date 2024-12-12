@@ -26,9 +26,19 @@ def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
         # Ensure the download directory exists
         os.makedirs(download_dir, exist_ok=True)
 
-        # List all objects in the S3 bucket
-        response = s3.list_objects_v2(Bucket=bucket_name)
-        if "Contents" not in response:
+        # Use paginator to list all objects in the S3 bucket
+        paginator = s3.get_paginator('list_objects_v2')
+        pages = paginator.paginate(Bucket=bucket_name)
+
+        # Prepare a list to hold all the objects
+        all_objects = []
+
+        for page in pages:
+            if "Contents" in page:
+                all_objects.extend(page["Contents"])
+
+        # Check if any objects were found
+        if not all_objects:
             print(f"No files found in bucket {bucket_name}")
             return
 
@@ -42,7 +52,7 @@ def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
                     obj["Key"],
                     os.path.join(download_dir, obj["Key"]),
                 ): obj["Key"]
-                for obj in response["Contents"]
+                for obj in all_objects
             }
 
             for future in as_completed(future_to_file):
@@ -62,16 +72,12 @@ def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Download files from S3 based on agent type.")
-    parser.add_argument(
-        "agent_type",
-        choices=["human", "multion", "skyvern", "webarena"],
-        help="Specify the agent type: 'human', 'multion', 'skyvern', or 'webarena'.",
-    )
+    parser = argparse.ArgumentParser(description="Download all files from the S3 bucket.")
+    # Removed agent_type argument
     args = parser.parse_args()
 
     bucket_name = "agent-runner-results"
     now = datetime.datetime.now()
-    download_dir = f"downloads/{args.agent_type}_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
+    download_dir = f"downloads/all_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
 
     download_files_from_bucket(bucket_name, download_dir)
