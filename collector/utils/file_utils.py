@@ -55,16 +55,16 @@ def handle_screencast_frame(self, frame):
     self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
 
 
-async def convert_video_to_mp4(video_dir: str, db_path: str) -> None:
-    """Converts recorded webm video to mp4 using ffmpeg in a non-blocking way."""
-    logger.info("Converting video to MP4")
+async def convert_video_to_mp4(video_dir: str, output_path: str) -> None:
+    """Converts recorded video files to mp4 using ffmpeg in a non-blocking way."""
+    logger.info("Converting videos to MP4")
 
     try:
         for file_name in os.listdir(video_dir):
-            if file_name.endswith(".webm"):
+            if file_name.endswith(".avi"):
                 webm_path = os.path.join(video_dir, file_name)
                 mp4_filename = os.path.splitext(file_name)[0] + ".mp4"
-                mp4_path = os.path.join(video_dir, mp4_filename)
+                mp4_path = os.path.join(output_path, mp4_filename)
 
                 ffmpeg_command = [
                     "ffmpeg",

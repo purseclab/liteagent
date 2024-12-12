@@ -125,7 +125,7 @@ class WebArenaWebAutomation(WebAutomationBase):
 
     # TODO Make sure that there is no way to close the browser for webarena
     async def close_browser(self):
-        pass
+        await self.stop_cdp_recording()  # TODO There is no guarantee that the browser hasn't already closed
     
     def create_agent_specific_directories(self) -> None:
         self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")

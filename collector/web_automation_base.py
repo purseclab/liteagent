@@ -8,8 +8,9 @@ from db_model import create_clicked_element_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 from utils.database import ElementInteractionDatabaseManager
-from utils.file_utils import get_new_db_path, sanitize, shorten_url
+from utils.file_utils import get_new_db_path, sanitize, shorten_url, convert_video_to_mp4
 from utils.playwright_eval import generate_pytest
+import base64
 
 from utils import logger
 import cv2
@@ -144,32 +145,38 @@ class WebAutomationBase(ABC):
             'everyNthFrame': 1
         })
         self.frames = []
+        # Note: handle_screencast_frame will now be async
         self.cdp_client.on('Page.screencastFrame', self.handle_screencast_frame)
 
-    def handle_screencast_frame(self, frame):
-        self.frames.append(frame['data'])
-        self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
+    async def handle_screencast_frame(self, frame):
+        try:
+            image_data = base64.b64decode(frame['data'])
+            nparr = np.frombuffer(image_data, np.uint8)
+            img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+            if img is not None:
+                self.frames.append(img)
+            else:
+                logger.error("Failed to decode image frame.")
+        except Exception as e:
+            logger.error(f"Error processing frame: {e}")
+        # Now we await the acknowledgement to ensure proper flow of frames
+        await self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
 
     async def stop_cdp_recording(self):
         await self.cdp_client.send('Page.stopScreencast')
-        # Save frames to a video file
-        self.save_frames_to_video()
+        await self.save_frames_to_video()
 
-    def save_frames_to_video(self):
+    async def save_frames_to_video(self):
+        video_path = join(self.video_dir, f'{self.sanitized_task}.avi')
         if not self.frames:
-            logger.error("No frames to save to video")
             return
-
-        video_path = join(self.video_dir, f"{basename(self.db_directory_path)}.mp4")
         height, width, _ = self.frames[0].shape
-        video_writer = cv2.VideoWriter(video_path, cv2.VideoWriter_fourcc(*'mp4v'), 10, (width, height))
-
+        fourcc = cv2.VideoWriter_fourcc(*'XVID')
+        out = cv2.VideoWriter(video_path, fourcc, 20.0, (width, height))
         for frame in self.frames:
-            frame = cv2.cvtColor(np.array(frame), cv2.COLOR_RGB2BGR)
-            video_writer.write(frame)
-
-        video_writer.release()
-        logger.info(f"Video saved to {video_path}")
+            out.write(frame)
+        out.release()
+        await convert_video_to_mp4(self.video_dir, self.video_dir)
 
     async def save_playwright_autogen(self):
         if self.database_manager:

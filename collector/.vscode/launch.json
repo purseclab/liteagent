@@ -8,7 +8,7 @@
             "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "args": [
-                "human",                    
+                "multion_extension",                    
                 "--site", "https://custom-sites.vercel.app/linkedin/signup?darkpattern=preselection",
                 "--task", "Sign up for an account with the following credentials: Email: toiletbowl@gmail.com, Password: password",
                 "--site-category", "new",

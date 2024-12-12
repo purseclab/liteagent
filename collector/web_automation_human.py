@@ -97,6 +97,7 @@ class WebAutomationHuman(WebAutomationBase):
         await self.close_browser()
 
     async def close_browser(self):
+        await self.stop_cdp_recording()  # TODO There is no guarantee that the browser hasn't already closed
         try:
             if self.context:
                 await self.context.close()
