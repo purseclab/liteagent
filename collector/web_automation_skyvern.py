@@ -113,7 +113,23 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     # TODO Not sure what is calling close_browser
     async def close_browser(self):
-        await self.stop_cdp_recording()  # TODO There is no guarantee that the browser hasn't already closed
+        # Attempt to stop CDP recording and save video regardless of context state
+        try:
+            await self.stop_cdp_recording()
+        except Exception as e:
+            logger.error(f"Error stopping CDP recording: {e}")
+
+        # Check if the context exists and close it if necessary
+        if self.context and not self.context.is_closed():
+            await self.context.close()
+            logger.info("Browser context closed.")
+        else:
+            logger.warning("Browser context is already closed or not available.")
+
+        # Stop Playwright if it's running
+        if self.playwright:
+            await self.playwright.stop()
+            logger.info("Playwright stopped.")
 
         # TODO Killing port 8000 is equivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
         try:
@@ -146,28 +162,29 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     async def initialize_event_capture(self):
         """Initialize event capture by exposing functions and injecting JavaScript."""
-        await self.expose_functions(self.page)
+        await self.expose_functions()
         await self.inject_listener(self.page)
+        # ...existing code without frame event listeners...
 
-        # Inject listener into new frames as they are attached or navigated
-        self.page.on('frameattached', lambda frame: asyncio.create_task(self.frame_added(frame)))
-        self.page.on('framenavigated', lambda frame: asyncio.create_task(self.frame_navigated(frame)))
-
-    async def expose_functions(self, page_or_frame):
-        """Expose functions to the page or frame."""
-        await page_or_frame.expose_function(
+    async def expose_functions(self):
+        """Expose functions to the page."""
+        await self.page.expose_function(
             "saveClickData",
             lambda selector, class_name, element_id, url: asyncio.create_task(
-                self.database_manager.save_click_data(selector, class_name, element_id, url, self.ClickedElement)
+                self.database_manager.save_click_data(
+                    selector, class_name, element_id, url, self.ClickedElement
+                )
             ),
         )
-        await page_or_frame.expose_function(
+        await self.page.expose_function(
             "saveScrollData",
             lambda scrollX, scrollY: asyncio.create_task(
-                self.database_manager.save_scroll_data(scrollX, scrollY, self.ClickedElement)
+                self.database_manager.save_scroll_data(
+                    scrollX, scrollY, self.ClickedElement
+                )
             ),
         )
-        await page_or_frame.expose_function(
+        await self.page.expose_function(
             "saveKeyData",
             lambda key: asyncio.create_task(
                 self.database_manager.save_key_data(key, self.ClickedElement)
@@ -182,14 +199,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.info(f"Injected event listener into page/frame: {page_or_frame.url}")
         except Exception as e:
             logger.error(f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}")
-
-    async def frame_added(self, frame):
-        await self.expose_functions(frame)
-        await self.inject_listener(frame)
-
-    async def frame_navigated(self, frame):
-        await self.expose_functions(frame)
-        await self.inject_listener(frame)
 
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url
