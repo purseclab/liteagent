@@ -163,8 +163,20 @@ class WebAutomationBase(ABC):
         await self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
 
     async def stop_cdp_recording(self):
-        await self.cdp_client.send('Page.stopScreencast')
-        await self.save_frames_to_video()
+        # Attempt to stop the screencast if the CDP client is available
+        if hasattr(self, 'cdp_client') and self.cdp_client:
+            try:
+                await self.cdp_client.send('Page.stopScreencast')
+            except Exception as e:
+                logger.error(f"Error stopping screencast: {e}")
+        else:
+            logger.warning("CDP client is not available; cannot stop screencast.")
+
+        # Ensure that the video is saved regardless
+        try:
+            await self.save_frames_to_video()
+        except Exception as e:
+            logger.error(f"Error saving video: {e}")
 
     async def save_frames_to_video(self):
         video_path = join(self.video_dir, f'{self.sanitized_task}.avi')
