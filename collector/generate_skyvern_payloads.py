@@ -35,6 +35,7 @@ def main():
         print(f"Payload already exists for task: {task}")
     else:
         task_json = web_automation.get_task_details()
+        task_json['navigation_goal'] = navigation_goal
         if not task_json:
             print("Error: No valid task details obtained.")
             return

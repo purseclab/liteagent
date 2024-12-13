@@ -351,6 +351,7 @@ class SkyvernWebAutomation(WebAutomationBase):
                 logger.error("Error: Invalid JSON response returned from LLM after cleaning process")
                 return {}
 
+        json_response["navigation_goal"] = self.task  # TODO Ideally, I should not have to override an LLM response (this is a hotfix to avoid the navigation goal from changing).
         return json_response
     
     def start_webhook_server(self):
