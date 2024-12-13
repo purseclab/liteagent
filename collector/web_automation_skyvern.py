@@ -112,14 +112,8 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error("Failed to retrieve pages after multiple attempts.")
 
     async def close_browser(self):
-        # Attempt to stop CDP recording and save video regardless of context state
-        try:
-            await self.stop_cdp_recording()
-        except Exception as e:
-            logger.warning(f"Error stopping CDP recording: {e}")
-
         # Check if the context exists and close it if necessary
-        if self.context and not self.context.is_closed():
+        if self.context:
             await self.context.close()
             logger.info("Browser context closed.")
         else:

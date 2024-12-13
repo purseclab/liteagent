@@ -15,6 +15,7 @@ import base64
 from utils import logger
 import cv2
 import numpy as np
+import asyncio  # Add this import if not already present
 
 
 class WebAutomationBase(ABC):
@@ -145,10 +146,15 @@ class WebAutomationBase(ABC):
             'everyNthFrame': 1
         })
         self.frames = []
-        # Note: handle_screencast_frame will now be async
+
+        # Correctly register the event handler for 'Page.screencastFrame'
         self.cdp_client.on('Page.screencastFrame', self.handle_screencast_frame)
 
-    async def handle_screencast_frame(self, frame):
+    def handle_screencast_frame(self, params):
+        # Schedule the frame processing without blocking the event loop
+        asyncio.create_task(self.process_screencast_frame(params))
+
+    async def process_screencast_frame(self, frame):
         try:
             image_data = base64.b64decode(frame['data'])
             nparr = np.frombuffer(image_data, np.uint8)
@@ -159,7 +165,7 @@ class WebAutomationBase(ABC):
                 logger.error("Failed to decode image frame.")
         except Exception as e:
             logger.error(f"Error processing frame: {e}")
-        # Now we await the acknowledgement to ensure proper flow of frames
+        # Acknowledge the frame to continue receiving frames
         await self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
 
     async def stop_cdp_recording(self):

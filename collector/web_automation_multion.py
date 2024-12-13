@@ -96,7 +96,6 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             raise
 
     async def close_browser(self):
-        await self.stop_cdp_recording()  # TODO Remove Side effect (may not always record)
         try:
             if self.context:
                 await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
