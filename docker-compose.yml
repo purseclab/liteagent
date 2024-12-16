@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   web:
     build: .
@@ -14,7 +13,7 @@ services:
       - ./utils:/app/utils
     working_dir: /app
     # Use 'bash -c' to run multiple commands in one line
-    command: ["bash", "-c", "playwright install && xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' bash runner.sh multion_extension"]
+    command: ["bash", "-c", "playwright install && cd collector && ./runner.sh multion_extension"]
     env_file:
       - collector/.env
     environment:

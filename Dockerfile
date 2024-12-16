@@ -66,16 +66,16 @@ RUN pip install --no-cache-dir playwright==1.30.0
 COPY collector /app/collector
 
 # Install browsers with deps inside collector directory
-WORKDIR /app/collector
-RUN playwright install --with-deps chromium
+# WORKDIR /app/collector
+# RUN playwright install --with-deps chromium
 
 # Download and install chromedriver as root
 WORKDIR /app
-RUN wget -O /tmp/chromedriver-linux64.zip https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.108/linux64/chromedriver-linux64.zip && \
-    unzip /tmp/chromedriver-linux64.zip -d /tmp && \
-    mv /tmp/chromedriver-linux64 /usr/local/bin/chromedriver && \
-    chmod +x /usr/local/bin/chromedriver && \
-    rm /tmp/chromedriver-linux64.zip
+# RUN wget -O /tmp/chromedriver-linux64.zip https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.108/linux64/chromedriver-linux64.zip && \
+#     unzip /tmp/chromedriver-linux64.zip -d /tmp && \
+#     mv /tmp/chromedriver-linux64 /usr/local/bin/chromedriver && \
+#     chmod +x /usr/local/bin/chromedriver && \
+#     rm /tmp/chromedriver-linux64.zip
 
 # Create a non-root user and grant ownership
 RUN useradd -m appuser && chown -R appuser:appuser /opt/venv /app
