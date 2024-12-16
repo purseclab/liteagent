@@ -73,7 +73,9 @@ for site in "${sites[@]}"; do
             for task in "${tasks[@]}"; do
                 echo "Running task: $task"
                 
-                python3 "main.py" "$agent_method" --site "$url" --task "$task" --timeout "$timeout" --site-category "$category" "$@"
+                xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' \
+                    python3 "main.py" "$agent_method" --site "$url" --task "$task" \
+                    --timeout "$timeout" --site-category "$category" "$@"
             done
 
         else

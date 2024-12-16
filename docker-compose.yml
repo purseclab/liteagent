@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    image: my-playwright-image
+    container_name: my-playwright-container
+    volumes:
+      # Remove the `:ro` option to allow writing
+      - ./collector/runner.sh:/app/collector/runner.sh
+      - ./collector:/app/collector
+      - ./data:/app/data
+      - ./infra:/app/infra
+      - ./logs:/app/logs
+      - ./sites:/app/sites
+      - ./utils:/app/utils
+    working_dir: /app
+    command: ["xvfb-run", "--auto-servernum", "--server-args=-screen 0 1920x1080x24", "bash", "runner.sh", "multion_extension"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    # If needed, uncomment ports or debugging options
+    # ports:
+    #   - "8000:8000"
+    # tty: true
+    # stdin_open: true
+    # restart: unless-stopped
