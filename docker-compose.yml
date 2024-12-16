@@ -13,7 +13,7 @@ services:
       - ./utils:/app/utils
     working_dir: /app
     # Use 'bash -c' to run multiple commands in one line
-    command: ["bash", "-c", "playwright install && cd collector && ./runner.sh multion_extension"]
+    command: ["bash", "-c", "playwright install && cd collector && ./runner.sh skyvern"]
     env_file:
       - collector/.env
     environment:
