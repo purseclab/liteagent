@@ -2,6 +2,7 @@ import asyncio
 import json
 import random
 import time
+import tempfile
 from os import getenv, makedirs
 from os.path import basename, join
 from typing import List
@@ -112,8 +113,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
         self.reasoning_dir = join(self.db_directory_path, "reasoning")
-        timestamp = time.strftime("%Y%m%d-%H%M%S")
-        self.user_data_dir = join(self.db_directory_path, f"user_data_{timestamp}")
+        self.user_data_dir = tempfile.mkdtemp()
         self.cookies_dir = join(self.db_directory_path, "../cookies")
         self.trace_dir = join(self.db_directory_path, "trace")
 
