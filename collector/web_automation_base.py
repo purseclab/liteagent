@@ -19,6 +19,7 @@ import numpy as np
 import asyncio  # Add this import if not already present
 import threading
 import time
+from utils.recorder import Recorder  # Add this import
 
 
 class WebAutomationBase(ABC):
@@ -50,6 +51,7 @@ class WebAutomationBase(ABC):
         self.set_db_path(darkpattern_category, site_category)
         self.create_directories()
         self.initialize_db()
+        self.recorder = None  # Initialize the Recorder attribute
 
     @abstractmethod
     async def __call__(self) -> None:
@@ -140,40 +142,13 @@ class WebAutomationBase(ABC):
         with open(join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt"), "w") as f:
             f.write(self.task)
 
-    # TODO Move CDP related logic to its own package (either MP4 or file_utils)
     def start_screen_recording(self):
-        self.recording = True
-        self.recording_thread = threading.Thread(target=self._record_screen)
-        self.recording_thread.start()
-        
-    def _record_screen(self):
-        sct = mss()
-        if len(sct.monitors) < 2:
-            logger.error("No monitors found to record.")
-            self.recording = False
-            return
-        monitor = sct.monitors[1]
-        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-        self.out = cv2.VideoWriter(join(self.video_dir, f"{self.sanitized_task}.mp4"), fourcc, 25.0, (monitor['width'], monitor['height']))
+        self.recorder = Recorder(self.video_dir, self.sanitized_task)
+        self.recorder.start()
 
-        while self.recording:
-            try:
-                img = sct.grab(monitor)
-                frame = np.array(img)
-                frame = cv2.cvtColor(frame, cv2.COLOR_BGRA2BGR)
-                self.out.write(frame)
-            except mss.exception.ScreenShotError as e:
-                logger.error(f"Screen capture failed: {e}")
-                self.recording = False
-                break
-            time.sleep(0.04)
-                
-        self.out.release()
-        sct.close()
-        
     def stop_screen_recording(self):
-        self.recording = False
-        self.recording_thread.join()
+        if self.recorder:
+            self.recorder.stop()
 
     async def save_playwright_autogen(self):
         if self.database_manager:
