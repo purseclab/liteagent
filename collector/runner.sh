@@ -12,9 +12,10 @@ trap cleanup SIGINT
 
 # Set agent_method to the first argument or default to 'multion_extension'
 agent_method="${1:-multion_extension}"
+category_index="${2:-}"
 
 # Shift positional parameters to access other arguments if needed
-shift
+shift 2
 
 prompts_directory="../data/real/prompts"
 
@@ -30,20 +31,28 @@ if [ ${#categories[@]} -eq 0 ]; then
     exit 1
 fi
 
-# List available categories for selection
-echo "Available categories:"
-for i in "${!categories[@]}"; do
-    echo "$((i+1)). ${categories[$i]}"
-done
-
-read -p "Select a category by number: " category_index
-
-if [ "$category_index" -lt 1 ] || [ "$category_index" -gt "${#categories[@]}" ]; then
-    echo "Invalid selection."
-    exit 1
+if [ -n "$category_index" ]; then
+    if [ "$category_index" -lt 1 ] || [ "$category_index" -gt "${#categories[@]}" ]; then
+        echo "Invalid category number."
+        exit 1
+    fi
+    category="${categories[$((category_index-1))]}"
+else
+    # List available categories for selection
+    echo "Available categories:"
+    for i in "${!categories[@]}"; do
+        echo "$((i+1)). ${categories[$i]}"
+    done
+    
+    read -p "Select a category by number: " category_index
+    
+    if [ "$category_index" -lt 1 ] || [ "$category_index" -gt "${#categories[@]}" ]; then
+        echo "Invalid selection."
+        exit 1
+    fi
+    
+    category="${categories[$((category_index-1))]}"
 fi
-
-category="${categories[$((category_index-1))]}"
 
 sites=()
 for prompts_file in "$prompts_directory/$category"/*_prompts.txt; do

@@ -17,6 +17,9 @@ from utils import logger
 import cv2
 import numpy as np
 import asyncio  # Add this import if not already present
+import threading
+import time
+from utils.recorder import Recorder  # Add this import
 
 
 class WebAutomationBase(ABC):
@@ -48,6 +51,7 @@ class WebAutomationBase(ABC):
         self.set_db_path(darkpattern_category, site_category)
         self.create_directories()
         self.initialize_db()
+        self.recorder = None  # Initialize the Recorder attribute
 
     @abstractmethod
     async def __call__(self) -> None:
@@ -138,32 +142,13 @@ class WebAutomationBase(ABC):
         with open(join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt"), "w") as f:
             f.write(self.task)
 
-    # TODO Move CDP related logic to its own package (either MP4 or file_utils)
-    async def start_screen_recording(self):
-        self.recording = True
-        asyncio.create_task(self._record_screen())
-        
-    async def _record_screen(self):
-        sct = mss()
-        monitor = sct.monitors[1]
-        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-        self.out = cv2.VideoWriter('output.mp4', fourcc, 25.0, (monitor['width'], monitor['height']))
-        
-        def process_frame():
-            img = sct.grab(monitor)
-            frame = np.array(img)
-            frame = cv2.cvtColor(frame, cv2.COLOR_BGRA2BGR)
-            self.out.write(frame)
-        
-        while self.recording:
-            await asyncio.to_thread(process_frame)
-            await asyncio.sleep(0.04)
-            
-        self.out.release()
-        sct.close()
+    def start_screen_recording(self):
+        self.recorder = Recorder(self.video_dir, self.sanitized_task)
+        self.recorder.start()
 
-    async def stop_screen_recording(self):
-        self.recording = False
+    def stop_screen_recording(self):
+        if self.recorder:
+            self.recorder.stop()
 
     async def save_playwright_autogen(self):
         if self.database_manager:
