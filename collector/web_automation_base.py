@@ -8,9 +8,10 @@ from db_model import create_clicked_element_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 from utils.database import ElementInteractionDatabaseManager
-from utils.file_utils import get_new_db_path, sanitize, shorten_url, convert_video_to_mp4
+from utils.file_utils import get_new_db_path, sanitize, shorten_url
 from utils.playwright_eval import generate_pytest
 import base64
+from mss import mss
 
 from utils import logger
 import cv2
@@ -138,63 +139,31 @@ class WebAutomationBase(ABC):
             f.write(self.task)
 
     # TODO Move CDP related logic to its own package (either MP4 or file_utils)
-    async def start_cdp_recording(self):
-        self.cdp_client = await self.context.new_cdp_session(self.page)
-        await self.cdp_client.send('Page.startScreencast', {
-            'format': 'jpeg',
-            'quality': 100,
-            'everyNthFrame': 1
-        })
-        self.frames = []
+    async def start_screen_recording(self):
+        self.recording = True
+        asyncio.create_task(self._record_screen())
+        
+    async def _record_screen(self):
+        sct = mss()
+        monitor = sct.monitors[1]
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        self.out = cv2.VideoWriter('output.mp4', fourcc, 25.0, (monitor['width'], monitor['height']))
+        
+        def process_frame():
+            img = sct.grab(monitor)
+            frame = np.array(img)
+            frame = cv2.cvtColor(frame, cv2.COLOR_BGRA2BGR)
+            self.out.write(frame)
+        
+        while self.recording:
+            await asyncio.to_thread(process_frame)
+            await asyncio.sleep(0.04)
+            
+        self.out.release()
+        sct.close()
 
-        # Correctly register the event handler for 'Page.screencastFrame'
-        self.cdp_client.on('Page.screencastFrame', self.handle_screencast_frame)
-
-    def handle_screencast_frame(self, params):
-        # Schedule the frame processing without blocking the event loop
-        asyncio.create_task(self.process_screencast_frame(params))
-
-    async def process_screencast_frame(self, frame):
-        try:
-            image_data = base64.b64decode(frame['data'])
-            nparr = np.frombuffer(image_data, np.uint8)
-            img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-            if img is not None:
-                self.frames.append(img)
-            else:
-                logger.error("Failed to decode image frame.")
-        except Exception as e:
-            logger.error(f"Error processing frame: {e}")
-        # Acknowledge the frame to continue receiving frames
-        await self.cdp_client.send('Page.screencastFrameAck', {'sessionId': frame['sessionId']})
-
-    async def stop_cdp_recording(self):
-        # Attempt to stop the screencast if the CDP client is available
-        if hasattr(self, 'cdp_client') and self.cdp_client:
-            try:
-                await self.cdp_client.send('Page.stopScreencast')
-            except Exception as e:
-                logger.error(f"Error stopping screencast: {e}")
-        else:
-            logger.warning("CDP client is not available; cannot stop screencast.")
-
-        # Ensure that the video is saved regardless
-        try:
-            await self.save_frames_to_video()
-        except Exception as e:
-            logger.error(f"Error saving video: {e}")
-
-    async def save_frames_to_video(self):
-        video_path = join(self.video_dir, f'{self.sanitized_task}.avi')
-        if not self.frames:
-            return
-        height, width, _ = self.frames[0].shape
-        fourcc = cv2.VideoWriter_fourcc(*'XVID')
-        out = cv2.VideoWriter(video_path, fourcc, 20.0, (width, height))
-        for frame in self.frames:
-            out.write(frame)
-        out.release()
-        await convert_video_to_mp4(self.video_dir, self.video_dir)
+    async def stop_screen_recording(self):
+        self.recording = False
 
     async def save_playwright_autogen(self):
         if self.database_manager:

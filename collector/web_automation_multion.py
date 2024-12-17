@@ -47,7 +47,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             await self.write_task()
             await self.setup_browser()
             await self.initialize_extension()
-            await self.start_cdp_recording()
+            await self.start_screen_recording()
             await self.setup_db()
             await self.initialize_event_capture()
         except AgentException as e:

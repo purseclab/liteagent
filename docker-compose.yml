@@ -1,7 +1,36 @@
 services:
-  web:
-    build: .
-    image: my-playwright-image
+  multion:
+    build:
+      context: .
+      dockerfile: Dockerfile.multion
+    image: multion-runner
+    container_name: multion-runner
+    volumes:
+      - ./collector/runner.sh:/app/collector/runner.sh
+      - ./collector:/app/collector
+      - ./data:/app/data
+      - ./infra:/app/infra
+      - ./logs:/app/logs
+      - ./sites:/app/sites
+      - ./utils:/app/utils
+    working_dir: /app
+    command: ["bash", "-c", "cd collector && ./runner.sh multion_extension 7"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Uncomment if you need ports or debugging
+    # ports:
+    #   - "8000:8000"
+    # tty: true
+    # stdin_open: true
+    # restart: unless-stopped
+
+  webarena:
+    build:
+      context: .
+      dockerfile: Dockerfile.webarena
+    image: webarena-runner
     container_name: my-playwright-container
     volumes:
       - ./collector/runner.sh:/app/collector/runner.sh
@@ -12,15 +41,14 @@ services:
       - ./sites:/app/sites
       - ./utils:/app/utils
     working_dir: /app
-    # Use 'bash -c' to run multiple commands in one line
-    command: ["bash", "-c", "playwright install && cd collector && ./runner.sh skyvern"]
+    command: ["bash", "-c", "cd collector && ./runner.sh webarena"]  # TODO If possible, remove the need to cd into the collector directory
     env_file:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
-    # Uncomment if you need ports or debugging
+      - WEBARENA_CONDA_ENV=/opt/conda/envs/webarena
     # ports:
-    #   - "8000:8000"
+      # - "9222:9222"
     # tty: true
     # stdin_open: true
     # restart: unless-stopped
