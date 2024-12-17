@@ -14,7 +14,7 @@ services:
       - ./sites:/app/sites
       - ./utils:/app/utils
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh multion_extension 7"]
+    command: ["bash", "-c", "cd collector && ./runner.sh multion_extension 5"]
     env_file:
       - collector/.env
     environment:

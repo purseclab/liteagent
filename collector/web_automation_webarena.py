@@ -1,14 +1,10 @@
 import asyncio
 import json
-import time
-from os import getenv, makedirs, getcwd
-from os.path import dirname, exists, join, basename, isfile
+from os import getenv, makedirs
+from os.path import dirname, exists, join
 from typing import List
 
 import litellm
-import redis
-import requests
-from flask import Flask, jsonify, request  # Added Flask imports
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from utils.error_handler import AgentException
@@ -109,6 +105,7 @@ class WebArenaWebAutomation(WebAutomationBase):
             logger.info("Using existing browser context.")
         else:
             self.context = await self.browser.new_context()
+            await self.context.tracing.start(screenshots=True, snapshots=True)
             logger.info("Created a new browser context.")
 
         retry_attempts = 5
@@ -124,10 +121,28 @@ class WebArenaWebAutomation(WebAutomationBase):
             logger.error("Failed to retrieve pages after multiple attempts.")
 
     async def close_browser(self):
-        try:
-            await self.stop_cdp_recording()
-        except Exception as e:
-            logger.warning(f"Error stopping CDP recording: {e}")
+        # Check if the context exists and close it if necessary
+        if self.context:
+            logger.info("Closing all pages manually...")
+            for page in self.context.pages:
+                try:
+                    await page.close()
+                except Exception as e:
+                    logger.error(f"Error closing page: {e}")
+            
+            # Now stop tracing and close the context
+            logger.info("Stopping tracing...")
+            await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
+
+            logger.info("Closing browser context...")
+            await self.context.close()
+        else:
+            logger.warning("Browser context is already closed or not available.")
+
+        # Stop Playwright if it's running
+        if self.playwright:
+            await self.playwright.stop()
+            logger.info("Playwright stopped.")
     
     def create_agent_specific_directories(self) -> None:
         self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")

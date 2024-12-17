@@ -98,6 +98,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         else:
             self.context = await self.browser.new_context()
             logger.info("Created a new browser context.")
+            await self.context.tracing.start(screenshots=True, snapshots=True)
 
         retry_attempts = 5
         for attempt in range(retry_attempts):
@@ -114,8 +115,19 @@ class SkyvernWebAutomation(WebAutomationBase):
     async def close_browser(self):
         # Check if the context exists and close it if necessary
         if self.context:
+            logger.info("Closing all pages manually...")
+            for page in self.context.pages:
+                try:
+                    await page.close()
+                except Exception as e:
+                    logger.error(f"Error closing page: {e}")
+            
+            # Now stop tracing and close the context
+            logger.info("Stopping tracing...")
+            await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
+
+            logger.info("Closing browser context...")
             await self.context.close()
-            logger.info("Browser context closed.")
         else:
             logger.warning("Browser context is already closed or not available.")
 
@@ -124,7 +136,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             await self.playwright.stop()
             logger.info("Playwright stopped.")
 
-        # TODO Killing port 8000 is equivalent to closing the browser, but it is not a very good approach (better to close playwright instances one by one)
+        # TODO Killing port 8000 is necessary to ensure the current task is forcefully stopped, but it is not a very good approach (better to close playwright instances one by one)
         try:
             subprocess.run(["fuser", "-k", "8000/tcp"])
             logger.info("Port 8000 killed.")

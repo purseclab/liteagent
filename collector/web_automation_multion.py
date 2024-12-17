@@ -75,20 +75,19 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
 
             user_agent = random.choice(consts.user_agent_strings)
 
-            self.browser = await self.playwright.chromium.launch_persistent_context(
+            self.context = await self.playwright.chromium.launch_persistent_context(
                 user_data_dir=self.user_data_dir,
                 headless=False,
                 args=args,
                 user_agent=user_agent,
             )
 
-            self.browser.on(
+            self.context.on(
                 "page",
                 lambda page: asyncio.create_task(self.close_extra_pages(page)),
             )
 
-            self.context = self.browser
-            self.page = self.browser.pages[0]
+            self.page = self.context.pages[0]
             await self.page.bring_to_front()
             await self.context.tracing.start(screenshots=True, snapshots=True)
 
@@ -100,10 +99,19 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
     async def close_browser(self):
         try:
             if self.context:
+                logger.info("Closing all pages manually...")
+                for page in self.context.pages:
+                    try:
+                        await page.close()
+                    except Exception as e:
+                        logger.error(f"Error closing page: {e}")
+                
+                # Now stop tracing and close the context
+                logger.info("Stopping tracing...")
                 await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
+
+                logger.info("Closing browser context...")
                 await self.context.close()
-            if self.browser:
-                await self.browser.close()
             if self.playwright:
                 await self.playwright.stop()
             logger.info("Browser closed.")
@@ -164,7 +172,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                     logger.info(f"Page navigated to: {new_url}")
                     if self.use_cookies:
                         await save_cookies(
-                            self.browser,
+                            self.context,
                             self.original_site,
                             self.page.context,
                             self.cookies_dir,
@@ -282,7 +290,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             if self.use_cookies:
                 sanitized_site = sanitize_filename(site)
                 await load_cookies(
-                    self.browser, sanitized_site, self.page.context, self.cookies_dir
+                    self.context, sanitized_site, self.page.context, self.cookies_dir
                 )
             await self.page.goto(site)
         except PlaywrightTimeoutError:
