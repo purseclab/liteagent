@@ -75,7 +75,7 @@ async def cleanup_tasks(web_automation, pending_tasks):
 
     try:
         if web_automation:
-            await asyncio.shield(web_automation.stop_screen_recording())
+            web_automation.stop_screen_recording()
             await asyncio.shield(web_automation.database_manager.close())
             await asyncio.shield(web_automation.close_browser())
             # await asyncio.shield(web_automation.save_playwright_autogen())  # TODO Comment back when stable

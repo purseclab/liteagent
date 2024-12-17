@@ -47,7 +47,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             await self.write_task()
             await self.setup_browser()
             await self.initialize_extension()
-            await self.start_screen_recording()
+            self.start_screen_recording()
             await self.setup_db()
             await self.initialize_event_capture()
         except AgentException as e:
@@ -328,8 +328,8 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         else:
             logger.error("Page object is None, cannot set up network event listener.")
 
-        while not stop_flag[0]:
-            await asyncio.sleep(0.0001)
+        while not stop_flag[0]:  # TODO Switch to using synchronzation primitives such as asyncio.Event
+            await asyncio.sleep(0.1)
 
     def write_to_reasoning(self, reasoning: str) -> None:
         """Write reasoning steps taken by the agent"""
