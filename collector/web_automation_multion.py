@@ -69,6 +69,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                 "--disable-setuid-sandbox",
                 f"--disable-extensions-except={extension_path}",
                 f"--load-extension={extension_path}",
+                "--start-maximized",
             ]
 
             user_agent = random.choice(consts.user_agent_strings)
