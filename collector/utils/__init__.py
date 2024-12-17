@@ -1,3 +1,3 @@
 from . import logging
 
-logger = logging.setup_logger(name="shovels")
+logger = logging.setup_logger(name="liteagent")
