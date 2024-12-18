@@ -66,5 +66,4 @@ RUN python -m playwright install
 
 COPY collector /app/collector
 
-# Download and install chromedriver as root
 WORKDIR /app

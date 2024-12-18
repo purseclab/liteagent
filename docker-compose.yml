@@ -4,7 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile.multion
     image: multion-runner
-    container_name: multion-runner
     volumes:
       - ./collector/runner.sh:/app/collector/runner.sh
       - ./collector:/app/collector
@@ -19,6 +18,42 @@ services:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
+    deploy:
+      replicas: 3
+    # Uncomment if you need ports or debugging
+    # ports:
+    #   - "8000:8000"
+    # tty: true
+    # stdin_open: true
+    # restart: unless-stopped
+
+  skyvern:
+    build:
+      context: .
+      dockerfile: Dockerfile.skyvern
+    image: skyvern-runner
+    container_name: skyvern-runner
+    volumes:
+      - ./collector/runner.sh:/app/collector/runner.sh
+      - ./collector:/app/collector
+      - ./data:/app/data
+      - ./infra:/app/infra
+      - ./logs:/app/logs
+      - ./sites:/app/sites
+      - ./utils:/app/utils
+    working_dir: /app
+    command: ["bash", "-c", "cd collector && ./runner.sh skyvern 5"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_USER=skyvern
+      - DATABASE_PASSWORD=password
+      - DATABASE_NAME=skyvern
+      - POSTGRES_HOST_AUTH_METHOD=trust
+
     # Uncomment if you need ports or debugging
     # ports:
     #   - "8000:8000"
@@ -31,7 +66,7 @@ services:
       context: .
       dockerfile: Dockerfile.webarena
     image: webarena-runner
-    container_name: my-playwright-container
+    container_name: webarena-runner
     volumes:
       - ./collector/runner.sh:/app/collector/runner.sh
       - ./collector:/app/collector
@@ -41,7 +76,7 @@ services:
       - ./sites:/app/sites
       - ./utils:/app/utils
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh webarena"]  # TODO If possible, remove the need to cd into the collector directory
+    command: ["bash", "-c", "cd collector && ./runner.sh webarena 5"]
     env_file:
       - collector/.env
     environment:
