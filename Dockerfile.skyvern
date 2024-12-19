@@ -3,7 +3,7 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DISPLAY=:99
 
-# Install system dependencies as root
+# Install system dependencies as root, including PostgreSQL server
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         wget \
@@ -41,43 +41,80 @@ RUN apt-get update && \
         ffmpeg \
         fonts-unifont \
         fonts-ubuntu \
-        python3 \
+        python3.11 \
+        python3.11-venv \
         python3-pip \
-        python3-venv \
         unzip \
         lsof \
-        && rm -rf /var/lib/apt/lists/*
+        psmisc \
+        xauth \
+        x11-apps \
+        netpbm \
+        postgresql \
+        postgresql-contrib \
+        postgresql-client \
+        && rm -rf /var/lib/apt/lists/* \
+        && apt-get clean
+
+# Install Python venv
+RUN apt-get update && apt-get install -y python3.11-venv && apt-get clean
+RUN python3.11 -m venv /app/venv
+ENV PATH="/app/venv/bin:$PATH"
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
+
+WORKDIR /app/collector/agents/skyvern
+COPY collector/agents/skyvern/pyproject.toml pyproject.toml
+COPY collector/agents/skyvern/poetry.lock poetry.lock
+RUN pip install poetry
+RUN python -m poetry install
 
 WORKDIR /app
 
-# Copy requirements
+# Install Miniconda
+RUN wget -O /tmp/miniconda.sh https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh && \
+    bash /tmp/miniconda.sh -b -p /opt/conda && \
+    rm /tmp/miniconda.sh
+
+WORKDIR /app/collector/agents/skyvern
+
+ENV PATH=/opt/conda/bin:$PATH
+
+# Initialize Conda
+RUN echo ". /opt/conda/etc/profile.d/conda.sh" >> ~/.bashrc
+
+# Initialize Conda for all shells
+RUN conda init --all
+
+# Create 'dark' environment with Python 3.11
+RUN conda create -n dark python=3.11 -y
+
+# TODO Switch to using playwright install-deps
+# **Install missing dependencies for Playwright browsers**
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libwoff1 \
+    libevent-2.1-7 \
+    libgstreamer-plugins-base1.0-0 \
+    gstreamer1.0-gl \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad \
+    libwebpdemux2 \
+    libharfbuzz-icu0 \
+    libenchant-2-2 \
+    libsecret-1-0 \
+    libhyphen0 \
+    libmanette-0.2-0 \
+    libgles2-mesa \
+    libavif13 \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
 COPY requirements.txt /app/requirements.txt
+RUN /bin/bash -c "source /opt/conda/etc/profile.d/conda.sh && conda activate dark && pip install playwright==1.49.1 && python3 -m playwright install && pip install -r /app/requirements.txt"
 
-# Create and activate the virtual environment as root
-RUN python3 -m venv /opt/venv && \
-    /opt/venv/bin/pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    /opt/venv/bin/pip install --no-cache-dir --ignore-installed -r /app/requirements.txt
-
-ENV PATH="/opt/venv/bin:$PATH"
-
-# Install Playwright as root
-RUN pip install --no-cache-dir playwright==1.30.0
-
-# Copy your code now so that `playwright install` can be run in the collector directory
 COPY collector /app/collector
 
-# Install browsers with deps inside collector directory
-# WORKDIR /app/collector
-# RUN playwright install --with-deps chromium
+# Set execute permission for run_skyvern.sh
+RUN chmod +x /app/collector/agents/skyvern/run_skyvern.sh
 
-# Download and install chromedriver as root
-WORKDIR /app
-# RUN wget -O /tmp/chromedriver-linux64.zip https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.108/linux64/chromedriver-linux64.zip && \
-#     unzip /tmp/chromedriver-linux64.zip -d /tmp && \
-#     mv /tmp/chromedriver-linux64 /usr/local/bin/chromedriver && \
-#     chmod +x /usr/local/bin/chromedriver && \
-#     rm /tmp/chromedriver-linux64.zip
-
-# Create a non-root user and grant ownership
-RUN useradd -m appuser && chown -R appuser:appuser /opt/venv /app
-USER appuser
+ENV PYTHONPATH=/app/collector/agents/skyvern:$PYTHONPATH

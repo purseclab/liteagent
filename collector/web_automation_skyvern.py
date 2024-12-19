@@ -64,7 +64,7 @@ class SkyvernWebAutomation(WebAutomationBase):
     async def run_skyvern(self):
         try:
             subprocess.Popen(
-                ["./run_skyvern.sh"],
+                ["./run_skyvern.sh"],  # TODO Pass a script here saying if it is a docker based run
                 cwd=join(self.script_dir, "agents/skyvern"),
                 close_fds=True
             )
