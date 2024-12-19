@@ -12,10 +12,27 @@ trap cleanup SIGINT
 
 # Set agent_method to the first argument or default to 'multion_extension'
 agent_method="${1:-multion_extension}"
-category_index="${2:-}"
+# Set category_index based on --category flag or the second positional argument
+category_index=""
 
-# Shift positional parameters to access other arguments if needed
-shift 2
+# Parse positional and optional arguments
+while [[ "$#" -gt 0 ]]; do
+    case $1 in
+        --virtual) virtual=true; shift ;;
+        --category) category_index="$2"; shift 2 ;;
+        *) 
+            if [ -z "$agent_method" ]; then
+                agent_method="$1"
+                shift
+            elif [ -z "$category_index" ]; then
+                category_index="$1"
+                shift
+            else
+                shift
+            fi
+            ;;
+    esac
+done
 
 prompts_directory="../data/real/prompts"
 
@@ -39,7 +56,7 @@ if [ -n "$category_index" ]; then
     category="${categories[$((category_index-1))]}"
 else
     # List available categories for selection
-    echo "Available categories:"
+    echo "Available prompt directories:"
     for i in "${!categories[@]}"; do
         echo "$((i+1)). ${categories[$i]}"
     done
@@ -67,6 +84,15 @@ fi
 
 timeout=180
 
+# Parse additional arguments for --virtual
+virtual=false
+while [[ "$#" -gt 0 ]]; do
+    case $1 in
+        --virtual) virtual=true; shift ;;
+        *) shift ;;
+    esac
+done
+
 for site in "${sites[@]}"; do
     prompts_file="$prompts_directory/$category/${site}_prompts.txt"
 
@@ -82,9 +108,14 @@ for site in "${sites[@]}"; do
             for task in "${tasks[@]}"; do
                 echo "Running task: $task"
                 
-                xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' \
+                if [ "$virtual" = true ]; then
+                    xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' \
+                        python3 "main.py" "$agent_method" --site "$url" --task "$task" \
+                        --timeout "$timeout" --site-category "$category" "$@"
+                else
                     python3 "main.py" "$agent_method" --site "$url" --task "$task" \
-                    --timeout "$timeout" --site-category "$category" "$@"
+                        --timeout "$timeout" --site-category "$category" "$@"
+                fi
             done
 
         else
