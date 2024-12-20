@@ -8,6 +8,7 @@ import numpy as np
 from mss import mss
 
 from utils import logger
+from utils.file_utils import write_file, create_video_writer
 
 class Recorder:
     def __init__(self, video_dir, sanitized_task):
@@ -36,12 +37,10 @@ class Recorder:
             monitor = sct.monitors[1]
             fourcc = cv2.VideoWriter_fourcc(*'mp4v')
             # Set desired resolution
-            desired_width = int(monitor['width'] * 640 / monitor['width'])
-            desired_height = int(monitor['height'] * 480 / monitor['height'])
-            out = cv2.VideoWriter(
-                join(self.video_dir, f"{self.sanitized_task}.mp4"),
-                fourcc, 25.0, (desired_width, desired_height)
-            )
+            desired_width = int(monitor['width'])
+            desired_height = int(monitor['height'])
+            video_path = join(self.video_dir, f"{self.sanitized_task}.mp4")
+            out = create_video_writer(video_path, fourcc, 25.0, (desired_width, desired_height))
 
             while self.recording:
                 try:
