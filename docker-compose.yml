@@ -30,8 +30,8 @@ services:
     command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 5"]
     environment:
       - PYTHONUNBUFFERED=1
-    # deploy:
-    #   replicas: 3
+    deploy:
+      replicas: 3
 
   pgadmin:
     image: dpage/pgadmin4
