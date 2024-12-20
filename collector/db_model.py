@@ -61,4 +61,8 @@ async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
         },
     )
 
+    # Ensure the table is created
+    async with engine.begin() as conn:
+        await conn.run_sync(ClickedElement.metadata.create_all)
+
     return ClickedElement

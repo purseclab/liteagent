@@ -458,4 +458,3 @@ class ElementInteractionDatabaseManager:
             logger.info(f"Recorded Playwright test script saved to {self.output_file}")
         except Exception as e:
             logger.error(f"Failed to save Playwright test script: {e}")
-            
