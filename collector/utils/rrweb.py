@@ -6,6 +6,7 @@ from typing import Any, Dict, List
 from playwright.async_api import Page
 
 from . import logger
+from utils.file_utils import write_file
 
 
 async def save_rrweb_events_to_file(
@@ -38,8 +39,7 @@ async def save_rrweb_events_to_file(
 
                 all_events.extend(new_events)
 
-                with open(rrweb_events_path, "w") as f:
-                    json.dump(all_events, f)
+                write_file(rrweb_events_path, json.dumps(all_events), mode="w")
 
                 await page.evaluate("() => window.rrwebEvents = []")
 
@@ -132,9 +132,7 @@ if __name__ == "__main__":
     script_filename = rrweb_events_filename.replace(
         "_rrweb_events.json", "_serve_rrweb_viewer.py"
     )
-    with open(script_filename, "w") as f:
-        f.write(server_script_content)
-    logger.info(f"Python script created to serve rrweb viewer: {script_filename}")
+    write_file(script_filename, server_script_content, mode="w")
 
     viewer_html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -198,6 +196,5 @@ if __name__ == "__main__":
     viewer_filename = rrweb_events_filename.replace(
         "_rrweb_events.json", "_rrweb_viewer.html"
     )
-    with open(viewer_filename, "w") as f:
-        f.write(viewer_html_content)
+    write_file(viewer_filename, viewer_html_content, mode="w")
     logger.debug(f"rrweb viewer HTML file created: {viewer_filename}")

@@ -8,7 +8,7 @@ from db_model import create_clicked_element_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 from utils.database import ElementInteractionDatabaseManager
-from utils.file_utils import get_new_db_path, sanitize, shorten_url
+from utils.file_utils import get_new_db_path, sanitize, shorten_url, write_file
 from utils.playwright_eval import generate_pytest
 import base64
 from mss import mss
@@ -139,8 +139,8 @@ class WebAutomationBase(ABC):
         )
 
     async def write_task(self) -> None:
-        with open(join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt"), "w") as f:
-            f.write(self.task)
+        task_file_path = join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt")
+        write_file(task_file_path, self.task, mode="w")
 
     def start_screen_recording(self):
         self.recorder = Recorder(self.video_dir, self.sanitized_task)
@@ -152,7 +152,7 @@ class WebAutomationBase(ABC):
 
     async def save_playwright_autogen(self):
         if self.database_manager:
-            await self.database_manager.export_recorded_actions(self.original_site)
+            await self.database_manager.export_recorded_actions(self.original_site)  # TODO This doesn't work yet for S3
             # await generate_pytest(self.db_directory_path)  # TODO Comment back in once stable
         else:
             logger.error("No database manager active, so not saving playwright autogen")

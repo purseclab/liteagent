@@ -12,7 +12,7 @@ from scrapy.http import HtmlResponse
 from scrapy.selector import Selector
 from utils.cookies import load_cookies, save_cookies
 from utils.error_handler import AgentException
-from utils.file_utils import sanitize_filename
+from utils.file_utils import sanitize_filename, write_file
 from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from web_automation_base import WebAutomationBase
 
@@ -148,7 +148,7 @@ class WebAutomationHuman(WebAutomationBase):
                 if new_url != current_url:
                     current_url = new_url
                     logger.info(f"Page navigated to: {new_url}")
-                    if self.use_cookies:  # TODO This may not be the best place to save cookies since it can only happen after the first page is traversed to
+                    if self.use_cookies:
                         await save_cookies(
                             self.browser,
                             self.original_site,
@@ -192,8 +192,7 @@ class WebAutomationHuman(WebAutomationBase):
             html_dir = join(self.db_directory_path, "html")
             makedirs(html_dir, exist_ok=True)
             html_filename = join(html_dir, f"{sanitized_url}_page_{page_counter}.html")
-            with open(html_filename, "w", encoding="utf-8") as f:
-                f.write(page_html)
+            write_file(html_filename, page_html, mode="w", encoding="utf-8")
             logger.debug(f"HTML content saved to {html_filename}")
         except PlaywrightTimeoutError:
             logger.warning(f"Timeout during scraping process for {current_url}.")
