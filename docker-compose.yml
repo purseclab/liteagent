@@ -5,13 +5,8 @@ services:
       dockerfile: Dockerfile.multion
     image: multion-runner
     volumes:
-      - ./collector/runner.sh:/app/collector/runner.sh
-      - ./collector:/app/collector
       - ./data:/app/data
-      - ./infra:/app/infra
       - ./collector/logs:/app/logs
-      - ./sites:/app/sites
-      - ./utils:/app/utils
     working_dir: /app
     command: ["bash", "-c", "cd collector && ./runner.sh multion_extension --category 5 --virtual"]
     env_file:
@@ -20,38 +15,23 @@ services:
       - PYTHONUNBUFFERED=1
     deploy:
       replicas: 3
-    # Uncomment if you need ports or debugging
-    # ports:
-    #   - "8000:8000"
-    # tty: true
-    # stdin_open: true
-    # restart: unless-stopped
 
   skyvern:
     build:
       context: .
       dockerfile: Dockerfile.skyvern
     image: skyvern-runner
-    container_name: skyvern-runner
     expose:
       - 5432
     volumes:
       - ./data:/app/data
-      - ./collector:/app/collector  # TODO Find a way to remove this
       - ./collector/logs:/app/logs
     working_dir: /app
     command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 5"]
     environment:
       - PYTHONUNBUFFERED=1
-    networks:
-      - shared-network
-
-    # Uncomment if you need ports or debugging
-    # ports:
-    #   - "8000:8000"
-    # tty: true
-    # stdin_open: true
-    # restart: unless-stopped
+    # deploy:
+    #   replicas: 3
 
   pgadmin:
     image: dpage/pgadmin4
@@ -74,8 +54,6 @@ services:
     image: webarena-runner
     container_name: webarena-runner
     volumes:
-      - ./collector/runner.sh:/app/collector/runner.sh
-      - ./collector:/app/collector
       - ./data:/app/data
       - ./collector/logs:/app/logs
     working_dir: /app
@@ -85,11 +63,6 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - WEBARENA_CONDA_ENV=/opt/conda/envs/webarena
-    # ports:
-      # - "9222:9222"
-    # tty: true
-    # stdin_open: true
-    # restart: unless-stopped
 
 volumes:
   pgadmin-data:

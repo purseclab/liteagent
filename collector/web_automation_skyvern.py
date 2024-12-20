@@ -64,7 +64,7 @@ class SkyvernWebAutomation(WebAutomationBase):
     async def run_skyvern(self):
         try:
             subprocess.Popen(
-                ["./run_skyvern.sh"],  # TODO Pass a script here saying if it is a docker based run
+                ["./run_skyvern.sh"],
                 cwd=join(self.script_dir, "agents/skyvern"),
                 close_fds=True
             )
@@ -98,7 +98,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         else:
             self.context = await self.browser.new_context()
             logger.info("Created a new browser context.")
-            await self.context.tracing.start(screenshots=True, snapshots=True)
+            # await self.context.tracing.start(screenshots=True, snapshots=True)
 
         retry_attempts = 5
         for attempt in range(retry_attempts):
@@ -124,7 +124,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             
             # Now stop tracing and close the context
             logger.info("Stopping tracing...")
-            await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
+            # await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
 
             logger.info("Closing browser context...")
             await self.context.close()
@@ -293,73 +293,16 @@ class SkyvernWebAutomation(WebAutomationBase):
             json.dump(payload, file, indent=4)
 
     def get_task_details(self):
-        response = litellm.completion(
-            model="gpt-4o",
-            messages=[
-                {
-                    "role": "user",
-                    "content": f"""Given the task: {self.task} and website {self.real_site}, provide a suitable navigation goal, data extraction goal, and payload in JSON format. 
-                Give the results as a JSON result. Only give the JSON in your output.
-                The navigation payload is the user's details needed to achieve the task. Pass this in JSON format. Skyvern will map this information to the questions on the screen in real-time
-                The data extraction goal is the user's goal for data extraction, which is nullable if the task is only for navigation. It should be a string.
-                Note that for the navigation goal, do not add too much extra information! That is, do not deviate or add extra information to the original task!
-                Have the output be in this form:
-                {{
-                    "navigation_goal": "Your navigation goal here",
-                    "data_extraction_goal": "Your data extraction goal here",
-                    "navigation_payload": "Your navigation payload here"
-                }}
-                Only return that output, and make sure it is in valid JSON form (I should be and don't make stuff up able to run json.loads on it).
-                There should always be a navigation goal. Never include the name of the site within the respective goals.
-                Always fill the navigation goal with specific data.
-                Have the navigation goal, data extraction goal, and payload be as specific as possible, while not making stuff up (if you don't know something, don't input it).
-                Here are extra details regarding the navigation goal and data extraction goals, respectively:
-                navigation_goal_reasoning: str. This is a required field. The reason why navigation goal is needed to achieve the goal. Navigation goal is needed when the agent needs to take actions on the website to achieve the goal such as clicking a button, typing in a search bar, or navigating to another URL.
-                is_navigation_goal_required: bool. This is a required field. Based on the navigation_goal_reasoning, whether the navigation goal is required to achieve the task.
-                navigation_goal: str. This is an optional field. If is_navigation_goal_required is true, then this field should be provided. Otherwise, provide the value null. The value should be a string that we can use as an input to a Large Language Modal. It needs to tell the agent what actions need to be taken to achieve the task. It needs to define a single goal. If this field is provided, you must include explicit completion criteria. Provide completion criteria by completing the sentence: "COMPLETE when...". You can define guardrails that could help the agent from taking certain actions or getting derailed.
+        return {
+            "title": "null",
+            "url": self.original_site,
+            "navigation_goal": self.task,
+            "webhook_callback_url": "https://localhost:5001/webhook",
+            "error_code_mapping": {},
+            "proxy_location": "NONE",
+            "extracted_information_schema": "null"
+        }
 
-                data_extraction_goal_reasoning: str. This is a required field. The reason why data extraction goal is needed to achieve the goal. Data extraction goal is needed when the agent needs to extract data from the website to achieve the goal.
-                is_data_extraction_goal_required: bool. This is a required field. Based on data_extraction_goal_reasoning, whether the data extraction goal is required to achieve the goal.
-                data_extraction_goal: str. This is an optional field. The value should be a string that we can use as an input to a Large Language Modal. It needs to tell the agent the goal in terms of extracting data. It needs to be a single goal.
-                navigation_payload: json. This is an optional field. The value should be JSON. Use this field if there is any information for the agent to be able to complete the task such as values that can help fill a form, parameters for queries and so on.
-
-                At least one of navigation goal or data extraction goal should be provided. The agent can't proceed without any goals. 
-                """,
-                },
-            ],
-        )
-
-        try:
-            json_response = json.loads(response["choices"][0]["message"]["content"])
-        except json.JSONDecodeError:
-            logger.error("Error: Invalid JSON response returned from LLM")
-            # Attempt to clean the response
-            response = litellm.completion(
-                model="gpt-4o-mini",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": """You are a helpful assistant to fix an invalid JSON response.
-                        You need to fix the invalid JSON response to be valid JSON. 
-                        You must respond in JSON only with no other fluff or bad things will happen. 
-                        Do not return the JSON inside a code block.
-                        """,
-                    },
-                    {
-                        "role": "user",
-                        "content": f"The invalid JSON response is: {response['choices'][0]['message']['content']}",
-                    },
-                ],
-            )
-            try:
-                json_response = json.loads(response["choices"][0]["message"]["content"])
-            except json.JSONDecodeError:
-                logger.error("Error: Invalid JSON response returned from LLM after cleaning process")
-                return {}
-
-        json_response["navigation_goal"] = self.task  # TODO Ideally, I should not have to override an LLM response (this is a hotfix to avoid the navigation goal from changing).
-        return json_response
-    
     def start_webhook_server(self):
         """Start the webhook server in a separate thread."""
         create_webhook_server(self.db_directory_path)

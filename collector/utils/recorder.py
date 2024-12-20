@@ -1,7 +1,7 @@
-
 import threading
 import time
 from os.path import join
+import os
 
 import cv2
 import numpy as np
@@ -22,7 +22,13 @@ class Recorder:
         self.recording_thread.start()
 
     def _record_screen(self):
-        with mss() as sct:
+        display = os.environ.get('DISPLAY')
+        if not display:
+            logger.error("DISPLAY environment variable is not set.")
+            self.recording = False
+            return
+
+        with mss(display=display) as sct:
             if len(sct.monitors) < 2:
                 logger.error("No monitors found to record.")
                 self.recording = False
