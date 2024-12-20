@@ -35,9 +35,12 @@ class Recorder:
                 return
             monitor = sct.monitors[1]
             fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+            # Set desired resolution
+            desired_width = int(monitor['width'] * 640 / monitor['width'])
+            desired_height = int(monitor['height'] * 480 / monitor['height'])
             out = cv2.VideoWriter(
                 join(self.video_dir, f"{self.sanitized_task}.mp4"),
-                fourcc, 25.0, (monitor['width'], monitor['height'])
+                fourcc, 25.0, (desired_width, desired_height)
             )
 
             while self.recording:
@@ -45,6 +48,8 @@ class Recorder:
                     img = sct.grab(monitor)
                     frame = np.array(img)
                     frame = cv2.cvtColor(frame, cv2.COLOR_BGRA2BGR)
+                    # Resize the frame to the desired resolution
+                    frame = cv2.resize(frame, (desired_width, desired_height))
                     out.write(frame)
                 except mss.exception.ScreenShotError as e:
                     logger.error(f"Screen capture failed: {e}")
