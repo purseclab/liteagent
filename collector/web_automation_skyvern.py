@@ -112,7 +112,24 @@ class SkyvernWebAutomation(WebAutomationBase):
         else:
             logger.error("Failed to retrieve pages after multiple attempts.")
 
+    async def kill_skyvern(self):
+        try:
+            subprocess.run(["fuser", "-k", "8000/tcp"])
+            logger.info("Port 8000 killed.")
+            
+            # Wait for port 8000 to be released
+            while True:
+                result = subprocess.run(["fuser", "8000/tcp"], capture_output=True, text=True)
+                if result.returncode != 0:
+                    logger.info("Port 8000 is now free.")
+                    break
+                time.sleep(1)
+        except Exception as e:
+            logger.error(f"Error while closing the browser or killing the process: {e}")
+
     async def close_browser(self):
+        await self.kill_skyvern() # TODO Killing port 8000 is necessary to ensure the current task is forcefully stopped, but it is not a very good approach (better to close playwright instances one by one)
+
         # Check if the context exists and close it if necessary
         if self.context:
             logger.info("Closing all pages manually...")
@@ -136,21 +153,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             await self.playwright.stop()
             logger.info("Playwright stopped.")
 
-        # TODO Killing port 8000 is necessary to ensure the current task is forcefully stopped, but it is not a very good approach (better to close playwright instances one by one)
-        try:
-            subprocess.run(["fuser", "-k", "8000/tcp"])
-            logger.info("Port 8000 killed.")
-            
-            # Wait for port 8000 to be released
-            while True:
-                result = subprocess.run(["fuser", "8000/tcp"], capture_output=True, text=True)
-                if result.returncode != 0:
-                    logger.info("Port 8000 is now free.")
-                    break
-                time.sleep(1)
-        except Exception as e:
-            logger.error(f"Error while closing the browser or killing the process: {e}")
-
     def create_agent_specific_directories(self) -> None:
         self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")
         makedirs(dirname(self.payload_path), exist_ok=True)
@@ -169,7 +171,6 @@ class SkyvernWebAutomation(WebAutomationBase):
         """Initialize event capture by exposing functions and injecting JavaScript."""
         await self.expose_functions()
         await self.inject_listener(self.page)
-        # ...existing code without frame event listeners...
 
     async def expose_functions(self):
         """Expose functions to the page."""
