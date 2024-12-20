@@ -9,7 +9,7 @@ services:
       - ./collector:/app/collector
       - ./data:/app/data
       - ./infra:/app/infra
-      - ./logs:/app/logs
+      - ./collector/logs:/app/logs
       - ./sites:/app/sites
       - ./utils:/app/utils
     working_dir: /app
@@ -36,15 +36,11 @@ services:
     expose:
       - 5432
     volumes:
-      - ./collector/runner.sh:/app/collector/runner.sh
-      - ./collector:/app/collector
       - ./data:/app/data
-      - ./infra:/app/infra
-      - ./logs:/app/logs
-      - ./sites:/app/sites
-      - ./utils:/app/utils
+      - ./collector:/app/collector  # TODO Find a way to remove this
+      - ./collector/logs:/app/logs
     working_dir: /app
-    command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 5 --virtual"]
+    command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 5"]
     environment:
       - PYTHONUNBUFFERED=1
     networks:
@@ -81,10 +77,7 @@ services:
       - ./collector/runner.sh:/app/collector/runner.sh
       - ./collector:/app/collector
       - ./data:/app/data
-      - ./infra:/app/infra
-      - ./logs:/app/logs
-      - ./sites:/app/sites
-      - ./utils:/app/utils
+      - ./collector/logs:/app/logs
     working_dir: /app
     command: ["bash", "-c", "./collector/runner.sh webarena --category 5 --virtual"]
     env_file:
