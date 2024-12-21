@@ -8,7 +8,7 @@ from web_automation_webarena import WebArenaWebAutomation
 def create_web_automation(args) -> WebAutomationBase:
     try:
         agent_method = args.agent_method.lower()
-        if agent_method == "multion_extension":
+        if agent_method == "multion":
             return MultiOnExtensionWebAutomation(
                 site=args.site,
                 task=args.task,

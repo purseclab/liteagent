@@ -13,8 +13,8 @@ trap cleanup SIGINT
 # Initialize virtual to false
 virtual=false
 
-# Set agent_method to the first argument or default to 'multion_extension'
-agent_method="${1:-multion_extension}"
+# Set agent_method to the first argument or default to 'multion'
+agent_method="${1:-multion}"
 # Set category_index based on --category flag or the second positional argument
 category_index=""
 

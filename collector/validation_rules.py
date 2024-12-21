@@ -41,7 +41,7 @@ VALIDATION_RULES = {
             "darkpattern_category",
         ],
     },
-    "multion_extension": {
+    "multion": {
         "required": ["site", "task"],
         "allowed": [
             "site",

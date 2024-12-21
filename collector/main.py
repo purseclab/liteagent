@@ -246,9 +246,9 @@ if __name__ == "__main__":
         "--darkpattern-category", type=str, default="", help="Dark pattern category"
     )
 
-    # Subparser for 'multion_extension'
+    # Subparser for 'multion'
     parser_multion = subparsers.add_parser(
-        "multion_extension", help="Multion Extension agent method"
+        "multion", help="Multion Extension agent method"
     )
     parser_multion.add_argument(
         "--site", type=str, default="amazon.com", help="The site URL"

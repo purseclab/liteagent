@@ -8,7 +8,7 @@ services:
       - ./data:/app/data
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && playwright install && ./runner.sh multion_extension --category 5 --virtual"]
+    command: ["bash", "-c", "cd collector && playwright install && ./runner.sh multion --category 5 --virtual"]
     env_file:
       - collector/.env
     environment:
