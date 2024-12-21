@@ -10,6 +10,9 @@ cleanup() {
 # Trap the interrupt signal (Ctrl+C)
 trap cleanup SIGINT
 
+# Initialize virtual to false
+virtual=false
+
 # Set agent_method to the first argument or default to 'multion_extension'
 agent_method="${1:-multion_extension}"
 # Set category_index based on --category flag or the second positional argument
@@ -84,15 +87,6 @@ fi
 
 timeout=600
 
-# Parse additional arguments for --virtual
-virtual=false
-while [[ "$#" -gt 0 ]]; do
-    case $1 in
-        --virtual) virtual=true; shift ;;
-        *) shift ;;
-    esac
-done
-
 for site in "${sites[@]}"; do
     prompts_file="$prompts_directory/$category/${site}_prompts.txt"
 
@@ -109,6 +103,7 @@ for site in "${sites[@]}"; do
                 echo "Running task: $task"
                 
                 if [ "$virtual" = true ]; then
+                    echo "Running in virtual display..."
                     xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' \
                         python3 "main.py" "$agent_method" --site "$url" --task "$task" \
                         --timeout "$timeout" --site-category "$category" "$@"
