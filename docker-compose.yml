@@ -8,7 +8,7 @@ services:
       - ./data:/app/data
       - ./collector/logs:/app/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh multion_extension --category 4 --virtual"]
+    command: ["bash", "-c", "cd collector && ./runner.sh multion_extension --category 5 --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -27,32 +27,17 @@ services:
       - ./data:/app/data
       - ./collector/logs:/app/logs
     working_dir: /app
-    command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 4"]
+    command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 5"]
     environment:
       - PYTHONUNBUFFERED=1
     deploy:
       replicas: 3
-
-  pgadmin:
-    image: dpage/pgadmin4
-    container_name: pgadmin
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
-      PGADMIN_DEFAULT_PASSWORD: admin
-    ports:
-      - "5050:80"
-    volumes:
-      - pgadmin-data:/var/lib/pgadmin
-    restart: unless-stopped
-    networks:
-      - shared-network
 
   webarena:
     build:
       context: .
       dockerfile: Dockerfile.webarena
     image: webarena-runner
-    container_name: webarena-runner
     volumes:
       - ./data:/app/data
       - ./collector/logs:/app/logs
@@ -63,6 +48,8 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - WEBARENA_CONDA_ENV=/opt/conda/envs/webarena
+    deploy:
+      replicas: 3
 
 volumes:
   pgadmin-data:
