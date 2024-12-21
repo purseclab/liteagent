@@ -1,18 +1,14 @@
 from typing import Any
 
-from . import logger
-
+from . import logger  # Import the global logger
 
 class TimeoutException(Exception):
     pass
 
-
 class AgentException(Exception):
     pass
 
-
 stop_flag = [False]
-
 
 def timeout_handler(signum: int, frame: Any) -> None:
     logger.info(f"Timeout handler triggered with signal {signum}.")

@@ -6,11 +6,11 @@ import sys
 
 from dotenv import load_dotenv
 from utils.error_handler import stop_flag, timeout_handler
-from utils.logging import print_browser_and_js_logs
+from utils.logging import setup_logger, print_browser_and_js_logs
 from validate import validate_args
 from web_automation_factory import create_web_automation
 
-from utils import logger
+from utils import logger 
 
 async def run_task_with_semaphore(args, semaphore):
     """Control task execution with semaphore for concurrency limit."""
@@ -148,7 +148,6 @@ def shutdown(loop):
 if __name__ == "__main__":
     load_dotenv()
 
-    # TODO Move the parsers logic into its own file
     parser = argparse.ArgumentParser(description="Web automation script")
     subparsers = parser.add_subparsers(
         dest="agent_method", required=True, help="Agent methods"
@@ -294,6 +293,9 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     validate_args(args, parser)
+
+    # Initialize logger with agent_method
+    setup_logger(name="liteagent", agent_method=args.agent_method)
 
     task_list = [
         argparse.Namespace(**vars(args)) for _ in range(getattr(args, "total_tasks", 1))
