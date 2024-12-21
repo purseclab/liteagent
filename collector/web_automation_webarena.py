@@ -38,6 +38,7 @@ class WebArenaWebAutomation(WebAutomationBase):
     async def __call__(self):
         try:
             await self.write_task()
+            await self.write_site()
             await self.initialize_webarena_payload()
             await self.run_webarena()
             await asyncio.sleep(10)  # Necessary to wait for WebArena to spin up

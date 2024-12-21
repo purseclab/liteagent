@@ -46,6 +46,7 @@ class WebAutomationHuman(WebAutomationBase):
         try:
             # Ensure the order of calling these methods is appropriate
             await self.write_task()
+            await self.write_site()
             await self.setup_browser()
             await self.start_cdp_recording()
             await self.setup_db()

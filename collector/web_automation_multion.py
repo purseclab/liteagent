@@ -46,6 +46,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
     async def __call__(self) -> None:
         try:
             await self.write_task()
+            await self.write_site()
             await self.setup_browser()
             await self.initialize_extension()
             self.start_screen_recording()
