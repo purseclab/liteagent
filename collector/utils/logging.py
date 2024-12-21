@@ -27,20 +27,30 @@ def setup_logger(name: str) -> logging.Logger:
     logger = logging.getLogger(name)
     logger.setLevel(get_logger_level())
     formatter = logging.Formatter(
-        "%(asctime)s - %(name)s - %(levelname)s - [%(funcName)s:%(lineno)d] - %(message)s"
+        "%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(funcName)s:%(lineno)d] - %(message)s"
     )
     ch = logging.StreamHandler(sys.stdout)
     ch.setFormatter(formatter)
     logger.addHandler(ch)
-    root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    logs_dir = os.path.join(root_dir, "logs")
-    os.makedirs(logs_dir, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    log_file = os.path.join(logs_dir, f"liteagent-{timestamp}.log")
-    fh = logging.FileHandler(log_file)
-    fh.setFormatter(formatter)
-    logger.addHandler(fh)
+    try:
+        root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        logs_dir = os.path.join(root_dir, "logs")
+        os.makedirs(logs_dir, exist_ok=True)
+        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        log_file = os.path.join(logs_dir, f"liteagent-{timestamp}.log")
+        fh = logging.FileHandler(log_file)
+        fh.setFormatter(formatter)
+        logger.addHandler(fh)
+    except FileNotFoundError as e:
+        print(f"Log file path not found: {e}")
+    except PermissionError as e:
+        print(f"Permission denied when creating log file: {e}")
+    except ValueError as e:
+        print(f"Value issue in logger setup: {e}")
+    except Exception as e:
+        print(f"Logging setup error: {e}")
 
+    # Pass 'exc_info=True' to logger.error(...) for full traceback.
     return logger
 
 
