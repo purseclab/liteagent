@@ -6,7 +6,7 @@ services:
     image: multion-runner
     volumes:
       - ./data:/app/data
-      - ./collector/logs:/app/logs
+      - ./collector/logs:/app/collector/logs
     working_dir: /app
     command: ["bash", "-c", "cd collector && playwright install && ./runner.sh multion_extension --category 5 --virtual"]
     env_file:
@@ -25,7 +25,7 @@ services:
       - 5432
     volumes:
       - ./data:/app/data
-      - ./collector/logs:/app/logs
+      - ./collector/logs:/app/collector/logs
     working_dir: /app
     command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 5"]
     environment:
@@ -40,7 +40,7 @@ services:
     image: webarena-runner
     volumes:
       - ./data:/app/data
-      - ./collector/logs:/app/logs
+      - ./collector/logs:/app/collector/logs
     working_dir: /app
     command: ["bash", "-c", "./collector/runner.sh webarena --category 4 --virtual"]
     env_file:
