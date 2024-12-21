@@ -1,8 +1,12 @@
 from abc import ABC, abstractmethod
 from os import makedirs
+import os
 from os.path import basename, dirname, join, realpath
+import re
 from typing import List
 from urllib.parse import urlparse
+
+from filelock import FileLock
 
 from db_model import create_clicked_element_class
 from sqlalchemy.exc import SQLAlchemyError
