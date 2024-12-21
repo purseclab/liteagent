@@ -24,8 +24,10 @@ def get_new_db_path(db_directory_path: str) -> str:
     dirname, basename = os.path.split(db_directory_path)
 
     # Ensure the dirname exists
-    if not os.path.exists(dirname):
-        os.makedirs(dirname)
+    lock_path = dirname + ".lock"
+    with FileLock(lock_path):
+        if not os.path.exists(dirname):
+            os.makedirs(dirname)
 
     pattern = re.escape(basename) + r"_(\d+)"
     max_num = 0
