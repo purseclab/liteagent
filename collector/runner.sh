@@ -82,7 +82,7 @@ if [ ${#sites[@]} -eq 0 ]; then
     exit 1
 fi
 
-timeout=300
+timeout=600
 
 # Parse additional arguments for --virtual
 virtual=false
