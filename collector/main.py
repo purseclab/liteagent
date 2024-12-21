@@ -54,7 +54,6 @@ async def main_task(args):
 
     except asyncio.TimeoutError:
         logger.exception("The operation timed out.")
-        raise
     except ValueError as e:
         logger.exception(f"Value error: {e}")
         raise
