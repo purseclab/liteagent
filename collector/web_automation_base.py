@@ -138,6 +138,10 @@ class WebAutomationBase(ABC):
             self.page, self.ClickedElement, stop_flag
         )
 
+    async def write_site(self) -> None:
+        site_file_path = join(self.db_directory_path, f"{basename(self.db_directory_path)}_site.txt")
+        write_file(site_file_path, self.original_site, mode="w")
+
     async def write_task(self) -> None:
         task_file_path = join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt")
         write_file(task_file_path, self.task, mode="w")
