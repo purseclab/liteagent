@@ -3,6 +3,8 @@ import asyncio
 import platform
 import signal
 import sys
+import os
+import glob
 
 from dotenv import load_dotenv
 from utils.error_handler import stop_flag, timeout_handler
@@ -106,6 +108,15 @@ async def cleanup_tasks(web_automation, pending_tasks):
                 logger.exception(f"Error when checking task exception: {e}")
     else:
         logger.info("No pending tasks to clean up.")
+
+    if web_automation and hasattr(web_automation, 'db_directory_path'):
+        lock_files = glob.glob(os.path.join(web_automation.db_directory_path, '**', '*.lock'), recursive=True)
+        for lock_file in lock_files:
+            os.remove(lock_file)
+        logger.info("Removed all .lock files from db_directory_path.")
+
+    for lock_file in glob.glob("*.lock"):
+        os.remove(lock_file)
 
     logger.info("Cleanup completed.")
 
