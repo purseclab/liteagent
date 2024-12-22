@@ -105,7 +105,7 @@ class WebArenaWebAutomation(WebAutomationBase):
             logger.info("Using existing browser context.")
         else:
             self.context = await self.browser.new_context()
-            await self.context.tracing.start(screenshots=True, snapshots=True)
+            # await self.context.tracing.start(screenshots=True, snapshots=True)
             logger.info("Created a new browser context.")
 
         retry_attempts = 5
@@ -132,7 +132,7 @@ class WebArenaWebAutomation(WebAutomationBase):
             
             # Now stop tracing and close the context
             logger.info("Stopping tracing...")
-            await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
+            # await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
 
             logger.info("Closing browser context...")
             await self.context.close()
