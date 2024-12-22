@@ -39,7 +39,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             site_category,
             agent_method,
         )
-        self.prompt = f'Go to {self.original_site} and in that site, do the following task: {self.task}. Output "YES" once you have completed the task successfully.'
+        self.prompt = f'Go to {self.original_site} and in that site, do the following task: {self.task}.'
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
 
