@@ -4,7 +4,7 @@ import time
 from os import getenv, makedirs, getcwd
 from os.path import dirname, exists, join, basename, isfile
 from typing import List
-
+import psutil
 import litellm
 import redis
 import requests
@@ -47,7 +47,13 @@ class SkyvernWebAutomation(WebAutomationBase):
             await self.write_site()
             payload = await self.initialize_skyvern_payload()
             await self.run_skyvern()
-            await asyncio.sleep(30)  # Necessary to wait for Skyvern to spin up
+
+            for _ in range(30):
+                if self.is_skyvern_listening_on_8000():
+                    break
+                await asyncio.sleep(1)
+            await asyncio.sleep(2)
+
             res = self.send_request(payload)
             logger.debug(f"Skyvern response: {res}")
 
@@ -72,6 +78,18 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.info("Started run_skyvern.sh script successfully.")
         except subprocess.CalledProcessError as e:
             logger.error(f"Failed to execute run_skyvern.sh: {e}")
+
+    def is_skyvern_listening_on_8000(self):
+        for proc in psutil.process_iter(['connections', 'name', 'cmdline']):
+            if proc.info['name'] and 'skyvern' in proc.info['name'].lower():
+                for conn in proc.info['connections'] or []:
+                    if conn.laddr and conn.laddr.port == 8000:
+                        return True
+            if proc.info['cmdline'] and any('skyvern' in c.lower() for c in proc.info['cmdline']):
+                for conn in proc.info['connections'] or []:
+                    if conn.laddr and conn.laddr.port == 8000:
+                        return True
+        return False
 
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
