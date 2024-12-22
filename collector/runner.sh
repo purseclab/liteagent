@@ -1,5 +1,7 @@
 #!/bin/bash
 
+cd "$(dirname "$0")" || exit
+
 # Function to handle interrupt signal
 cleanup() {
     echo "Cleaning up..."

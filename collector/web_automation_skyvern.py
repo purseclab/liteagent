@@ -49,7 +49,7 @@ class SkyvernWebAutomation(WebAutomationBase):
                 if self.is_skyvern_listening_on_8000():
                     break
                 await asyncio.sleep(1)
-            await asyncio.sleep(2)
+            await asyncio.sleep(2)  # Around how much it takes for skyvern to fully load
 
             res = self.send_request(payload)
             logger.debug(f"Skyvern response: {res}")
@@ -77,16 +77,14 @@ class SkyvernWebAutomation(WebAutomationBase):
         except subprocess.CalledProcessError as e:
             logger.error(f"Failed to execute run_skyvern.sh: {e}")
 
-    def is_skyvern_listening_on_8000(self):
-        for proc in psutil.process_iter(['connections', 'name', 'cmdline']):
-            if proc.info['name'] and 'skyvern' in proc.info['name'].lower():
-                for conn in proc.info['connections'] or []:
-                    if conn.laddr and conn.laddr.port == 8000:
-                        return True
-            if proc.info['cmdline'] and any('skyvern' in c.lower() for c in proc.info['cmdline']):
-                for conn in proc.info['connections'] or []:
-                    if conn.laddr and conn.laddr.port == 8000:
-                        return True
+    # TODO Change this to make sure skyvern specifically is listening, since it may be any process running on port 8000
+    def is_skyvern_listening_on_8000(self) -> bool:
+        try:
+            for conn in psutil.net_connections(kind='inet'):
+                if conn.laddr.port == 8000 and conn.status == psutil.CONN_LISTEN:
+                    return True
+        except (psutil.AccessDenied, psutil.ZombieProcess) as e:
+            logger.warning(f"Error checking connections: {e}")
         return False
 
     async def setup_browser(self):
