@@ -1,7 +1,6 @@
 import asyncio
 import json
 import random
-import time
 import tempfile
 from os import getenv, makedirs
 from os.path import basename, join

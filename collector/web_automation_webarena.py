@@ -8,7 +8,6 @@ import litellm
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from utils.error_handler import AgentException
-from utils.file_utils import sanitize
 from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from web_automation_base import WebAutomationBase
 import subprocess

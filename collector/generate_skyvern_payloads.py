@@ -1,9 +1,7 @@
 import json
 import argparse
-from os.path import join, exists, dirname
-from os import makedirs
+from os.path import exists
 
-from utils.file_utils import sanitize
 from web_automation_skyvern import SkyvernWebAutomation
 from dotenv import load_dotenv
 

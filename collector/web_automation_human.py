@@ -1,6 +1,5 @@
 import asyncio
 import random
-import time
 from os import makedirs
 from os.path import join
 from typing import List

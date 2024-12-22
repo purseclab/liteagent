@@ -1,5 +1,5 @@
 import os
-from typing import List, Optional
+from typing import Optional
 from bs4 import BeautifulSoup
 
 def get_html_structure(soup, indent=0) -> str:

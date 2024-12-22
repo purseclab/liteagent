@@ -1,10 +1,6 @@
 import os
 import re
-from os import listdir, path
-from . import logger
-import subprocess
 import requests
-from os.path import basename
 import cv2
 from filelock import FileLock
 

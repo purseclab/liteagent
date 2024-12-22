@@ -8,7 +8,7 @@ import numpy as np
 from mss import mss
 
 from utils import logger
-from utils.file_utils import write_file, create_video_writer
+from utils.file_utils import create_video_writer
 
 class Recorder:
     def __init__(self, video_dir, sanitized_task):

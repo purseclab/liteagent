@@ -1,28 +1,18 @@
 from abc import ABC, abstractmethod
 from os import makedirs
-import os
 from os.path import basename, dirname, join, realpath
-import re
 from typing import List
 from urllib.parse import urlparse
 
-from filelock import FileLock
 
 from db_model import create_clicked_element_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 from utils.database import ElementInteractionDatabaseManager
 from utils.file_utils import get_new_db_path, sanitize, shorten_url, write_file
-from utils.playwright_eval import generate_pytest
-import base64
-from mss import mss
 
 from utils import logger
-import cv2
-import numpy as np
 import asyncio  # Add this import if not already present
-import threading
-import time
 from utils.recorder import Recorder  # Add this import
 
 
@@ -64,27 +54,22 @@ class WebAutomationBase(ABC):
     @abstractmethod
     async def setup_browser(self) -> None:
         """Set up the browser"""
-        pass
 
     @abstractmethod
     async def close_browser(self) -> None:
         """Close browser and clean up resources"""
-        pass
 
     @abstractmethod
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
-        pass
 
     @abstractmethod
     def set_agent_specific_db_path(self) -> None:
         """Make db path specific to the agent method"""
-        pass
 
     @abstractmethod
     def get_tasks(self, stop_flag: List[bool]):
         """Get coroutines to run specific to the agent method"""
-        pass
 
     def set_db_path(self, darkpattern_category: str, site_category: str):
         """Set up database paths based on common conditions."""
