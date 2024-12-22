@@ -73,9 +73,8 @@ RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1 &
 
 RUN apt-get remove python3-blinker -y
 RUN pip install blinker==1.7.0
-RUN pip install -r requirements.txt
 
-COPY requirements.txt /app/requirements.txt
+COPY requirements.txt requirements.txt
 RUN pip install -r requirements.txt
 
 RUN playwright install-deps
