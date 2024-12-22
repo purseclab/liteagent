@@ -5,6 +5,7 @@ from os import makedirs
 from os.path import join
 from typing import List
 
+import tempfile
 import utils.consts as consts
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
@@ -112,8 +113,7 @@ class WebAutomationHuman(WebAutomationBase):
 
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
-        timestamp = time.strftime("%Y%m%d-%H%M%S")
-        self.user_data_dir = join(self.db_directory_path, f"user_data_{timestamp}")
+        self.user_data_dir = tempfile.mkdtemp()
         self.cookies_dir = join(self.db_directory_path, "../cookies")
 
         directories = [self.user_data_dir, self.cookies_dir]
