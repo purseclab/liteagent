@@ -27,7 +27,7 @@ services:
       - ./data:/app/data
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category only_good_tasks"]
+    command: ["bash", "-c", "cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category only_good_tasks"]
     environment:
       - PYTHONUNBUFFERED=1
     deploy:
