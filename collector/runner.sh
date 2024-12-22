@@ -88,8 +88,8 @@ else
 fi
 
 sites=()
-for prompts_file in "$prompts_directory/$category"/*_prompts.txt; do
-    site=$(basename "$prompts_file" "_prompts.txt")
+for prompts_file in "$prompts_directory/$category"/*.txt; do
+    site=$(basename "$prompts_file" ".txt")
     sites+=("$site")
 done
 
@@ -101,7 +101,7 @@ fi
 timeout=600
 
 for site in "${sites[@]}"; do
-    prompts_file="$prompts_directory/$category/${site}_prompts.txt"
+    prompts_file="$prompts_directory/$category/${site}.txt"
 
     echo "Processing $prompts_file"
 
