@@ -3,7 +3,6 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DISPLAY=:99
 
-# Install system dependencies as root, including PostgreSQL server
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         wget \
@@ -25,6 +24,7 @@ RUN apt-get update && \
         libgtk-3-0 \
         xvfb \
         x11-utils \
+        x11-apps \
         libx11-xcb1 \
         libxcb-dri3-0 \
         libxshmfence1 \
@@ -41,14 +41,10 @@ RUN apt-get update && \
         ffmpeg \
         fonts-unifont \
         fonts-ubuntu \
-        python3.11 \
-        python3.11-venv \
-        python3-pip \
         unzip \
         lsof \
         psmisc \
         xauth \
-        x11-apps \
         netpbm \
         postgresql \
         postgresql-contrib \
@@ -56,65 +52,33 @@ RUN apt-get update && \
         && rm -rf /var/lib/apt/lists/* \
         && apt-get clean
 
-# Install Python venv
-RUN apt-get update && apt-get install -y python3.11-venv && apt-get clean
-RUN python3.11 -m venv /app/venv
-ENV PATH="/app/venv/bin:$PATH"
-RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
-
-WORKDIR /app/collector/agents/skyvern
-COPY collector/agents/skyvern/pyproject.toml pyproject.toml
-COPY collector/agents/skyvern/poetry.lock poetry.lock
-RUN pip install poetry
-RUN python -m poetry install
-
 WORKDIR /app
 
-# Install Miniconda
-RUN wget -O /tmp/miniconda.sh https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh && \
-    bash /tmp/miniconda.sh -b -p /opt/conda && \
-    rm /tmp/miniconda.sh
+# Install Python 3.11
+RUN apt-get update && \
+    apt-get install -y software-properties-common && \
+    add-apt-repository ppa:deadsnakes/ppa && \
+    apt-get update && \
+    apt-get install -y python3.11
 
-WORKDIR /app/collector/agents/skyvern
+# Set Python 3.11 as the default python and python3
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1 && \
+    update-alternatives --set python /usr/bin/python3.11 && \
+    update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 && \
+    update-alternatives --set python3 /usr/bin/python3.11 && \
+    apt-get update && \
+    apt-get install -y python3-pip && \
+    pip3 install --upgrade pip
 
-ENV PATH=/opt/conda/bin:$PATH
 
-# Initialize Conda
-RUN echo ". /opt/conda/etc/profile.d/conda.sh" >> ~/.bashrc
-
-# Initialize Conda for all shells
-RUN conda init --all
-
-# Create 'dark' environment with Python 3.11
-RUN conda create -n dark python=3.11 -y
-
-# TODO Switch to using playwright install-deps
-# **Install missing dependencies for Playwright browsers**
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libwoff1 \
-    libevent-2.1-7 \
-    libgstreamer-plugins-base1.0-0 \
-    gstreamer1.0-gl \
-    gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good \
-    gstreamer1.0-plugins-bad \
-    libwebpdemux2 \
-    libharfbuzz-icu0 \
-    libenchant-2-2 \
-    libsecret-1-0 \
-    libhyphen0 \
-    libmanette-0.2-0 \
-    libgles2-mesa \
-    libavif13 \
-    && rm -rf /var/lib/apt/lists/* \
-    && apt-get clean
+RUN apt-get remove python3-blinker -y
+RUN pip install blinker==1.7.0
+RUN pip install -r requirements.txt
 
 COPY requirements.txt /app/requirements.txt
-RUN /bin/bash -c "source /opt/conda/etc/profile.d/conda.sh && conda activate dark && pip install playwright==1.49.1 && python3 -m playwright install && pip install -r /app/requirements.txt"
+RUN pip install -r requirements.txt
+
+RUN playwright install-deps
+RUN playwright install
 
 COPY collector /app/collector
-
-# Set execute permission for run_skyvern.sh
-RUN chmod +x /app/collector/agents/skyvern/run_skyvern.sh
-
-ENV PYTHONPATH=/app/collector/agents/skyvern:$PYTHONPATH

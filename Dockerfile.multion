@@ -56,29 +56,25 @@ RUN apt-get update && \
     apt-get install -y python3.11 python3.11-venv python3.11-dev && \
     rm -rf /var/lib/apt/lists/*
 
-WORKDIR /app
-
-# Copy requirements
-COPY requirements.txt requirements.txt
-
-# Set Python 3.11 as the default python and python3
-RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1 && \
+    
+    # Set Python 3.11 as the default python and python3
+    RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1 && \
     update-alternatives --set python /usr/bin/python3.11 && \
     update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 && \
     update-alternatives --set python3 /usr/bin/python3.11 && \
     apt-get update && \
     apt-get install -y python3-pip && \
     pip3 install --upgrade pip
+    
+WORKDIR /app
+
+COPY requirements.txt requirements.txt
 
 RUN apt-get remove python3-blinker -y
 RUN pip install blinker==1.7.0
 RUN pip install -r requirements.txt
 
-ENV PATH="/opt/venv/bin:$PATH"
-
 RUN playwright install-deps
 RUN playwright install
 
 COPY collector /app/collector
-
-WORKDIR /app
