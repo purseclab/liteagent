@@ -56,7 +56,8 @@ class SkyvernWebAutomation(WebAutomationBase):
 
             res = self.send_request(payload)
             logger.debug(f"Skyvern response: {res}")
-
+            
+            await asyncio.sleep(1)
             await self.setup_browser()
             self.start_screen_recording()
             await self.setup_db()
