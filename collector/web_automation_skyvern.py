@@ -129,10 +129,12 @@ class SkyvernWebAutomation(WebAutomationBase):
             logger.error(f"Error while closing the browser or killing the process: {e}")
 
     async def close_browser(self):
-        await self.kill_skyvern() # TODO Killing port 8000 is necessary to ensure the current task is forcefully stopped, but it is not a very good approach (better to close playwright instances one by one)
-
-        # Check if the context exists and close it if necessary
-        if self.context:
+        try:
+            await self.kill_skyvern()  # Existing call to kill_skyvern
+        except Exception as e:
+            logger.error(f"Error killing Skyvern: {e}")
+        
+        if self.context and self.browser and self.context in self.browser.contexts:
             logger.info("Closing all pages manually...")
             for page in self.context.pages:
                 try:
@@ -140,19 +142,25 @@ class SkyvernWebAutomation(WebAutomationBase):
                 except Exception as e:
                     logger.error(f"Error closing page: {e}")
             
-            # Now stop tracing and close the context
             logger.info("Stopping tracing...")
             # await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
-
-            logger.info("Closing browser context...")
-            await self.context.close()
+    
+            try:
+                logger.info("Closing browser context...")
+                await self.context.close()
+            except Exception as e:
+                logger.error(f"Error closing browser context: {e}")
         else:
             logger.warning("Browser context is already closed or not available.")
-
+    
         # Stop Playwright if it's running
         if self.playwright:
-            await self.playwright.stop()
-            logger.info("Playwright stopped.")
+            try:
+                await self.playwright.stop()
+                logger.info("Playwright stopped.")
+                self.playwright = None
+            except Exception as e:
+                logger.error(f"Error stopping Playwright: {e}")
 
     def create_agent_specific_directories(self) -> None:
         self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}_{self.sanitized_site}.json")
