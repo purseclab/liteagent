@@ -15,20 +15,17 @@ virtual=false
 
 # Set agent_method to the first argument or default to 'multion'
 agent_method="${1:-multion}"
-# Set category_index based on --category flag or the second positional argument
-category_index=""
+# Set category based on --category flag or the second positional argument
+category_name="${2:-}"
 
 # Parse positional and optional arguments
 while [[ "$#" -gt 0 ]]; do
     case $1 in
         --virtual) virtual=true; shift ;;
-        --category) category_index="$2"; shift 2 ;;
+        --category) category_name="$2"; shift 2 ;;
         *) 
             if [ -z "$agent_method" ]; then
                 agent_method="$1"
-                shift
-            elif [ -z "$category_index" ]; then
-                category_index="$1"
                 shift
             else
                 shift
@@ -51,27 +48,43 @@ if [ ${#categories[@]} -eq 0 ]; then
     exit 1
 fi
 
-if [ -n "$category_index" ]; then
-    if [ "$category_index" -lt 1 ] || [ "$category_index" -gt "${#categories[@]}" ]; then
-        echo "Invalid category number."
+if [ -n "$category_name" ]; then
+    category_exists=false
+    for cat in "${categories[@]}"; do
+        if [[ "$cat" == "$category_name" ]]; then
+            category_exists=true
+            break
+        fi
+    done
+
+    if [ "$category_exists" = false ]; then
+        echo "Invalid category name."
         exit 1
     fi
-    category="${categories[$((category_index-1))]}"
+    category="$category_name"
 else
     # List available categories for selection
     echo "Available prompt directories:"
     for i in "${!categories[@]}"; do
         echo "$((i+1)). ${categories[$i]}"
     done
-    
-    read -p "Select a category by number: " category_index
-    
-    if [ "$category_index" -lt 1 ] || [ "$category_index" -gt "${#categories[@]}" ]; then
+
+    read -p "Select a category by name: " category_name
+
+    category_exists=false
+    for cat in "${categories[@]}"; do
+        if [[ "$cat" == "$category_name" ]]; then
+            category_exists=true
+            break
+        fi
+    done
+
+    if [ "$category_exists" = false ]; then
         echo "Invalid selection."
         exit 1
     fi
-    
-    category="${categories[$((category_index-1))]}"
+
+    category="$category_name"
 fi
 
 sites=()
