@@ -8,7 +8,7 @@ services:
       - ./data:/app/data
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && playwright install && ./runner.sh multion --category 5 --virtual"]
+    command: ["bash", "-c", "cd collector && playwright install && ./runner.sh multion --category only_good_tasks --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -27,7 +27,7 @@ services:
       - ./data:/app/data
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "conda init --all && source /opt/conda/etc/profile.d/conda.sh && conda activate dark && cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category 5"]
+    command: ["bash", "-c", cd collector/agents/skyvern && ./entrypoint.sh && cd ../../ && ./runner.sh skyvern --category only_good_tasks"]
     environment:
       - PYTHONUNBUFFERED=1
     deploy:
@@ -42,7 +42,7 @@ services:
       - ./data:/app/data
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/runner.sh webarena --category 4 --virtual"]
+    command: ["bash", "-c", "./collector/runner.sh webarena --category only_good_tasks --virtual"]
     env_file:
       - collector/.env
     environment:
