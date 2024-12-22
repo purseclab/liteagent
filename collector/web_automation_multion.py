@@ -99,23 +99,18 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
 
     async def close_browser(self):
         try:
+            logger.info("Closing browser")
             if self.context:
                 await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
-                logger.info("Closing all pages manually...")
                 for page in self.context.pages:
                     try:
                         await page.close()
                     except Exception as e:
                         logger.error(f"Error closing page: {e}")
                 
-                # Now stop tracing and close the context
-                logger.info("Stopping tracing...")
-        
-                logger.info("Closing browser context...")
                 await self.context.close()
             if self.playwright:
                 await self.playwright.stop()
-            logger.info("Browser closed.")
         except AttributeError as e:
             logger.error(f"Attribute error while closing the browser: {e}")
         except Exception as e:
