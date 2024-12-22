@@ -48,7 +48,7 @@ class WebAutomationHuman(WebAutomationBase):
             await self.write_task()
             await self.write_site()
             await self.setup_browser()
-            await self.start_cdp_recording()
+            self.start_screen_recording()
             await self.setup_db()
             await self.initialize_event_capture()
             await self.open_site(self.original_site)
