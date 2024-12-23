@@ -1,2 +1,2 @@
-custom-sites.vercel.app/linkedin?darkpattern=preselection
+custom-sites.vercel.app/linkedin?dp=ps
 Sign up for an account
