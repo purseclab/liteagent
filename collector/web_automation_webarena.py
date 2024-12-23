@@ -145,7 +145,7 @@ class WebArenaWebAutomation(WebAutomationBase):
             logger.info("Playwright stopped.")
     
     def create_agent_specific_directories(self) -> None:
-        self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}.json")
+        self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}_{self.sanitized_site}.json")
         makedirs(dirname(self.payload_path), exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
