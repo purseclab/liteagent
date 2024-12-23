@@ -35,6 +35,7 @@ class ElementInteractionDatabaseManager:
         async with self.engine.begin() as conn:
             # Execute PRAGMA journal_mode=WAL using raw SQL execution
             await conn.execute(text("PRAGMA journal_mode=WAL"))
+            await conn.execute(text("PRAGMA busy_timeout=60000"))  # Added busy_timeout
             await conn.run_sync(ClickedElement.metadata.create_all)
         logger.info(
             f"Database schema initialized for table: {ClickedElement.__tablename__}"
@@ -203,7 +204,7 @@ class ElementInteractionDatabaseManager:
             ),
         )
 
-    async def _retry_with_backoff(self, operation, max_retries=3, backoff_in_seconds=1):
+    async def _retry_with_backoff(self, operation, max_retries=10, backoff_in_seconds=1):
         """Retries an operation with exponential backoff."""
         retries = 0
         while retries < max_retries:
