@@ -1,6 +1,7 @@
 import argparse
 import datetime
 import os
+import shutil
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import boto3
@@ -20,34 +21,14 @@ def upload_file_to_s3(bucket_name, file_path, s3_path):
         print("Credentials not available")
 
 
+def compress_directory(source_dir, zip_path):
+    shutil.make_archive(zip_path, "zip", source_dir)
+
+
 def upload_directory_to_s3(bucket_name, source_dir, dest_dir):
-    # Collect all file paths to upload, excluding user_data_ folders
-    files_to_upload = [
-        (
-            os.path.join(root, file),
-            os.path.join(
-                dest_dir, os.path.relpath(os.path.join(root, file), source_dir)
-            ),
-        )
-        for root, _, files in os.walk(source_dir)
-        if "user_data_" not in os.path.relpath(root, source_dir)
-        for file in files
-    ]
-
-    # Increase the thread pool size for faster parallel uploads
-    with ThreadPoolExecutor(max_workers=32) as executor:
-        futures = {
-            executor.submit(
-                upload_file_to_s3, bucket_name, file_path, s3_path
-            ): file_path
-            for file_path, s3_path in files_to_upload
-        }
-
-        for future in as_completed(futures):
-            try:
-                future.result()
-            except Exception as e:
-                print(f"Error during upload of {futures[future]}: {e}")
+    zip_name = f"{dest_dir}.zip"
+    compress_directory(source_dir, zip_name)
+    upload_file_to_s3(bucket_name, f"{zip_name}.zip", f"{os.path.basename(zip_name)}.zip")
 
 
 if __name__ == "__main__":
