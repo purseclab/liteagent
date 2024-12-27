@@ -5,6 +5,7 @@ from . import logger  # Import the global logger
 class TimeoutException(Exception):
     pass
 
+# TODO Make this error handling more concrete and specific
 class AgentException(Exception):
     pass
 

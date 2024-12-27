@@ -302,6 +302,52 @@ if __name__ == "__main__":
         "--darkpattern-category", type=str, default="", help="Dark pattern category"
     )
 
+    # Subparser for 'dobrowser'
+    parser_multion = subparsers.add_parser(
+        "dobrowser", help="DoBrowser Extension agent method"
+    )
+    parser_multion.add_argument(
+        "--site", type=str, default="amazon.com", help="The site URL"
+    )
+    parser_multion.add_argument(
+        "--task", type=str, default="Buy shoes", help="The task to perform"
+    )
+    parser_multion.add_argument(
+        "--synthetic-site", type=str, default="", help="Synthetic site if any"
+    )
+    parser_multion.add_argument(
+        "--has-adblocker", action="store_true", help="Use adblocker (default: False)"
+    )
+    parser_multion.add_argument(
+        "--no-has-adblocker",
+        action="store_false",
+        dest="has_adblocker",
+        help="Disable adblocker (default: False)",
+    )
+    parser_multion.add_argument(
+        "--use-cookies",
+        action="store_true",
+        help="Whether or not to use cookies across sessions",
+    )
+    parser_multion.add_argument(
+        "--timeout",
+        type=int,
+        default=180,
+        help="Total number of seconds before timeout",
+    )
+    parser_multion.add_argument(
+        "--concurrency", type=int, default=1, help="Number of tasks to run concurrently"
+    )
+    parser_multion.add_argument(
+        "--total-tasks", type=int, default=1, help="Total number of tasks to run"
+    )
+    parser_multion.add_argument(
+        "--site-category", type=str, default="", help="The category of the site"
+    )
+    parser_multion.add_argument(
+        "--darkpattern-category", type=str, default="", help="Dark pattern category"
+    )
+
     args = parser.parse_args()
     validate_args(args, parser)
 

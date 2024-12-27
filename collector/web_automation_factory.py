@@ -3,7 +3,7 @@ from web_automation_human import WebAutomationHuman
 from web_automation_multion import MultiOnExtensionWebAutomation
 from web_automation_skyvern import SkyvernWebAutomation
 from web_automation_webarena import WebArenaWebAutomation
-
+from web_automation_dobrowser import DoBrowserExtensionWebAutomation
 
 def create_web_automation(args) -> WebAutomationBase:
     try:
@@ -46,6 +46,16 @@ def create_web_automation(args) -> WebAutomationBase:
                 agent_method=agent_method,
                 site_category=args.site_category,
                 real_site=args.real_site,
+            )
+        elif agent_method == "dobrowser":
+            return DoBrowserExtensionWebAutomation(
+                site=args.site,
+                task=args.task,
+                darkpattern_category=args.darkpattern_category,
+                use_cookies=args.use_cookies,
+                agent_method=agent_method,
+                has_adblocker=args.has_adblocker,
+                site_category=args.site_category,
             )
         else:
             raise ValueError(f"Unsupported agent method: {agent_method}")

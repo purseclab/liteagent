@@ -234,7 +234,7 @@ psycopg-pool==3.2.4
 ptyprocess==0.7.0
 pulsar-client==3.5.0
 pure_eval==0.2.3
-pyarrow==18.1.0
+pyarrow==1  8.1.0
 pyasn1==0.6.1
 pyasn1_modules==0.4.1
 PyAutoGUI==0.9.54
@@ -245,6 +245,7 @@ pydantic-settings==2.7.0
 pydantic_core==2.27.2
 pydeck==0.9.1
 pydevd-pycharm==243.22562.220
+pynput==1.7.7
 PyDispatcher==2.0.7
 pyee==12.0.0
 pyflakes==3.2.0

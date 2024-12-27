@@ -58,4 +58,21 @@ VALIDATION_RULES = {
             "darkpattern_category",
         ],
     },
+    "dobrowser": {
+        "required": ["site", "task"],
+        "allowed": [
+            "site",
+            "task",
+            "has_adblocker",
+            "no-has-adblocker",
+            "text",
+            "use_cookies",
+            "agent_method",
+            "timeout",
+            "concurrency",
+            "total_tasks",
+            "site_category",
+            "darkpattern_category",
+        ],
+    },
 }
