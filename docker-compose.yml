@@ -16,6 +16,24 @@ services:
     deploy:
       replicas: 3
 
+  dobrowser:
+    build:
+      context: .
+      dockerfile: Dockerfile.dobrowser
+    image: dobrowser-runner
+    volumes:
+      - ./data:/app/data
+      - ./collector/logs:/app/collector/logs
+    working_dir: /app
+    command: ["bash", "-c", "cd collector && playwright install && ./runner.sh dobrowser --category only_good_tasks --virtual"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    # deploy:
+    #   replicas: 3
+
+
   skyvern:
     build:
       context: .
