@@ -223,14 +223,9 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             raise
 
     async def input_text_and_submit(self) -> None:
-        if self.page:
-            await self.page.fill(".TextArea", self.prompt)
-            await self.page.click('button[type="submit"]')
-            logger.info("Submitted task to MultiOn")
-        else:
-            logger.error(
-                "Cannot input text and submit because the browser is not active."
-            )
+        await self.page.fill(".TextArea", self.prompt)
+        await self.page.click('button[type="submit"]')
+        logger.info("Submitted task")
 
     async def initialize_extension(self) -> None:
         email = getenv("MULTION_EMAIL")
