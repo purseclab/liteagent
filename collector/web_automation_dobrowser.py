@@ -1,11 +1,8 @@
 import asyncio
-import json
 import random
-import tempfile
-from os import getenv, makedirs
-from os.path import basename, join
+from os import makedirs
+from os.path import join
 from typing import List
-
 import utils.consts as consts
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
@@ -20,9 +17,6 @@ from utils.screen_utils import click_screen_coordinates, press_keys
 from web_automation_base import WebAutomationBase
 
 from utils import logger
-import pyautogui
-from pynput.keyboard import Key  # Add this import if not already present
-
 
 class DoBrowserExtensionWebAutomation(WebAutomationBase):
     def __init__(
@@ -116,7 +110,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
         self.reasoning_dir = join(self.db_directory_path, "reasoning")
-        self.user_data_dir = getenv("USER_DATA_DIR", tempfile.mkdtemp())
+        self.user_data_dir = join(self.data_path, "browser_data", "dobrowser")  # TODO Avoid hard-coding this
         self.cookies_dir = join(self.db_directory_path, "../cookies")
         self.trace_dir = join(self.db_directory_path, "trace")
 
@@ -222,6 +216,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
 
     async def initialize_extension(self) -> None:
         await google_login(self.context, self.page) # The extension requires google login
+        # TODO This is not the exact coordinate for the docker container's aspect ratio.
         await click_screen_coordinates(1427, 217) # The exact coordinate with which to open the extension popup, thereby enabling it
         await self.input_text_and_submit()
 

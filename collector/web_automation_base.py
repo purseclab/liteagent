@@ -33,7 +33,8 @@ class WebAutomationBase(ABC):
 
         self.playwright = self.browser = self.context = self.page = None
 
-        self.db_directory_path = join(self.script_dir, "../", "data")
+        self.data_path = join(self.script_dir, "../", "data")
+        self.db_directory_path = self.data_path
         parsed_url = urlparse(self.original_site)
         self.domain = parsed_url.netloc
 
