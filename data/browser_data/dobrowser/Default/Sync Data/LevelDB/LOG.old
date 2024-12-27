@@ -1,3 +1,3 @@
-2024/12/27-01:26:08.599 d1dd Reusing MANIFEST /home/hue/Desktop/phd/dobrowser/Default/Sync Data/LevelDB/MANIFEST-000001
-2024/12/27-01:26:08.600 d1dd Recovering log #3
-2024/12/27-01:26:08.600 d1dd Reusing old log /home/hue/Desktop/phd/dobrowser/Default/Sync Data/LevelDB/000003.log 
+2024/12/27-14:47:39.644 408d Reusing MANIFEST /home/hue/Desktop/phd/agi/data/browser_data/dobrowser/Default/Sync Data/LevelDB/MANIFEST-000001
+2024/12/27-14:47:39.649 408d Recovering log #3
+2024/12/27-14:47:39.650 408d Reusing old log /home/hue/Desktop/phd/agi/data/browser_data/dobrowser/Default/Sync Data/LevelDB/000003.log 
