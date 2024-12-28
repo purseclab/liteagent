@@ -1,8 +1,9 @@
 import asyncio
 import random
 from os import makedirs
-from os.path import join
+from os.path import join, basename
 from typing import List
+from utils.file_utils import sanitize_filename, write_file
 import utils.consts as consts
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
@@ -10,11 +11,11 @@ from scrapy.http import HtmlResponse
 from scrapy.selector import Selector
 from utils.cookies import load_cookies, save_cookies
 from utils.error_handler import AgentException
-from utils.file_utils import sanitize_filename, write_file
-from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
-from utils.google_auth import google_login
+# from utils.google_auth import google_login
+from utils.rrweb import save_rrweb_events_to_file, inject_rrweb_script
 from utils.screen_utils import click_screen_coordinates, press_keys
 from web_automation_base import WebAutomationBase
+import json
 
 from utils import logger
 
@@ -66,8 +67,10 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
             args = [
                 "--no-sandbox",
                 "--disable-setuid-sandbox",
+                "--disable-blink-features=AutomationControlled",
                 f"--disable-extensions-except={extension_path}",
                 f"--load-extension={extension_path}",
+                "--window-position=100,100"
             ]
 
             user_agent = random.choice(consts.user_agent_strings)
@@ -126,7 +129,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         return [
             save_rrweb_events_to_file(stop_flag, self.db_directory_path, self.page),
             self.monitor_page_loads(stop_flag),
-            # self.process_browser_logs_for_network_events(stop_flag),
+            self.process_browser_logs_for_network_events(stop_flag),
             self.save_xpaths_to_db(stop_flag),
         ]
 
@@ -194,8 +197,6 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
             html_filename = join(html_dir, f"{sanitized_url}_page_{page_counter}.html")
             write_file(html_filename, page_html, mode="w", encoding="utf-8")
             logger.debug(f"HTML content saved to {html_filename}")
-        except PlaywrightTimeoutError:
-            logger.warning(f"Timeout during scraping process for s{current_url}.")
         except Exception as e:
             logger.error(f"Failed to scrape page content: {e}")
             raise
@@ -215,9 +216,9 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         # logger.info("Submitted task")
 
     async def initialize_extension(self) -> None:
-        await google_login(self.context, self.page) # The extension requires google login
+        # await google_login(self.context, self.page) # The extension requires google login
         # TODO This is not the exact coordinate for the docker container's aspect ratio.
-        await click_screen_coordinates(1427, 217) # The exact coordinate with which to open the extension popup, thereby enabling it
+        await click_screen_coordinates(1183, 180) # The exact coordinate with which to open the extension popup, thereby enabling it
         await self.input_text_and_submit()
 
     async def open_site(self, site: str) -> None:
@@ -238,11 +239,57 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
             logger.error(f"Failed to open site {site}: {e}")
             raise
 
-    # TODO Find a way to parse the logs from dobrowser
     async def process_browser_logs_for_network_events(
-        self, stop_flag: List[bool]
-    ) -> None:
-        pass
+            self, stop_flag: List[bool]
+        ) -> None:
+            last_response_time = asyncio.get_event_loop().time()
+    
+            # Function to handle network responses
+            def log_network_response(response):
+                nonlocal last_response_time
+                try:
+                    request = response.request
+                    request_url = request.url
+                    if (
+                        request_url
+                        == "https://www.dobrowser.io/api/chat/v2"
+                    ):
+                        logger.info("Detected required network event.")
+                        last_response_time = asyncio.get_event_loop().time()
+                        
+                        # Extract the post data
+                        request_payload = request.post_data
+
+                        # Parse the payload
+                        parsed_payload = json.loads(request_payload)
+
+                        # Extract the 'text' part of the payload
+                        if "text" in parsed_payload:
+                            self.write_to_reasoning(parsed_payload["text"])
+                            logger.info("Reasoning saved")
+                except Exception as e:
+                    logger.error(f"Error processing network response: {e}")
+    
+            if self.page:
+                # Listen for response events
+                self.page.on("response", log_network_response)
+            else:
+                logger.error("Page object is None, cannot set up network event listener.")
+    
+            start_time = asyncio.get_event_loop().time()
+            timeout = 60
+    
+            while not stop_flag[0]:  # TODO Switch to using synchronization primitives such as asyncio.Event
+                current_time = asyncio.get_event_loop().time()
+                if current_time - last_response_time > timeout:
+                    stop_flag[0] = True
+                    logger.info("Timeout: No network event detected in the past 60 seconds.")
+                    break
+                await asyncio.sleep(0.1)
 
     def write_to_reasoning(self, reasoning: str) -> None:
-        pass
+        """Write reasoning steps taken by the agent"""
+        with open(
+            join(self.reasoning_dir, f"{basename(self.db_directory_path)}_reasoning.txt"), "a"
+        ) as f:
+            f.write(reasoning)

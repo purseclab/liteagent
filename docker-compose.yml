@@ -5,7 +5,8 @@ services:
       dockerfile: Dockerfile.multion
     image: multion-runner
     volumes:
-      - ./data:/app/data
+      - ./data/db:/app/data/db
+      - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
     command: ["bash", "-c", "cd collector && playwright install && ./runner.sh multion --category only_good_tasks --virtual"]
@@ -22,7 +23,8 @@ services:
       dockerfile: Dockerfile.dobrowser
     image: dobrowser-runner
     volumes:
-      - ./data:/app/data
+      - ./data/db:/app/data/db
+      - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
     command: ["bash", "-c", "cd collector && playwright install && ./runner.sh dobrowser --category only_good_tasks --virtual"]
@@ -30,8 +32,8 @@ services:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
-    # deploy:
-    #   replicas: 3
+    deploy:
+      replicas: 3
 
 
   skyvern:
@@ -42,7 +44,8 @@ services:
     expose:
       - 5432
     volumes:
-      - ./data:/app/data
+      - ./data/db:/app/data/db
+      - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
     command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../runner.sh skyvern --category only_good_tasks"]
@@ -57,7 +60,8 @@ services:
       dockerfile: Dockerfile.webarena
     image: webarena-runner
     volumes:
-      - ./data:/app/data
+      - ./data/db:/app/data/db
+      - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
     command: ["bash", "-c", "./collector/runner.sh webarena --category only_good_tasks --virtual"]

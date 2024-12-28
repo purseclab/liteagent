@@ -1,8 +1,10 @@
 import random
 import time
 import os
+from dotenv import load_dotenv
 from . import logger
 
+load_dotenv()  # TODO Why is this needed if you already do it in main.py?
 GMAIL_USER = os.getenv("GMAIL_USER", "your_email@gmail.com")
 GMAIL_PASS = os.getenv("GMAIL_PASS", "your_password")
 

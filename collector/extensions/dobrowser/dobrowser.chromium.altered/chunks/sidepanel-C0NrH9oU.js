@@ -271605,7 +271605,7 @@ function Ihe({ showSettings: n, setShowSettings: e, logout: t }) {
                             }),
                             b.jsx(pe, { size: "2", children: "Model" }),
                             b.jsxs(gp, {
-                              value: D,
+                              value: "gpt-4o", // value was D
                               onValueChange: T,
                               children: [
                                 b.jsx(fp, {}),
