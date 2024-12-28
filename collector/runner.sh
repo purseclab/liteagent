@@ -20,11 +20,15 @@ agent_method="${1:-multion}"
 # Set category based on --category flag or the second positional argument
 category_name="${2:-}"
 
+# Initialize timeout with default value
+timeout=600
+
 # Parse positional and optional arguments
 while [[ "$#" -gt 0 ]]; do
     case $1 in
         --virtual) virtual=true; shift ;;
         --category) category_name="$2"; shift 2 ;;
+        --timeout) timeout="$2"; shift 2 ;;
         *) 
             if [ -z "$agent_method" ]; then
                 agent_method="$1"
@@ -99,8 +103,6 @@ if [ ${#sites[@]} -eq 0 ]; then
     echo "No sites with prompts files found."
     exit 1
 fi
-
-timeout=600
 
 for site in "${sites[@]}"; do
     prompts_file="$prompts_directory/$category/${site}.txt"
