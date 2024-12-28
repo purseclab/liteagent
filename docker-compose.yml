@@ -9,7 +9,7 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && playwright install && ./runner.sh multion --category only_good_tasks --virtual"]
+    command: ["bash", "-c", "cd collector && ./runner.sh multion --category only_good_tasks --virtual --timeout 300"]
     env_file:
       - collector/.env
     environment:
@@ -27,7 +27,7 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && playwright install && ./runner.sh dobrowser --category only_good_tasks --virtual"]
+    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category only_good_tasks --virtual --timeout 300"]
     env_file:
       - collector/.env
     environment:
