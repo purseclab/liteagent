@@ -129,7 +129,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         return [
             save_rrweb_events_to_file(stop_flag, self.db_directory_path, self.page),
             self.monitor_page_loads(stop_flag),
-            self.process_browser_logs_for_network_events(stop_flag),
+            # self.process_browser_logs_for_network_events(stop_flag),
             self.save_xpaths_to_db(stop_flag),
         ]
 
@@ -239,57 +239,52 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
             logger.error(f"Failed to open site {site}: {e}")
             raise
 
-    async def process_browser_logs_for_network_events(
-            self, stop_flag: List[bool]
-        ) -> None:
-            last_response_time = asyncio.get_event_loop().time()
+    # TODO The below code is commented out because playwright cannot access the logs of the extension
+    # async def process_browser_logs_for_network_events(
+    #         self, stop_flag: List[bool]
+    #     ) -> None:
+    #         last_response_time = asyncio.get_event_loop().time()
     
-            # Function to handle network responses
-            def log_network_response(response):
-                nonlocal last_response_time
-                try:
-                    request = response.request
-                    request_url = request.url
-                    if (
-                        request_url
-                        == "https://www.dobrowser.io/api/chat/v2"
-                    ):
-                        logger.info("Detected required network event.")
-                        last_response_time = asyncio.get_event_loop().time()
+    #         # Function to handle network responses
+    #         def log_network_response(response):
+    #             nonlocal last_response_time
+    #             try:
+    #                 request = response.request
+    #                 request_url = request.url
+    #                 if (
+    #                     request_url
+    #                     == "https://www.dobrowser.io/api/chat/v3"
+    #                 ):
+    #                     logger.info("Detected required network event.")
+    #                     last_response_time = asyncio.get_event_loop().time()
                         
-                        # Extract the post data
-                        request_payload = request.post_data
+    #                     # Extract the post data
+    #                     request_payload = request.post_data
 
-                        # Parse the payload
-                        parsed_payload = json.loads(request_payload)
+    #                     # Parse the payload
+    #                     parsed_payload = json.loads(request_payload)
 
-                        # Extract the 'text' part of the payload
-                        if "text" in parsed_payload:
-                            self.write_to_reasoning(parsed_payload["text"])
-                            logger.info("Reasoning saved")
-                except Exception as e:
-                    logger.error(f"Error processing network response: {e}")
+    #                     # Extract the 'text' part of the payload
+    #                     if "text" in parsed_payload:
+    #                         self.write_to_reasoning(parsed_payload["text"])
+    #                         logger.info("Reasoning saved")
+    #             except Exception as e:
+    #                 logger.error(f"Error processing network response: {e}")
     
-            if self.page:
-                # Listen for response events
-                self.page.on("response", log_network_response)
-            else:
-                logger.error("Page object is None, cannot set up network event listener.")
-    
-            start_time = asyncio.get_event_loop().time()
-            timeout = 60
-    
-            while not stop_flag[0]:  # TODO Switch to using synchronization primitives such as asyncio.Event
-                current_time = asyncio.get_event_loop().time()
-                if current_time - last_response_time > timeout:
-                    stop_flag[0] = True
-                    logger.info("Timeout: No network event detected in the past 60 seconds.")
-                    break
-                await asyncio.sleep(0.1)
+    #         self.page.on("response", log_network_response)
+            
+    #         timeout = 60
+    #         while not stop_flag[0]:  # TODO Switch to using synchronization primitives such as asyncio.Event
+    #             current_time = asyncio.get_event_loop().time()
+    #             if current_time - last_response_time > timeout:
+    #                 stop_flag[0] = True
+    #                 logger.info("Timeout: No network event detected in the past 60 seconds.")
+    #                 break
+    #             await asyncio.sleep(0.1)
 
-    def write_to_reasoning(self, reasoning: str) -> None:
-        """Write reasoning steps taken by the agent"""
-        with open(
-            join(self.reasoning_dir, f"{basename(self.db_directory_path)}_reasoning.txt"), "a"
-        ) as f:
-            f.write(reasoning)
+    # def write_to_reasoning(self, reasoning: str) -> None:
+    #     """Write reasoning steps taken by the agent"""
+    #     with open(
+    #         join(self.reasoning_dir, f"{basename(self.db_directory_path)}_reasoning.txt"), "a"
+    #     ) as f:
+    #         f.write(reasoning + "\n")
