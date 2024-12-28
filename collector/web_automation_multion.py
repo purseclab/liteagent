@@ -321,11 +321,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             except Exception as e:
                 logger.error(f"Error processing network response: {e}")
 
-        if self.page:
-            # Listen for response events
-            self.page.on("response", log_network_response)
-        else:
-            logger.error("Page object is None, cannot set up network event listener.")
+        self.page.on("response", log_network_response)
 
         while not stop_flag[0]:  # TODO Switch to using synchronzation primitives such as asyncio.Event
             await asyncio.sleep(0.1)
@@ -335,4 +331,4 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         with open(
             join(self.reasoning_dir, f"{basename(self.db_directory_path)}_reasoning.txt"), "a"
         ) as f:
-            f.write(reasoning)
+            f.write(reasoning + "\n")
