@@ -54,7 +54,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Upload a directory to S3.")
     parser.add_argument(
         "--agent_type",
-        choices=["human", "multion", "skyvern", "webarena"],
+        choices=["human", "multion", "skyvern", "webarena", "dobrowser"],
         help="Optionally specify an agent type. If omitted, all directories are uploaded."
     )
     args = parser.parse_args()
