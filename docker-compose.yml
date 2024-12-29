@@ -73,6 +73,25 @@ services:
     deploy:
       replicas: 3
 
+  visualwebarena:
+    build:
+      context: .
+      dockerfile: Dockerfile.visualwebarena
+    image: visualwebarena-runner
+    volumes:
+      - ./data/db:/app/data/db
+      - ./data/real:/app/data/real
+      - ./collector/logs:/app/collector/logs
+    working_dir: /app
+    command: ["bash", "-c", "./collector/runner.sh visualwebarena --category only_good_tasks --virtual"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VISUALWEBARENA_CONDA_ENV=/opt/conda/envs/visualwebarena
+    deploy:
+      replicas: 3
+
 volumes:
   pgadmin-data:
 

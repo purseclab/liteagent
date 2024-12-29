@@ -53,7 +53,7 @@ RUN apt-get update && \
     apt-get install -y software-properties-common && \
     add-apt-repository ppa:deadsnakes/ppa && \
     apt-get update && \
-    apt-get install -y python3.11 python3.11-venv python3.11-dev && \
+    apt-get install -y python3.11 python3.11-venv python3.11-dev python3.11-tk && \
     rm -rf /var/lib/apt/lists/*
 
 # Set Python 3.11 as the default python and python3

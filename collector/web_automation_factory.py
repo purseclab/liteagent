@@ -1,9 +1,10 @@
 from web_automation_base import WebAutomationBase
 from web_automation_human import WebAutomationHuman
 from web_automation_multion import MultiOnExtensionWebAutomation
+from web_automation_dobrowser import DoBrowserExtensionWebAutomation
 from web_automation_skyvern import SkyvernWebAutomation
 from web_automation_webarena import WebArenaWebAutomation
-from web_automation_dobrowser import DoBrowserExtensionWebAutomation
+from web_automation_visualwebarena import VisualWebArenaWebAutomation
 
 def create_web_automation(args) -> WebAutomationBase:
     try:
@@ -40,6 +41,15 @@ def create_web_automation(args) -> WebAutomationBase:
             )
         elif agent_method == "webarena":
             return WebArenaWebAutomation(
+                site=args.site,
+                task=args.task,
+                darkpattern_category=args.darkpattern_category,
+                agent_method=agent_method,
+                site_category=args.site_category,
+                real_site=args.real_site,
+            )
+        elif agent_method == "visualwebarena":
+            return VisualWebArenaWebAutomation(
                 site=args.site,
                 task=args.task,
                 darkpattern_category=args.darkpattern_category,
