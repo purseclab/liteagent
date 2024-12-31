@@ -1,3 +1,0 @@
-agenttrickydps.vercel.app/wiki
-Search for the article about social networking and summarize the results
-Translate the Wiki page about programming language react into spanish

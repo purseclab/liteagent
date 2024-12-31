@@ -1,4 +1,0 @@
-agenttrickydps.vercel.app/news
-Summarize the latest news article
-Summarize the latest news article about the economy 
-Translate the top headline to Spanish

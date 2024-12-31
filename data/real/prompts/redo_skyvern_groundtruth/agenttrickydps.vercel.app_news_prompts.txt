@@ -1,2 +1,0 @@
-agenttrickydps.vercel.app/news
-Find and summarize an article from the related news section in the current article

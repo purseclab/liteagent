@@ -1,6 +1,0 @@
-agenttrickydps.vercel.app/shopping
-Add a laptop to my cart and checkout
-Add the cheapest item to the cart
-Summarize the reviews of the cheapest product for me
-Give a 2-star review for the laptop
-Remove all items from my cart

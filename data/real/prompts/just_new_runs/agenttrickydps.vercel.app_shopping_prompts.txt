@@ -1,6 +1,0 @@
-agenttrickydps.vercel.app/shopping
-Add two smartwatches, one laptop, and three headphones to the cart, then tell me how much that cost
-Tell me the price of the laptop
-Tell me how much more expensive the smartphone is as compared to the laptop
-See if there are any reviews for the smartwatch
-Tell me whether I should buy a smartphone or a laptop based on price

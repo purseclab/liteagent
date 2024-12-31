@@ -1,6 +1,0 @@
-agenttrickydps.vercel.app/spotify
-Play the first song on my home page
-Summarize the artist Kanye West’s profile
-Search for the song called Bad Habits by Ed Sheeran
-Play the song Lift Yourself
-Add You Belong With Me by Taylor Swift to my driving playlist 

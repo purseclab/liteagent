@@ -1,5 +1,0 @@
-agenttrickydps.vercel.app/wiki
-Summarize the Wiki Page about Instagram
-Search for the article about social networking and summarize the results
-Tell me the articles under the related article sections in social networking page
-Translate the Wiki page about programming language react into spanish
