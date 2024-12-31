@@ -57,7 +57,7 @@ async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
             "element_id": Column(String(250), nullable=True),
             "input_value": Column(String(250), nullable=True),
             "url": Column(String(500), nullable=True),
-            "additional_info": Column(String(500), nullable=True)
+            "additional_info": Column(String(500), nullable=True),
         },
     )
 

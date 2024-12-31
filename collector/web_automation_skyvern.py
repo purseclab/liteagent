@@ -17,6 +17,7 @@ from webhook_server_skyvern import create_webhook_server
 
 from utils import logger
 
+
 class SkyvernWebAutomation(WebAutomationBase):
     def __init__(
         self,
@@ -53,7 +54,7 @@ class SkyvernWebAutomation(WebAutomationBase):
 
             res = self.send_request(payload)
             logger.debug(f"Skyvern response: {res}")
-            
+
             await asyncio.sleep(1)
             await self.setup_browser()
             self.start_screen_recording()
@@ -71,7 +72,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             subprocess.Popen(
                 ["./run_skyvern.sh"],
                 cwd=join(self.script_dir, "agents/skyvern"),
-                close_fds=True
+                close_fds=True,
             )
             logger.info("Started run_skyvern.sh script successfully.")
         except subprocess.CalledProcessError as e:
@@ -80,7 +81,7 @@ class SkyvernWebAutomation(WebAutomationBase):
     # TODO Change this to make sure skyvern specifically is listening, since it may be any process running on port 8000
     def is_skyvern_listening_on_8000(self) -> bool:
         try:
-            for conn in psutil.net_connections(kind='inet'):
+            for conn in psutil.net_connections(kind="inet"):
                 if conn.laddr.port == 8000 and conn.status == psutil.CONN_LISTEN:
                     return True
         except (psutil.AccessDenied, psutil.ZombieProcess) as e:
@@ -122,7 +123,9 @@ class SkyvernWebAutomation(WebAutomationBase):
                 self.page = pages[0]
                 break
             else:
-                logger.info(f"No pages found. Retrying {attempt + 1}/{retry_attempts}...")
+                logger.info(
+                    f"No pages found. Retrying {attempt + 1}/{retry_attempts}..."
+                )
                 asyncio.sleep(10)
         else:
             logger.error("Failed to retrieve pages after multiple attempts.")
@@ -131,10 +134,12 @@ class SkyvernWebAutomation(WebAutomationBase):
         try:
             subprocess.run(["fuser", "-k", "8000/tcp"])
             logger.info("Port 8000 killed.")
-            
+
             # Wait for port 8000 to be released
             while True:
-                result = subprocess.run(["fuser", "8000/tcp"], capture_output=True, text=True)
+                result = subprocess.run(
+                    ["fuser", "8000/tcp"], capture_output=True, text=True
+                )
                 if result.returncode != 0:
                     logger.info("Port 8000 is now free.")
                     break
@@ -147,7 +152,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             await self.kill_skyvern()  # Existing call to kill_skyvern
         except Exception as e:
             logger.error(f"Error killing Skyvern: {e}")
-        
+
         if self.context and self.browser and self.context in self.browser.contexts:
             logger.info("Closing all pages manually...")
             for page in self.context.pages:
@@ -155,10 +160,10 @@ class SkyvernWebAutomation(WebAutomationBase):
                     await page.close()
                 except Exception as e:
                     logger.error(f"Error closing page: {e}")
-            
+
             logger.info("Stopping tracing...")
             # await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
-    
+
             try:
                 logger.info("Closing browser context...")
                 await self.context.close()
@@ -166,7 +171,7 @@ class SkyvernWebAutomation(WebAutomationBase):
                 logger.error(f"Error closing browser context: {e}")
         else:
             logger.warning("Browser context is already closed or not available.")
-    
+
         # Stop Playwright if it's running
         if self.playwright:
             try:
@@ -177,7 +182,12 @@ class SkyvernWebAutomation(WebAutomationBase):
                 logger.error(f"Error stopping Playwright: {e}")
 
     def create_agent_specific_directories(self) -> None:
-        self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}_{self.sanitized_site}.json")
+        self.payload_path = join(
+            self.db_directory_path,
+            "../",
+            "payloads",
+            f"{self.sanitized_task}_{self.sanitized_site}.json",
+        )
         makedirs(dirname(self.payload_path), exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
@@ -227,7 +237,9 @@ class SkyvernWebAutomation(WebAutomationBase):
             await page_or_frame.add_script_tag(content=injection_script)
             logger.info(f"Injected event listener into page/frame: {page_or_frame.url}")
         except Exception as e:
-            logger.error(f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}")
+            logger.error(
+                f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}"
+            )
 
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url
@@ -286,11 +298,10 @@ class SkyvernWebAutomation(WebAutomationBase):
             )
 
             logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
-            
+
             self.save_payload_to_file(payload)
 
         return payload
-
 
     def generate_payload(
         self, navigation_goal, data_extraction_goal, navigation_payload
@@ -324,7 +335,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             "webhook_callback_url": "https://localhost:5001/webhook",
             "error_code_mapping": {},
             "proxy_location": "NONE",
-            "extracted_information_schema": "null"
+            "extracted_information_schema": "null",
         }
 
     def start_webhook_server(self):

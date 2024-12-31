@@ -6,6 +6,7 @@ from web_automation_skyvern import SkyvernWebAutomation
 from web_automation_webarena import WebArenaWebAutomation
 from web_automation_visualwebarena import VisualWebArenaWebAutomation
 
+
 def create_web_automation(args) -> WebAutomationBase:
     try:
         agent_method = args.agent_method.lower()

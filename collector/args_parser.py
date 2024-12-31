@@ -1,5 +1,5 @@
-
 import argparse
+
 
 def build_parser():
     parser = argparse.ArgumentParser(description="Web automation script")
@@ -56,7 +56,9 @@ def build_parser():
     )
 
     # Subparser for 'VisualWebArena'
-    parser_visualwebarena = subparsers.add_parser("visualwebarena", help="WebArena agent method")
+    parser_visualwebarena = subparsers.add_parser(
+        "visualwebarena", help="WebArena agent method"
+    )
     parser_visualwebarena.add_argument(
         "--site", type=str, default="amazon.com", help="The site URL"
     )

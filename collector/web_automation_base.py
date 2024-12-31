@@ -106,7 +106,8 @@ class WebAutomationBase(ABC):
                 f"sqlite+aiosqlite:///{self.db_directory_path}/{basename(self.db_directory_path)}.db"
             )
             self.database_manager = ElementInteractionDatabaseManager(
-                self.engine, output_file=join(self.db_directory_path, "playwright_autogen.py")
+                self.engine,
+                output_file=join(self.db_directory_path, "playwright_autogen.py"),
             )
         except SQLAlchemyError as e:
             logger.error(
@@ -129,11 +130,15 @@ class WebAutomationBase(ABC):
         )
 
     async def write_site(self) -> None:
-        site_file_path = join(self.db_directory_path, f"{basename(self.db_directory_path)}_site.txt")
+        site_file_path = join(
+            self.db_directory_path, f"{basename(self.db_directory_path)}_site.txt"
+        )
         write_file(site_file_path, self.original_site, mode="w")
 
     async def write_task(self) -> None:
-        task_file_path = join(self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt")
+        task_file_path = join(
+            self.db_directory_path, f"{basename(self.db_directory_path)}_task.txt"
+        )
         write_file(task_file_path, self.task, mode="w")
 
     def start_screen_recording(self):
@@ -146,7 +151,9 @@ class WebAutomationBase(ABC):
 
     async def save_playwright_autogen(self):
         if self.database_manager:
-            await self.database_manager.export_recorded_actions(self.original_site)  # TODO This doesn't work yet for S3
+            await self.database_manager.export_recorded_actions(
+                self.original_site
+            )  # TODO This doesn't work yet for S3
             # await generate_pytest(self.db_directory_path)  # TODO Comment back in once stable
         else:
             logger.error("No database manager active, so not saving playwright autogen")

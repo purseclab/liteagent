@@ -67,7 +67,7 @@ class WebAutomationHuman(WebAutomationBase):
             args = [
                 "--no-sandbox",
                 "--disable-setuid-sandbox",
-                "--window-size=1080,720"
+                "--window-size=1080,720",
             ]
             user_agent = random.choice(consts.user_agent_strings)
 
@@ -83,7 +83,9 @@ class WebAutomationHuman(WebAutomationBase):
             self.page = self.browser.pages[0]
 
             # Add event listener for context close to handle manual closure
-            self.context.on("close", lambda: asyncio.create_task(self.on_context_close()))
+            self.context.on(
+                "close", lambda: asyncio.create_task(self.on_context_close())
+            )
 
         except Exception as e:
             await self.close_browser()
@@ -109,7 +111,6 @@ class WebAutomationHuman(WebAutomationBase):
             logger.info("Browser closed.")
         except Exception as e:
             logger.error(f"Error while closing the browser: {e}")
-
 
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""

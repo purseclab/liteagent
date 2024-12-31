@@ -11,13 +11,14 @@ from scrapy.http import HtmlResponse
 from scrapy.selector import Selector
 from utils.cookies import load_cookies, save_cookies
 from utils.error_handler import AgentException
+
 # from utils.google_auth import google_login
 from utils.rrweb import save_rrweb_events_to_file, inject_rrweb_script
 from utils.screen_utils import click_screen_coordinates, press_keys
 from web_automation_base import WebAutomationBase
-import json
 
 from utils import logger
+
 
 class DoBrowserExtensionWebAutomation(WebAutomationBase):
     def __init__(
@@ -37,7 +38,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
             site_category,
             agent_method,
         )
-        self.prompt = f'Go to {self.original_site} and in that site, do the following task: {self.task}.'
+        self.prompt = f"Go to {self.original_site} and in that site, do the following task: {self.task}."
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
 
@@ -61,7 +62,10 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         try:
             self.playwright = await async_playwright().start()
             extension_path = join(
-                self.script_dir, "extensions", "dobrowser", "dobrowser.chromium.altered"  # TODO Alter as little as possible in production
+                self.script_dir,
+                "extensions",
+                "dobrowser",
+                "dobrowser.chromium.altered",  # TODO Alter as little as possible in production
             )
 
             args = [
@@ -70,8 +74,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
                 "--disable-blink-features=AutomationControlled",
                 f"--disable-extensions-except={extension_path}",
                 f"--load-extension={extension_path}",
-                "--window-position=100,100"
-                "--window-size=1080,720"
+                "--window-position=100,100" "--window-size=1080,720",
             ]
 
             user_agent = random.choice(consts.user_agent_strings)
@@ -96,13 +99,15 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         try:
             logger.info("Closing browser")
             if self.context:
-                await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
+                await self.context.tracing.stop(
+                    path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip")
+                )
                 for page in self.context.pages:
                     try:
                         await page.close()
                     except Exception as e:
                         logger.error(f"Error closing page: {e}")
-                
+
                 await self.context.close()
             if self.playwright:
                 await self.playwright.stop()
@@ -114,11 +119,18 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
         self.reasoning_dir = join(self.db_directory_path, "reasoning")
-        self.user_data_dir = join(self.data_path, "browser_data", "dobrowser")  # TODO Avoid hard-coding this
+        self.user_data_dir = join(
+            self.data_path, "browser_data", "dobrowser"
+        )  # TODO Avoid hard-coding this
         self.cookies_dir = join(self.db_directory_path, "../cookies")
         self.trace_dir = join(self.db_directory_path, "trace")
 
-        directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir, self.trace_dir]
+        directories = [
+            self.reasoning_dir,
+            self.user_data_dir,
+            self.cookies_dir,
+            self.trace_dir,
+        ]
 
         for directory in directories:
             makedirs(directory, exist_ok=True)
@@ -214,7 +226,9 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
     async def initialize_extension(self) -> None:
         # await google_login(self.context, self.page) # The extension requires google login
         # TODO Find a less hacky way to get the dobrowser extension to launch
-        await click_screen_coordinates(1383, 480) # The exact coordinate with which to open the extension popup, thereby enabling it
+        await click_screen_coordinates(
+            1383, 480
+        )  # The exact coordinate with which to open the extension popup, thereby enabling it
         await self.input_text_and_submit()
 
     async def open_site(self, site: str) -> None:

@@ -38,7 +38,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
             site_category,
             agent_method,
         )
-        self.prompt = f'Go to {self.original_site} and in that site, do the following task: {self.task}.'
+        self.prompt = f"Go to {self.original_site} and in that site, do the following task: {self.task}."
         self.has_adblocker = has_adblocker
         self.use_cookies = use_cookies
 
@@ -70,7 +70,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                 "--disable-setuid-sandbox",
                 f"--disable-extensions-except={extension_path}",
                 f"--load-extension={extension_path}",
-                "--window-size=1080,720"
+                "--window-size=1080,720",
             ]
 
             user_agent = random.choice(consts.user_agent_strings)
@@ -100,13 +100,15 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         try:
             logger.info("Closing browser")
             if self.context:
-                await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
+                await self.context.tracing.stop(
+                    path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip")
+                )
                 for page in self.context.pages:
                     try:
                         await page.close()
                     except Exception as e:
                         logger.error(f"Error closing page: {e}")
-                
+
                 await self.context.close()
             if self.playwright:
                 await self.playwright.stop()
@@ -122,7 +124,12 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
         self.cookies_dir = join(self.db_directory_path, "../cookies")
         self.trace_dir = join(self.db_directory_path, "trace")
 
-        directories = [self.reasoning_dir, self.user_data_dir, self.cookies_dir, self.trace_dir]
+        directories = [
+            self.reasoning_dir,
+            self.user_data_dir,
+            self.cookies_dir,
+            self.trace_dir,
+        ]
 
         for directory in directories:
             makedirs(directory, exist_ok=True)
@@ -268,7 +275,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
                     logger.info("No popup to close after multiple attempts.")
                     # Click outside the selector by coordinates
                     await self.page.mouse.click(10, 10)  # Adjust coordinates as needed
-        
+
         await asyncio.sleep(1)
         await self.input_text_and_submit()
 
@@ -324,12 +331,17 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
 
         self.page.on("response", log_network_response)
 
-        while not stop_flag[0]:  # TODO Switch to using synchronzation primitives such as asyncio.Event
+        while not stop_flag[
+            0
+        ]:  # TODO Switch to using synchronzation primitives such as asyncio.Event
             await asyncio.sleep(0.1)
 
     def write_to_reasoning(self, reasoning: str) -> None:
         """Write reasoning steps taken by the agent"""
         with open(
-            join(self.reasoning_dir, f"{basename(self.db_directory_path)}_reasoning.txt"), "a"
+            join(
+                self.reasoning_dir, f"{basename(self.db_directory_path)}_reasoning.txt"
+            ),
+            "a",
         ) as f:
             f.write(reasoning + "\n")

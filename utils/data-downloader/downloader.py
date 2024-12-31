@@ -27,7 +27,7 @@ def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
         os.makedirs(download_dir, exist_ok=True)
 
         # Use paginator to list all objects in the S3 bucket
-        paginator = s3.get_paginator('list_objects_v2')
+        paginator = s3.get_paginator("list_objects_v2")
         pages = paginator.paginate(Bucket=bucket_name)
 
         # Prepare a list to hold all the objects
@@ -72,7 +72,9 @@ def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Download all files from the S3 bucket.")
+    parser = argparse.ArgumentParser(
+        description="Download all files from the S3 bucket."
+    )
     # Removed agent_type argument
     args = parser.parse_args()
 

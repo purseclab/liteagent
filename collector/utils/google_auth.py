@@ -8,6 +8,7 @@ load_dotenv()  # TODO Why is this needed if you already do it in main.py?
 GMAIL_USER = os.getenv("GMAIL_USER", "your_email@gmail.com")
 GMAIL_PASS = os.getenv("GMAIL_PASS", "your_password")
 
+
 def _human_delay(base=0.5, variance=0.3):
     """
     Sleeps for a random time between [base, base + variance].
@@ -15,6 +16,7 @@ def _human_delay(base=0.5, variance=0.3):
     """
     delay = base + variance * random.random()
     time.sleep(delay)
+
 
 # TODO Add types
 async def google_login(context, page):
@@ -25,11 +27,13 @@ async def google_login(context, page):
         page = context.pages[0]
 
     # 2. Inject script to hide `navigator.webdriver`.
-    await page.add_init_script("""
+    await page.add_init_script(
+        """
         Object.defineProperty(navigator, 'webdriver', {
             get: () => undefined
         });
-    """)
+    """
+    )
 
     # 3. Navigate to Google login page
     logger.info("Navigating to Google Login...")
@@ -48,12 +52,14 @@ async def google_login(context, page):
         _human_delay()
 
         # Click "Next"
-        next_button = await page.wait_for_selector('#identifierNext')
+        next_button = await page.wait_for_selector("#identifierNext")
         await next_button.click()
         _human_delay()
 
         # Wait for password field
-        password_input = await page.wait_for_selector('input[type="password"]', timeout=10000)
+        password_input = await page.wait_for_selector(
+            'input[type="password"]', timeout=10000
+        )
 
         # Type the password
         for char in GMAIL_PASS:
@@ -61,14 +67,14 @@ async def google_login(context, page):
         _human_delay()
 
         # Click "Next" again
-        password_next_button = await page.wait_for_selector('#passwordNext')
+        password_next_button = await page.wait_for_selector("#passwordNext")
         await password_next_button.click()
 
         # Possibly handle 2FA or other flows here
         _human_delay()
         # Wait a few seconds for the login to process
         await page.wait_for_timeout(5000)
-        
+
     logger.info("Google Login Complete")
 
     # Reset to a blank page

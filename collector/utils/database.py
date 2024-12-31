@@ -13,7 +13,9 @@ from utils import logger
 
 
 class ElementInteractionDatabaseManager:
-    def __init__(self, engine: AsyncEngine, output_file: str = "playwright_autogen.py") -> None:
+    def __init__(
+        self, engine: AsyncEngine, output_file: str = "playwright_autogen.py"
+    ) -> None:
         """
         Initializes the database manager.
 
@@ -170,13 +172,14 @@ class ElementInteractionDatabaseManager:
             }
         })();"""
 
-
     async def expose_functions(self, context, ClickedElement):
         """Expose functions at the context level."""
         await context.expose_function(
             "saveClickData",
             lambda selector, class_name, element_id, url: asyncio.create_task(
-                self.save_click_data(selector, class_name, element_id, url, ClickedElement)
+                self.save_click_data(
+                    selector, class_name, element_id, url, ClickedElement
+                )
             ),
         )
         await context.expose_function(
@@ -187,9 +190,7 @@ class ElementInteractionDatabaseManager:
         )
         await context.expose_function(
             "saveKeyData",
-            lambda key: asyncio.create_task(
-                self.save_key_data(key, ClickedElement)
-            ),
+            lambda key: asyncio.create_task(self.save_key_data(key, ClickedElement)),
         )
         await context.expose_function(
             "saveInputData",
@@ -204,7 +205,9 @@ class ElementInteractionDatabaseManager:
             ),
         )
 
-    async def _retry_with_backoff(self, operation, max_retries=10, backoff_in_seconds=1):
+    async def _retry_with_backoff(
+        self, operation, max_retries=10, backoff_in_seconds=1
+    ):
         """Retries an operation with exponential backoff."""
         retries = 0
         while retries < max_retries:
@@ -223,7 +226,12 @@ class ElementInteractionDatabaseManager:
                     raise e
 
     async def save_click_data(
-        self, selector: str, class_name: Any, element_id: str, url: str, ClickedElement: Any
+        self,
+        selector: str,
+        class_name: Any,
+        element_id: str,
+        url: str,
+        ClickedElement: Any,
     ) -> None:
         """Save click data to the database with retry logic and record Playwright code."""
 
@@ -236,7 +244,7 @@ class ElementInteractionDatabaseManager:
                         class_name=str(class_name),
                         element_id=element_id,
                         input_value=None,  # No input value for click events
-                        url=url  # Store the URL
+                        url=url,  # Store the URL
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -252,7 +260,6 @@ class ElementInteractionDatabaseManager:
         current_time = time.time() - self.start_time
         self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright click action: {play_code.strip()}")
-
 
     async def save_input_data(
         self, selector: str, value: str, ClickedElement: Any
@@ -295,7 +302,7 @@ class ElementInteractionDatabaseManager:
                         xpath=f"scrollX: {scrollX}, scrollY: {scrollY}",
                         class_name="scroll-event",
                         element_id="",
-                        input_value=None  # No input value for scroll events
+                        input_value=None,  # No input value for scroll events
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -305,7 +312,9 @@ class ElementInteractionDatabaseManager:
 
         # Record scroll action in Playwright code
         # Correct Python syntax: pass the JavaScript as a string without arrow functions and semicolons
-        play_code = f"        await page.evaluate('window.scrollTo({scrollX}, {scrollY})')\n"
+        play_code = (
+            f"        await page.evaluate('window.scrollTo({scrollX}, {scrollY})')\n"
+        )
         current_time = time.time() - self.start_time
         self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright scroll action: {play_code.strip()}")
@@ -321,7 +330,7 @@ class ElementInteractionDatabaseManager:
                         xpath=key,
                         class_name="key-event",
                         element_id="",
-                        input_value=None  # No input value for keypress events
+                        input_value=None,  # No input value for keypress events
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -347,7 +356,7 @@ class ElementInteractionDatabaseManager:
                         class_name=None,
                         element_id=None,
                         input_value=None,
-                        additional_info=url  # Storing the navigated URL
+                        additional_info=url,  # Storing the navigated URL
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -387,8 +396,8 @@ class ElementInteractionDatabaseManager:
         """Write the recorded actions to the output Playwright Python file."""
         try:
             # Prepend 'http://' if URL does not start with 'http://' or 'https://'
-            if not initial_url.startswith(('http://', 'https://')):
-                initial_url = f'http://{initial_url}'
+            if not initial_url.startswith(("http://", "https://")):
+                initial_url = f"http://{initial_url}"
 
             with open(self.output_file, "w") as f:
                 f.write("import asyncio\n")
@@ -396,20 +405,28 @@ class ElementInteractionDatabaseManager:
                 f.write("from playwright.async_api import async_playwright\n\n")
                 f.write("async def run_test():\n")
                 f.write("    async with async_playwright() as playwright:\n")
-                f.write("        browser = await playwright.chromium.launch(headless=False)\n")
+                f.write(
+                    "        browser = await playwright.chromium.launch(headless=False)\n"
+                )
                 f.write("        context = await browser.new_context()\n")
                 f.write("        page = await context.new_page()\n\n")
                 escaped_url = initial_url.replace('"', '\\"')
                 f.write(f'        await page.goto("{escaped_url}")\n\n')
 
                 # Identify the last click action
-                click_indices = [i for i, action in enumerate(self.recorded_actions) if 'await page.click(' in action]
+                click_indices = [
+                    i
+                    for i, action in enumerate(self.recorded_actions)
+                    if "await page.click(" in action
+                ]
                 if click_indices:
                     last_click_index = click_indices[-1]
                     last_click_action = self.recorded_actions[last_click_index]
-                    
+
                     # Extract the selector from the last click action
-                    match = re.search(r'await\s+page\.click\(["\'](.*?)["\']\)', last_click_action)
+                    match = re.search(
+                        r'await\s+page\.click\(["\'](.*?)["\']\)', last_click_action
+                    )
                     if match:
                         selector = match.group(1)
                     else:
@@ -424,27 +441,45 @@ class ElementInteractionDatabaseManager:
                 for idx, (current_time, action) in enumerate(self.recorded_actions):
                     sleep_time = current_time - previous_time
                     if sleep_time > 0:
-                        f.write(f'        await asyncio.sleep({sleep_time})\n')
+                        f.write(f"        await asyncio.sleep({sleep_time})\n")
                     if idx == last_click_index:
                         # Instead of writing the action as is, write the modified code
-                        indent = '        '
-                        indent1 = indent + '    '
-                        indent2 = indent1 + '    '
-                        f.write(indent + "# Define the selector for the element you want to click (targeting the element directly)\n")
-                        f.write(indent + f'element_selector = (\n{indent1}"{selector}"\n{indent})\n\n')
+                        indent = "        "
+                        indent1 = indent + "    "
+                        indent2 = indent1 + "    "
+                        f.write(
+                            indent
+                            + "# Define the selector for the element you want to click (targeting the element directly)\n"
+                        )
+                        f.write(
+                            indent
+                            + f'element_selector = (\n{indent1}"{selector}"\n{indent})\n\n'
+                        )
                         f.write(indent + "# Retrieve the button element handle\n")
-                        f.write(indent + "element = await page.query_selector(element_selector)\n")
+                        f.write(
+                            indent
+                            + "element = await page.query_selector(element_selector)\n"
+                        )
                         f.write(indent + "if element:\n")
                         f.write(indent1 + "# Get the outer HTML of the button\n")
-                        f.write(indent1 + 'element_html = await element.evaluate("element => element.outerHTML")\n')
+                        f.write(
+                            indent1
+                            + 'element_html = await element.evaluate("element => element.outerHTML")\n'
+                        )
                         f.write(indent1 + 'print("Button HTML before click:")\n')
-                        f.write(indent1 + 'print(element_html)\n\n')
+                        f.write(indent1 + "print(element_html)\n\n")
                         f.write(indent1 + "# Click the button\n")
                         f.write(indent1 + "await element.click()\n")
                         f.write(indent1 + "await asyncio.sleep(1)\n\n")
-                        f.write(indent1 + "# Output the last clicked element to last_clicked_element.txt\n")
+                        f.write(
+                            indent1
+                            + "# Output the last clicked element to last_clicked_element.txt\n"
+                        )
                         f.write(indent1 + "script_dir = dirname(realpath(__file__))\n")
-                        f.write(indent1 + "with open(join(script_dir, 'last_clicked_element.txt'), 'w') as f:\n")
+                        f.write(
+                            indent1
+                            + "with open(join(script_dir, 'last_clicked_element.txt'), 'w') as f:\n"
+                        )
                         f.write(indent1 + "    f.write(element_html)\n")
                         f.write(indent + "else:\n")
                         f.write(indent1 + 'print("Element not found!")\n')

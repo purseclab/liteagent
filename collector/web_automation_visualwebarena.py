@@ -14,6 +14,7 @@ import subprocess
 
 from utils import logger
 
+
 class VisualWebArenaWebAutomation(WebAutomationBase):
     def __init__(
         self,
@@ -56,8 +57,8 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
     async def run_visualwebarena(self):
         try:
             # Activate the conda environment
-            conda_env = getenv('VISUALWEBARENA_CONDA_ENV')
-            python_executable = join(conda_env, 'bin', 'python')
+            conda_env = getenv("VISUALWEBARENA_CONDA_ENV")
+            python_executable = join(conda_env, "bin", "python")
 
             # Run the Python script
             script_cmd = [
@@ -66,19 +67,18 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
                 "--payload_path",
                 self.payload_path,
                 "--db_directory_path",
-                self.db_directory_path
+                self.db_directory_path,
             ]
             subprocess.Popen(
                 script_cmd,
                 cwd=join(self.script_dir, "agents/visualwebarena"),
-                close_fds=True
+                close_fds=True,
             )
             logger.info("VisualWebArena started successfully.")
         except subprocess.CalledProcessError as e:
             logger.error(f"Failed to execute VisualWebArena: {e}")
         except FileNotFoundError as e:
             logger.error(f"File not found: {e}")
-
 
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
@@ -115,7 +115,9 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
                 self.page = pages[0]
                 break
             else:
-                logger.info(f"No pages found. Retrying {attempt + 1}/{retry_attempts}...")
+                logger.info(
+                    f"No pages found. Retrying {attempt + 1}/{retry_attempts}..."
+                )
                 asyncio.sleep(10)
         else:
             logger.error("Failed to retrieve pages after multiple attempts.")
@@ -129,7 +131,7 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
                     await page.close()
                 except Exception as e:
                     logger.error(f"Error closing page: {e}")
-            
+
             # Now stop tracing and close the context
             logger.info("Stopping tracing...")
             # await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
@@ -143,9 +145,14 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
         if self.playwright:
             await self.playwright.stop()
             logger.info("Playwright stopped.")
-    
+
     def create_agent_specific_directories(self) -> None:
-        self.payload_path = join(self.db_directory_path, "../", "payloads", f"{self.sanitized_task}_{self.sanitized_site}.json")
+        self.payload_path = join(
+            self.db_directory_path,
+            "../",
+            "payloads",
+            f"{self.sanitized_task}_{self.sanitized_site}.json",
+        )
         makedirs(dirname(self.payload_path), exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
@@ -164,8 +171,13 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
         await self.inject_listener(self.page)
 
         # Inject listener into new frames as they are attached or navigated
-        self.page.on('frameattached', lambda frame: asyncio.create_task(self.frame_added(frame)))
-        self.page.on('framenavigated', lambda frame: asyncio.create_task(self.frame_navigated(frame)))
+        self.page.on(
+            "frameattached", lambda frame: asyncio.create_task(self.frame_added(frame))
+        )
+        self.page.on(
+            "framenavigated",
+            lambda frame: asyncio.create_task(self.frame_navigated(frame)),
+        )
 
     async def frame_added(self, frame):
         await self.inject_listener(frame)
@@ -180,20 +192,26 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
             await page_or_frame.add_script_tag(content=injection_script)
             logger.info(f"Injected event listener into page/frame: {page_or_frame.url}")
         except Exception as e:
-            logger.error(f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}")
+            logger.error(
+                f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}"
+            )
 
     async def expose_functions(self, page):
         """Expose functions to the main page."""
         await page.expose_function(
             "saveClickData",
             lambda selector, class_name, element_id, url: asyncio.create_task(
-                self.database_manager.save_click_data(selector, class_name, element_id, url, self.ClickedElement)
+                self.database_manager.save_click_data(
+                    selector, class_name, element_id, url, self.ClickedElement
+                )
             ),
         )
         await page.expose_function(
             "saveScrollData",
             lambda scrollX, scrollY: asyncio.create_task(
-                self.database_manager.save_scroll_data(scrollX, scrollY, self.ClickedElement)
+                self.database_manager.save_scroll_data(
+                    scrollX, scrollY, self.ClickedElement
+                )
             ),
         )
         await page.expose_function(
@@ -251,14 +269,13 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
             "intent": intent,
             "require_reset": False,
             "eval": eval,
-            "intent_template_id": 1000  # Arbitrary number
+            "intent_template_id": 1000,  # Arbitrary number
         }
         return payload
 
     def save_payload_to_file(self, payload):
         with open(self.payload_path, "w") as file:
             json.dump(payload, file, indent=4)
-
 
     async def initialize_visualwebarena_payload(self):
         if exists(self.payload_path):
@@ -281,11 +298,10 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
             payload["intent"] = intent
 
             logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
-            
+
             self.save_payload_to_file(payload)
 
         return payload
-
 
     def get_task_details(self):
         response = litellm.completion(
@@ -348,7 +364,9 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
             try:
                 json_response = json.loads(response["choices"][0]["message"]["content"])
             except json.JSONDecodeError:
-                logger.error("Error: Invalid JSON response returned from LLM after cleaning process")
+                logger.error(
+                    "Error: Invalid JSON response returned from LLM after cleaning process"
+                )
                 return {}
 
         return json_response

@@ -12,8 +12,9 @@ from utils.logging import setup_logger, print_browser_and_js_logs
 from validate import validate_args
 from web_automation_factory import create_web_automation
 
-from utils import logger 
+from utils import logger
 from args_parser import build_parser
+
 
 async def run_task_with_semaphore(args, semaphore):
     """Control task execution with semaphore for concurrency limit."""
@@ -45,7 +46,7 @@ async def main_task(args):
         # Monitor the task loop and print logs
         while not stop_flag[0]:
             await asyncio.sleep(0.5)
-            if web_automation and hasattr(web_automation, 'page'):
+            if web_automation and hasattr(web_automation, "page"):
                 print_browser_and_js_logs(web_automation.page)
 
         # Stop remaining tasks when stop_flag is set
@@ -110,8 +111,11 @@ async def cleanup_tasks(web_automation, pending_tasks):
     else:
         logger.info("No pending tasks to clean up.")
 
-    if web_automation and hasattr(web_automation, 'db_directory_path'):
-        lock_files = glob.glob(os.path.join(web_automation.db_directory_path, '**', '*.lock'), recursive=True)
+    if web_automation and hasattr(web_automation, "db_directory_path"):
+        lock_files = glob.glob(
+            os.path.join(web_automation.db_directory_path, "**", "*.lock"),
+            recursive=True,
+        )
         for lock_file in lock_files:
             os.remove(lock_file)
         logger.info("Removed all .lock files from db_directory_path.")
@@ -146,7 +150,7 @@ async def run_in_parallel(task_list, concurrency):
     # Run all tasks with the concurrency limit
     await asyncio.gather(
         *[run_task_with_semaphore(args, semaphore) for args in task_list],
-        return_exceptions=True  # To handle exceptions without stopping all tasks
+        return_exceptions=True,  # To handle exceptions without stopping all tasks
     )
 
 

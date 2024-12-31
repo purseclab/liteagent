@@ -55,16 +55,16 @@ if __name__ == "__main__":
     parser.add_argument(
         "--agent_type",
         choices=["human", "multion", "skyvern", "webarena", "dobrowser"],
-        help="Optionally specify an agent type. If omitted, all directories are uploaded."
+        help="Optionally specify an agent type. If omitted, all directories are uploaded.",
     )
     args = parser.parse_args()
 
     script_dir = os.path.dirname(os.path.realpath(__file__))
 
     bucket_name = "agent-runner-results"
-    
+
     now = datetime.datetime.now()
-    
+
     if args.agent_type:
         source_dir = os.path.join(script_dir, "../" * 2, "data", "db", args.agent_type)
         dest_dir = f"{args.agent_type}/{args.agent_type}_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"

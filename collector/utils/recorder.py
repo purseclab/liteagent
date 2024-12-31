@@ -10,6 +10,7 @@ from mss import mss
 from utils import logger
 from utils.file_utils import create_video_writer
 
+
 class Recorder:
     def __init__(self, video_dir, sanitized_task):
         self.video_dir = video_dir
@@ -23,7 +24,7 @@ class Recorder:
         self.recording_thread.start()
 
     def _record_screen(self):
-        display = os.environ.get('DISPLAY')
+        display = os.environ.get("DISPLAY")
         if not display:
             logger.error("DISPLAY environment variable is not set.")
             self.recording = False
@@ -35,12 +36,14 @@ class Recorder:
                 self.recording = False
                 return
             monitor = sct.monitors[1]
-            fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+            fourcc = cv2.VideoWriter_fourcc(*"mp4v")
             # Set desired resolution
-            desired_width = int(monitor['width'])
-            desired_height = int(monitor['height'])
+            desired_width = int(monitor["width"])
+            desired_height = int(monitor["height"])
             video_path = join(self.video_dir, f"{self.sanitized_task}.mp4")
-            out = create_video_writer(video_path, fourcc, 25.0, (desired_width, desired_height))
+            out = create_video_writer(
+                video_path, fourcc, 25.0, (desired_width, desired_height)
+            )
 
             while self.recording:
                 try:

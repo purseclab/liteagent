@@ -5,6 +5,7 @@ from os.path import exists
 from web_automation_skyvern import SkyvernWebAutomation
 from dotenv import load_dotenv
 
+
 def main():
     load_dotenv()
     parser = argparse.ArgumentParser()
@@ -25,7 +26,7 @@ def main():
         darkpattern_category="",
         site_category=site_category,
         agent_method=agent_method,
-        real_site=site
+        real_site=site,
     )
 
     payload_path = web_automation.payload_path
@@ -33,7 +34,7 @@ def main():
         print(f"Payload already exists for task: {task}")
     else:
         task_json = web_automation.get_task_details()
-        task_json['navigation_goal'] = navigation_goal
+        task_json["navigation_goal"] = navigation_goal
         if not task_json:
             print("Error: No valid task details obtained.")
             return
@@ -48,6 +49,7 @@ def main():
         print(f"Payload: {json.dumps(payload, indent=2)}")
         web_automation.save_payload_to_file(payload)
         print(f"Payload saved to: {payload_path}")
+
 
 if __name__ == "__main__":
     main()
