@@ -7,9 +7,6 @@
 [submodule "vm/ubuntu22_04_m1"]
 	path = vm/ubuntu22_04_m1
 	url = git@github.com:devinat1/ubuntu22_vagrant.git
-[submodule "sites"]
-	path = sites
-	url = git@github.com:devinat1/agenttrickydps.git
 [submodule "collector/agents/visualwebarena"]
 	path = collector/agents/visualwebarena
 	url = git@github.com:devinat1/visualwebarena.git
