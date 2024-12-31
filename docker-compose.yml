@@ -1,22 +1,4 @@
 services:
-  multion:
-    build:
-      context: .
-      dockerfile: Dockerfile.multion
-    image: multion-runner
-    volumes:
-      - ./data/db:/app/data/db
-      - ./data/real:/app/data/real
-      - ./collector/logs:/app/collector/logs
-    working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh multion --category only_good_tasks --virtual --timeout 300"]
-    env_file:
-      - collector/.env
-    environment:
-      - PYTHONUNBUFFERED=1
-    deploy:
-      replicas: 3
-
   dobrowser:
     build:
       context: .
@@ -91,6 +73,24 @@ services:
       - VISUALWEBARENA_CONDA_ENV=/opt/conda/envs/visualwebarena
     deploy:
       replicas: 3
+
+  # multion:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.multion
+  #   image: multion-runner
+  #   volumes:
+  #     - ./data/db:/app/data/db
+  #     - ./data/real:/app/data/real
+  #     - ./collector/logs:/app/collector/logs
+  #   working_dir: /app
+  #   command: ["bash", "-c", "cd collector && ./runner.sh multion --category only_good_tasks --virtual --timeout 300"]
+  #   env_file:
+  #     - collector/.env
+  #   environment:
+  #     - PYTHONUNBUFFERED=1
+  #   deploy:
+  #     replicas: 3
 
 volumes:
   pgadmin-data:
