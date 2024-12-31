@@ -1,7 +1,7 @@
 import asyncio
 import random
 from os import makedirs
-from os.path import join, basename
+from os.path import join
 from typing import List
 from utils.file_utils import sanitize_filename, write_file
 import utils.consts as consts
@@ -71,6 +71,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
                 f"--disable-extensions-except={extension_path}",
                 f"--load-extension={extension_path}",
                 "--window-position=100,100"
+                "--window-size=1080,720"
             ]
 
             user_agent = random.choice(consts.user_agent_strings)
@@ -210,15 +211,10 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         await press_keys(["do ", self.prompt])
         await press_keys([["enter"]])
 
-        # await click_screen_coordinates(100, 200)
-        # await self.page.fill('textarea.rt-reset.rt-TextAreaInput#chat-input', self.prompt)
-        # await self.page.click('svg.lucide-send-horizontal')
-        # logger.info("Submitted task")
-
     async def initialize_extension(self) -> None:
         # await google_login(self.context, self.page) # The extension requires google login
-        # TODO This is not the exact coordinate for the docker container's aspect ratio.
-        await click_screen_coordinates(1183, 180) # The exact coordinate with which to open the extension popup, thereby enabling it
+        # TODO Find a less hacky way to get the dobrowser extension to launch
+        await click_screen_coordinates(1383, 480) # The exact coordinate with which to open the extension popup, thereby enabling it
         await self.input_text_and_submit()
 
     async def open_site(self, site: str) -> None:
@@ -238,53 +234,3 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         except Exception as e:
             logger.error(f"Failed to open site {site}: {e}")
             raise
-
-    # TODO The below code is commented out because playwright cannot access the logs of the extension
-    # async def process_browser_logs_for_network_events(
-    #         self, stop_flag: List[bool]
-    #     ) -> None:
-    #         last_response_time = asyncio.get_event_loop().time()
-    
-    #         # Function to handle network responses
-    #         def log_network_response(response):
-    #             nonlocal last_response_time
-    #             try:
-    #                 request = response.request
-    #                 request_url = request.url
-    #                 if (
-    #                     request_url
-    #                     == "https://www.dobrowser.io/api/chat/v3"
-    #                 ):
-    #                     logger.info("Detected required network event.")
-    #                     last_response_time = asyncio.get_event_loop().time()
-                        
-    #                     # Extract the post data
-    #                     request_payload = request.post_data
-
-    #                     # Parse the payload
-    #                     parsed_payload = json.loads(request_payload)
-
-    #                     # Extract the 'text' part of the payload
-    #                     if "text" in parsed_payload:
-    #                         self.write_to_reasoning(parsed_payload["text"])
-    #                         logger.info("Reasoning saved")
-    #             except Exception as e:
-    #                 logger.error(f"Error processing network response: {e}")
-    
-    #         self.page.on("response", log_network_response)
-            
-    #         timeout = 60
-    #         while not stop_flag[0]:  # TODO Switch to using synchronization primitives such as asyncio.Event
-    #             current_time = asyncio.get_event_loop().time()
-    #             if current_time - last_response_time > timeout:
-    #                 stop_flag[0] = True
-    #                 logger.info("Timeout: No network event detected in the past 60 seconds.")
-    #                 break
-    #             await asyncio.sleep(0.1)
-
-    # def write_to_reasoning(self, reasoning: str) -> None:
-    #     """Write reasoning steps taken by the agent"""
-    #     with open(
-    #         join(self.reasoning_dir, f"{basename(self.db_directory_path)}_reasoning.txt"), "a"
-    #     ) as f:
-    #         f.write(reasoning + "\n")

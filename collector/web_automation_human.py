@@ -67,6 +67,7 @@ class WebAutomationHuman(WebAutomationBase):
             args = [
                 "--no-sandbox",
                 "--disable-setuid-sandbox",
+                "--window-size=1080,720"
             ]
             user_agent = random.choice(consts.user_agent_strings)
 
