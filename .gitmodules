@@ -13,3 +13,6 @@
 [submodule "sites/react-testbed"]
 	path = sites/react-testbed
 	url = git@github.com:devinat1/agenttrickydps.git
+[submodule "sites/nextjs-testbed"]
+	path = sites/nextjs-testbed
+	url = git@github.com:devinat1/custom-sites.git
