@@ -10,3 +10,6 @@
 [submodule "collector/agents/visualwebarena"]
 	path = collector/agents/visualwebarena
 	url = git@github.com:devinat1/visualwebarena.git
+[submodule "sites/react-testbed"]
+	path = sites/react-testbed
+	url = git@github.com:devinat1/agenttrickydps.git
