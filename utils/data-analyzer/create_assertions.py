@@ -1,27 +1,30 @@
-#!/usr/bin/env python3
-
 import os
 import re
 import sys
 import asyncio
+import argparse  # Added for argument parsing
 from playwright.async_api import async_playwright, expect
 from dotenv import load_dotenv
 import litellm
+from prompt_toolkit import PromptSession
+from prompt_toolkit.patch_stdout import patch_stdout
+import ast  # Added for safer argument parsing
 load_dotenv()
 
 """
 Usage:
-  python add_assertions_llm.py /path/to/source_dir
+  python add_assertions_llm.py /path/to/source_dir [--llm]
 
 Flow:
-  - Recursively find all '_commands.py'.
+  - Recursively find all '_commands.py' files.
   - For each file, interpret 'await page.xxx(...)' and 'await expect(...)' calls in real time,
     pausing after each to possibly insert an assertion.
-  - If yes, we call an LLM for a *suggestion*, passing the current URL & minified HTML.
+  - If yes, and if --llm is passed, call an LLM for a suggestion, passing the current URL & minified HTML.
     - Show "LLM suggests: X"
-    - If user just presses Enter, we accept that suggestion.
-    - If user types something else, we use that instead.
-  - Insert the assertion, re-run from top. If it fails, we can remove it and "rewind."
+    - If user just presses Enter, accept that suggestion.
+    - If user types something else, use that instead.
+  - If --llm is not passed, prompt the user to manually input the assertion.
+  - Insert the assertion, re-run from top. If it fails, offer to remove it and "rewind."
 """
 
 # Regex patterns
@@ -48,8 +51,8 @@ async def run_playwright_action(page, method_name: str, args_str: str):
     Parse arguments safely and call recognized methods on `page`.
     """
     try:
-        # Safely parse arguments by limiting the eval context
-        call_args = eval(f"({args_str})", {"__builtins__": {}})
+        # Safely parse arguments using ast.literal_eval
+        call_args = ast.literal_eval(f"({args_str})")
     except Exception as e:
         print(f"[WARN] Failed to parse arguments '{args_str}': {e}")
         call_args = ()
@@ -93,8 +96,8 @@ async def run_expect_assertion(page, target_str: str, method_name: str, args_str
         raise
 
     try:
-        # Safely parse arguments by limiting the eval context
-        call_args = eval(f"({args_str})", {"__builtins__": {}})
+        # Safely parse arguments using ast.literal_eval
+        call_args = ast.literal_eval(f"({args_str})")
     except Exception as e:
         print(f"[WARN] Failed to parse arguments '{args_str}': {e}")
         call_args = ()
@@ -151,7 +154,6 @@ async def replay_lines_in_memory(lines, browser):
         # Check for expect assertion lines
         m_expect = EXPECT_REGEX.match(line)
         if m_expect:
-            indent = m_expect.group(1)
             target = m_expect.group(2)
             method_name = m_expect.group(3)
             args_str = m_expect.group(4)
@@ -195,10 +197,6 @@ HTML (minified up to 3000 chars): {minified_html}
 
 Please propose a *single-line* Python assertion using Playwright's `expect` API that would validate the correctness 
 of the page state right after that action. 
-Examples might be:
-await expect(page).to_have_url("https://example.com")
-await expect(page).to_have_title("Example Domain")
-await expect(page.locator("#header")).to_have_text("Welcome")
 
 Tailor the assertion to the actual content you see from the HTML and URL. 
 Return only one line of code. Do not use backticks (```).
@@ -210,7 +208,6 @@ Return only one line of code. Do not use backticks (```).
             messages=[{"content": prompt, "role": "user"}],
             max_tokens=80
         )
-        print(f"LiteLLM response: {response}")
         suggestion = response["choices"][0]["message"]["content"].strip()
         return suggestion
     except Exception as e:
@@ -218,22 +215,38 @@ Return only one line of code. Do not use backticks (```).
         return 'await expect(page).to_have_url("https://example.com")  # fallback'
 
 
-def prompt_for_assertion_with_llm(action_line: str, current_url: str, minified_html: str) -> str:
+async def prompt_for_assertion(action_line: str, current_url: str, minified_html: str, use_llm: bool, session: PromptSession) -> str:
     """
-    1) Get an LLM suggestion for the action line, using the page's URL & HTML
-    2) Show the user "LLM suggests: <suggestion>"
-    3) If user just hits ENTER, accept it. Otherwise use typed input.
+    1) If use_llm is True:
+        a) Get an LLM suggestion for the action line, using the page's URL & HTML
+        b) Show the user "LLM suggests: <suggestion>"
+        c) If user just hits ENTER, accept it. Otherwise use typed input.
+    2) If use_llm is False:
+        a) Prompt the user to manually input the assertion.
     """
-    suggestion = get_llm_suggestion(action_line, current_url, minified_html)
-    print(f"\nLLM suggests: {suggestion}")
-    user_input = input("Press ENTER to accept, or type your own assertion: ").strip()
-    if user_input == "":
-        # User accepted suggestion
-        return suggestion
+    if use_llm:
+        suggestion = get_llm_suggestion(action_line, current_url, minified_html)
+        print(f"\nLLM suggests: {suggestion}")
+        user_input = await session.prompt_async("Press ENTER to accept, or type your own assertion: ")
+        user_input = user_input.strip()
+        if user_input == "":
+            # User accepted suggestion
+            return suggestion
+        else:
+            return user_input
     else:
-        return user_input
+        # Prompt the user to input their own assertion
+        print("\nPlease type your assertion using Playwright's `expect` API.")
+        user_input = await session.prompt_async("Enter your assertion: ")
+        user_input = user_input.strip()
+        if user_input:
+            return user_input
+        else:
+            print("[WARN] No assertion entered. Skipping insertion.")
+            return ""  # Return empty string to indicate no assertion
 
-async def process_file(file_path: str, browser):
+
+async def process_file(file_path: str, browser, use_llm: bool, session: PromptSession):
     """
     Read lines from file_path, execute them line by line.
     After each action, optionally insert an expect assertion.
@@ -273,34 +286,52 @@ async def process_file(file_path: str, browser):
             min_html = minify_html(html)
 
             # Ask user if they want to insert an assertion
-            ans = input("Insert an assertion after this action? [y/n] ").strip().lower()
+            ans = (await session.prompt_async("Insert an assertion after this action? [y/n] ")).strip().lower()
             if ans == "y":
                 indent = m_action.group(1)
-                # Get assertion suggestion from LLM
-                assertion_line = prompt_for_assertion_with_llm(line_stripped, current_url, min_html)
-                new_line = indent + assertion_line + "\n"
-                lines_in_memory.insert(i + 1, new_line)
-                changed = True
 
-                # Re-run from top to test the new assertion
-                print("[INFO] Re-running from top to test the new assertion now...")
-                success = await replay_lines_in_memory(lines_in_memory, browser)
-                if not success:
-                    print("[ERROR] The newly inserted assertion failed!")
-                    keep_ans = input("Keep this failing assertion anyway? [y/n] ").strip().lower()
-                    if keep_ans == "n":
-                        lines_in_memory.pop(i + 1)
-                        print("[INFO] Assertion removed.")
-                        # Rewind: set i back to the action line
-                        i -= 1
-                        if i < 0:
-                            i = 0
+                # **New Step:** Remove existing assertion lines after the current action
+                j = i + 1
+                while j < len(lines_in_memory):
+                    next_line = lines_in_memory[j]
+                    if ACTION_REGEX.match(next_line):
+                        break  # Next action line found; stop removing
+                    if EXPECT_REGEX.match(next_line):
+                        print(f"Removing existing assertion line: {next_line.strip()}")
+                        del lines_in_memory[j]
+                        changed = True
+                        # Do not increment j since we've deleted the current line
                     else:
-                        print("[INFO] Assertion kept (but it fails).")
-                        i += 1
+                        j += 1  # Move to the next line
+
+                # Get assertion suggestion from LLM or prompt user manually
+                assertion_line = await prompt_for_assertion(
+                    line_stripped, current_url, min_html, use_llm, session
+                )
+
+                if assertion_line:
+                    new_line = indent + assertion_line + "\n"
+                    lines_in_memory.insert(i + 1, new_line)
+                    changed = True
+
+                    # Re-run from top to test the new assertion
+                    print("[INFO] Re-running from top to test the new assertion now...")
+                    success = await replay_lines_in_memory(lines_in_memory, browser)
+                    if not success:
+                        print("[ERROR] The newly inserted assertion failed!")
+                        keep_ans = (await session.prompt_async("Keep this failing assertion anyway? [y/n] ")).strip().lower()
+                        if keep_ans == "n":
+                            lines_in_memory.pop(i + 1)
+                            print("[INFO] Assertion removed.")
+                            # Rewind by not incrementing i, since we've removed the inserted assertion
+                        else:
+                            print("[INFO] Assertion kept (but it fails).")
+                        # Continue processing without changing the index
+                    else:
+                        print("[INFO] Assertion passed!")
+                        i += 1  # Move past the inserted assertion
                 else:
-                    print("[INFO] Assertion passed!")
-                    i += 1
+                    print("[INFO] No assertion inserted.")
             else:
                 i += 1
         elif m_expect:
@@ -317,8 +348,14 @@ async def process_file(file_path: str, browser):
     if changed:
         # Backup the original file
         backup = file_path + ".bak"
-        os.rename(file_path, backup)
-        print(f"[INFO] Backup created: {backup}")
+        try:
+            os.rename(file_path, backup)
+            print(f"[INFO] Backup created: {backup}")
+        except FileExistsError:
+            print(f"[WARN] Backup file already exists: {backup}. Overwriting.")
+            os.remove(backup)
+            os.rename(file_path, backup)
+            print(f"[INFO] Backup created: {backup}")
 
         # Write the updated content back to the original file
         with open(file_path, "w", encoding="utf-8") as f:
@@ -328,7 +365,7 @@ async def process_file(file_path: str, browser):
         print(f"[INFO] No changes made to {file_path}.")
 
 
-async def main_async(source_dir):
+async def main_async(source_dir, use_llm: bool):
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=False)
 
@@ -338,23 +375,43 @@ async def main_async(source_dir):
             return
 
         print(f"[INFO] Found {len(files)} file(s) to process.")
-        for fp in sorted(files):
-            await process_file(fp, browser)
+
+        # Initialize PromptSession
+        session = PromptSession()
+
+        # Use patch_stdout to prevent print statements from interfering with prompts
+        with patch_stdout():
+            for fp in sorted(files):
+                await process_file(fp, browser, use_llm, session)
 
         await browser.close()
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python add_assertions_llm.py /path/to/source_dir")
-        sys.exit(1)
+    parser = argparse.ArgumentParser(
+        description="Add assertions to Playwright '_commands.py' files, optionally using an LLM."
+    )
+    parser.add_argument(
+        "source_dir",
+        type=str,
+        help="Path to the source directory containing '_commands.py' files."
+    )
+    parser.add_argument(
+        "--llm",
+        action="store_true",
+        help="Use LLM to suggest assertions."
+    )
 
-    source_dir = sys.argv[1]
+    args = parser.parse_args()
+
+    source_dir = args.source_dir
+    use_llm = args.llm
+
     if not os.path.isdir(source_dir):
         print(f"[ERROR] Not a directory: {source_dir}")
         sys.exit(1)
 
-    asyncio.run(main_async(source_dir))
+    asyncio.run(main_async(source_dir, use_llm))
 
 
 if __name__ == "__main__":

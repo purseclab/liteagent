@@ -264,6 +264,7 @@ PyScreeze==1.0.1
 PySocks==1.7.1
 pytest==8.3.4
 pytest-asyncio==0.25.0
+pytest-playwright==0.6.2
 python-dateutil==2.9.0.post0
 python-dotenv==1.0.1
 python-jose==3.3.0
