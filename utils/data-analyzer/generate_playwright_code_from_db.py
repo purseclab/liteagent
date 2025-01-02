@@ -1,14 +1,13 @@
+#!/usr/bin/env python3
+
 import sys
 import sqlite3
 import asyncio
 from playwright.async_api import async_playwright
 
-
 def get_first_table_name(db_path: str) -> str:
     """
-    Fetch the first user-defined table name in the given SQLite database
-    (excluding system tables like sqlite_master).
-    Returns the table name, or None if no such table exists.
+    Fetch the first user-defined table name (excluding system tables like sqlite_master).
     """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
@@ -22,41 +21,28 @@ def get_first_table_name(db_path: str) -> str:
     """)
     row = cursor.fetchone()
     conn.close()
-    
+
     if row:
         return row[0]
     return None
 
-
 def load_actions_from_db(db_path: str, table_name: str):
     """
-    Loads rows from the given table in the SQLite database, matching your column structure:
-    
-        CREATE TABLE "..." (
-            "id"             INTEGER NOT NULL PRIMARY KEY,
-            "event_type"     VARCHAR(50) NOT NULL,
-            "xpath"          VARCHAR(250),        -- Actually stores CSS in your example
-            "class_name"     VARCHAR(250),
-            "element_id"     VARCHAR(250),
-            "input_value"    VARCHAR(250),
-            "url"            VARCHAR(500),
-            "additional_info" VARCHAR(500)
-        );
-
-    Returns a list of dictionaries with those fields.
+    Load rows from the given table. Assumes columns:
+      id, event_type, xpath, class_name, element_id, input_value, url, additional_info
     """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
-    
+
     query = f"""
-        SELECT 
-            id, 
-            event_type, 
-            xpath, 
-            class_name, 
-            element_id, 
-            input_value, 
-            url, 
+        SELECT
+            id,
+            event_type,
+            xpath,
+            class_name,
+            element_id,
+            input_value,
+            url,
             additional_info
         FROM "{table_name}"
         ORDER BY id
@@ -69,8 +55,8 @@ def load_actions_from_db(db_path: str, table_name: str):
     for row in rows:
         actions.append({
             "id":             row[0],
-            "event_type":     row[1],  # e.g. "click", "input", "keypress", etc.
-            "xpath":          row[2],  # but actually CSS in your logs
+            "event_type":     row[1],
+            "xpath":          row[2],
             "class_name":     row[3],
             "element_id":     row[4],
             "input_value":    row[5],
@@ -79,115 +65,152 @@ def load_actions_from_db(db_path: str, table_name: str):
         })
     return actions
 
-
 def build_selector(action):
     """
-    Given a row with 'element_id', 'xpath', and possibly 'class_name',
-    build the best possible CSS selector for Playwright.
-
-    Priority:
-      1. If element_id is present => use '#the_id'
-      2. Else if we have something in 'xpath' => interpret it as a *CSS selector* (not real XPath).
-      3. Else if we have class_name => use '.className'
-      4. Otherwise => fallback to 'body' or a universal fallback.
+    Build a CSS selector for Playwright from element_id, or treat 'xpath' as a CSS string
+    (since your logs are actually CSS, e.g. 'li#menu-records > span.ant-menu-title-content...').
+    Priority: element_id -> xpath -> class_name -> 'body'.
     """
-    # 1) If an element_id exists, prefer that
     if action["element_id"]:
         return f"#{action['element_id']}"
 
-    # 2) If the 'xpath' column is filled, treat it as a *CSS* selector
-    #    (since your logs show stuff like 'li#menu-records > span...' which is CSS)
     if action["xpath"]:
         return action["xpath"]
 
-    # 3) If there's a class_name, use the first chunk as a CSS class
     if action["class_name"]:
-        # If class_name has spaces, pick the first token
         first_class = action["class_name"].split()[0]
         return f".{first_class}"
 
-    # 4) Fallback
     return "body"
 
-
-async def replay_actions(actions):
+def merge_consecutive_inputs(actions):
     """
-    Uses Playwright (async API) to open a browser and replay actions in sequence.
-    Adjust logic for event_type => Playwright calls as needed.
+    Merge consecutive 'input' events for the same selector into a single event,
+    picking the *largest* (longest) input_value among them.
     """
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=False)
-        context = await browser.new_context()
-        page = await context.new_page()
+    merged = []
+    buffer_action = None
+    buffer_selector = None
 
-        current_url = None
+    for a in actions:
+        a_type = a["event_type"].lower()
+        sel = build_selector(a)
 
-        for action in actions:
-            a_id       = action["id"]
-            a_type     = action["event_type"]
-            url        = action["url"] or ""
-            selector   = build_selector(action)
-            input_val  = action["input_value"] or ""
-            addl_info  = action["additional_info"] or ""
-
-            # If there's a URL and it's different from the current one, navigate to it
-            if url and url != current_url:
-                current_url = url
-                print(f"ID {a_id}: (navigate) => {url}")
-                await page.goto(url)
-
-            # Now handle the event by type:
-            if a_type.lower() == "click":
-                print(f"ID {a_id}: click => {selector}")
-                await page.click(selector)
-
-            elif a_type.lower() == "input":
-                # Option A: fill the field completely with input_value
-                print(f"ID {a_id}: fill => {selector} with '{input_val}'")
-                await page.fill(selector, input_val)
-
-                # Option B (commented out) to type incrementally:
-                # await page.click(selector)
-                # await page.keyboard.type(input_val)
-
-            elif a_type.lower() == "keypress":
-                # 'input_value' might hold the key name, e.g. 'Enter', 'Backspace', 'A', etc.
-                key = input_val if input_val else "Enter"
-                print(f"ID {a_id}: keypress => {key}")
-                await page.keyboard.press(key)
-
+        if a_type == "input":
+            if buffer_action is None:
+                # Start a new buffer
+                buffer_action = dict(a)
+                buffer_selector = sel
             else:
-                print(f"ID {a_id}: unhandled event_type => {a_type} | additional_info={addl_info}")
+                # We already have a buffer. Check if same selector
+                if sel == buffer_selector:
+                    # Keep whichever input_value is larger
+                    old_val = buffer_action.get("input_value") or ""
+                    new_val = a.get("input_value") or ""
+                    if len(new_val) > len(old_val):
+                        buffer_action["input_value"] = new_val
+                        buffer_action["id"] = a["id"]  # optional: update ID
+                else:
+                    # Different selector => flush the old buffer
+                    merged.append(buffer_action)
+                    # Start new buffer with this new action
+                    buffer_action = dict(a)
+                    buffer_selector = sel
+        else:
+            # If there's a buffered input, flush it
+            if buffer_action is not None:
+                merged.append(buffer_action)
+                buffer_action = None
+                buffer_selector = None
+            # Add this non-input event as is
+            merged.append(a)
 
-        # Pause so we can see the final state, then close
-        await page.wait_for_timeout(3000)
-        await browser.close()
+    # End of loop => flush any leftover buffer
+    if buffer_action is not None:
+        merged.append(buffer_action)
+
+    return merged
+
+def replay_actions(actions):
+    """
+    Replay the final (merged) actions in a real browser using Playwright.
+    Replace literal '\n' in input_value with real newlines before filling.
+    """
+    async def _inner():
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(headless=False)
+            context = await browser.new_context()
+            page = await context.new_page()
+            
+            current_url = None
+            
+            for action in actions:
+                a_id = action["id"]
+                a_type = action["event_type"]
+                a_url = action["url"] or ""
+                
+                # Grab the input_value, defaulting to "" if None
+                val = action["input_value"] or ""
+                
+                # **Replace** literal "\n" with an actual newline
+                val = val.replace("\\n", "\n")
+                
+                # If you want to handle "\r\n" or "\t" as well, similarly:
+                # val = val.replace("\\r\\n", "\r\n")  # or val = val.replace("\\t", "\t")
+                
+                selector = build_selector(action)
+                
+                # If there's a new URL, navigate
+                if a_url and a_url != current_url:
+                    current_url = a_url
+                    print(f"ID {a_id}: (navigate) => {a_url}")
+                    await page.goto(a_url)
+                
+                if a_type.lower() == "click":
+                    print(f"ID {a_id}: click => {selector}")
+                    await page.click(selector)
+                
+                elif a_type.lower() == "input":
+                    print(f"ID {a_id}: fill => {selector} with:\n{val}")
+                    # fill the field with multi-line text
+                    await page.fill(selector, val)
+                
+                elif a_type.lower() == "keypress":
+                    key = val if val else "Enter"
+                    print(f"ID {a_id}: keypress => {key}")
+                    await page.keyboard.press(key)
+                
+                else:
+                    print(f"ID {a_id}: unhandled event_type => {a_type}")
+
+            await page.wait_for_timeout(3000)
+            await browser.close()
+
+    return _inner()
 
 
 async def main():
     if len(sys.argv) < 2:
-        print("Usage: python replay_first_table.py /path/to/database.db")
+        print("Usage: python pick_largest_input.py /path/to/database.db")
         sys.exit(1)
 
     db_path = sys.argv[1]
 
-    # 1) Find the first user-defined table
     table_name = get_first_table_name(db_path)
     if not table_name:
-        print("No user-defined (non-system) tables found in the database.")
+        print("No user-defined table found.")
         sys.exit(1)
 
-    print(f"Found table: {table_name}")
-
-    # 2) Load actions from that table
-    actions = load_actions_from_db(db_path, table_name)
-    if not actions:
-        print(f"No rows found in table '{table_name}'.")
+    raw_actions = load_actions_from_db(db_path, table_name)
+    if not raw_actions:
+        print("No rows found in that table.")
         return
 
-    # 3) Replay them
-    await replay_actions(actions)
+    # Merge consecutive inputs by *largest* text
+    merged_actions = merge_consecutive_inputs(raw_actions)
 
+    print(f"Replaying {len(merged_actions)} merged actions (from {len(raw_actions)} raw).")
+    await replay_actions(merged_actions)
 
 if __name__ == "__main__":
     asyncio.run(main())
