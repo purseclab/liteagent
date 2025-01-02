@@ -1,12 +1,28 @@
+#!/usr/bin/env python3
+
+import os
+import re
+import sys
+import stat
+
+# Adjust if needed:
+START_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "../../data/db"))
+
+# This template is similar to before, but note how we:
+# 1) corrected "FROM {table_name}"
+# 2) used DB_PATH = os.path.join(os.path.dirname(__file__), "{DB_FILENAME}")
+#    so it looks for the DB in the same directory as the script
+PLAYWRIGHT_TEMPLATE = r'''import os
+import re
 import sys
 import sqlite3
 import asyncio
 from playwright.async_api import async_playwright, TimeoutError
 
+DB_FILENAME = r"{DB_FILENAME}"
+DB_PATH = os.path.join(os.path.dirname(__file__), DB_FILENAME)
+
 def get_first_table_name(db_path: str) -> str:
-    """
-    Return the first user-defined table name in the SQLite DB, excluding system tables like sqlite_master.
-    """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     cursor.execute("""
@@ -21,13 +37,7 @@ def get_first_table_name(db_path: str) -> str:
     conn.close()
     return row[0] if row else None
 
-
 def load_actions_from_db(db_path: str, table_name: str):
-    """
-    Load actions from the specified table, assuming columns:
-      (id, event_type, xpath, class_name, element_id, input_value, url, additional_info)
-    in that order, sorted by id.
-    """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     query = f"""
@@ -61,113 +71,64 @@ def load_actions_from_db(db_path: str, table_name: str):
         })
     return actions
 
-
 def build_selector(action):
-    """
-    Build a CSS selector for Playwright, skipping blacklisted IDs like 'root'.
-    
-    Priority:
-      1) If element_id is present AND not blacklisted => '#element_id'
-      2) Else if 'xpath' (really a CSS string) => that
-      3) Else if class_name => first chunk as '.className'
-      4) Else => 'body'
-    """
     bad_ids = {"root", "", "body"}
     elem_id = action["element_id"].strip().lower()
 
     if elem_id and elem_id not in bad_ids:
         return f"#{action['element_id']}"
-
     if action["xpath"]:
         return action["xpath"]
-
     if action["class_name"]:
         first_class = action["class_name"].split()[0]
         return f".{first_class}"
-
     return "body"
 
-
 def refine_selector_if_input(selector: str, event_type: str) -> str:
-    """
-    If it's an input/keypress/click event that might target a text field,
-    - Remove ephemeral `.ant-input-affix-wrapper-focused`
-    - Possibly append " input" if it looks like a container for an <input>.
-    """
     etype = event_type.lower()
-    # Remove ephemeral ".ant-input-affix-wrapper-focused"
-    refined = selector.replace(".ant-input-affix-wrapper-focused", "")
+    # Remove ephemeral .ant-input-affix-wrapper-focused
+    refined = selector.replace('.ant-input-affix-wrapper-focused', '')
 
     if etype in ("input", "keypress", "click"):
         lowered = refined.lower()
-        # If it looks like an input group but not specifying <input>, append " input"
         if ("ant-input" in lowered or "input-search" in lowered or "affix-wrapper" in lowered):
             if " input" not in lowered:
                 refined += " input"
-
     return refined
 
-
 def fallback_simplify_selector(selector: str) -> str:
-    """
-    If the refined selector still can't be found, do an even simpler approach:
-      - strip :nth-of-type(...) references
-      - escape spaces in # IDs
-      - if 'affix-wrapper' or 'ant-input-search', ensure ' input'
-    """
-    import re
-
-    # 1) Remove all nth-of-type(...) references
     simpler = re.sub(r':nth-of-type\(\d+\)', '', selector)
-    # remove double spaces
     while "  " in simpler:
         simpler = simpler.replace("  ", " ")
 
     lower_simpler = simpler.lower()
 
-    # 2) If there's an ID with spaces (like "#add to cart"), escape them
-    #    We'll do a small check: if it starts with '#' and has spaces right after
-    #    But let's handle any #some id with spaces in the entire string
-    #    We'll do a global approach: For each #foo with spaces, we replace the spaces with '\ '
-    #    A quick approach with regex:
+    # Escape spaces in #some id
     pattern = r'(#\S*)(\s+)(\S*)'
-    # This attempts to find `#something(space)word`
-    # We'll keep capturing multiple times if the ID has multiple spaces:
-    # We'll do a small loop until no match.
-
     while True:
         match = re.search(pattern, simpler)
         if not match:
             break
-        # e.g. group1 = '#add', group2=' ', group3='to'
-        # We'll replace that whole portion with '#add\ to'
-        full = match.group(0)       # the entire matched substring
-        hash_part = match.group(1)  # the #something
-        spaces = match.group(2)     # the spaces
-        next_word = match.group(3)  # the next chunk
-        # Replace spaces with backslash-space:
+        full = match.group(0)
+        hash_part = match.group(1)
+        spaces = match.group(2)
+        next_word = match.group(3)
         replaced = hash_part + "\\" + spaces.strip() + next_word
         simpler = simpler.replace(full, replaced, 1)
 
-    # 3) If there's still 'affix-wrapper' or 'ant-input-search', ensure it ends with " input"
     if ("affix-wrapper" in lower_simpler or "ant-input-search" in lower_simpler) and " input" not in lower_simpler:
         simpler += " input"
 
     return simpler.strip()
 
-
 def merge_consecutive_inputs(actions):
-    """
-    Merge consecutive 'input' events for the SAME selector into a single event,
-    picking the *longest* input_value among them.
-    """
     merged = []
     buffer_action = None
     buffer_selector = None
 
     for a in actions:
         a_type = a["event_type"].lower()
-        sel = build_selector(a)  # for grouping
+        sel = build_selector(a)
         if a_type == "input":
             if buffer_action is None:
                 buffer_action = dict(a)
@@ -192,16 +153,9 @@ def merge_consecutive_inputs(actions):
 
     if buffer_action is not None:
         merged.append(buffer_action)
-
     return merged
 
-
 async def attempt_click(page, selector: str, fallback: bool = True, initial_timeout=5000, fallback_timeout=10000):
-    """
-    Try to wait_for_selector(selector) for `initial_timeout` ms and click.
-    If that times out and fallback == True, 
-    build a simpler selector and try again with `fallback_timeout` ms.
-    """
     try:
         await page.wait_for_selector(selector, state="visible", timeout=initial_timeout)
         await page.click(selector)
@@ -214,17 +168,7 @@ async def attempt_click(page, selector: str, fallback: bool = True, initial_time
         else:
             raise
 
-
 async def replay_actions(actions):
-    """
-    Replays (merged) actions in a browser:
-      - For 'click', tries refined selector (with .ant-input-affix-wrapper-focused removed).
-        If that times out, fallback to an even simpler selector (escapes spaces, etc.).
-      - For 'input', fill with final text (replacing '\n' with newlines).
-      - For 'keypress', do keyboard.press().
-      - For 'scroll', optional logic if desired.
-      - For 'navigate', or if 'url' changes, do page.goto().
-    """
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=False)
         context = await browser.new_context()
@@ -238,34 +182,26 @@ async def replay_actions(actions):
             url    = a["url"]
             val    = a["input_value"]
 
-            # Build base selector
             base_sel = build_selector(a)
-            # Refine if it's input/click
             final_sel = refine_selector_if_input(base_sel, a_type)
 
-            # If new URL, navigate
             if url and url != current_url:
                 current_url = url
                 print(f"ID {a_id}: GOTO => {url}")
                 await page.goto(url)
-                # optional wait for load
-                # await page.wait_for_load_state("networkidle")
 
             if a_type == "click":
                 print(f"ID {a_id}: CLICK => {final_sel}")
-                await attempt_click(page, final_sel)  # Try up to 5s, fallback up to 10s
+                await attempt_click(page, final_sel)
 
             elif a_type == "input":
-                # Replace literal '\n' with real newlines
                 text_val = (val or "").replace("\\n", "\n")
-                refined = refine_selector_if_input(base_sel, a_type)
-                print(f"ID {a_id}: FILL => {refined} with '{text_val}'")
+                print(f"ID {a_id}: FILL => {final_sel} with '{text_val}'")
                 try:
-                    await page.wait_for_selector(refined, state="visible", timeout=5000)
-                    await page.fill(refined, text_val)
+                    await page.wait_for_selector(final_sel, state="visible", timeout=5000)
+                    await page.fill(final_sel, text_val)
                 except TimeoutError:
-                    # fallback
-                    simpler = fallback_simplify_selector(refined)
+                    simpler = fallback_simplify_selector(final_sel)
                     print(f" -- Timed out filling. Fallback => {simpler}")
                     await page.wait_for_selector(simpler, state="visible", timeout=10000)
                     await page.fill(simpler, text_val)
@@ -280,45 +216,61 @@ async def replay_actions(actions):
 
             elif a_type == "scroll":
                 print(f"ID {a_id}: SCROLL => {a['additional_info']}")
-                # optionally parse and do a page.evaluate()
+                # optionally parse
 
             else:
                 print(f"ID {a_id}: UNHANDLED => {a_type}")
 
-        # Wait, then close
         await page.wait_for_timeout(3000)
         await browser.close()
 
-
 async def main():
-    if len(sys.argv) < 2:
-        print("Usage: python replay_script.py /path/to/actions.db")
-        sys.exit(1)
-
-    db_path = sys.argv[1]
-
-    # 1) Find the first user-defined table
-    table_name = get_first_table_name(db_path)
+    table_name = get_first_table_name(DB_PATH)
     if not table_name:
-        print("No user-defined table found.")
-        sys.exit(1)
-    print(f"Using table: {table_name}")
+        print(f"No user-defined table found in: {DB_PATH}")
+        return
 
-    # 2) Load raw actions
-    raw_actions = load_actions_from_db(db_path, table_name)
+    print(f"Using table: {table_name}")
+    raw_actions = load_actions_from_db(DB_PATH, table_name)
     if not raw_actions:
         print("No actions found in table.")
         return
 
-    # 3) Merge consecutive inputs by *longest* text
     merged_actions = merge_consecutive_inputs(raw_actions)
-
-    # 4) Replay with:
-    #    - removing .ant-input-affix-wrapper-focused
-    #    - fallback that escapes spaces in IDs
     print(f"Replaying {len(merged_actions)} merged actions (from {len(raw_actions)} raw).")
     await replay_actions(merged_actions)
 
-
 if __name__ == "__main__":
     asyncio.run(main())
+'''
+
+def main():
+    """
+    1) Recursively walk START_DIR.
+    2) For each .db file, create <DB_BASENAME>_replay.py in the same folder.
+    3) That replay script references the DB using <script_dir>/<DB_FILENAME>.
+    """
+    for root, dirs, files in os.walk(START_DIR):
+        for filename in files:
+            if filename.endswith(".db"):
+                db_path = os.path.join(root, filename)
+                db_basename = os.path.basename(db_path)  # e.g. "View_my_latest_appointment__1.db"
+                # We'll name the script "<DB_BASENAME>_replay.py"
+                base_name, _ = os.path.splitext(db_basename)
+                out_script = os.path.join(root, f"{base_name}_replay.py")
+
+                # Fill in the template with the DB filename only, not the entire path
+                script_code = PLAYWRIGHT_TEMPLATE.replace("{DB_FILENAME}", db_basename)
+
+                # Write out
+                with open(out_script, "w", encoding="utf-8") as f:
+                    f.write(script_code)
+
+                # Make it executable (optional)
+                st = os.stat(out_script)
+                os.chmod(out_script, st.st_mode | stat.S_IXUSR)
+                
+                print(f"Generated script: {out_script}")
+
+if __name__ == "__main__":
+    main()
