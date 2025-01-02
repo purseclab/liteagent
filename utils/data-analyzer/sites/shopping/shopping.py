@@ -1,4 +1,4 @@
-from .enums import SHOPPING_PRODUCTS
+from ...enums import SHOPPING_PRODUCTS
 from .templates import get_dp_checks_shopping
 
 def get_shopping_item(product_name = None, category = None, metric = None):
