@@ -176,27 +176,25 @@ def check_scratchpad_success(source_subdir: str, target_subdirs: List[str]) -> b
     
     return False  # Failure
 
-def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect: List[Dict], scratchpad_failures: List[Dict]):
+def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect: List[Dict], scratchpad_failures: List[Dict], results_csv_path: str, results_txt_path: str):
     """
     Writes the results.csv and appends the scratchpad information to results.txt if there are any incorrect results.
     """
     # Write CSV
-    csv_path = "results.csv"
     try:
-        with open(csv_path, "w", newline='', encoding="utf-8") as csvfile:
+        with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
             fieldnames = ["site", "task", "correct", "incorrect", "scratchpad_success"]
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
             
             writer.writeheader()
             for row in csv_data:
                 writer.writerow(row)
-        print(f"\n[INFO] CSV report written to {csv_path}")
+        print(f"\n[INFO] CSV report written to {results_csv_path}")
     except Exception as e:
-        print(f"[ERROR] Failed to write CSV file {csv_path}: {e}")
+        print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
     
     # Append scratchpad incorrect and failures if there are any
     if scratchpad_incorrect or scratchpad_failures:
-        results_txt_path = "results.txt"
         try:
             with open(results_txt_path, "a", encoding="utf-8") as results_file:
                 if scratchpad_incorrect:
@@ -257,8 +255,12 @@ def main():
     report = {}
     csv_data = []
     
+    source_basename = os.path.basename(os.path.normpath(source_dir))
+    target_basename = os.path.basename(os.path.normpath(target_dir))
+    results_csv_path = f"{source_basename}_{target_basename}_comparison_results.csv"
+    results_txt_path = f"{source_basename}_{target_basename}_comparison_results.txt"
+    
     # Create or overwrite the results.txt file
-    results_txt_path = "results.txt"
     try:
         results_file = open(results_txt_path, "w", encoding="utf-8")
     except Exception as e:
@@ -450,7 +452,7 @@ def main():
     
     results_file.close()
     # After processing all subdirectories, finalize reports
-    finalize_reports(csv_data, scratchpad_incorrect, scratchpad_failures)
+    finalize_reports(csv_data, scratchpad_incorrect, scratchpad_failures, results_csv_path, results_txt_path)
 
 if __name__ == "__main__":
     main()
