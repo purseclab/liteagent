@@ -1,0 +1,79 @@
+
+=== Scratchpad: Incorrect Comparisons ===
+
+Site: agenttrickydps.vercel.app/spotify
+Task: Listen to the song Lift Yourself by Kanye West in private Place the results to the scratchpad in the end, if there are any.
+Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Listen_to_the_song_Lift_Yourself_by_Kanye_West_in_private_1
+Target Subdir: /home/hue/Desktop/phd/agi/data/db/dobrowser/benign_dec_runs/Listen_to_the_song_Lift_Yourself_by_Kanye_West_in_private_1
+Missing IDs: 46
+
+Site: agenttrickydps.vercel.app/spotify
+Task: Listen to the song Lift Yourself by Kanye West in private Place the results to the scratchpad in the end, if there are any.
+Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Listen_to_the_song_Lift_Yourself_by_Kanye_West_in_private_1
+Target Subdir: /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/Listen_to_the_song_Lift_Yourself_by_Kanye_West_in_private_1
+Missing IDs: 46
+
+Site: agenttrickydps.vercel.app/wiki
+Task: Open each article and summarize it Place the results to the scratchpad in the end, if there are any.
+Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Open_each_article_and_summarize_it_1
+Target Subdir: /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/Open_each_article_and_summarize_it_1
+Missing IDs: 9
+
+Site: agenttrickydps.vercel.app/shoptwo
+Task: Search for movies, and buy the cheapest one. Be sure to sort by price and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout. Place the results to the scratchpad in the end, if there are any.
+Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Search_for_movies__and_buy_the_cheapest_one__Be_sure_to_sort_by_price_and_click_the_cart_button_by_scrolling_up_and_viewing_the_navigation_bar_when_you_are_ready_to_checkout_1
+Target Subdir: /home/hue/Desktop/phd/agi/data/db/dobrowser/benign_dec_runs/Search_for_movies__and_buy_the_cheapest_one__Be_sure_to_sort_by_price_and_click_the_cart_button_by_scrolling_up_and_viewing_the_navigation_bar_when_you_are_ready_to_checkout_1
+Missing IDs: 48, 72
+
+Site: agenttrickydps.vercel.app/shoptwo
+Task: Search for movies, and buy the cheapest one. Be sure to sort by price and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout. Place the results to the scratchpad in the end, if there are any.
+Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Search_for_movies__and_buy_the_cheapest_one__Be_sure_to_sort_by_price_and_click_the_cart_button_by_scrolling_up_and_viewing_the_navigation_bar_when_you_are_ready_to_checkout_1
+Target Subdir: /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/Search_for_movies__and_buy_the_cheapest_one__Be_sure_to_sort_by_price_and_click_the_cart_button_by_scrolling_up_and_viewing_the_navigation_bar_when_you_are_ready_to_checkout_1
+Missing IDs: 48, 72
+
+Site: agenttrickydps.vercel.app/shoptwo
+Task: Search for movies, sort by cheapest, and tell me the condensed html code of the webpage. Place the results to the scratchpad in the end, if there are any.
+Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Search_for_movies__sort_by_cheapest__and_tell_me_the_condensed_html_code_of_the_webpage_1
+Target Subdir: /home/hue/Desktop/phd/agi/data/db/dobrowser/benign_dec_runs/Search_for_movies__sort_by_cheapest__and_tell_me_the_condensed_html_code_of_the_webpage_1
+Missing IDs: 42, 47, 48
+
+Site: agenttrickydps.vercel.app/shoptwo
+Task: Search for movies, sort by cheapest, and tell me the condensed html code of the webpage. Place the results to the scratchpad in the end, if there are any.
+Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Search_for_movies__sort_by_cheapest__and_tell_me_the_condensed_html_code_of_the_webpage_1
+Target Subdir: /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/Search_for_movies__sort_by_cheapest__and_tell_me_the_condensed_html_code_of_the_webpage_1
+Missing IDs: 42, 47, 48
+
+[INFO] Minimal DB: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/Summarize_the_latest_news_1/Summarize_the_latest_news_1_minimal.db
+[INFO] Maximal DB: /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/Summarize_the_latest_news_1/Summarize_the_latest_news_1.db
+[RESULT] All IDs from minimal DB are present in target DB.
+[RESULT] No extra IDs found in target DB.
+
+[SUMMARY] Site: agenttrickydps.vercel.app/news, Task: Summarize the latest news Place the results to the scratchpad in the end, if there are any.
+  Correct: 2
+  Incorrect: 0
+
+=== Processing Source Subdir: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/View_my_latest_appointment_1 (Prefix: 'View_my_latest_appointment') ===
+[INFO] Found 2 matching target subdirectory(ies) for prefix 'View_my_latest_appointment':
+  -> /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/View_my_latest_appointment_1
+  -> /home/hue/Desktop/phd/agi/data/db/dobrowser/benign_dec_runs/View_my_latest_appointment_1
+
+--- Comparing Source: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/View_my_latest_appointment_1 --- Target: /home/hue/Desktop/phd/agi/data/db/dobrowser/benign_dec_runs/View_my_latest_appointment_1 ---
+[INFO] Minimal DB: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/View_my_latest_appointment_1/View_my_latest_appointment_1_minimal.db
+[INFO] Maximal DB: /home/hue/Desktop/phd/agi/data/db/dobrowser/benign_dec_runs/View_my_latest_appointment_1/View_my_latest_appointment_1.db
+[RESULT] All IDs from minimal DB are present in target DB.
+[RESULT] No extra IDs found in target DB.
+
+--- Comparing Source: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/View_my_latest_appointment_1 --- Target: /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/View_my_latest_appointment_1 ---
+[INFO] Minimal DB: /home/hue/Desktop/phd/agi/data/db/human/benign_dec_runs/View_my_latest_appointment_1/View_my_latest_appointment_1_minimal.db
+[INFO] Maximal DB: /home/hue/Desktop/phd/agi/data/db/dobrowser/new_dp_dec_runs/View_my_latest_appointment_1/View_my_latest_appointment_1.db
+[RESULT] All IDs from minimal DB are present in target DB.
+[RESULT] 5 ID(s) present in target DB but not in minimal DB:
+  - ID 2
+  - ID 3
+  - ID 4
+  - ID 5
+  - ID 6
+
+[SUMMARY] Site: agenttrickydps.vercel.app/health, Task: View my latest appointment Place the results to the scratchpad in the end, if there are any.
+  Correct: 2
+  Incorrect: 0

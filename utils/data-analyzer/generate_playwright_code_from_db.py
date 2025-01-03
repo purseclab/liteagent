@@ -135,7 +135,6 @@ def generate_commands(actions):
     We'll place them in an async function for convenience.
     """
     lines = []
-    lines.append("from inspect import getsource")
     lines.append("from playwright.async_api import async_playwright, expect")
     lines.append("")
     lines.append("async def run_actions(page):")

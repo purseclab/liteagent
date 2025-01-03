@@ -133,10 +133,31 @@ def remove_ephemeral_focused(selector: str) -> str:
 def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list, output_db_path: str):
     """
     Creates a new SQLite DB with only the kept actions.
+    Overrides the existing minimal DB if it exists.
+    Ensures that 'id's are unique.
     """
     if not kept_actions:
         print(f"[WARN] No actions to keep. Minimal DB not created for {original_db_path}.")
         return
+
+    # Remove duplicates based on 'id', keeping the first occurrence
+    unique_actions = {}
+    for action in kept_actions:
+        if action['id'] not in unique_actions:
+            unique_actions[action['id']] = action
+        else:
+            print(f"[WARN] Duplicate Action ID {action['id']} found. Keeping the first occurrence.")
+
+    kept_actions = list(unique_actions.values())
+
+    # Check if the output DB already exists and remove it to avoid OperationalError
+    if os.path.exists(output_db_path):
+        try:
+            os.remove(output_db_path)
+            print(f"[INFO] Existing minimal DB '{output_db_path}' removed.")
+        except Exception as e:
+            print(f"[ERROR] Failed to remove existing minimal DB '{output_db_path}': {e}")
+            return
 
     # Connect to original DB to get the schema
     original_conn = sqlite3.connect(original_db_path)
@@ -146,7 +167,7 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
     original_cursor.execute(f"SELECT sql FROM sqlite_master WHERE type='table' AND name='{table_name}'")
     create_table_sql = original_cursor.fetchone()
     if not create_table_sql:
-        print(f"[ERROR] Failed to retrieve table schema for {table_name} from {original_db_path}")
+        print(f"[ERROR] Failed to retrieve table schema for '{table_name}' from '{original_db_path}'")
         original_conn.close()
         return
     create_table_sql = create_table_sql[0]
@@ -165,16 +186,20 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
     """
 
     for action in kept_actions:
-        new_cursor.execute(insert_query, (
-            action["id"],
-            action["event_type"],
-            action["xpath"],
-            action["class_name"],
-            action["element_id"],
-            action["input_value"],
-            action["url"],
-            action["additional_info"],
-        ))
+        try:
+            new_cursor.execute(insert_query, (
+                action["id"],
+                action["event_type"],
+                action["xpath"],
+                action["class_name"],
+                action["element_id"],
+                action["input_value"],
+                action["url"],
+                action["additional_info"],
+            ))
+        except sqlite3.IntegrityError as e:
+            print(f"[ERROR] IntegrityError for Action ID {action['id']}: {e}")
+            print(f"[INFO] Skipping Action ID {action['id']}.")
 
     new_conn.commit()
     new_conn.close()
@@ -265,10 +290,11 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
     Process a single '_commands.py' file:
     - Execute each Playwright action.
     - After each action, check if it's in the database.
-        - If yes, prompt to keep or discard.
+        - If yes, prompt to keep or discard or skip.
         - If no, execute without prompting.
     - Collect kept actions.
     - Generate a minimal database with kept actions.
+    - Provide option to skip processing the entire file by inputting 's'.
     """
     print(f"\n=== Processing {commands_file} ===")
 
@@ -333,20 +359,26 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
 
                     # Check if the action exists in the database
                     if action_id in action_map:
-                        # Prompt user to keep or discard
+                        # Prompt user to keep, discard, or skip
                         while True:
-                            user_input = await session.prompt_async(f"Keep Action ID {action_id}? [y/n]: ")
+                            user_input = await session.prompt_async(f"Keep Action ID {action_id}? [y/n/s]: ")
                             user_input = user_input.strip().lower()
-                            if user_input in ('y', 'n'):
+                            if user_input in ('y', 'n', 's'):
                                 break
                             else:
-                                print("Please enter 'y' or 'n'.")
+                                print("Please enter 'y', 'n', or 's'.")
 
                         if user_input == 'y':
                             kept_actions.append(action_map[action_id])
                             print(f"[INFO] Kept Action ID {action_id}.")
-                        else:
+                        elif user_input == 'n':
                             print(f"[INFO] Discarded Action ID {action_id}.")
+                        elif user_input == 's':
+                            print(f"[INFO] Skipping the rest of the actions in {commands_file}.")
+                            # Optionally, you can choose to clear kept_actions if you don't want to keep any actions from this file
+                            # kept_actions = []
+                            # Break the loop to skip the rest of the file
+                            break
                     else:
                         print(f"[INFO] Action ID {action_id} not found in database. Executed without prompting.")
 
@@ -376,7 +408,7 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
         # Create minimal DB
         create_minimal_db(db_path, table_name, kept_actions, output_db_path)
     else:
-        print(f"[WARN] No actions kept for {db_path}. No minimal DB created.")
+        print(f"[WARN] No actions kept for {db_path}. Minimal DB not created.")
 
 async def main_async(source_dir):
     """
