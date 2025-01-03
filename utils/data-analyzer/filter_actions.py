@@ -446,10 +446,14 @@ def main():
         default=START_DIR,
         help="Path to the source directory containing '.db' and '_commands.py' files. Defaults to '../../data/db'."
     )
+    parser.add_argument("--subdir", type=str, default=None, help="Optional subdirectory within source_dir.")
 
     args = parser.parse_args()
 
     source_dir = args.source_dir
+
+    if args.subdir:
+        source_dir = os.path.join(source_dir, args.subdir)
 
     if not os.path.isdir(source_dir):
         print(f"[ERROR] Not a directory: {source_dir}")

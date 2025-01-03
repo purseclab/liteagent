@@ -3,6 +3,7 @@ import re
 import sys
 import stat
 import sqlite3
+import argparse
 
 # Adjust if needed
 START_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "../../data/db"))
@@ -208,7 +209,15 @@ def main():
     Recursively find all .db under START_DIR.
     For each, read actions, merge consecutive input, generate a .py file of literal playwright commands.
     """
-    for root, dirs, files in os.walk(START_DIR):
+    parser = argparse.ArgumentParser(description="Generate playwright code from DB files.")
+    parser.add_argument("--subdir", help="Optional subdirectory to look under START_DIR", default=None)
+    args = parser.parse_args()
+
+    target_dir = START_DIR
+    if args.subdir:
+        target_dir = os.path.join(target_dir, args.subdir)
+
+    for root, dirs, files in os.walk(target_dir):
         for filename in files:
             if filename.endswith(".db"):
                 db_path = os.path.join(root, filename)
