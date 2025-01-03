@@ -326,6 +326,7 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
 
     # Initialize Playwright page
     context = await browser.new_context()
+    context.set_default_timeout(1000)
     page = await context.new_page()
 
     idx = 0
