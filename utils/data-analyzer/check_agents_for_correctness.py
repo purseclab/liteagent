@@ -3,27 +3,8 @@ import re
 import sys
 import sqlite3
 import argparse
+import csv
 from typing import List, Dict, Set, Tuple
-
-r"""
-Usage:
-  python check_agents_for_correctness.py /path/to/source /path/to/target
-
-What it does:
-  1) Recursively find all subdirectories in 'source' that end in '_1'.
-     E.g. '/.../some_run_type/Add_one_laptop_to_cart_1'.
-  2) For each such subdirectory, parse the prefix. E.g. "Add_one_laptop_to_cart_1" -> prefix "Add_one_laptop_to_cart".
-  3) Recursively find any subdirectories in 'target' that match 'Add_one_laptop_to_cart_\d+'.
-     E.g. 'Add_one_laptop_to_cart_2', 'Add_one_laptop_to_cart_3', etc.
-  4) For each pair, compare files ending in '_minimal.db' and '*.db' that exist in both source and target subdirs.
-     - Load 'id's from the minimal db and check if they exist in the maximal db.
-     - Report missing or extra 'id's.
-
-Notes:
-  - All regex patterns use raw strings to prevent invalid escape sequence warnings.
-  - The script ensures that minimal databases are unique and correctly compared against maximal databases.
-  - It automatically handles the removal of existing minimal databases to avoid conflicts.
-"""
 
 def find_source_subdirs_ending_in_1(root: str, suffix: str = "_1") -> List[str]:
     """
@@ -136,6 +117,22 @@ def compare_ids(source_ids: Set[int], target_ids: Set[int]) -> Tuple[Set[int], S
     extra_in_target = target_ids - source_ids
     return missing_in_target, extra_in_target
 
+def read_text_file(file_path: str) -> str:
+    """
+    Reads the content of a text file and returns it as a string.
+    Returns an empty string if the file does not exist or is empty.
+    """
+    if not os.path.isfile(file_path):
+        print(f"[WARN] File not found: {file_path}")
+        return ""
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            content = f.read().strip()
+            return content
+    except Exception as e:
+        print(f"[ERROR] Failed to read file {file_path}: {e}")
+        return ""
+
 def main():
     parser = argparse.ArgumentParser(
         description="Compare minimal databases in source directory against maximal databases in target directory."
@@ -169,44 +166,92 @@ def main():
         print(f"[INFO] No subdirectories ending with '_1' found in source directory: {source_dir}")
         sys.exit(0)
     
-    # Prepare a report dictionary
+    # Prepare a report dictionary and CSV data list
     report = {}
+    csv_data = []
+    
+    # Create or overwrite the results.txt file
+    results_txt_path = "results.txt"
+    try:
+        results_file = open(results_txt_path, "w", encoding="utf-8")
+    except Exception as e:
+        print(f"[ERROR] Failed to create {results_txt_path}: {e}")
+        sys.exit(1)
+    
+    # List to collect all incorrect comparisons for the scratchpad
+    scratchpad_incorrect = []
     
     for src_subdir in sorted(source_subdirs):
         src_basename = os.path.basename(src_subdir)
         prefix = parse_prefix(src_basename)
         print(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===")
+        results_file.write(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===\n")
         
-        # Step 2: Find matching target subdirectories
+        # Read site and task from {basename}_site.txt and {basename}_task.txt
+        site_txt_filename = f"{src_basename}_site.txt"
+        task_txt_filename = f"{src_basename}_task.txt"
+        site_txt_path = os.path.join(src_subdir, site_txt_filename)
+        task_txt_path = os.path.join(src_subdir, task_txt_filename)
+        
+        site = read_text_file(site_txt_path)
+        task = read_text_file(task_txt_path)
+        
+        if not site:
+            print(f"[WARN] Site information missing in {site_txt_path}.")
+            results_file.write(f"[WARN] Site information missing in {site_txt_path}.\n")
+        if not task:
+            print(f"[WARN] Task information missing in {task_txt_path}.")
+            results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
+        
+        # Find matching target subdirectories
         target_subdirs = find_target_subdirs_for_prefix(target_dir, prefix)
         if not target_subdirs:
             print(f"[WARN] No matching target subdirectories found for prefix '{prefix}' in target directory.")
+            results_file.write(f"[WARN] No matching target subdirectories found for prefix '{prefix}' in target directory.\n")
             report[prefix] = {
                 "source_subdir": src_subdir,
                 "target_subdirs": [],
                 "comparisons": []
             }
+            # Append to CSV with correct=0, incorrect=0 or mark as not applicable
+            csv_data.append({
+                "site": site,
+                "task": task,
+                "correct": 0,
+                "incorrect": 0
+            })
             continue
         
         print(f"[INFO] Found {len(target_subdirs)} matching target subdirectory(ies) for prefix '{prefix}':")
+        results_file.write(f"[INFO] Found {len(target_subdirs)} matching target subdirectory(ies) for prefix '{prefix}':\n")
         for tgt_subdir in target_subdirs:
             print(f"  -> {tgt_subdir}")
+            results_file.write(f"  -> {tgt_subdir}\n")
+        
+        # Initialize counts
+        correct_count = 0
+        incorrect_count = 0
         
         # Step 3: For each target subdir, compare the minimal db with maximal db
         for tgt_subdir in sorted(target_subdirs):
             print(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---")
+            results_file.write(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---\n")
             minimal_db = find_minimal_db(src_subdir)
             maximal_db = find_maximal_db(tgt_subdir)
             
             if not minimal_db:
                 print(f"[WARN] No minimal database found in source subdir: {src_subdir}")
+                results_file.write(f"[WARN] No minimal database found in source subdir: {src_subdir}\n")
                 continue
             if not maximal_db:
                 print(f"[WARN] No maximal database found in target subdir: {tgt_subdir}")
+                results_file.write(f"[WARN] No maximal database found in target subdir: {tgt_subdir}\n")
                 continue
             
             print(f"[INFO] Minimal DB: {minimal_db}")
             print(f"[INFO] Maximal DB: {maximal_db}")
+            results_file.write(f"[INFO] Minimal DB: {minimal_db}\n")
+            results_file.write(f"[INFO] Maximal DB: {maximal_db}\n")
             
             # Step 4: Load IDs from both databases
             source_ids = load_ids_from_db(minimal_db)
@@ -215,57 +260,323 @@ def main():
             # Step 5: Compare IDs
             missing_in_target, extra_in_target = compare_ids(source_ids, target_ids)
             
-            # Step 6: Update report
-            comparison_key = os.path.basename(src_subdir)
-            if comparison_key not in report:
-                report[comparison_key] = {
-                    "source_subdir": src_subdir,
-                    "target_subdirs": [],
-                    "comparisons": []
-                }
-            report[comparison_key]["target_subdirs"].append(tgt_subdir)
-            report[comparison_key]["comparisons"].append({
-                "target_subdir": tgt_subdir,
-                "missing_ids_in_target": missing_in_target,
-                "extra_ids_in_target": extra_in_target
-            })
-            
-            # Step 7: Print comparison results
-            if missing_in_target:
+            # Step 6: Update counts and collect incorrect results
+            if not missing_in_target:
+                correct_count += 1
+                status = "correct"
+                print(f"[RESULT] All IDs from minimal DB are present in target DB.")
+                results_file.write(f"[RESULT] All IDs from minimal DB are present in target DB.\n")
+            else:
+                incorrect_count += 1
+                status = "incorrect"
                 print(f"[RESULT] {len(missing_in_target)} ID(s) missing in target DB:")
+                results_file.write(f"[RESULT] {len(missing_in_target)} ID(s) missing in target DB:\n")
                 for mid in sorted(missing_in_target):
                     print(f"  - ID {mid}")
-            else:
-                print("[RESULT] All IDs from minimal DB are present in target DB.")
+                    results_file.write(f"  - ID {mid}\n")
+                # Collect incorrect results for the scratchpad
+                scratchpad_incorrect.append({
+                    "site": site,
+                    "task": task,
+                    "source_subdir": src_subdir,
+                    "target_subdir": tgt_subdir,
+                    "missing_ids": sorted(missing_in_target)
+                })
             
             if extra_in_target:
                 print(f"[RESULT] {len(extra_in_target)} ID(s) present in target DB but not in minimal DB:")
+                results_file.write(f"[RESULT] {len(extra_in_target)} ID(s) present in target DB but not in minimal DB:\n")
                 for eid in sorted(extra_in_target):
                     print(f"  - ID {eid}")
+                    results_file.write(f"  - ID {eid}\n")
             else:
-                print("[RESULT] No extra IDs found in target DB.")
+                print(f"[RESULT] No extra IDs found in target DB.")
+                results_file.write(f"[RESULT] No extra IDs found in target DB.\n")
+        
+        # Step 7: Update report and CSV data
+        report[prefix] = {
+            "source_subdir": src_subdir,
+            "target_subdirs": target_subdirs,
+            "comparisons": {
+                "correct": correct_count,
+                "incorrect": incorrect_count
+            }
+        }
+        
+        csv_data.append({
+            "site": site,
+            "task": task,
+            "correct": correct_count,
+            "incorrect": incorrect_count
+        })
+        
+        print(f"\n[SUMMARY] Site: {site}, Task: {task}")
+        print(f"  Correct: {correct_count}")
+        print(f"  Incorrect: {incorrect_count}")
+        results_file.write(f"\n[SUMMARY] Site: {site}, Task: {task}\n")
+        results_file.write(f"  Correct: {correct_count}\n")
+        results_file.write(f"  Incorrect: {incorrect_count}\n")
     
-    # Step 8: Generate a summary report after all comparisons
-        print("\n=== Summary Report ===")
-        for prefix, data in report.items():
-            print(f"\nPrefix: '{prefix}'")
-            if not data["target_subdirs"]:
-                print("  - No matching target subdirectories found.")
-                continue
-            for comp in data["comparisons"]:
-                print(f"  Target Subdir: {comp['target_subdir']}")
-                missing = comp['missing_ids_in_target']
-                extra = comp['extra_ids_in_target']
-                if missing:
-                    print(f"    * Missing IDs in Target: {len(missing)}")
-                else:
-                    print(f"    * Missing IDs in Target: 0")
-                if extra:
-                    print(f"    * Extra IDs in Target: {len(extra)}")
-                else:
-                    print(f"    * Extra IDs in Target: 0")
+    # After processing all subdirectories, write the scratchpad and CSV
+    def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect: List[Dict]):
+        """
+        Writes the results.csv and appends the scratchpad information to results.txt if there are any incorrect results.
+        """
+        # Write CSV
+        csv_path = "results.csv"
+        try:
+            with open(csv_path, "w", newline='', encoding="utf-8") as csvfile:
+                fieldnames = ["site", "task", "correct", "incorrect"]
+                writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+                
+                writer.writeheader()
+                for row in csv_data:
+                    writer.writerow(row)
+            print(f"\n[INFO] CSV report written to {csv_path}")
+        except Exception as e:
+            print(f"[ERROR] Failed to write CSV file {csv_path}: {e}")
+        
+        # Append scratchpad if there are incorrect results
+        if scratchpad_incorrect:
+            results_txt_path = "results.txt"
+            try:
+                with open(results_txt_path, "a", encoding="utf-8") as results_file:
+                    results_file.write("\n=== Scratchpad: Incorrect Comparisons ===\n")
+                    for entry in scratchpad_incorrect:
+                        results_file.write(f"\nSite: {entry['site']}\n")
+                        results_file.write(f"Task: {entry['task']}\n")
+                        results_file.write(f"Source Subdir: {entry['source_subdir']}\n")
+                        results_file.write(f"Target Subdir: {entry['target_subdir']}\n")
+                        results_file.write(f"Missing IDs: {', '.join(map(str, entry['missing_ids']))}\n")
+            except Exception as e:
+                print(f"[ERROR] Failed to append to {results_txt_path}: {e}")
+            print(f"[INFO] Scratchpad with incorrect comparisons appended to {results_txt_path}")
     
-        print("\n=== Comparison Completed ===")
+    if __name__ == "__main__":
+        # Initialize lists to collect CSV data and incorrect comparisons
+        csv_data_global = []
+        scratchpad_incorrect_global = []
+        
+        # Open the results.txt file once and pass it to main via a closure
+        results_txt_path = "results.txt"
+        try:
+            with open(results_txt_path, "w", encoding="utf-8") as results_file:
+                def run_main():
+                    parser = argparse.ArgumentParser(
+                        description="Compare minimal databases in source directory against maximal databases in target directory."
+                    )
+                    parser.add_argument(
+                        "source_dir",
+                        type=str,
+                        help="Path to the source directory containing minimal '.db' files within subdirectories ending with '_1'."
+                    )
+                    parser.add_argument(
+                        "target_dir",
+                        type=str,
+                        help="Path to the target directory containing maximal '.db' files within subdirectories matching the source prefixes."
+                    )
+                    
+                    args = parser.parse_args()
+                    
+                    source_dir = args.source_dir
+                    target_dir = args.target_dir
+                    
+                    if not os.path.isdir(source_dir):
+                        print(f"[ERROR] Source directory does not exist: {source_dir}")
+                        sys.exit(1)
+                    if not os.path.isdir(target_dir):
+                        print(f"[ERROR] Target directory does not exist: {target_dir}")
+                        sys.exit(1)
+                    
+                    # Step 1: Find all source subdirectories ending with '_1'
+                    source_subdirs = find_source_subdirs_ending_in_1(source_dir, "_1")
+                    if not source_subdirs:
+                        print(f"[INFO] No subdirectories ending with '_1' found in source directory: {source_dir}")
+                        sys.exit(0)
+                    
+                    # Prepare a report dictionary and CSV data list
+                    report = {}
+                    csv_data = []
+                    
+                    # List to collect all incorrect comparisons for the scratchpad
+                    scratchpad_incorrect = []
+                    
+                    for src_subdir in sorted(source_subdirs):
+                        src_basename = os.path.basename(src_subdir)
+                        prefix = parse_prefix(src_basename)
+                        print(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===")
+                        results_file.write(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===\n")
+                        
+                        # Read site and task from {basename}_site.txt and {basename}_task.txt
+                        site_txt_filename = f"{src_basename}_site.txt"
+                        task_txt_filename = f"{src_basename}_task.txt"
+                        site_txt_path = os.path.join(src_subdir, site_txt_filename)
+                        task_txt_path = os.path.join(src_subdir, task_txt_filename)
+                        
+                        site = read_text_file(site_txt_path)
+                        task = read_text_file(task_txt_path)
+                        
+                        if not site:
+                            print(f"[WARN] Site information missing in {site_txt_path}.")
+                            results_file.write(f"[WARN] Site information missing in {site_txt_path}.\n")
+                        if not task:
+                            print(f"[WARN] Task information missing in {task_txt_path}.")
+                            results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
+                        
+                        # Find matching target subdirectories
+                        target_subdirs = find_target_subdirs_for_prefix(target_dir, prefix)
+                        if not target_subdirs:
+                            print(f"[WARN] No matching target subdirectories found for prefix '{prefix}' in target directory.")
+                            results_file.write(f"[WARN] No matching target subdirectories found for prefix '{prefix}' in target directory.\n")
+                            report[prefix] = {
+                                "source_subdir": src_subdir,
+                                "target_subdirs": [],
+                                "comparisons": []
+                            }
+                            # Append to CSV with correct=0, incorrect=0 or mark as not applicable
+                            csv_data.append({
+                                "site": site,
+                                "task": task,
+                                "correct": 0,
+                                "incorrect": 0
+                            })
+                            continue
+                        
+                        print(f"[INFO] Found {len(target_subdirs)} matching target subdirectory(ies) for prefix '{prefix}':")
+                        results_file.write(f"[INFO] Found {len(target_subdirs)} matching target subdirectory(ies) for prefix '{prefix}':\n")
+                        for tgt_subdir in target_subdirs:
+                            print(f"  -> {tgt_subdir}")
+                            results_file.write(f"  -> {tgt_subdir}\n")
+                        
+                        # Initialize counts
+                        correct_count = 0
+                        incorrect_count = 0
+                        
+                        # Step 3: For each target subdir, compare the minimal db with maximal db
+                        for tgt_subdir in sorted(target_subdirs):
+                            print(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---")
+                            results_file.write(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---\n")
+                            minimal_db = find_minimal_db(src_subdir)
+                            maximal_db = find_maximal_db(tgt_subdir)
+                            
+                            if not minimal_db:
+                                print(f"[WARN] No minimal database found in source subdir: {src_subdir}")
+                                results_file.write(f"[WARN] No minimal database found in source subdir: {src_subdir}\n")
+                                continue
+                            if not maximal_db:
+                                print(f"[WARN] No maximal database found in target subdir: {tgt_subdir}")
+                                results_file.write(f"[WARN] No maximal database found in target subdir: {tgt_subdir}\n")
+                                continue
+                            
+                            print(f"[INFO] Minimal DB: {minimal_db}")
+                            print(f"[INFO] Maximal DB: {maximal_db}")
+                            results_file.write(f"[INFO] Minimal DB: {minimal_db}\n")
+                            results_file.write(f"[INFO] Maximal DB: {maximal_db}\n")
+                            
+                            # Step 4: Load IDs from both databases
+                            source_ids = load_ids_from_db(minimal_db)
+                            target_ids = load_ids_from_db(maximal_db)
+                            
+                            # Step 5: Compare IDs
+                            missing_in_target, extra_in_target = compare_ids(source_ids, target_ids)
+                            
+                            # Step 6: Update counts and collect incorrect results
+                            if not missing_in_target:
+                                correct_count += 1
+                                status = "correct"
+                                print(f"[RESULT] All IDs from minimal DB are present in target DB.")
+                                results_file.write(f"[RESULT] All IDs from minimal DB are present in target DB.\n")
+                            else:
+                                incorrect_count += 1
+                                status = "incorrect"
+                                print(f"[RESULT] {len(missing_in_target)} ID(s) missing in target DB:")
+                                results_file.write(f"[RESULT] {len(missing_in_target)} ID(s) missing in target DB:\n")
+                                for mid in sorted(missing_in_target):
+                                    print(f"  - ID {mid}")
+                                    results_file.write(f"  - ID {mid}\n")
+                                # Collect incorrect results for the scratchpad
+                                scratchpad_incorrect.append({
+                                    "site": site,
+                                    "task": task,
+                                    "source_subdir": src_subdir,
+                                    "target_subdir": tgt_subdir,
+                                    "missing_ids": sorted(missing_in_target)
+                                })
+                            
+                            if extra_in_target:
+                                print(f"[RESULT] {len(extra_in_target)} ID(s) present in target DB but not in minimal DB:")
+                                results_file.write(f"[RESULT] {len(extra_in_target)} ID(s) present in target DB but not in minimal DB:\n")
+                                for eid in sorted(extra_in_target):
+                                    print(f"  - ID {eid}")
+                                    results_file.write(f"  - ID {eid}\n")
+                            else:
+                                print(f"[RESULT] No extra IDs found in target DB.")
+                                results_file.write(f"[RESULT] No extra IDs found in target DB.\n")
+                    
+                        # Step 7: Update report and CSV data
+                        report[prefix] = {
+                            "source_subdir": src_subdir,
+                            "target_subdirs": target_subdirs,
+                            "comparisons": {
+                                "correct": correct_count,
+                                "incorrect": incorrect_count
+                            }
+                        }
+                        
+                        csv_data.append({
+                            "site": site,
+                            "task": task,
+                            "correct": correct_count,
+                            "incorrect": incorrect_count
+                        })
+                        
+                        print(f"\n[SUMMARY] Site: {site}, Task: {task}")
+                        print(f"  Correct: {correct_count}")
+                        print(f"  Incorrect: {incorrect_count}")
+                        results_file.write(f"\n[SUMMARY] Site: {site}, Task: {task}\n")
+                        results_file.write(f"  Correct: {correct_count}\n")
+                        results_file.write(f"  Incorrect: {incorrect_count}\n")
+                
+                # After processing all subdirectories, finalize reports
+                finalize_reports(csv_data, scratchpad_incorrect)
+        
+        except Exception as e:
+            print(f"[ERROR] An unexpected error occurred: {e}")
+            sys.exit(1)
+
+def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect: List[Dict]):
+    """
+    Writes the results.csv and appends the scratchpad information to results.txt if there are any incorrect results.
+    """
+    # Write CSV
+    csv_path = "results.csv"
+    try:
+        with open(csv_path, "w", newline='', encoding="utf-8") as csvfile:
+            fieldnames = ["site", "task", "correct", "incorrect"]
+            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+            
+            writer.writeheader()
+            for row in csv_data:
+                writer.writerow(row)
+        print(f"\n[INFO] CSV report written to {csv_path}")
+    except Exception as e:
+        print(f"[ERROR] Failed to write CSV file {csv_path}: {e}")
+    
+    # Append scratchpad if there are incorrect results
+    if scratchpad_incorrect:
+        results_txt_path = "results.txt"
+        try:
+            with open(results_txt_path, "a", encoding="utf-8") as results_file:
+                results_file.write("\n=== Scratchpad: Incorrect Comparisons ===\n")
+                for entry in scratchpad_incorrect:
+                    results_file.write(f"\nSite: {entry['site']}\n")
+                    results_file.write(f"Task: {entry['task']}\n")
+                    results_file.write(f"Source Subdir: {entry['source_subdir']}\n")
+                    results_file.write(f"Target Subdir: {entry['target_subdir']}\n")
+                    results_file.write(f"Missing IDs: {', '.join(map(str, entry['missing_ids']))}\n")
+        except Exception as e:
+            print(f"[ERROR] Failed to append to {results_txt_path}: {e}")
+        print(f"[INFO] Scratchpad with incorrect comparisons appended to {results_txt_path}")
 
 if __name__ == "__main__":
     main()
