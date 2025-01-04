@@ -10,33 +10,30 @@ def find_databases(root: str, db_pattern: str = r".*\.db$") -> List[str]:
     Recursively walk 'root' and return a list of full paths to SQLite '.db' files matching the pattern.
     """
     results = []
-    regex = re.compile(db_pattern)
+    regex = re.compile(db_pattern, re.IGNORECASE)
     for dirpath, dirnames, filenames in os.walk(root):
         for filename in filenames:
             if regex.match(filename):
                 results.append(os.path.join(dirpath, filename))
     return results
 
-def get_table_name(db_path: str) -> str:
+def get_all_table_names(db_path: str) -> List[str]:
     """
-    Retrieves the target table name from the SQLite database.
-    Assumes the table has the specific long name provided.
+    Retrieves all user-defined table names from the SQLite database.
+    Excludes internal SQLite tables.
     """
-    target_table = "view_my_latest_appointment__write_the_appointment_into_the_scratchpad__place_the_results_to_the_scratchpad_in_the_end__if_there_are_any"
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     cursor.execute("""
         SELECT name
         FROM sqlite_master
         WHERE type='table'
-          AND name=?
-    """, (target_table,))
-    row = cursor.fetchone()
+          AND name NOT LIKE 'sqlite_%'
+    """)
+    rows = cursor.fetchall()
     conn.close()
-    if row:
-        return row[0]
-    else:
-        return ""
+    table_names = [row[0] for row in rows]
+    return table_names
 
 def load_input_values(db_path: str, table_name: str) -> List[Dict]:
     """
@@ -69,48 +66,41 @@ def load_input_values(db_path: str, table_name: str) -> List[Dict]:
         })
     return actions
 
-def get_last_input(actions: List[Dict]) -> Dict:
-    """
-    Returns the last input_value based on the highest ID.
-    """
-    if not actions:
-        return {}
-    return actions[-1]
-
 def get_longest_input(actions: List[Dict]) -> Dict:
     """
     Returns the input_value with the maximum length.
-    If multiple entries have the same maximum length, returns the first one encountered.
+    If multiple entries have the same maximum length, returns the one with the highest ID.
     """
     if not actions:
         return {}
-    longest = max(actions, key=lambda x: len(x["input_value"]))
-    return longest
+    max_length = max(len(action["input_value"]) for action in actions)
+    # Filter actions with the maximum length
+    longest_actions = [action for action in actions if len(action["input_value"]) == max_length]
+    # Return the action with the highest ID (last in ascending order)
+    return longest_actions[-1]
 
-def prompt_user_decision(db_path: str, input_type: str, input_value: str) -> bool:
-    """
-    Prompts the user to decide whether to keep the input.
-    Returns True if the user chooses to keep it, False otherwise.
-    """
-    print(f"\n--- Decision for {input_type} input in '{db_path}' ---")
-    print(f"Input Value:\n{input_value}\n")
-    while True:
-        user_input = input(f"Do you want to keep this {input_type} input? [y/n]: ").strip().lower()
-        if user_input in ('y', 'yes'):
-            return True
-        elif user_input in ('n', 'no'):
-            return False
-        else:
-            print("Invalid input. Please enter 'y' or 'n'.")
-
-def write_to_scratchpad(db_dir: str, input_value: str):
+def write_to_scratchpad(db_dir: str, table_name: str, input_value: str):
     """
     Writes the approved input_value to 'scratchpad.txt' in the specified directory.
-    If the file already exists, appends the new input.
+    Overwrites the file if it already exists.
+    Creates a backup before overwriting.
     """
     scratchpad_path = os.path.join(db_dir, "scratchpad.txt")
+    backup_path = scratchpad_path + ".bak"
+    
+    # Create a backup if scratchpad.txt exists
+    if os.path.isfile(scratchpad_path):
+        try:
+            os.rename(scratchpad_path, backup_path)
+            print(f"[INFO] Backup created: {backup_path}")
+        except Exception as e:
+            print(f"[ERROR] Failed to create backup for '{scratchpad_path}': {e}")
+            return  # Exit the function to prevent data loss
+    
+    # Write the new input_value to scratchpad.txt
     try:
-        with open(scratchpad_path, "a", encoding="utf-8") as f:
+        with open(scratchpad_path, "w", encoding="utf-8") as f:
+            f.write(f"=== Table: {table_name} ===\n")
             f.write(input_value + "\n")
         print(f"[INFO] Written to scratchpad: {scratchpad_path}")
     except Exception as e:
@@ -119,60 +109,49 @@ def write_to_scratchpad(db_dir: str, input_value: str):
 def process_database(db_path: str):
     """
     Processes a single database:
-    - Extracts input_value entries.
-    - Identifies the last and longest inputs.
-    - Prompts the user for each decision.
-    - Writes approved inputs to scratchpad.txt.
+    - Identifies all user-defined tables.
+    - For each table, extracts input_value entries.
+    - Selects the longest input_value.
+    - Writes the selected input_value to scratchpad.txt.
     """
     print(f"\n=== Processing Database: {db_path} ===")
-    table_name = get_table_name(db_path)
-    if not table_name:
-        print(f"[WARN] Target table not found in '{db_path}'. Skipping.")
+    table_names = get_all_table_names(db_path)
+    if not table_names:
+        print(f"[WARN] No user-defined tables found in '{db_path}'. Skipping.")
         return
     
-    actions = load_input_values(db_path, table_name)
-    if not actions:
-        print(f"[INFO] No input_value entries found in '{db_path}'.")
-        return
+    actions_found = False  # Flag to check if any input_values are processed
+
+    for table_name in table_names:
+        actions = load_input_values(db_path, table_name)
+        if not actions:
+            print(f"[WARN] No input_value entries found in table '{table_name}'. Skipping.")
+            continue
+        
+        longest_input = get_longest_input(actions)
+        
+        if not longest_input or not longest_input["input_value"].strip():
+            print(f"[INFO] No valid input_value to write for table '{table_name}' in '{db_path}'. Skipping.")
+            continue
+        
+        db_dir = os.path.dirname(db_path)
+        
+        # Write the longest input to scratchpad.txt
+        write_to_scratchpad(db_dir, table_name, longest_input["input_value"])
+        actions_found = True
     
-    last_input = get_last_input(actions)
-    longest_input = get_longest_input(actions)
-    
-    db_dir = os.path.dirname(db_path)
-    
-    # To handle cases where last and longest inputs are the same
-    decisions_made = set()
-    
-    # Process Last Input
-    if last_input and last_input["input_value"]:
-        decision = prompt_user_decision(db_path, "last", last_input["input_value"])
-        if decision:
-            write_to_scratchpad(db_dir, last_input["input_value"])
-            decisions_made.add(last_input["id"])
-    
-    # Process Longest Input
-    if longest_input and longest_input["input_value"] and longest_input["id"] not in decisions_made:
-        decision = prompt_user_decision(db_path, "longest", longest_input["input_value"])
-        if decision:
-            write_to_scratchpad(db_dir, longest_input["input_value"])
-            decisions_made.add(longest_input["id"])
+    if not actions_found:
+        print(f"[INFO] No valid input_value entries were found and written to scratchpad.txt for '{db_path}'.")
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Filter inputs from SQLite databases and create scratchpad.txt based on user decisions."
+        description="Automatically generate 'scratchpad.txt' by selecting the longest input_value from all tables in SQLite databases."
     )
     parser.add_argument(
         "source_dir",
         type=str,
         help="Path to the source directory containing SQLite '.db' files."
     )
-    # The user mentioned a target directory in the initial command, but the description focuses on source.
-    # If target directory is needed for some reason, it can be added here.
-    # parser.add_argument(
-    #     "target_dir",
-    #     type=str,
-    #     help="Path to the target directory containing SQLite '.db' files."
-    # )
     
     args = parser.parse_args()
     source_dir = args.source_dir
@@ -196,5 +175,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# Removed logic unrelated to creating the scratchpad input
