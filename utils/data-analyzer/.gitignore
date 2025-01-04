@@ -2,3 +2,4 @@ results
 db
 __pycache__
 .env
+*.log
