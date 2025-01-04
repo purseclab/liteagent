@@ -126,7 +126,7 @@ def merge_consecutive_inputs(actions):
         merged.append(buffer_action)
     return merged
 
-def generate_commands(actions):
+def generate_commands(actions, site_url=None):
     """
     Given the final actions (merged if you like), produce a list of lines of code:
       "await page.goto('...')"
@@ -139,6 +139,9 @@ def generate_commands(actions):
     lines.append("from playwright.async_api import async_playwright, expect")
     lines.append("")
     lines.append("async def run_actions(page):")
+
+    if site_url:
+        lines.append(f"    await page.goto({f"https://{site_url}"!r})")
 
     current_url = None
     for a in actions:
@@ -156,14 +159,15 @@ def generate_commands(actions):
             if ("ant-input" in lowered or "input-search" in lowered or "affix-wrapper" in lowered) and " input" not in lowered:
                 sel += " input"
 
-        if url and url != current_url:
-            current_url = url
-            lines.append(f"    # ID {a_id}: navigate to {url}")
-            lines.append(f"    await page.goto({url!r})")
 
         if a_type == "click":
             lines.append(f"    # ID {a_id}: click => {sel}")
             lines.append(f"    await page.click({sel!r})")
+
+        # if i != 0 and url and url != current_url:
+        #     current_url = url
+        #     lines.append(f"    # ID {a_id}: navigate to {url}")
+        #     lines.append(f"    await page.goto({url!r})")
 
         elif a_type == "input":
             # Convert literal "\n" to actual newlines
@@ -182,7 +186,15 @@ def generate_commands(actions):
 
         elif a_type == "scroll":
             lines.append(f"    # ID {a_id}: scroll => {a['additional_info']}")
-            # parse or omit
+            scroll_info = a["xpath"]
+            x_val, y_val = "0", "0"
+            try:
+                parts = scroll_info.split(",")
+                x_val = parts[0].split(":")[1].strip()
+                y_val = parts[1].split(":")[1].strip()
+            except:
+                pass
+            lines.append(f"    await page.evaluate('window.scrollTo({x_val}, {y_val})')")
 
         else:
             lines.append(f"    # ID {a_id}: unhandled => {a_type}")
@@ -221,6 +233,12 @@ def main():
         for filename in files:
             if filename.endswith(".db"):
                 db_path = os.path.join(root, filename)
+                site_url = None
+                db_basename, _ = os.path.splitext(filename)
+                site_path = os.path.join(root, f"{db_basename}_site.txt")
+                if os.path.exists(site_path):
+                    with open(site_path, "r", encoding="utf-8") as sf:
+                        site_url = sf.read().strip()
                 db_basename, _ = os.path.splitext(filename)
                 out_script = os.path.join(root, f"{db_basename}_commands.py")
 
@@ -240,7 +258,7 @@ def main():
                 merged_actions = merge_consecutive_inputs(raw_actions)
 
                 # 4) Generate lines of code
-                lines = generate_commands(merged_actions)
+                lines = generate_commands(merged_actions, site_url)
 
                 # 5) Write them out
                 with open(out_script, "w", encoding="utf-8") as f:
