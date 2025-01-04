@@ -40,11 +40,11 @@ class WebArenaWebAutomation(WebAutomationBase):
             await self.write_task()
             await self.write_site()
             await self.initialize_webarena_payload()
+            self.start_screen_recording()
             await self.run_webarena()
             await asyncio.sleep(10)  # Necessary to wait for WebArena to spin up
 
             await self.setup_browser()
-            self.start_screen_recording()
             await self.setup_db()
             await self.initialize_event_capture()
         except AgentException as e:
