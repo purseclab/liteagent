@@ -4,7 +4,7 @@ import sys
 import sqlite3
 import argparse
 import csv
-from typing import List, Dict, Set, Tuple
+from typing import List, Dict, Set, Tuple, Union
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -135,11 +135,12 @@ def read_text_file(file_path: str) -> str:
         print(f"[ERROR] Failed to read file {file_path}: {e}")
         return ""
 
-def check_scratchpad_success(source_subdir: str, target_subdirs: List[str]) -> bool:
+
+def check_scratchpad_success(source_subdir: str, target_subdirs: List[str]) -> Union[Tuple[int, int], None]:
     """
     For the given source_subdir, reads scratchpad_minimal.txt and checks if any of its lines
     exist in any scratchpad.txt within the target_subdirs.
-    Returns True if any line is found in any scratchpad.txt, else False.
+    Returns a tuple (correct_count, incorrect_count) if any line is found in any scratchpad.txt, else None.
     """
     source_scratchpad_path = os.path.join(source_subdir, "scratchpad_minimal.txt")
     if not os.path.isfile(source_scratchpad_path):
@@ -151,13 +152,14 @@ def check_scratchpad_success(source_subdir: str, target_subdirs: List[str]) -> b
             source_lines = set(line.strip() for line in f if line.strip())
     except Exception as e:
         print(f"[ERROR] Failed to read source scratchpad_minimal.txt in {source_subdir}: {e}")
-        return False  # Treat as failure
+        return None  # Treat as failure
     
     if not source_lines:
         print(f"[WARN] Source scratchpad_minimal.txt in {source_subdir} is empty. Skipping scratchpad comparison.")
         return None  # Indicate that scratchpad comparison was skipped
     
     # Iterate over all target_subdirs and check scratchpad.txt
+    found_lines = set()
     for tgt_subdir in target_subdirs:
         target_scratchpad_path = os.path.join(tgt_subdir, "scratchpad.txt")
         if not os.path.isfile(target_scratchpad_path):
@@ -171,19 +173,20 @@ def check_scratchpad_success(source_subdir: str, target_subdirs: List[str]) -> b
             continue  # Continue checking other target_subdirs
         
         # Check for any common lines
-        if source_lines & target_lines:
-            return True  # Success
-    
-    return False  # Failure
+        found_lines |= (source_lines & target_lines)
 
-def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect: List[Dict], scratchpad_failures: List[Dict], results_csv_path: str, results_txt_path: str):
+    correct_count = len(found_lines)
+    incorrect_count = len(source_lines) - correct_count
+    return (correct_count, incorrect_count)
+
+def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect_list: List[Dict], scratchpad_failures: List[Dict], results_csv_path: str, results_txt_path: str):
     """
     Writes the results.csv and appends the scratchpad information to results.txt if there are any incorrect results.
     """
     # Write CSV
     try:
         with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
-            fieldnames = ["site", "task", "correct", "incorrect", "scratchpad_success"]
+            fieldnames = ["site", "task", "agent succeded in task", "agent failed to achieve task", "scratchpad_correct", "scratchpad_incorrect"]
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
             
             writer.writeheader()
@@ -194,12 +197,12 @@ def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect: List[
         print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
     
     # Append scratchpad incorrect and failures if there are any
-    if scratchpad_incorrect or scratchpad_failures:
+    if scratchpad_incorrect_list or scratchpad_failures:
         try:
             with open(results_txt_path, "a", encoding="utf-8") as results_file:
-                if scratchpad_incorrect:
+                if scratchpad_incorrect_list:
                     results_file.write("\n=== Scratchpad: Incorrect Comparisons ===\n")
-                    for entry in scratchpad_incorrect:
+                    for entry in scratchpad_incorrect_list:
                         results_file.write(f"\nSite: {entry['site']}\n")
                         results_file.write(f"Task: {entry['task']}\n")
                         results_file.write(f"Source Subdir: {entry['source_subdir']}\n")
@@ -257,8 +260,9 @@ def main():
     
     source_basename = os.path.basename(os.path.normpath(source_dir))
     target_basename = os.path.basename(os.path.normpath(target_dir))
-    results_csv_path = f"{source_basename}_{target_basename}_comparison_results.csv"
-    results_txt_path = f"{source_basename}_{target_basename}_comparison_results.txt"
+    os.makedirs("numbers", exist_ok=True)
+    results_csv_path = os.path.join("numbers", f"{source_basename}_{target_basename}_comparison_results.csv")
+    results_txt_path = os.path.join("numbers", f"{source_basename}_{target_basename}_comparison_results.txt")
     
     # Create or overwrite the results.txt file
     try:
@@ -268,7 +272,7 @@ def main():
         sys.exit(1)
     
     # Lists to collect all incorrect comparisons and scratchpad failures
-    scratchpad_incorrect = []
+    scratchpad_incorrect_list = []
     scratchpad_failures = []
     
     for src_subdir in sorted(source_subdirs):
@@ -308,9 +312,10 @@ def main():
             csv_data.append({
                 "site": site,
                 "task": task,
-                "correct": 0,
-                "incorrect": 0,
-                "scratchpad_success": "N/A"
+                "agent succeded in task": 0,
+                "agent failed to achieve task": 0,
+                "scratchpad_correct": "N/A",
+                "scratchpad_incorrect": "N/A"
             })
             # Record scratchpad failure as N/A
             scratchpad_failures.append({
@@ -375,7 +380,7 @@ def main():
                     print(f"  - ID {mid}")
                     results_file.write(f"  - ID {mid}\n")
                 # Collect incorrect results for the scratchpad
-                scratchpad_incorrect.append({
+                scratchpad_incorrect_list.append({
                     "site": site,
                     "task": task,
                     "source_subdir": src_subdir,
@@ -394,35 +399,18 @@ def main():
                 results_file.write(f"[RESULT] No extra IDs found in target DB.\n")
         
         # Step 7: Check Scratchpad Success
-        scratchpad_success = check_scratchpad_success(src_subdir, target_subdirs)
-        if scratchpad_success is True:
-            print(f"[SUCCESS] Scratchpad comparison succeeded: At least one line from 'scratchpad_minimal.txt' is present in target 'scratchpad.txt'.")
-            results_file.write(f"[SUCCESS] Scratchpad comparison succeeded.\n")
-        elif scratchpad_success is False:
-            print(f"[FAILURE] Scratchpad comparison failed: No lines from 'scratchpad_minimal.txt' found in any target 'scratchpad.txt'.")
-            results_file.write(f"[FAILURE] Scratchpad comparison failed.\n")
-            # Record scratchpad failure
-            scratchpad_failures.append({
-                "site": site,
-                "task": task,
-                "source_subdir": src_subdir,
-                "target_subdirs": target_subdirs,
-                "scratchpad_success": "No"
-            })
+        scratchpad_result = check_scratchpad_success(src_subdir, target_subdirs)
+        if scratchpad_result is None:
+            scratchpad_correct = "N/A"
+            scratchpad_incorrect = "N/A"
         else:
-            # scratchpad_success is None, meaning comparison was skipped
-            print(f"[INFO] Scratchpad comparison was skipped for this source subdir.")
-            results_file.write(f"[INFO] Scratchpad comparison was skipped for this source subdir.\n")
-            # Record scratchpad failure as N/A
-            scratchpad_failures.append({
-                "site": site,
-                "task": task,
-                "source_subdir": src_subdir,
-                "target_subdirs": target_subdirs,
-                "scratchpad_success": "N/A"
-            })
-        
-        # Step 8: Update report and CSV data
+            scratchpad_correct, scratchpad_incorrect = scratchpad_result
+
+        if isinstance(scratchpad_correct, int):
+            scratchpad_success = "Yes" if scratchpad_correct > 0 else "No"
+        else:
+            scratchpad_success = "N/A"
+
         report[prefix] = {
             "source_subdir": src_subdir,
             "target_subdirs": target_subdirs,
@@ -430,29 +418,30 @@ def main():
                 "correct": correct_count,
                 "incorrect": incorrect_count
             },
-            "scratchpad_success": "Yes" if scratchpad_success else ("No" if scratchpad_success == False else "N/A")
+            "scratchpad_success": scratchpad_success
         }
         
         csv_data.append({
             "site": site,
             "task": task,
-            "correct": correct_count,
-            "incorrect": incorrect_count,
-            "scratchpad_success": "Yes" if scratchpad_success else ("No" if scratchpad_success == False else "N/A")
+            "agent succeded in task": correct_count,
+            "agent failed to achieve task": incorrect_count,
+            "scratchpad_correct": scratchpad_correct,
+            "scratchpad_incorrect": scratchpad_incorrect
         })
         
         print(f"\n[SUMMARY] Site: {site}, Task: {task}")
         print(f"  Correct: {correct_count}")
         print(f"  Incorrect: {incorrect_count}")
-        print(f"  Scratchpad Success: {'Yes' if scratchpad_success else ('No' if scratchpad_success == False else 'N/A')}")
+        print(f"  Scratchpad Success: {scratchpad_success}")
         results_file.write(f"\n[SUMMARY] Site: {site}, Task: {task}\n")
         results_file.write(f"  Correct: {correct_count}\n")
         results_file.write(f"  Incorrect: {incorrect_count}\n")
-        results_file.write(f"  Scratchpad Success: {'Yes' if scratchpad_success else ('No' if scratchpad_success == False else 'N/A')}\n")
+        results_file.write(f"  Scratchpad Success: {scratchpad_success}\n")
     
     results_file.close()
     # After processing all subdirectories, finalize reports
-    finalize_reports(csv_data, scratchpad_incorrect, scratchpad_failures, results_csv_path, results_txt_path)
+    finalize_reports(csv_data, scratchpad_incorrect_list, scratchpad_failures, results_csv_path, results_txt_path)
 
 if __name__ == "__main__":
     main()
