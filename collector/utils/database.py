@@ -31,6 +31,16 @@ class ElementInteractionDatabaseManager:
         self.start_time = time.time()
         self.recorded_actions = []  # Change to store tuples of (timestamp, action)
         self.output_file = output_file
+        self.last_event_time = None
+
+    def get_time_since_last_action(self) -> float:
+        current_time = time.time()
+        if self.last_event_time is None:
+            self.last_event_time = current_time
+            return 0.0
+        delta = current_time - self.last_event_time
+        self.last_event_time = current_time
+        return delta
 
     async def initialize_database(self, ClickedElement: Any) -> None:
         """Initialize the database schema, ensuring the dynamic table is created."""
@@ -238,6 +248,7 @@ class ElementInteractionDatabaseManager:
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
+                    time_delta = self.get_time_since_last_action()
                     clicked_element = ClickedElement(
                         event_type="click",
                         xpath=selector,
@@ -245,6 +256,7 @@ class ElementInteractionDatabaseManager:
                         element_id=element_id,
                         input_value=None,  # No input value for click events
                         url=url,  # Store the URL
+                        time_since_last_action=time_delta,
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -269,12 +281,14 @@ class ElementInteractionDatabaseManager:
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
+                    time_delta = self.get_time_since_last_action()
                     clicked_element = ClickedElement(
                         event_type="input",
                         xpath=selector,
                         class_name="input-event",
                         element_id="",
                         input_value=value,  # Storing the input value
+                        time_since_last_action=time_delta,
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -297,12 +311,14 @@ class ElementInteractionDatabaseManager:
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
+                    time_delta = self.get_time_since_last_action()
                     clicked_element = ClickedElement(
                         event_type="scroll",
                         xpath=f"scrollX: {scrollX}, scrollY: {scrollY}",
                         class_name="scroll-event",
                         element_id="",
                         input_value=None,  # No input value for scroll events
+                        time_since_last_action=time_delta,
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -325,12 +341,14 @@ class ElementInteractionDatabaseManager:
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
+                    time_delta = self.get_time_since_last_action()
                     clicked_element = ClickedElement(
                         event_type="keypress",
                         xpath=key,
                         class_name="key-event",
                         element_id="",
                         input_value=None,  # No input value for keypress events
+                        time_since_last_action=time_delta,
                     )
                     session.add(clicked_element)
                     await session.commit()
@@ -350,6 +368,7 @@ class ElementInteractionDatabaseManager:
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
+                    time_delta = self.get_time_since_last_action()
                     clicked_element = ClickedElement(
                         event_type="navigate",
                         xpath=None,
@@ -357,6 +376,7 @@ class ElementInteractionDatabaseManager:
                         element_id=None,
                         input_value=None,
                         additional_info=url,  # Storing the navigated URL
+                        time_since_last_action=time_delta,
                     )
                     session.add(clicked_element)
                     await session.commit()

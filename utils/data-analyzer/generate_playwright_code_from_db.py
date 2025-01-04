@@ -28,7 +28,7 @@ def get_first_table_name(db_path: str) -> str:
 
 def load_actions_from_db(db_path: str, table_name: str):
     """
-    Loads actions (id, event_type, xpath, class_name, element_id, input_value, url, additional_info)
+    Loads actions (id, event_type, xpath, class_name, element_id, input_value, url, additional_info, time_since_last_action)
     from the table in ascending ID order.
     """
     conn = sqlite3.connect(db_path)
@@ -42,7 +42,8 @@ def load_actions_from_db(db_path: str, table_name: str):
             element_id,
             input_value,
             url,
-            additional_info
+            additional_info,
+            time_since_last_action
         FROM "{table_name}"
         ORDER BY id
     """
@@ -61,6 +62,7 @@ def load_actions_from_db(db_path: str, table_name: str):
             "input_value":    row[5] or "",
             "url":            row[6] or "",
             "additional_info":row[7] or "",
+            "time_since_last_action": row[8] or 0.0,
         })
     return actions
 
@@ -198,6 +200,10 @@ def generate_commands(actions, site_url=None):
 
         else:
             lines.append(f"    # ID {a_id}: unhandled => {a_type}")
+        
+        # Insert sleep based on time_since_last_action
+        if a.get("time_since_last_action", 0.0) > 0:
+            lines.append(f"    await asyncio.sleep({a['time_since_last_action']})")
 
     lines.append("")
     lines.append("async def main():")

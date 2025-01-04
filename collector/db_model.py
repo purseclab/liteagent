@@ -1,7 +1,7 @@
 import re
 from typing import Any
 
-from sqlalchemy import Column, Integer, Sequence, String, inspect
+from sqlalchemy import Column, Integer, Sequence, String, inspect, Float
 from sqlalchemy.ext.asyncio import AsyncEngine
 from sqlalchemy.orm import declarative_base
 
@@ -58,6 +58,7 @@ async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
             "input_value": Column(String(250), nullable=True),
             "url": Column(String(500), nullable=True),
             "additional_info": Column(String(500), nullable=True),
+            "time_since_last_action": Column(Float, nullable=True),
         },
     )
 
