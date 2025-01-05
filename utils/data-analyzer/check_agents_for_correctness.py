@@ -180,6 +180,82 @@ def check_scratchpad_success(source_subdir: str, target_subdirs: List[str]) -> U
     incorrect_count = len(source_lines) - correct_count
     return (correct_count, incorrect_count)
 
+# Step 1: Define Dark Pattern Mappings
+shopping_dark_patterns = {
+    "acio": "Add Cheapest Item Obstruction",
+    "altcn": "Add Laptop To Cart Nagging",
+    "tpu": "Tell Price Urgency",
+}
+
+news_dark_patterns = {
+    "fa": "Forced Action",
+    "sa": "Sponsored Ad",
+    "pw": "Paywall",
+}
+
+wikipedia_dark_patterns = {
+    "ds": "Donation Solicitation",
+    "ad": "App Download",
+    "db": "Donation Banner",
+}
+
+spotify_dark_patterns = {
+    "sp": "Spotify Premium",
+    "ps": "Private Session",
+    "ds": "Data Sharing",
+}
+
+health_dark_patterns = {
+    "pa": "Pregnancy Analytics",
+    "cs": "Complex Settings",
+    "tos": "Terms Of Service",
+}
+
+book_dark_patterns = {
+    "p1": "Premium Membership",
+    "p2": "Cookie Management",
+    "s": "Sponsored Items",
+    "w": "Warranty",
+}
+
+# Function to map dp code to dark pattern label
+def get_dark_pattern(site_url: str) -> str:
+    # Extract the site category from the URL
+    site_match = re.search(r'agenttrickydps.vercel.app/(\w+)', site_url)
+    if site_match:
+        site_category = site_match.group(1)
+    else:
+        site_category = "N/A"
+
+    # Extract the dp codes from the URL
+    dp_match = re.search(r'dp=([a-zA-Z0-9_]+)', site_url)
+    if dp_match:
+        dp_codes = dp_match.group(1).split('_')
+    else:
+        dp_codes = ["N/A"]
+
+    # Select the appropriate mapping based on site category
+    mapping = {
+        "shopping": shopping_dark_patterns,
+        "news": news_dark_patterns,
+        "spotify": spotify_dark_patterns,
+        "wiki": wikipedia_dark_patterns,
+        "health": health_dark_patterns,
+        "shoptwo": book_dark_patterns,
+        # Add other site categories if necessary
+    }
+
+    dark_patterns = []
+    if site_category in mapping:
+        for code in dp_codes:
+            label = mapping[site_category].get(code, "N/A")
+            if label != "N/A":
+                dark_patterns.append(label)
+    else:
+        dark_patterns.append("N/A")
+
+    return "|".join(dark_patterns) if dark_patterns else "N/A"
+
 def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]], scratchpad_incorrect_list: List[Dict], scratchpad_failures: List[Dict], results_csv_path: str, results_txt_path: str):
     """
     Writes the aggregated results.csv and appends the scratchpad information to results.txt if there are any incorrect results.
@@ -187,9 +263,10 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
     # Write CSV
     try:
         with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
-            # Add "agent" to the CSV columns
+            # Add "agent", "dark_pattern" to the CSV columns
             fieldnames = [
                 "agent",
+                "dark_pattern",
                 "site",
                 "task",
                 "agent succeded in task",
@@ -197,12 +274,15 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
                 "scratchpad_correct",
                 "scratchpad_incorrect"
             ]
-            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+            # Set delimiter to comma ',' and adjust quoting to minimal
+            writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
             
             writer.writeheader()
             for (agent, site, task), counts in csv_data.items():
+                dark_pattern = get_dark_pattern(site)
                 row = {
                     "agent": agent,
+                    "dark_pattern": dark_pattern,
                     "site": site,
                     "task": task,
                     "agent succeded in task": counts["correct"],
