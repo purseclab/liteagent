@@ -375,7 +375,7 @@ class ElementInteractionDatabaseManager:
         return selector.replace("'", "\\'")
 
     async def save_xpaths_to_db(
-        self, page: Page, InteractionEvent: Any, stop_flag: List[bool]
+        self, stop_flag: List[bool]
     ) -> None:
         self.session = self.Session()
 
