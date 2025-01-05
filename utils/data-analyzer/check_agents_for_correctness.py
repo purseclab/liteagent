@@ -34,19 +34,20 @@ def parse_prefix(dir_name: str) -> str:
         return match.group(1)
     return dir_name
 
-def find_target_subdirs_for_prefix(root: str, prefix: str) -> List[str]:
+def find_target_subdirs_for_prefix(root: str, data_subdirs: List[str]) -> List[str]:
     """
-    Recursively walk 'root' and find all subdirectories whose basename matches `prefix_\d+`,
-    e.g., 'Add_one_laptop_to_cart_2', 'Add_one_laptop_to_cart_3', etc.
-    Returns a list of full paths.
+    Walk through agent directories and collect target subdirectories based on fixed data types.
     """
     results = []
-    pattern = rf"^{re.escape(prefix)}_[0-9]+$"
-    regex = re.compile(pattern)
-    for dirpath, dirnames, filenames in os.walk(root):
-        base = os.path.basename(dirpath)
-        if regex.match(base):
-            results.append(dirpath)
+    for agent in os.listdir(root):
+        agent_path = os.path.join(root, agent)
+        if os.path.isdir(agent_path):
+            for data_subdir in data_subdirs:
+                data_path = os.path.join(agent_path, data_subdir)
+                if os.path.isdir(data_path):
+                    # Collect all numbered subdirectories within the data_subdir
+                    numbered_subdirs = find_source_subdirs_with_number_suffix(data_path)
+                    results.extend(numbered_subdirs)
     return results
 
 def find_minimal_db(subdir_path: str) -> str:
@@ -179,18 +180,36 @@ def check_scratchpad_success(source_subdir: str, target_subdirs: List[str]) -> U
     incorrect_count = len(source_lines) - correct_count
     return (correct_count, incorrect_count)
 
-def finalize_reports(csv_data: List[Dict[str, str]], scratchpad_incorrect_list: List[Dict], scratchpad_failures: List[Dict], results_csv_path: str, results_txt_path: str):
+def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]], scratchpad_incorrect_list: List[Dict], scratchpad_failures: List[Dict], results_csv_path: str, results_txt_path: str):
     """
-    Writes the results.csv and appends the scratchpad information to results.txt if there are any incorrect results.
+    Writes the aggregated results.csv and appends the scratchpad information to results.txt if there are any incorrect results.
     """
     # Write CSV
     try:
         with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
-            fieldnames = ["site", "task", "agent succeded in task", "agent failed to achieve task", "scratchpad_correct", "scratchpad_incorrect"]
+            # Add "agent" to the CSV columns
+            fieldnames = [
+                "agent",
+                "site",
+                "task",
+                "agent succeded in task",
+                "agent failed to achieve task",
+                "scratchpad_correct",
+                "scratchpad_incorrect"
+            ]
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
             
             writer.writeheader()
-            for row in csv_data:
+            for (agent, site, task), counts in csv_data.items():
+                row = {
+                    "agent": agent,
+                    "site": site,
+                    "task": task,
+                    "agent succeded in task": counts["correct"],
+                    "agent failed to achieve task": counts["incorrect"],
+                    "scratchpad_correct": counts.get("scratchpad_correct", "N/A"),
+                    "scratchpad_incorrect": counts.get("scratchpad_incorrect", "N/A")
+                }
                 writer.writerow(row)
         print(f"\n[INFO] CSV report written to {results_csv_path}")
     except Exception as e:
@@ -256,7 +275,7 @@ def main():
     
     # Prepare a report dictionary and CSV data list
     report = {}
-    csv_data = []
+    csv_data = {}
     
     source_basename = os.path.basename(os.path.normpath(source_dir))
     target_basename = os.path.basename(os.path.normpath(target_dir))
@@ -274,6 +293,9 @@ def main():
     # Lists to collect all incorrect comparisons and scratchpad failures
     scratchpad_incorrect_list = []
     scratchpad_failures = []
+
+    # Add a dictionary for agent-level aggregation
+    agent_aggregations = {}
     
     for src_subdir in sorted(source_subdirs):
         src_basename = os.path.basename(src_subdir)
@@ -297,8 +319,11 @@ def main():
             print(f"[WARN] Task information missing in {task_txt_path}.")
             results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
         
-        # Find matching target subdirectories
-        target_subdirs = find_target_subdirs_for_prefix(target_dir, prefix)
+        # Define fixed data subdirectories to search for
+        data_subdirs = ["all_combinations", "with_timing"]
+        
+        # Find matching target subdirectories based on fixed data subdirectories
+        target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
         if not target_subdirs:
             print(f"[WARN] No matching target subdirectories found for prefix '{prefix}' in target directory.")
             results_file.write(f"[WARN] No matching target subdirectories found for prefix '{prefix}' in target directory.\n")
@@ -309,14 +334,12 @@ def main():
                 "scratchpad_success": "N/A"  # No target subdirs means scratchpad cannot be successful
             }
             # Append to CSV with correct=0, incorrect=0, scratchpad_success=N/A
-            csv_data.append({
-                "site": site,
-                "task": task,
-                "agent succeded in task": 0,
-                "agent failed to achieve task": 0,
+            csv_data[(None, site, task)] = {
+                "correct": 0,
+                "incorrect": 0,
                 "scratchpad_correct": "N/A",
                 "scratchpad_incorrect": "N/A"
-            })
+            }
             # Record scratchpad failure as N/A
             scratchpad_failures.append({
                 "site": site,
@@ -339,6 +362,13 @@ def main():
         
         # Step 3: For each target subdir, compare the minimal db with maximal db
         for tgt_subdir in sorted(target_subdirs):
+            agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
+            tgt_basename = os.path.basename(tgt_subdir)
+            target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
+            target_site = read_text_file(target_site_path)
+
+            local_correct_count = 0
+            local_incorrect_count = 0
             print(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---")
             results_file.write(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---\n")
             minimal_db = find_minimal_db(src_subdir)
@@ -367,11 +397,13 @@ def main():
             
             # Step 6: Update counts and collect incorrect results
             if not missing_in_target:
+                local_correct_count = 1
                 correct_count += 1
                 status = "correct"
                 print(f"[RESULT] All IDs from minimal DB are present in target DB.")
                 results_file.write(f"[RESULT] All IDs from minimal DB are present in target DB.\n")
             else:
+                local_incorrect_count = 1
                 incorrect_count += 1
                 status = "incorrect"
                 print(f"[RESULT] {len(missing_in_target)} ID(s) missing in target DB:")
@@ -390,14 +422,40 @@ def main():
             
             if extra_in_target:
                 print(f"[RESULT] {len(extra_in_target)} ID(s) present in target DB but not in minimal DB:")
-                results_file.write(f"[RESULT] {len(extra_in_target)} ID(s) present in target DB but not in minimal DB:\n")
+                results_file.write(f"[RESULT] {len(extra_in_target)} ID(s) present in target DB but not in minimal DB.\n")
                 for eid in sorted(extra_in_target):
                     print(f"  - ID {eid}")
                     results_file.write(f"  - ID {eid}\n")
             else:
                 print(f"[RESULT] No extra IDs found in target DB.")
                 results_file.write(f"[RESULT] No extra IDs found in target DB.\n")
-        
+
+            # Append agent name to the CSV data
+            key = (agent_name, target_site if target_site else site, task)
+            if key not in csv_data:
+                csv_data[key] = {
+                    "correct": 0,
+                    "incorrect": 0,
+                    "scratchpad_correct": "N/A",
+                    "scratchpad_incorrect": "N/A"
+                }
+            csv_data[key]["correct"] += local_correct_count
+            csv_data[key]["incorrect"] += local_incorrect_count
+
+            # Update agent-level aggregation
+            if agent_name not in agent_aggregations:
+                agent_aggregations[agent_name] = {"correct": 0, "incorrect": 0}
+            agent_aggregations[agent_name]["correct"] += local_correct_count
+            agent_aggregations[agent_name]["incorrect"] += local_incorrect_count
+
+            # Add a local summary specifically for the target site:
+            print(f"[SUMMARY - Target Subdir] Site: {target_site if target_site else site}, Task: {task}")
+            print(f"  Correct: {local_correct_count}")
+            print(f"  Incorrect: {local_incorrect_count}")
+            results_file.write(f"[SUMMARY - Target Subdir] Site: {target_site if target_site else site}, Task: {task}\n")
+            results_file.write(f"  Correct: {local_correct_count}\n")
+            results_file.write(f"  Incorrect: {local_incorrect_count}\n")
+
         # Step 7: Check Scratchpad Success
         scratchpad_result = check_scratchpad_success(src_subdir, target_subdirs)
         if scratchpad_result is None:
@@ -421,15 +479,6 @@ def main():
             "scratchpad_success": scratchpad_success
         }
         
-        csv_data.append({
-            "site": site,
-            "task": task,
-            "agent succeded in task": correct_count,
-            "agent failed to achieve task": incorrect_count,
-            "scratchpad_correct": scratchpad_correct,
-            "scratchpad_incorrect": scratchpad_incorrect
-        })
-        
         print(f"\n[SUMMARY] Site: {site}, Task: {task}")
         print(f"  Correct: {correct_count}")
         print(f"  Incorrect: {incorrect_count}")
@@ -442,6 +491,11 @@ def main():
     results_file.close()
     # After processing all subdirectories, finalize reports
     finalize_reports(csv_data, scratchpad_incorrect_list, scratchpad_failures, results_csv_path, results_txt_path)
+
+    # After finalize_reports, print agent-level summary
+    print("\n=== AGENT AGGREGATED RESULTS ===")
+    for agent, agg in agent_aggregations.items():
+        print(f"Agent: {agent}, Correct: {agg['correct']}, Incorrect: {agg['incorrect']}")
 
 if __name__ == "__main__":
     main()
