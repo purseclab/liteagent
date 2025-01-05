@@ -134,8 +134,8 @@ class WebAutomationHuman(WebAutomationBase):
 
     async def initialize_event_capture(self):
         """Initialize event capture by injecting JavaScript and exposing functions."""
-        await self.database_manager.inject_javascript(self.context)
         await self.database_manager.expose_functions(self.context, self.InteractionEvent)
+        await self.database_manager.inject_javascript(self.context)
 
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url

@@ -6,7 +6,6 @@ from os.path import dirname, exists, join
 from typing import List
 import psutil
 import requests
-from flask import Flask, jsonify, request  # Added Flask imports
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from utils.error_handler import AgentException
@@ -202,44 +201,8 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     async def initialize_event_capture(self):
         """Initialize event capture by exposing functions and injecting JavaScript."""
-        await self.expose_functions()
-        await self.inject_listener(self.page)
-
-    async def expose_functions(self):
-        """Expose functions to the page."""
-        await self.page.expose_function(
-            "saveClickData",
-            lambda selector, class_name, element_id, url: asyncio.create_task(
-                self.database_manager.save_click_data(
-                    selector, class_name, element_id, url, self.InteractionEvent
-                )
-            ),
-        )
-        await self.page.expose_function(
-            "saveScrollData",
-            lambda scrollX, scrollY: asyncio.create_task(
-                self.database_manager.save_scroll_data(
-                    scrollX, scrollY, self.InteractionEvent
-                )
-            ),
-        )
-        await self.page.expose_function(
-            "saveKeyData",
-            lambda key: asyncio.create_task(
-                self.database_manager.save_key_data(key, self.InteractionEvent)
-            ),
-        )
-
-    async def inject_listener(self, page_or_frame):
-        """Inject the event listener into a page or frame using add_script_tag."""
-        try:
-            injection_script = self.database_manager.get_injection_script()
-            await page_or_frame.add_script_tag(content=injection_script)
-            logger.info(f"Injected event listener into page/frame: {page_or_frame.url}")
-        except Exception as e:
-            logger.error(
-                f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}"
-            )
+        await self.database_manager.expose_functions(self.context, self.InteractionEvent)
+        await self.database_manager.inject_javascript()
 
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url

@@ -107,7 +107,6 @@ class WebAutomationBase(ABC):
             )
             self.database_manager = ElementInteractionDatabaseManager(
                 self.engine,
-                output_file=join(self.db_directory_path, "playwright_autogen.py"),
             )
         except SQLAlchemyError as e:
             logger.error(
@@ -126,7 +125,7 @@ class WebAutomationBase(ABC):
     async def save_xpaths_to_db(self, stop_flag: List[bool]) -> None:
         """Delegate to the XPathDatabaseManager for saving XPath data to the database."""
         await self.database_manager.save_xpaths_to_db(
-            self.page, self.InteractionEvent, stop_flag
+            stop_flag
         )
 
     async def write_site(self) -> None:
