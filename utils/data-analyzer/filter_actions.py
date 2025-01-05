@@ -242,49 +242,6 @@ async def run_playwright_action(page: Page, method_name: str, args_str: str):
     else:
         print(f"[WARN] Unrecognized method '{method_name}', skipping actual run.")
 
-async def run_expect_assertion(page: Page, target_str: str, method_name: str, args_str: str):
-    """
-    Parse arguments safely and call recognized expect methods.
-    """
-    try:
-        # Safely evaluate the target string to get the Locator object
-        # WARNING: Using eval can be dangerous; ensure target_str is safe
-        target = eval(target_str, {"__builtins__": {}, "page": page})
-    except Exception as e:
-        print(f"[WARN] Failed to evaluate target '{target_str}': {e}")
-        raise
-
-    try:
-        # Safely parse arguments using ast.literal_eval
-        call_args = ast.literal_eval(f"({args_str})")
-    except Exception as e:
-        print(f"[WARN] Failed to parse arguments '{args_str}': {e}")
-        call_args = ()
-
-    if not isinstance(call_args, tuple):
-        call_args = (call_args,)
-
-    # Mapping of method names to Playwright expect methods
-    expect_mapping = {
-        "to_have_url": lambda: expect(page).to_have_url(*call_args),
-        "to_have_title": lambda: expect(page).to_have_title(*call_args),
-        "to_have_text": lambda: expect(target).to_have_text(*call_args),
-        "to_have_selector": lambda: expect(target).to_have_selector(*call_args),
-        # Add more expect methods as needed
-    }
-
-    if method_name in expect_mapping:
-        try:
-            await expect_mapping[method_name]()
-        except AssertionError as e:
-            print(f"[WARN] Assertion failed for expect.{method_name} with args {call_args}: {e}")
-            raise  # Re-raise to notify replay mechanism
-        except Exception as e:
-            print(f"[WARN] Error executing expect.{method_name} with args {call_args}: {e}")
-            raise  # Re-raise to notify replay mechanism
-    else:
-        print(f"[WARN] Unrecognized expect method '{method_name}', skipping actual run.")
-
 async def process_commands_file(commands_file: str, browser, session: PromptSession):
     """
     Process a single '_commands.py' file:
@@ -324,10 +281,22 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
     with open(commands_file, "r", encoding="utf-8") as f:
         lines = f.readlines()
 
+    # Read site URL from <db_basename>_site.txt
+    dir_name = os.path.dirname(db_path)
+    filename = os.path.basename(db_path)
+    db_basename, _ = os.path.splitext(filename)
+    site_path = os.path.join(dir_name, f"{db_basename}_site.txt")
+    site_url = None
+    if os.path.exists(site_path):
+        with open(site_path, "r", encoding="utf-8") as sf:
+            site_url = sf.read().strip()
+
     # Initialize Playwright page
     context = await browser.new_context()
     context.set_default_timeout(1000)
     page = await context.new_page()
+    if site_url:
+        await page.goto(f"https://{site_url}")
 
     idx = 0
     while idx < len(lines):
@@ -462,7 +431,6 @@ def main():
 
     # Initialize PromptSession
     session = PromptSession()
-
     # Use patch_stdout to prevent print statements from interfering with prompts
     with patch_stdout():
         asyncio.run(main_async(source_dir))
