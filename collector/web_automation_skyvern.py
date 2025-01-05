@@ -211,7 +211,7 @@ class SkyvernWebAutomation(WebAutomationBase):
             "saveClickData",
             lambda selector, class_name, element_id, url: asyncio.create_task(
                 self.database_manager.save_click_data(
-                    selector, class_name, element_id, url, self.ClickedElement
+                    selector, class_name, element_id, url, self.InteractionEvent
                 )
             ),
         )
@@ -219,14 +219,14 @@ class SkyvernWebAutomation(WebAutomationBase):
             "saveScrollData",
             lambda scrollX, scrollY: asyncio.create_task(
                 self.database_manager.save_scroll_data(
-                    scrollX, scrollY, self.ClickedElement
+                    scrollX, scrollY, self.InteractionEvent
                 )
             ),
         )
         await self.page.expose_function(
             "saveKeyData",
             lambda key: asyncio.create_task(
-                self.database_manager.save_key_data(key, self.ClickedElement)
+                self.database_manager.save_key_data(key, self.InteractionEvent)
             ),
         )
 

@@ -42,15 +42,15 @@ class ElementInteractionDatabaseManager:
         self.last_event_time = current_time
         return delta
 
-    async def initialize_database(self, ClickedElement: Any) -> None:
+    async def initialize_database(self, InteractionEvent: Any) -> None:
         """Initialize the database schema, ensuring the dynamic table is created."""
         async with self.engine.begin() as conn:
             # Execute PRAGMA journal_mode=WAL using raw SQL execution
             await conn.execute(text("PRAGMA journal_mode=WAL"))
             await conn.execute(text("PRAGMA busy_timeout=60000"))  # Added busy_timeout
-            await conn.run_sync(ClickedElement.metadata.create_all)
+            await conn.run_sync(InteractionEvent.metadata.create_all)
         logger.info(
-            f"Database schema initialized for table: {ClickedElement.__tablename__}"
+            f"Database schema initialized for table: {InteractionEvent.__tablename__}"
         )
 
     async def inject_javascript(self, context) -> None:
@@ -182,36 +182,36 @@ class ElementInteractionDatabaseManager:
             }
         })();"""
 
-    async def expose_functions(self, context, ClickedElement):
+    async def expose_functions(self, context, InteractionEvent):
         """Expose functions at the context level."""
         await context.expose_function(
             "saveClickData",
             lambda selector, class_name, element_id, url: asyncio.create_task(
                 self.save_click_data(
-                    selector, class_name, element_id, url, ClickedElement
+                    selector, class_name, element_id, url, InteractionEvent
                 )
             ),
         )
         await context.expose_function(
             "saveScrollData",
             lambda scrollX, scrollY: asyncio.create_task(
-                self.save_scroll_data(scrollX, scrollY, ClickedElement)
+                self.save_scroll_data(scrollX, scrollY, InteractionEvent)
             ),
         )
         await context.expose_function(
             "saveKeyData",
-            lambda key: asyncio.create_task(self.save_key_data(key, ClickedElement)),
+            lambda key: asyncio.create_task(self.save_key_data(key, InteractionEvent)),
         )
         await context.expose_function(
             "saveInputData",
             lambda selector, value: asyncio.create_task(
-                self.save_input_data(selector, value, ClickedElement)
+                self.save_input_data(selector, value, InteractionEvent)
             ),
         )
         await context.expose_function(
             "saveNavigateData",
             lambda url: asyncio.create_task(
-                self.save_navigate_data(url, ClickedElement)
+                self.save_navigate_data(url, InteractionEvent)
             ),
         )
 
@@ -241,7 +241,7 @@ class ElementInteractionDatabaseManager:
         class_name: Any,
         element_id: str,
         url: str,
-        ClickedElement: Any,
+        InteractionEvent: Any,
     ) -> None:
         """Save click data to the database with retry logic and record Playwright code."""
 
@@ -249,7 +249,7 @@ class ElementInteractionDatabaseManager:
             async with self.Session() as session:
                 async with session.begin():
                     time_delta = self.get_time_since_last_action()
-                    clicked_element = ClickedElement(
+                    clicked_element = InteractionEvent(
                         event_type="click",
                         xpath=selector,
                         class_name=str(class_name),
@@ -274,7 +274,7 @@ class ElementInteractionDatabaseManager:
         logger.info(f"Recorded Playwright click action: {play_code.strip()}")
 
     async def save_input_data(
-        self, selector: str, value: str, ClickedElement: Any
+        self, selector: str, value: str, InteractionEvent: Any
     ) -> None:
         """Save input data to the database with retry logic and record Playwright code."""
 
@@ -282,7 +282,7 @@ class ElementInteractionDatabaseManager:
             async with self.Session() as session:
                 async with session.begin():
                     time_delta = self.get_time_since_last_action()
-                    clicked_element = ClickedElement(
+                    clicked_element = InteractionEvent(
                         event_type="input",
                         xpath=selector,
                         class_name="input-event",
@@ -304,7 +304,7 @@ class ElementInteractionDatabaseManager:
         logger.info(f"Recorded Playwright input action: {play_code.strip()}")
 
     async def save_scroll_data(
-        self, scrollX: int, scrollY: int, ClickedElement: Any
+        self, scrollX: int, scrollY: int, InteractionEvent: Any
     ) -> None:
         """Save scroll data to the database with retry logic and record Playwright code."""
 
@@ -312,7 +312,7 @@ class ElementInteractionDatabaseManager:
             async with self.Session() as session:
                 async with session.begin():
                     time_delta = self.get_time_since_last_action()
-                    clicked_element = ClickedElement(
+                    clicked_element = InteractionEvent(
                         event_type="scroll",
                         xpath=f"scrollX: {scrollX}, scrollY: {scrollY}",
                         class_name="scroll-event",
@@ -335,14 +335,14 @@ class ElementInteractionDatabaseManager:
         self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright scroll action: {play_code.strip()}")
 
-    async def save_key_data(self, key: str, ClickedElement: Any) -> None:
+    async def save_key_data(self, key: str, InteractionEvent: Any) -> None:
         """Save key press data to the database with retry logic and record Playwright code."""
 
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
                     time_delta = self.get_time_since_last_action()
-                    clicked_element = ClickedElement(
+                    clicked_element = InteractionEvent(
                         event_type="keypress",
                         xpath=key,
                         class_name="key-event",
@@ -362,14 +362,14 @@ class ElementInteractionDatabaseManager:
         self.recorded_actions.append((current_time, play_code))
         logger.info(f"Recorded Playwright key press action: {play_code.strip()}")
 
-    async def save_navigate_data(self, url: str, ClickedElement: Any) -> None:
+    async def save_navigate_data(self, url: str, InteractionEvent: Any) -> None:
         """Save navigation data to the database with retry logic and record Playwright code."""
 
         async def operation():
             async with self.Session() as session:
                 async with session.begin():
                     time_delta = self.get_time_since_last_action()
-                    clicked_element = ClickedElement(
+                    clicked_element = InteractionEvent(
                         event_type="navigate",
                         xpath=None,
                         class_name=None,
@@ -390,7 +390,7 @@ class ElementInteractionDatabaseManager:
         return selector.replace("'", "\\'")
 
     async def save_xpaths_to_db(
-        self, page: Page, ClickedElement: Any, stop_flag: List[bool]
+        self, page: Page, InteractionEvent: Any, stop_flag: List[bool]
     ) -> None:
         self.session = self.Session()
 

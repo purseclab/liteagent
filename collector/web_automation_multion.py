@@ -148,7 +148,7 @@ class MultiOnExtensionWebAutomation(WebAutomationBase):
     async def initialize_event_capture(self):
         """Initialize event capture by injecting JavaScript and exposing functions."""
         await self.database_manager.inject_javascript(self.context)
-        await self.database_manager.expose_functions(self.context, self.ClickedElement)
+        await self.database_manager.expose_functions(self.context, self.InteractionEvent)
 
     async def close_extra_pages(self, page):
         """Close any newly opened page that is not needed."""

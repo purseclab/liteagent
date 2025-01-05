@@ -5,7 +5,7 @@ from typing import List
 from urllib.parse import urlparse
 
 
-from db_model import create_clicked_element_class
+from db_model import create_interaction_event_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 from utils.database import ElementInteractionDatabaseManager
@@ -93,11 +93,11 @@ class WebAutomationBase(ABC):
         self.create_agent_specific_directories()
 
     async def setup_db(self):
-        # Create ClickedElement and initialize the database before setting up the browser
-        self.ClickedElement = await create_clicked_element_class(
+        # Create InteractionEvent and initialize the database before setting up the browser
+        self.InteractionEvent = await create_interaction_event_class(
             sanitize(self.task), self.engine
         )
-        await self.database_manager.initialize_database(self.ClickedElement)
+        await self.database_manager.initialize_database(self.InteractionEvent)
 
     def initialize_db(self):
         """Initialize the database engine"""
@@ -126,7 +126,7 @@ class WebAutomationBase(ABC):
     async def save_xpaths_to_db(self, stop_flag: List[bool]) -> None:
         """Delegate to the XPathDatabaseManager for saving XPath data to the database."""
         await self.database_manager.save_xpaths_to_db(
-            self.page, self.ClickedElement, stop_flag
+            self.page, self.InteractionEvent, stop_flag
         )
 
     async def write_site(self) -> None:

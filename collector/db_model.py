@@ -8,9 +8,9 @@ from sqlalchemy.orm import declarative_base
 Base = declarative_base()
 
 
-async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
+async def create_interaction_event_class(task: str, engine: AsyncEngine) -> Any:
     """
-    Dynamically creates a ClickedElement ORM class based on the provided task name.
+    Dynamically creates a InteractionEvent ORM class based on the provided task name.
     Adds an additional 'input_value' column to store input data.
 
     Args:
@@ -18,7 +18,7 @@ async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
         engine (AsyncEngine): The SQLAlchemy asynchronous engine.
 
     Returns:
-        Any: The dynamically created ClickedElement class.
+        Any: The dynamically created InteractionEvent class.
     """
     # Sanitize the task name to create a valid table name
     task = re.sub(r"[^\w\s-]", "_", task.strip())
@@ -42,9 +42,9 @@ async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
         counter += 1
 
     # Dynamically create a class with a unique name based on the task
-    class_name = f"ClickedElement_{task}"
+    class_name = f"InteractionEvent_{task}"
 
-    ClickedElement = type(
+    InteractionEvent = type(
         class_name,
         (Base,),
         {
@@ -64,6 +64,6 @@ async def create_clicked_element_class(task: str, engine: AsyncEngine) -> Any:
 
     # Ensure the table is created
     async with engine.begin() as conn:
-        await conn.run_sync(ClickedElement.metadata.create_all)
+        await conn.run_sync(InteractionEvent.metadata.create_all)
 
-    return ClickedElement
+    return InteractionEvent
