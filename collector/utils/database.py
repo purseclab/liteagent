@@ -54,7 +54,7 @@ class ElementInteractionDatabaseManager:
         """Inject JavaScript into the browser context to capture events."""
         await context.add_init_script(self.get_injection_script())
 
-    # TODO Move this into its own function
+    # TODO Move this into its own file
     @staticmethod
     def get_injection_script():
         """Return the JavaScript code to inject into pages."""
