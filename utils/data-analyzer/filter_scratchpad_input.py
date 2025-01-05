@@ -100,7 +100,6 @@ def write_to_scratchpad(db_dir: str, table_name: str, input_value: str):
     # Write the new input_value to scratchpad.txt
     try:
         with open(scratchpad_path, "w", encoding="utf-8") as f:
-            f.write(f"=== Table: {table_name} ===\n")
             f.write(input_value + "\n")
         print(f"[INFO] Written to scratchpad: {scratchpad_path}")
     except Exception as e:
