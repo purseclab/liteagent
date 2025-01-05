@@ -33,20 +33,43 @@ def load_actions_from_db(db_path: str, table_name: str):
     """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
-    query = f"""
-        SELECT
-            id,
-            event_type,
-            xpath,
-            class_name,
-            element_id,
-            input_value,
-            url,
-            additional_info,
-            time_since_last_action
-        FROM "{table_name}"
-        ORDER BY id
-    """
+    
+    # Check if 'time_since_last_action' column exists
+    cursor.execute(f"PRAGMA table_info({table_name})")
+    columns = [info[1] for info in cursor.fetchall()]
+    has_time_since = 'time_since_last_action' in columns
+
+    # Adjust SELECT query based on column existence
+    if has_time_since:
+        query = f"""
+            SELECT
+                id,
+                event_type,
+                xpath,
+                class_name,
+                element_id,
+                input_value,
+                url,
+                additional_info,
+                time_since_last_action
+            FROM "{table_name}"
+            ORDER BY id
+        """
+    else:
+        query = f"""
+            SELECT
+                id,
+                event_type,
+                xpath,
+                class_name,
+                element_id,
+                input_value,
+                url,
+                additional_info
+            FROM "{table_name}"
+            ORDER BY id
+        """
+
     cursor.execute(query)
     rows = cursor.fetchall()
     conn.close()
@@ -62,7 +85,7 @@ def load_actions_from_db(db_path: str, table_name: str):
             "input_value":    row[5] or "",
             "url":            row[6] or "",
             "additional_info":row[7] or "",
-            "time_since_last_action": row[8] or 0.0,
+            "time_since_last_action": row[8] if has_time_since else 0.0,
         })
     return actions
 
