@@ -1,7 +1,4 @@
 import os
-import re
-import sys
-import stat
 import sqlite3
 import argparse
 
