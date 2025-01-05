@@ -19,7 +19,7 @@ def download_file(s3, bucket_name, file_name, local_file_path):
         return f"Failed to download {file_name}: {e}"
 
 
-def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
+def download_files_from_bucket(bucket_name, download_dir, prefix=None, max_workers=32):
     s3 = boto3.client("s3")
 
     try:
@@ -28,7 +28,10 @@ def download_files_from_bucket(bucket_name, download_dir, max_workers=32):
 
         # Use paginator to list all objects in the S3 bucket
         paginator = s3.get_paginator("list_objects_v2")
-        pages = paginator.paginate(Bucket=bucket_name)
+        if prefix:
+            pages = paginator.paginate(Bucket=bucket_name, Prefix=prefix)
+        else:
+            pages = paginator.paginate(Bucket=bucket_name)
 
         # Prepare a list to hold all the objects
         all_objects = []
@@ -75,11 +78,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Download all files from the S3 bucket."
     )
-    # Removed agent_type argument
+    parser.add_argument(
+        "--prefix",
+        type=str,
+        help="Specify the directory prefix within the S3 bucket to download",
+    )
     args = parser.parse_args()
 
     bucket_name = "agent-runner-results"
+    prefix = args.prefix
     now = datetime.datetime.now()
-    download_dir = f"downloads/all_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
+    download_dir = f"downloads/{prefix}_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}" if prefix else f"downloads/all_{now.strftime('%m-%d-%Y')}_{now.strftime('%H%M%S')}"
 
-    download_files_from_bucket(bucket_name, download_dir)
+    download_files_from_bucket(bucket_name, download_dir, prefix)
