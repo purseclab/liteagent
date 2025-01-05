@@ -48,9 +48,9 @@ class WebAutomationHuman(WebAutomationBase):
             await self.write_task()
             await self.write_site()
             await self.setup_browser()
-            self.start_screen_recording()
             await self.setup_db()
             await self.initialize_event_capture()
+            self.start_screen_recording()
             await self.open_site(self.original_site)
             await self.scrape_with_scrapy(0, self.original_site)
         except AgentException as e:
@@ -131,11 +131,6 @@ class WebAutomationHuman(WebAutomationBase):
             self.monitor_page_loads(stop_flag),
             self.save_xpaths_to_db(stop_flag),
         ]
-
-    async def initialize_event_capture(self):
-        """Initialize event capture by injecting JavaScript and exposing functions."""
-        await self.database_manager.expose_functions(self.context, self.InteractionEvent)
-        await self.database_manager.inject_javascript(self.context)
 
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url

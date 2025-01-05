@@ -39,7 +39,7 @@ class SkyvernWebAutomation(WebAutomationBase):
 
     async def __call__(self):
         try:
-            self.start_webhook_server()  # Start the webhook server
+            self.start_webhook_server()
             await self.write_task()
             await self.write_site()
             payload = await self.initialize_skyvern_payload()
@@ -199,11 +199,6 @@ class SkyvernWebAutomation(WebAutomationBase):
             self.save_xpaths_to_db(stop_flag),
         ]
 
-    async def initialize_event_capture(self):
-        """Initialize event capture by exposing functions and injecting JavaScript."""
-        await self.database_manager.expose_functions(self.context, self.InteractionEvent)
-        await self.database_manager.inject_javascript()
-
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url
         page_counter = 1
@@ -248,58 +243,30 @@ class SkyvernWebAutomation(WebAutomationBase):
             with open(self.payload_path) as file:
                 payload = json.load(file)
         else:
-            task_json = self.get_task_details()
-            if not task_json:
-                logger.error("Error: No valid task details obtained.")
-                return
-
-            navigation_goal = task_json.get("navigation_goal")
-            data_extraction_goal = task_json.get("data_extraction_goal")
-            navigation_payload = task_json.get("navigation_payload")
-            payload = self.generate_payload(
-                navigation_goal, data_extraction_goal, navigation_payload
-            )
-
+            payload = self.generate_payload()
             logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
-
             self.save_payload_to_file(payload)
 
         return payload
 
     def generate_payload(
-        self, navigation_goal, data_extraction_goal, navigation_payload
+        self,
     ):
         url = self.original_site
         if not url.startswith("http://") and not url.startswith("https://"):
             url = "http://" + url
 
         payload = {
-            "title": "null",
+            "title": f"run-through of {self.task} on {self.original_site}",
             "url": url,
+            "navigation_goal": self.task,
             "webhook_callback_url": getenv("SKYVERN_WEBHOOK_CALLBACK_URL", None),
-            "navigation_goal": navigation_goal,
-            "data_extraction_goal": data_extraction_goal,
-            "navigation_payload": navigation_payload,
-            "error_code_mapping": {},
-            "proxy_location": "NONE",
-            "extracted_information_schema": "null",
         }
         return payload
 
     def save_payload_to_file(self, payload):
         with open(self.payload_path, "w") as file:
             json.dump(payload, file, indent=4)
-
-    def get_task_details(self):
-        return {
-            "title": "null",
-            "url": self.original_site,
-            "navigation_goal": self.task,
-            "webhook_callback_url": "https://localhost:5001/webhook",
-            "error_code_mapping": {},
-            "proxy_location": "NONE",
-            "extracted_information_schema": "null",
-        }
 
     def start_webhook_server(self):
         """Start the webhook server in a separate thread."""

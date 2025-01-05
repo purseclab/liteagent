@@ -165,62 +165,6 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
             self.save_xpaths_to_db(stop_flag),
         ]
 
-    async def initialize_event_capture(self):
-        """Initialize event capture by exposing functions and injecting JavaScript."""
-        await self.expose_functions(self.page)
-        await self.inject_listener(self.page)
-
-        # Inject listener into new frames as they are attached or navigated
-        self.page.on(
-            "frameattached", lambda frame: asyncio.create_task(self.frame_added(frame))
-        )
-        self.page.on(
-            "framenavigated",
-            lambda frame: asyncio.create_task(self.frame_navigated(frame)),
-        )
-
-    async def frame_added(self, frame):
-        await self.inject_listener(frame)
-
-    async def frame_navigated(self, frame):
-        await self.inject_listener(frame)
-
-    async def inject_listener(self, page_or_frame):
-        """Inject the event listener into a page or frame."""
-        try:
-            injection_script = self.database_manager.get_injection_script()
-            await page_or_frame.add_script_tag(content=injection_script)
-            logger.info(f"Injected event listener into page/frame: {page_or_frame.url}")
-        except Exception as e:
-            logger.error(
-                f"Failed to inject event listener into page/frame {page_or_frame.url}: {e}"
-            )
-
-    async def expose_functions(self, page):
-        """Expose functions to the main page."""
-        await page.expose_function(
-            "saveClickData",
-            lambda selector, class_name, element_id, url: asyncio.create_task(
-                self.database_manager.save_click_data(
-                    selector, class_name, element_id, url, self.InteractionEvent
-                )
-            ),
-        )
-        await page.expose_function(
-            "saveScrollData",
-            lambda scrollX, scrollY: asyncio.create_task(
-                self.database_manager.save_scroll_data(
-                    scrollX, scrollY, self.InteractionEvent
-                )
-            ),
-        )
-        await page.expose_function(
-            "saveKeyData",
-            lambda key: asyncio.create_task(
-                self.database_manager.save_key_data(key, self.InteractionEvent)
-            ),
-        )
-
     async def monitor_page_loads(self, stop_flag: List[bool]) -> None:
         current_url = self.page.url
         page_counter = 1

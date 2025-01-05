@@ -122,6 +122,11 @@ class WebAutomationBase(ABC):
             )
             raise
 
+    async def initialize_event_capture(self):
+        """Initialize event capture by exposing functions and injecting JavaScript."""
+        await self.database_manager.expose_functions(self.context, self.InteractionEvent)
+        await self.database_manager.inject_javascript(self.page, self.context)
+        
     async def save_xpaths_to_db(self, stop_flag: List[bool]) -> None:
         """Delegate to the XPathDatabaseManager for saving XPath data to the database."""
         await self.database_manager.save_xpaths_to_db(

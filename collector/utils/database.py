@@ -50,13 +50,47 @@ class ElementInteractionDatabaseManager:
             f"Database schema initialized for table: {InteractionEvent.__tablename__}"
         )
 
-    async def inject_javascript(self, context) -> None:
+    async def inject_javascript(self, page, context) -> None:
         """Inject JavaScript into the browser context to capture events."""
+        await page.evaluate(self.get_injection_script())  # To log the events of the first page that has already loaded
         await context.add_init_script(self.get_injection_script())
+
+    async def expose_functions(self, context, InteractionEvent):
+        """Expose functions at the context level."""
+        await context.expose_function(
+            "saveClickData",
+            lambda selector, class_name, element_id, url: asyncio.create_task(
+                self.save_click_data(
+                    selector, class_name, element_id, url, InteractionEvent
+                )
+            ),
+        )
+        await context.expose_function(
+            "saveScrollData",
+            lambda scrollX, scrollY: asyncio.create_task(
+                self.save_scroll_data(scrollX, scrollY, InteractionEvent)
+            ),
+        )
+        await context.expose_function(
+            "saveKeyData",
+            lambda key: asyncio.create_task(self.save_key_data(key, InteractionEvent)),
+        )
+        await context.expose_function(
+            "saveInputData",
+            lambda selector, value: asyncio.create_task(
+                self.save_input_data(selector, value, InteractionEvent)
+            ),
+        )
+        await context.expose_function(
+            "saveNavigateData",
+            lambda url: asyncio.create_task(
+                self.save_navigate_data(url, InteractionEvent)
+            ),
+        )
 
     @staticmethod
     def get_injection_script():
-        """Return the JavaScript code to inject into pages."""
+        """Return the JavaScript code to inject into a page or context."""
         return """(function() {
             console.log('Injecting event listener JavaScript.');
 
@@ -171,39 +205,6 @@ class ElementInteractionDatabaseManager:
                 await window.saveNavigateData(url);
             });
         })();"""
-
-    async def expose_functions(self, context, InteractionEvent):
-        """Expose functions at the context level."""
-        await context.expose_function(
-            "saveClickData",
-            lambda selector, class_name, element_id, url: asyncio.create_task(
-                self.save_click_data(
-                    selector, class_name, element_id, url, InteractionEvent
-                )
-            ),
-        )
-        await context.expose_function(
-            "saveScrollData",
-            lambda scrollX, scrollY: asyncio.create_task(
-                self.save_scroll_data(scrollX, scrollY, InteractionEvent)
-            ),
-        )
-        await context.expose_function(
-            "saveKeyData",
-            lambda key: asyncio.create_task(self.save_key_data(key, InteractionEvent)),
-        )
-        await context.expose_function(
-            "saveInputData",
-            lambda selector, value: asyncio.create_task(
-                self.save_input_data(selector, value, InteractionEvent)
-            ),
-        )
-        await context.expose_function(
-            "saveNavigateData",
-            lambda url: asyncio.create_task(
-                self.save_navigate_data(url, InteractionEvent)
-            ),
-        )
 
     async def _retry_with_backoff(
         self, operation, max_retries=10, backoff_in_seconds=1
