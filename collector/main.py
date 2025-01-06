@@ -52,7 +52,10 @@ async def main_task(args):
         # Stop remaining tasks when stop_flag is set
         if stop_flag[0]:
             logger.info("Stopping remaining tasks due to stop_flag.")
-            await web_automation.close_browser()  # TODO May lead to issue: Closing browser twice
+            try:
+                await web_automation.close_browser()  # TODO May lead to issue: Closing browser twice
+            except Exception as e:
+                logger.exception(f"Error while closing the browser: {e}")
             for task in tasks:
                 task.cancel()
 
