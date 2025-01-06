@@ -198,9 +198,11 @@ def generate_commands(actions, site_url=None):
             lines.append(f"    await page.fill({sel!r}, {text_val!r})")
 
         elif a_type == "keypress":
-            key = val if val else "Enter"
-            lines.append(f"    # ID {a_id}: keypress => {key}")
-            lines.append(f"    await page.keyboard.press({key!r})")
+            if val:
+                lines.append(f"    # ID {a_id}: keypress => {val}")
+                lines.append(f"    await page.keyboard.press({val!r})")
+            else:
+                lines.append(f"    # ID {a_id}: keypress skipped (no val)")
 
         elif a_type == "navigate":
             lines.append(f"    # ID {a_id}: explicitly navigate => {url}")

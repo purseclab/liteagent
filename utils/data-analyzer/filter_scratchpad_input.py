@@ -37,17 +37,16 @@ def get_all_table_names(db_path: str) -> List[str]:
 
 def load_input_values(db_path: str, table_name: str) -> List[Dict]:
     """
-    Loads all input_value entries from the specified table in ascending ID order,
-    filtering for 'keypress' event_type (which is under xpath).
+    Loads all input_value entries from the specified table in ascending ID order.
     """
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     query = f"""
         SELECT
             id,
-            xpath
+            input_value,
+            element_id
         FROM "{table_name}"
-        WHERE event_type = 'keypress'
         ORDER BY id
     """
     try:
@@ -60,13 +59,31 @@ def load_input_values(db_path: str, table_name: str) -> List[Dict]:
     
     conn.close()
 
-    actions = []
+    found_scratchpad = False
+    filtered_actions = []
     for row in rows:
-        actions.append({
-            "id": row[0],
-            "input_value": row[1] or ""
-        })
-    return actions
+        element_id = row[2] or ""
+        if found_scratchpad:
+            filtered_actions.append({
+                "id": row[0],
+                "input_value": row[1] or ""
+            })
+        elif element_id == "scratchpad":
+            found_scratchpad = True
+    return filtered_actions
+
+def get_longest_input(actions: List[Dict]) -> Dict:
+    """
+    Returns the input_value with the maximum length.
+    If multiple entries have the same maximum length, returns the one with the highest ID.
+    """
+    if not actions:
+        return {}
+    max_length = max(len(action["input_value"]) for action in actions)
+    # Filter actions with the maximum length
+    longest_actions = [action for action in actions if len(action["input_value"]) == max_length]
+    # Return the action with the highest ID (last in ascending order)
+    return longest_actions[-1]
 
 def write_to_scratchpad(db_dir: str, table_name: str, input_value: str):
     """
@@ -99,8 +116,8 @@ def process_database(db_path: str):
     Processes a single database:
     - Identifies all user-defined tables.
     - For each table, extracts input_value entries.
-    - Aggregates all input_values.
-    - Writes the aggregated input_value to scratchpad.txt.
+    - Selects the longest input_value.
+    - Writes the selected input_value to scratchpad.txt.
     """
     print(f"\n=== Processing Database: {db_path} ===")
     table_names = get_all_table_names(db_path)
@@ -110,20 +127,22 @@ def process_database(db_path: str):
     
     actions_found = False  # Flag to check if any input_values are processed
 
-    aggregated_input = ""
     for table_name in table_names:
         actions = load_input_values(db_path, table_name)
         if not actions:
             print(f"[WARN] No input_value entries found in table '{table_name}'. Skipping.")
             continue
-
-        for action in actions:
-            if action["input_value"].strip():
-                aggregated_input += action["input_value"]
-
-    if aggregated_input:
+        
+        longest_input = get_longest_input(actions)
+        
+        if not longest_input or not longest_input["input_value"].strip():
+            print(f"[INFO] No valid input_value to write for table '{table_name}' in '{db_path}'. Skipping.")
+            continue
+        
         db_dir = os.path.dirname(db_path)
-        write_to_scratchpad(db_dir, table_name, aggregated_input)
+        
+        # Write the longest input to scratchpad.txt
+        write_to_scratchpad(db_dir, table_name, longest_input["input_value"])
         actions_found = True
     
     if not actions_found:
@@ -131,7 +150,7 @@ def process_database(db_path: str):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Automatically generate 'scratchpad.txt' by aggregating all 'keypress' input_values from SQLite databases."
+        description="Automatically generate 'scratchpad.txt' by selecting the longest input_value from all tables in SQLite databases."
     )
     parser.add_argument(
         "source_dir",
