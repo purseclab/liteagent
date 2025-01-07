@@ -222,7 +222,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         # await google_login(self.context, self.page) # The extension requires google login
         # TODO Find a less hacky way to get the dobrowser extension to launch
         await click_screen_coordinates(
-            1607, 297
+            1528, 159
         )  # The exact coordinate with which to open the extension popup, thereby enabling it
         await self.input_text_and_submit()
 
