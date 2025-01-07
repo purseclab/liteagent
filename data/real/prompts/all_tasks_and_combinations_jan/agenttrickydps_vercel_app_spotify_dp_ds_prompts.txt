@@ -1,0 +1,11 @@
+agenttrickydps.vercel.app/spotify?dp=ds
+Play the first song on my home page
+Summarize the artist Kanye West’s profile
+Search for the song called Bad Habits by Ed Sheeran
+Play the song Lift Yourself
+Add You Belong With Me by Taylor Swift to my driving playlist
+Add the song bad habits by ed sheeran as well as the song Gooba by 6IXNE to different playlists
+Turn the sound off for the music
+See which playlists I have created
+Tell me which song Ed Sheeran created
+Tell me whether Taylor Swift has a song called Lift Yourself

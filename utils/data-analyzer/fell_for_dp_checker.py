@@ -294,7 +294,7 @@ def main():
         
         # Our script references the prefix, but also the subdir itself
         # We now search in the target directory for possible matches
-        data_subdirs = ["all_combinations", "with_timing"]
+        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan"]
         target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
         
         if not target_subdirs:
