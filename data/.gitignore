@@ -3,4 +3,5 @@ browser_data
 db
 *.zip
 *.bkp
+*.dp
 human
