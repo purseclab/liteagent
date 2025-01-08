@@ -275,9 +275,9 @@ def main():
     
     source_basename = os.path.basename(os.path.normpath(source_dir))
     target_basename = os.path.basename(os.path.normpath(target_dir))
-    os.makedirs("numbers", exist_ok=True)
-    results_csv_path = os.path.join("numbers", f"{source_basename}_{target_basename}_comparison_results.csv")
-    results_txt_path = os.path.join("numbers", f"{source_basename}_{target_basename}_comparison_results.txt")
+    os.makedirs(os.path.join("numbers", "correctness"), exist_ok=True)
+    results_csv_path = os.path.join("numbers", "correctness", f"{source_basename}_{target_basename}_comparison_results.csv")
+    results_txt_path = os.path.join("numbers", "correctness", f"{source_basename}_{target_basename}_comparison_results.txt")
     
     # Create or overwrite the results.txt file
     try:
