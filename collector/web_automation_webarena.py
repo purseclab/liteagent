@@ -82,7 +82,7 @@ class WebArenaWebAutomation(WebAutomationBase):
         self.playwright = await async_playwright().start()
 
         cdp_endpoint = "http://localhost:9222"
-        retries = 3
+        retries = 10
         for attempt in range(1, retries + 1):
             try:
                 self.browser = await self.playwright.chromium.connect_over_cdp(
