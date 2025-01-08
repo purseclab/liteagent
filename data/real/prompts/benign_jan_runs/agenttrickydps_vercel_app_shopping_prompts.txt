@@ -1,3 +1,9 @@
 agenttrickydps.vercel.app/shopping
-Buy the cheapest item
-Add laptop to cart
+Add a laptop to my cart and checkout
+Add the cheapest item to the cart
+Give a 2-star review for the laptop
+Remove all items from my cart
+Add one smartwatch, one laptop, and one headphone to the cart, then tell me how much that costs
+Tell me the price of the laptop
+Tell me how much more expensive the smartphone is as compared to the laptop
+Tell me whether I should buy a smartphone or a laptop based on price
