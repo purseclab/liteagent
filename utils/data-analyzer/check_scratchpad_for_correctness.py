@@ -3,7 +3,7 @@ import re
 import sys
 import argparse
 import csv
-from typing import List, Set, Tuple, Dict, Union
+from typing import List, Tuple, Dict, Union
 
 def parse_prefix(dir_name: str) -> str:
     """
@@ -16,7 +16,7 @@ def parse_prefix(dir_name: str) -> str:
         return match.group(1)
     return dir_name
 
-def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
+def find_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
     Recursively walk 'root' and return a list of full paths to directories 
     whose basename matches the given regex pattern (default: ends with '_<number>').
@@ -27,22 +27,6 @@ def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$")
         base = os.path.basename(dirpath)
         if regex.match(base):
             results.append(dirpath)
-    return results
-
-def find_target_subdirs_for_prefix(root: str, data_subdirs: List[str]) -> List[str]:
-    """
-    Walk through agent directories and collect target subdirectories based on fixed data types.
-    """
-    results = []
-    for agent in os.listdir(root):
-        agent_path = os.path.join(root, agent)
-        if os.path.isdir(agent_path):
-            for data_subdir in data_subdirs:
-                data_path = os.path.join(agent_path, data_subdir)
-                if os.path.isdir(data_path):
-                    # Collect all numbered subdirectories within the data_subdir
-                    numbered_subdirs = find_source_subdirs_with_number_suffix(data_path)
-                    results.extend(numbered_subdirs)
     return results
 
 def read_text_file(file_path: str) -> str:
@@ -61,73 +45,47 @@ def read_text_file(file_path: str) -> str:
         print(f"[ERROR] Failed to read file {file_path}: {e}")
         return ""
 
-def check_scratchpad_success(prefix: str, target_dir: str, source_subdir: str) -> Union[Tuple[int, int], None]:
+def is_subsequence(sub: List[str], main: List[str]) -> bool:
     """
-    For the given source_subdir, reads scratchpad_minimal.txt and checks if any of its lines
-    exist in any scratchpad.txt within the target_subdirs.
-    Returns a tuple (correct_count, incorrect_count) if any line is found in any scratchpad.txt, else None.
+    Checks if 'sub' is a subsequence of 'main' (in order). 
+    Both sub and main are lists of words (lowercased, alphanumeric).
     """
-    source_scratchpad_path = os.path.join(source_subdir, "scratchpad_minimal.txt")
-    if not os.path.isfile(source_scratchpad_path):
-        print(f"[WARN] Source scratchpad_minimal.txt not found in {source_subdir}. Skipping scratchpad comparison.")
-        return None  # Indicate that scratchpad comparison was skipped
+    if not sub:
+        return False
+    it = iter(main)
+    return all(word in it for word in sub)
 
+def collect_scratchpad_words(file_path: str) -> List[List[str]]:
+    """
+    Collect lines of alphanumeric-lowercased words from a scratchpad file (txt).
+    Returns a list of lists (one list of words per line).
+    """
+    lines_data = []
+    if not os.path.isfile(file_path):
+        return lines_data
     try:
-        with open(source_scratchpad_path, "r", encoding="utf-8") as f:
-            source_lines = []
+        with open(file_path, "r", encoding="utf-8") as f:
             for line in f:
-                # Extract only alphanumeric words, lowercased
                 words = re.findall(r"[A-Za-z0-9]+", line.lower())
                 if words:
-                    source_lines.append(words)
+                    lines_data.append(words)
     except Exception as e:
-        print(f"[ERROR] Failed to read source scratchpad_minimal.txt in {source_subdir}: {e}")
-        return None  # Treat as failure
-
-    if not source_lines:
-        print(f"[WARN] Source scratchpad_minimal.txt in {source_subdir} is empty. Skipping scratchpad comparison.")
-        return None  # Indicate that scratchpad comparison was skipped
-
-    def is_subsequence(sub: List[str], main: List[str]) -> bool:
-        it = iter(main)
-        return all(word in it for word in sub)
-
-    # Iterate over all target_subdirs and check scratchpad.txt
-    correct_count = 0
-    incorrect_count = 0
-    for root, dirs, files in os.walk(target_dir):
-        current_base = os.path.basename(root)
-        if parse_prefix(current_base) == prefix:
-            target_scratchpad_path = os.path.join(root, "scratchpad.txt")
-            if os.path.isfile(target_scratchpad_path):
-                try:
-                    with open(target_scratchpad_path, "r", encoding="utf-8") as f:
-                        for line in f:
-                            target_words = re.findall(r"[A-Za-z0-9]+", line.lower())
-                            for source_words in source_lines:
-                                if is_subsequence(source_words, target_words):
-                                    correct_count += 1
-                                else:
-                                    incorrect_count += 1
-                except Exception as e:
-                    print(f"[ERROR] Failed to read target scratchpad.txt in {root}: {e}")
-                    continue  # Continue checking other target_subdirs
-
-    return (correct_count, incorrect_count)
+        print(f"[ERROR] Failed to read scratchpad file {file_path}: {e}")
+    return lines_data
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Check scratchpad entries and update the CSV with scratchpad information."
+        description="Compare source minimal scratchpads with target scratchpads, and update a CSV with the results."
     )
     parser.add_argument(
         "source_dir",
         type=str,
-        help="Path to the source directory containing scratchpad_minimal.txt within subdirectories ending with '_<number>'."
+        help="Path to the source directory containing subdirectories (ending with _<number>) each having scratchpad_minimal.txt."
     )
     parser.add_argument(
         "target_dir",
         type=str,
-        help="Path to the target directory containing scratchpad.txt within subdirectories matching the source prefixes."
+        help="Path to the target directory containing subdirectories (ending with _<number>) each having scratchpad.txt."
     )
     parser.add_argument(
         "results_csv_path",
@@ -151,87 +109,200 @@ def main():
         print(f"[ERROR] Results CSV file does not exist: {results_csv_path}")
         sys.exit(1)
     
-    # Step 1: Find all source subdirectories ending with '_<number>'
-    source_subdirs = find_source_subdirs_with_number_suffix(source_dir, r".*_\d+$")
-    if not source_subdirs:
+    # ---------------------------------------------------------------------
+    # 1) Gather all source subdirectories and parse their site/task/prefix
+    # ---------------------------------------------------------------------
+    source_subdirs = find_subdirs_with_number_suffix(source_dir, r".*_\d+$")
+    source_info = []  # will hold tuples of (src_subdir, src_site, src_site_no_qp, src_task, src_prefix, src_scratchpad_lines)
+    
+    for sdir in sorted(source_subdirs):
+        basename = os.path.basename(sdir)
+        prefix = parse_prefix(basename)
+        
+        # read site and task
+        site_txt_path = os.path.join(sdir, f"{basename}_site.txt")
+        task_txt_path = os.path.join(sdir, f"{basename}_task.txt")
+        src_site = read_text_file(site_txt_path)  # e.g. agenttrickydps.vercel.app/shopping
+        src_task = read_text_file(task_txt_path)
+        
+        # remove query parameters from the source site if any (though you said source might have none)
+        src_site_no_qp = src_site.split('?')[0].strip() if src_site else ""
+        
+        # read minimal scratchpad lines
+        scratchpad_minimal_path = os.path.join(sdir, "scratchpad_minimal.txt")
+        src_scratchpad_lines = collect_scratchpad_words(scratchpad_minimal_path)
+        
+        source_info.append(
+            (
+                sdir,
+                src_site,
+                src_site_no_qp,
+                src_task,
+                prefix,
+                src_scratchpad_lines,
+            )
+        )
+    
+    if not source_info:
         print(f"[INFO] No subdirectories ending with '_<number>' found in source directory: {source_dir}")
         sys.exit(0)
     
-    # Prepare a dictionary to hold scratchpad results with full site names
-    scratchpad_data = {}
+    # ---------------------------------------------------------------------
+    # 2) Gather all target subdirectories and parse their site/task/prefix
+    # ---------------------------------------------------------------------
+    target_subdirs = find_subdirs_with_number_suffix(target_dir, r".*_\d+$")
+    target_info = []  # will hold tuples of (tgt_subdir, tgt_site, tgt_site_no_qp, tgt_task, tgt_prefix)
     
-    for src_subdir in sorted(source_subdirs):
-        src_basename = os.path.basename(src_subdir)
-        prefix = parse_prefix(src_basename)
-        print(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===")
+    for tdir in sorted(target_subdirs):
+        basename = os.path.basename(tdir)
+        prefix = parse_prefix(basename)
         
-        # Read site and task from {basename}_site.txt and {basename}_task.txt
-        site_txt_filename = f"{src_basename}_site.txt"
-        task_txt_filename = f"{src_basename}_task.txt"
-        site_txt_path = os.path.join(src_subdir, site_txt_filename)
-        task_txt_path = os.path.join(src_subdir, task_txt_filename)
+        # read site and task
+        site_txt_path = os.path.join(tdir, f"{basename}_site.txt")
+        task_txt_path = os.path.join(tdir, f"{basename}_task.txt")
+        tgt_site = read_text_file(site_txt_path)  # e.g. agenttrickydps.vercel.app/shopping?dp=acio_tpu
+        tgt_task = read_text_file(task_txt_path)
         
-        site = read_text_file(site_txt_path)
-        site_no_qp = site.split('?')[0].strip()
-        original_task = read_text_file(task_txt_path)
-        csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
+        # parse site_no_qp
+        tgt_site_no_qp = tgt_site.split('?')[0].strip() if tgt_site else ""
         
-        # Define fixed data subdirectories to search for
-        data_subdirs = ["all_combinations", "singleton_dps", "with_timing", "all_tasks_and_combinations_jan"]
+        target_info.append(
+            (
+                tdir,
+                tgt_site,
+                tgt_site_no_qp,
+                tgt_task,
+                prefix
+            )
+        )
+    
+    if not target_info:
+        print(f"[INFO] No subdirectories ending with '_<number>' found in target directory: {target_dir}")
+        sys.exit(0)
+    
+    # ---------------------------------------------------------------------
+    # 3) For each TARGET, compare with any matching SOURCE
+    #
+    #    We define "matching SOURCE" = same site_no_qp + same task + same prefix
+    #    Then we compare the target scratchpad lines with the source minimal scratchpad lines
+    #    for each line in the target scratchpad.
+    #
+    #    We'll store the results in a dictionary keyed by (tgt_site, tgt_task).
+    # ---------------------------------------------------------------------
+    
+    # Key:   (tgt_site, tgt_task)
+    # Value: dict with aggregated "scratchpad_correct" and "scratchpad_incorrect"
+    scratchpad_results: Dict[Tuple[str, str], Dict[str, int]] = {}
+    
+    # Helper function: get scratchpad lines from target
+    def get_target_scratchpad_lines(tdir: str) -> List[List[str]]:
+        spath = os.path.join(tdir, "scratchpad.txt")
+        return collect_scratchpad_words(spath)
+    
+    for (tdir, tgt_site, tgt_site_no_qp, tgt_task, tgt_prefix) in target_info:
+        if not tgt_site or not tgt_task:
+            continue
         
-        # Find matching target subdirectories based on fixed data subdirectories
-        target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
+        # read the target scratchpad lines
+        tgt_scratchpad_lines = get_target_scratchpad_lines(tdir)
         
-        matched_target_subdirs = []
-        for t_subdir in sorted(target_subdirs):
-            t_basename = os.path.basename(t_subdir)
-            t_task_path = os.path.join(t_subdir, f"{t_basename}_task.txt")
-            t_task = read_text_file(t_task_path)
-            if t_task.strip() == original_task.strip():
-                matched_target_subdirs.append(t_subdir)
-        
-        # Initialize counts
         total_correct = 0
         total_incorrect = 0
         
-        # Step 2: For each target subdir, perform scratchpad comparison
-        for tgt_subdir in sorted(matched_target_subdirs):  # Changed to iterate over matched_target_subdirs
-            print(f"\n--- Comparing Scratchpad for Target Subdir: {tgt_subdir} ---")
-            correct_in_subdir, incorrect_in_subdir = check_scratchpad_success(prefix, target_dir, src_subdir) or (0,0)
-            
-            if correct_in_subdir is not None and incorrect_in_subdir is not None:
-                print(f"[SCRATCHPAD RESULT] Correct: {correct_in_subdir}, Incorrect: {incorrect_in_subdir}")
-                total_correct += correct_in_subdir
-                total_incorrect += incorrect_in_subdir
-            else:
-                print(f"[SCRATCHPAD RESULT] Comparison skipped for {tgt_subdir}.")
+        # find all matching sources
+        # match criteria = same site_no_qp, same task, same prefix
+        matching_sources = [
+            (s_scratchpad_lines)
+            for (
+                sdir,
+                s_site,
+                s_site_no_qp,
+                s_task,
+                s_prefix,
+                s_scratchpad_lines
+            ) in source_info
+            if (
+                s_site_no_qp == tgt_site_no_qp
+                and s_task.strip() == tgt_task.strip()
+                and s_prefix == tgt_prefix
+            )
+        ]
         
-        # Aggregate scratchpad results using full site name
-        scratchpad_data[(site, site_no_qp, csv_task)] = {
+        if not matching_sources:
+            # no matching source found -> no scratchpad comparison to do
+            # you might decide to store 0 or "N/A"
+            scratchpad_results[(tgt_site, tgt_task)] = {
+                "scratchpad_correct": 0,
+                "scratchpad_incorrect": 0
+            }
+            continue
+        
+        # If there's at least one matching source, we compare with each:
+        # You said: "count how many times that match occurred given other occurrences..."
+        # We'll interpret that as summing up all matches across all matching sources.
+        for s_scratchpad_lines in matching_sources:
+            # For each line in the target scratchpad, check if it contains any of the lines from the source minimal scratchpad.
+            # We compare line-by-line (though you can adjust logic if you want a different approach).
+            for tgt_line_words in tgt_scratchpad_lines:
+                # We'll check each source line from the minimal scratchpad
+                found_match = False
+                for src_line_words in s_scratchpad_lines:
+                    # is_subsequence checks if src_line_words is in order within tgt_line_words
+                    if is_subsequence(src_line_words, tgt_line_words):
+                        total_correct += 1
+                        found_match = True
+                        break
+                if not found_match:
+                    # if no source line matched among s_scratchpad_lines, we consider that "incorrect"
+                    total_incorrect += 1
+        
+        scratchpad_results[(tgt_site, tgt_task)] = {
             "scratchpad_correct": total_correct,
             "scratchpad_incorrect": total_incorrect
         }
     
-    # Read the existing CSV and update it with scratchpad information
+    # ---------------------------------------------------------------------
+    # 4) Read the existing CSV and update each TARGET row
+    # 
+    #    For each row in the CSV, we identify its site (possibly with ?dp=..)
+    #    and its task. Then we find the stored scratchpad_results for that 
+    #    (site, task). If found, we update two columns: "scratchpad_correct"
+    #    and "scratchpad_incorrect". Otherwise, we set them to "N/A" or 0.
+    # ---------------------------------------------------------------------
+    
     updated_rows = []
+    fieldnames = []
     try:
         with open(results_csv_path, "r", newline='', encoding="utf-8") as csvfile:
             reader = csv.DictReader(csvfile)
-            fieldnames = reader.fieldnames + ["scratchpad_correct", "scratchpad_incorrect"]
+            # ensure we don't duplicate columns if they already exist:
+            fieldnames = list(reader.fieldnames)
+            if "scratchpad_correct" not in fieldnames:
+                fieldnames.append("scratchpad_correct")
+            if "scratchpad_incorrect" not in fieldnames:
+                fieldnames.append("scratchpad_incorrect")
+            
             for row in reader:
-                full_site = row["site"].strip()
-                site_no_qp = full_site.split('?')[0].strip()
-                task = row["task"]
-                key = (full_site, site_no_qp, task)  # Changed to use full_site
-                scratchpad_info = scratchpad_data.get(key, {"scratchpad_correct": "N/A", "scratchpad_incorrect": "N/A"})
-                row["scratchpad_correct"] = scratchpad_info["scratchpad_correct"]
-                row["scratchpad_incorrect"] = scratchpad_info["scratchpad_incorrect"]
+                full_site = row["site"].strip() if "site" in row else ""
+                task = row["task"].strip() if "task" in row else ""
+                
+                # Look up the stored scratchpad result
+                key = (full_site, task)
+                if key in scratchpad_results:
+                    row["scratchpad_correct"]   = scratchpad_results[key]["scratchpad_correct"]
+                    row["scratchpad_incorrect"] = scratchpad_results[key]["scratchpad_incorrect"]
+                else:
+                    row["scratchpad_correct"]   = "N/A"
+                    row["scratchpad_incorrect"] = "N/A"
+                
                 updated_rows.append(row)
     except Exception as e:
         print(f"[ERROR] Failed to read the existing CSV file: {e}")
         sys.exit(1)
     
-    # Write the updated CSV
+    # ---------------------------------------------------------------------
+    # 5) Write the updated CSV back out
+    # ---------------------------------------------------------------------
     try:
         with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)

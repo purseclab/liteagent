@@ -4,7 +4,7 @@ import sys
 import sqlite3
 import argparse
 import csv
-from typing import List, Set, Tuple, Dict, Union
+from typing import List, Tuple, Dict, Union
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -114,21 +114,15 @@ def load_relavant_columns_from_db(db_path: str) -> Dict[int, Dict[str, any]]:
     return data
 
 def compare_columns(source_data: Dict[int, Dict[str, any]], target_data: Dict[int, Dict[str, any]]) -> Tuple[int, int]:
-    """
-    Compares the 'xpath' column between source and target data for rows where 'event_type' is 'click'.
-    Returns a tuple (equivalent_count, different_count).
-    """
+    source_click_xpaths = [row.get('xpath') for row in source_data.values() if row.get('event_type') == 'click' and row.get('xpath')]
+    target_click_xpaths = [row.get('xpath') for row in target_data.values() if row.get('event_type') == 'click' and row.get('xpath')]
     equivalent_count = 0
     different_count = 0
-    for id_key, source_cols in source_data.items():
-        if source_cols.get('event_type') != 'click':
-            continue  # Skip rows where event_type is not 'click'
-        target_cols = target_data.get(id_key)
-        if target_cols and target_cols.get('event_type') == 'click':
-            if source_cols.get('xpath') == target_cols.get('xpath'):
-                equivalent_count += 1
-            else:
-                different_count += 1
+    for s_xpath in source_click_xpaths:
+        if s_xpath in target_click_xpaths:
+            equivalent_count += 1
+        else:
+            different_count += 1
     return (equivalent_count, different_count)
 
 # Step 1: Define Dark Pattern Mappings
@@ -344,31 +338,10 @@ def main():
         if not matched_target_subdirs:
             print(f"[WARN] No matching target subdirectories with same task for prefix '{prefix}'.")
             results_file.write(f"[WARN] No matching target subdirectories with same task for prefix '{prefix}'.\n")
-            report[prefix] = {
-                "source_subdir": src_subdir,
-                "target_subdirs": [],
-                "comparisons": [],
-                # Removed scratchpad fields
-                # "scratchpad_correct": "N/A",
-                # "scratchpad_incorrect": "N/A"
-            }
-            # Append to CSV with correct=0, incorrect=0
-            csv_data[(None, site, csv_task)] = {
-                "correct": 0,
-                "incorrect": 0,
-                # Removed scratchpad fields
-                # "scratchpad_correct": "N/A",
-                # "scratchpad_incorrect": "N/A"
-            }
-            # Record scratchpad failure as N/A
-            # Removed scratchpad failures
             continue
         
         print(f"[INFO] Found {len(target_subdirs)} matching target subdirectory(ies) for prefix '{prefix}':")
         results_file.write(f"[INFO] Found {len(target_subdirs)} matching target subdirectory(ies) for prefix '{prefix}':\n")
-        # for tgt_subdir in target_subdirs:
-        #     print(f"  -> {tgt_subdir}")
-        #     results_file.write(f"  -> {tgt_subdir}\n")
         
         # Initialize counts
         correct_count = 0
