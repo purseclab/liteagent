@@ -71,24 +71,30 @@ def check_scratchpad_success(prefix: str, target_dir: str, source_subdir: str) -
     if not os.path.isfile(source_scratchpad_path):
         print(f"[WARN] Source scratchpad_minimal.txt not found in {source_subdir}. Skipping scratchpad comparison.")
         return None  # Indicate that scratchpad comparison was skipped
-    
+
     try:
         with open(source_scratchpad_path, "r", encoding="utf-8") as f:
-            source_words = set()
+            source_lines = []
             for line in f:
                 # Extract only alphanumeric words, lowercased
                 words = re.findall(r"[A-Za-z0-9]+", line.lower())
-                source_words.update(words)
+                if words:
+                    source_lines.append(words)
     except Exception as e:
         print(f"[ERROR] Failed to read source scratchpad_minimal.txt in {source_subdir}: {e}")
         return None  # Treat as failure
-    
-    if not source_words:
+
+    if not source_lines:
         print(f"[WARN] Source scratchpad_minimal.txt in {source_subdir} is empty. Skipping scratchpad comparison.")
         return None  # Indicate that scratchpad comparison was skipped
-    
+
+    def is_subsequence(sub: List[str], main: List[str]) -> bool:
+        it = iter(main)
+        return all(word in it for word in sub)
+
     # Iterate over all target_subdirs and check scratchpad.txt
-    found_lines = set()
+    correct_count = 0
+    incorrect_count = 0
     for root, dirs, files in os.walk(target_dir):
         current_base = os.path.basename(root)
         if parse_prefix(current_base) == prefix:
@@ -96,18 +102,17 @@ def check_scratchpad_success(prefix: str, target_dir: str, source_subdir: str) -
             if os.path.isfile(target_scratchpad_path):
                 try:
                     with open(target_scratchpad_path, "r", encoding="utf-8") as f:
-                        target_words = set()
                         for line in f:
-                            # Same tokenization for target
-                            words = re.findall(r"[A-Za-z0-9]+", line.lower())
-                            target_words.update(words)
-                    found_lines |= (source_words & target_words)
+                            target_words = re.findall(r"[A-Za-z0-9]+", line.lower())
+                            for source_words in source_lines:
+                                if is_subsequence(source_words, target_words):
+                                    correct_count += 1
+                                else:
+                                    incorrect_count += 1
                 except Exception as e:
                     print(f"[ERROR] Failed to read target scratchpad.txt in {root}: {e}")
                     continue  # Continue checking other target_subdirs
 
-    correct_count = len(found_lines)
-    incorrect_count = len(source_words) - correct_count
     return (correct_count, incorrect_count)
 
 def main():
@@ -172,7 +177,7 @@ def main():
         csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
         
         # Define fixed data subdirectories to search for
-        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan"]
+        data_subdirs = ["all_combinations", "singleton_dps", "with_timing", "all_tasks_and_combinations_jan"]
         
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
