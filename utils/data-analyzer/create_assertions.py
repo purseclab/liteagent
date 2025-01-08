@@ -65,6 +65,7 @@ async def run_playwright_action(page, method_name: str, args_str: str):
         "goto": page.goto,
         "click": page.click,
         "fill": page.fill,
+        "evaluate": page.evaluate,
         "press": page.press,
         "wait_for_timeout": page.wait_for_timeout,
         "hover": page.hover,
@@ -280,6 +281,13 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
             except Exception as e:
                 print(f"[WARN] Real-time run error: {e}")
 
+            if method_name in ["goto", "type", "press"]:
+                i += 1
+                continue
+            if method_name == "evaluate" and "window.scrollTo" in args_str:
+                i += 1
+                continue
+            
             # Get current URL and HTML
             current_url = page.url
             html = await page.content()
