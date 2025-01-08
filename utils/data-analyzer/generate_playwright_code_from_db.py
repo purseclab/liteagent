@@ -32,7 +32,7 @@ def load_actions_from_db(db_path: str, table_name: str):
     cursor = conn.cursor()
     
     # Check if 'time_since_last_action' column exists
-    cursor.execute(f"PRAGMA table_info({table_name})")
+    cursor.execute(f'PRAGMA table_info("{table_name}")')
     columns = [info[1] for info in cursor.fetchall()]
     has_time_since = 'time_since_last_action' in columns
 
