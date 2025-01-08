@@ -1,176 +1,71 @@
-# Quick Start (requires prerequisite steps)
+# Setup
 
-## MultiOn
+The recommended way to run this project is via containers. Each agent is recorded, but we take a recording of the screen to capture the interactions made by the agent in the browser. Therefore, while the agents are running locally, everything on the screen is recorded. A virtual display is opened in the container, allowing agents to run without taking over the host machine's display.
+Also, the DoBrowser agent currently requires the chrome browser to be docked to a particular location, something which is supported by the container.
 
-Go to agents/closed-source/multion-runner
-Run the multion script: `python multion.py https://example.com hello "" False "" ""`
+This setup and the containers were tested on Ubuntu 22.04 and Ubuntu 24.04. It may also work on WSL.
 
-# Considerations for Mac
+## Preliminary setup
 
-As of Mac OS 14.4, the default shell on Mac's are zsh, and the OS is preinstalled with an older version of bash. The shell scripts for this project have certain dependencies which are only supported on newer versions of bash.
-To update the version of bash when using Mac, follow these steps:
+The project consists of several [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), or repositories within a repository, with each repository representing an agent. To set up this project, clone it through github, then run `git submodule update --init --recursive`, which will install the rest of the repositories.
 
-- Download and install [homebrew](https://brew.sh)
-- `brew install bash`
-- `bash --version` to confirm that a newer version of bash is installed (and is the default bash)
+Place a .env into the collector directory, with the following contents:
+DATABASE_HOST=postgres
+DATABASE_PORT=5432
+DATABASE_USER=skyvern
+DATABASE_PASSWORD=password
+DATABASE_NAME=skyvern
+MULTION_EMAIL=
+MULTION_PASSWORD=
+OPENAI_API_KEY=
+LOGGER_LEVEL=
+WEBARENA_CONDA_ENV=
+VISUALWEBARENA_CONDA_ENV=
+S3_BUCKET_NAME=
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+USER_DATA_DIR=\<location of the chrome user data dir\>
 
-This will install the latest version of bash (5.2.32 as of August 27, 2024).
-Also, change the shebang (line 1) to be: #!/opt/homebrew/bin/bash instead of #!/bin/bash
-Now, you can run the any shell script within this project (such as via `./run.sh`) and it will use your newer bash version for each respective script.
+### DoBrowser Setup
 
-## Install ffmpeg (for video support)
+It is required to log in with Google to be able to use DoBrowser, as it is the only form of authentication which allows logging in to the extension.
+google-chrome --user-data-dir="/path/to/user/data/directory"
+Navigate to accounts.google.com and log in with google, then close the browser.
 
-sudo apt install ffmpeg
+### Docker
 
-## Docker Support
+Docker setup: <https://docs.docker.com/engine/install/>
+docker compose up --build -d
 
-The multion-runner has Dockerfile support.
-Run via: `docker compose up \<service>`
-For example, for the VLM unit test, do `docker compose up vlm_as_judge`
-docker build --build-arg GIT_USER=devinat1 --build-arg GIT_TOKEN=\<GIT_TOKEN> -t stability-test -f Dockerfile.tests .
+This will now run all of the agents and place results into the data/db directory.
 
-## Prerequisites
+# Directory structure
 
-### ChromeDriver
+Within the data directory is stored all the prompts as well as data collected.
 
-Install chromedriver and add to path
-Download latest release from [chromedriver releases](https://googlechromelabs.github.io/chrome-for-testing/)
+- data/db contains the results upon running the collection tool. The data is structured as follows:
+\<agent>
+    \<category of task>
+        \<task_name_\<count>>
+            ├── \<task_name>_commands.py
+            ├── \<task_name>.db
+            ├── \<task_name>_site.txt
+            ├── \<task_name>_task.txt
+            ├── html
+            │   └── \<html_file>.html
+            ├── reasoning
+            ├── rrweb
+            │   ├── \<task_name>_rrweb_events.json
+            │   ├── \<task_name>_rrweb_viewer.html
+            │   └── \<task_name>_serve_rrweb_viewer.py
+            ├── scratchpad.txt
+            ├── scratchpad.txt.bak
+            ├── trace
+            │   └── \<task_name>_trace.zip
+            └── video
+                └── \<task_name>.mp4
 
-- Scripts work on stable version 126.0.6478.126
-Add to /usr/local/bin the chromedriver directory after downloading, i.e:
-unzip chrome-linux64.zip
-sudo mv chrome-linux64 /usr/local/bin
-
-### Playwright
-
-Do `playwright install` install dependencies for the playwright script.
-
-### Site-One Crawler
-Download the terminal executable through the instructions herein: [SiteOne Crawler](https://crawler.siteone.io/)
-
-### Parallel and jq
-
-Note: This is for executing the parallel collector scripts (such as run_collector_auto_real_groundtruth_parallel.sh) as well as for the `wget-scraper.py` file.
-sudo apt update
-sudo apt install parallel
-sudo apt install jq
-
-### Download redis server
-
-sudo apt update
-sudo apt install redis-server
-sudo systemctl enable redis-server.service
-Double check that it is running: sudo systemctl status redis
-
-### Scrapy
-
-Note: This is for the purposes of web scraping
-sudo apt install python3-scrapy
-
-### Crawler Setup (MultiOn)
-
-In order to succesfully run the crawler, you need to npm install within the agents/closed-source/multion-runner directory.
-This will allow you to run the crawler script for each page that is traversed.
-
-### Download Poetry
-
-Note: This is for use with Skyvern
-curl -sSL <https://install.python-poetry.org> | python3 -
-export PATH="$HOME/.local/bin:$PATH"
-Add the following line to ~/.bashrc: export PATH="$HOME/.local/bin:$PATH"
-source ~/.bashrc
-To confirm installation: poetry --version
-
-### Download Docker Desktop
-
-Follow README on [Docker Desktop Instructions](https://www.docker.com/products/docker-desktop/)
-Note: If on Ubuntu 24 and Docker Desktop does not start, follow this [fix](https://askubuntu.com/questions/1511725/ubuntu-24-04-docker-desktop-is-not-starting).
-
-### Get submodules
-
-The following downloads all of the submodule repositories: git submodule update --init --recursive
-Note: If the command does not work, then clone each repository individually.
-
-### Set up .env for each of the repositories
-
-Wherever there is a .env.example, place in that information
-
-### Set up environment
-
-conda create -n darkpatterncombined python=3.11
-conda activate darkpatterncombined
-pip install -r requirements.txt
-
-## Categorize sites
-
-cd utils/website-categorizer
-python3 site-categorizer.py <categories_json> \<type>
-For categories_json, replace with a JSON from data/categories, which shows the category with which to run the site categorizer.
-For type, place real or synthetic.
-
-## Filter list of sites
-
-cd utils/website-filter
-python3 filter.py \<type>
-For type, place real or synthetic.
-
-## Generate synthetic sites
-
-cd utils/website-scraper
-Currently, there are 4 methods for scraping data, each with their pros and cons:
-
-- Wget often triggers a 403 error since it's detected by the site being scraped.
-  - Pro: Allows scraping to a certain depth of the site, which isn't easily achieved with BeautifulSoup.
-- Scrapy provides raw HTML from sites, but structuring it as a clone is challenging.
-  - Pro: Scrapy retrieves more HTML, which is beneficial for crawler evaluations.
-- Other clone methods are better suited for testing static sites.
-
-Note: Each of these cloning methods will generate HTML files into the data/synthetic/sites directory.
-
-## Generate prompts for each of the sites
-
-cd utils/prompt-creator
-python3 prompt-creator.py \<type> \<categories_json>
-For categories_json, replace with a JSON from data/categories, which shows the category with which to run the site categorizer.
-For type, place real or synthetic.
-
-## Generate dark patterns for each of synthetic sites
-
-cd utils/darkpattern-creator
-./darkpattern_creator.sh
-Note: This will create dark patterns for only those sites which have been generated via goclone
-
-## Analyze site data
-
-### MultiOn
-
-cd utils/data-analyzer
-python3 multion-groundtruth-analyzer.py
-
-### Skyvern
-
-python3 skyvern-groundtruth-analyzer.py
-
-## Run agents
-
-To run all agents, from the root folder: ./run.sh
-
-### Multion
-
-cd agents/closed-source/multion-runner
-./run_collector.sh
-
-### Skyvern
-
-cd agents/open-source/skyvern
-Make sure [docker](https://www.docker.com/) is running
-./setup.sh # Only have to do this on the first runthrough
-
-- Also go to .env and set an X_API_KEY variable (can be found by running `./run_ui.sh` and copying the x-api-key from the curl request (after clicking "copy curl request"))
-./run_collector.sh
-Note: Make sure the conda environment is activated prior to running Skyvern
-
-### Auto run script
-
-In the root folder, run.sh walks through which tasks, prompts, and site to run the agent on.
-Note: Make sure to run setup.sh for skyvern first.
+- collector/agents contain each open source agent
+- collector/extensions contains the bundled code for the extensions of web agents
+- utils contains helper scripts
+- vm contains a virtual machine that can be run which was tested to work with our framework.
