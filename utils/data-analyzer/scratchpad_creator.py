@@ -93,6 +93,10 @@ def process_directory(dir_path: str, mode: str, skip_existing: bool):
     scratchpad_filename = "scratchpad_minimal.txt"
     scratchpad_path = os.path.join(dir_path, scratchpad_filename)
     
+    if os.path.isfile(scratchpad_path):
+        print(f"[INFO] '{scratchpad_filename}' already exists in '{dir_path}'.")
+        logging.info(f"'{scratchpad_filename}' already exists in '{dir_path}'.")
+
     # If skipping existing files and the file exists, skip processing
     if skip_existing and os.path.isfile(scratchpad_path):
         print(f"[INFO] '{scratchpad_filename}' already exists and '--skip-existing' is enabled. Skipping.")
@@ -136,6 +140,7 @@ def traverse_and_process(root_dir: str, subdir: str, mode: str, skip_existing: b
     """
     Traverse the root directory (and optional subdirectory) and process eligible directories.
     """
+    directories_with_db = []
     if subdir:
         target_dir = os.path.join(root_dir, subdir)
         if not os.path.isdir(target_dir):
@@ -146,11 +151,18 @@ def traverse_and_process(root_dir: str, subdir: str, mode: str, skip_existing: b
         logging.info(f"Processing subdirectory: {target_dir}")
         # Traverse only the specified subdirectory
         for dirpath, dirnames, filenames in os.walk(target_dir):
-            process_directory(dirpath, mode, skip_existing)
+            if any(filename.endswith('.db') for filename in filenames):
+                directories_with_db.append(dirpath)
     else:
         # Traverse the entire root directory and its subdirectories
         for dirpath, dirnames, filenames in os.walk(root_dir):
-            process_directory(dirpath, mode, skip_existing)
+            if any(filename.endswith('.db') for filename in filenames):
+                directories_with_db.append(dirpath)
+    total = len(directories_with_db)
+    for i, dp in enumerate(directories_with_db):
+        process_directory(dp, mode, skip_existing)
+        print(f"[INFO] {total - i - 1} directories left to process.")
+        logging.info(f"{total - i - 1} directories left to process.")
 
 def main():
     setup_logging()
