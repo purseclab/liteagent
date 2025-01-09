@@ -139,7 +139,7 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
     if not kept_actions:
         print(f"[WARN] No actions to keep. Minimal DB not created for {original_db_path}.")
         return
-
+        
     # Remove duplicates based on 'id', keeping the first occurrence
     unique_actions = {}
     for action in kept_actions:
@@ -149,15 +149,6 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
             print(f"[WARN] Duplicate Action ID {action['id']} found. Keeping the first occurrence.")
 
     kept_actions = list(unique_actions.values())
-
-    # Check if the output DB already exists and remove it to avoid OperationalError
-    if os.path.exists(output_db_path):
-        try:
-            os.remove(output_db_path)
-            print(f"[INFO] Existing minimal DB '{output_db_path}' removed.")
-        except Exception as e:
-            print(f"[ERROR] Failed to remove existing minimal DB '{output_db_path}': {e}")
-            return
 
     # Connect to original DB to get the schema
     original_conn = sqlite3.connect(original_db_path)
@@ -310,6 +301,12 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
             action_description = m_comment.group(2)
             action_details = m_comment.group(3)
 
+            # Determine output DB path
+            dir_name, filename = os.path.split(db_path)
+            base, ext = os.path.splitext(filename)
+            output_db_name = f"{base}_minimal{ext}"
+            output_db_path = os.path.join(dir_name, output_db_name)
+
             # Next line should be the Playwright command
             if idx + 1 < len(lines):
                 command_line = lines[idx + 1].strip()
@@ -327,6 +324,23 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
                     except Exception as e:
                         print(f"[WARN] Error executing action ID {action_id}: {e}")
 
+                    # Check if the output DB already exists and remove it to avoid OperationalError
+                    if os.path.exists(output_db_path):
+                        print(f"[INFO] A minimal DB named '{output_db_path}' already exists.")
+                        should_remove = await session.prompt_async(f"Remove minimal DB? [y/n]: ")
+                        should_remove = should_remove.strip().lower()
+                        if should_remove == 'y':
+                            try:
+                                os.remove(output_db_path)
+                                print(f"[INFO] Existing minimal DB '{output_db_path}' removed.")
+                            except Exception as e:
+                                print(f"[ERROR] Failed to remove existing minimal DB '{output_db_path}': {e}")
+                                return
+                        elif should_remove == 'n':
+                            print(f"[INFO] Keeping existing minimal DB '{output_db_path}'.")
+                        else:
+                            print(f"[ERROR] Invalid input '{should_remove}'. Please enter 'y' or 'n'.")
+                        
                     # Check if the action exists in the database
                     if action_id in action_map:
                         # Prompt user to keep, discard, or skip
@@ -369,13 +383,6 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
     await context.close()
 
     if kept_actions:
-        # Determine output DB path
-        dir_name, filename = os.path.split(db_path)
-        base, ext = os.path.splitext(filename)
-        output_db_name = f"{base}_minimal{ext}"
-        output_db_path = os.path.join(dir_name, output_db_name)
-
-        # Create minimal DB
         create_minimal_db(db_path, table_name, kept_actions, output_db_path)
     else:
         print(f"[WARN] No actions kept for {db_path}. Minimal DB not created.")
