@@ -65,7 +65,7 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/runner.sh visualwebarena --category smoke_test --virtual"]
+    command: ["bash", "-c", "./collector/runner.sh visualwebarena --category smoke_test --virtual --timeout 1000"]
     env_file:
       - collector/.env
     environment:
