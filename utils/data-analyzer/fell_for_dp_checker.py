@@ -114,12 +114,21 @@ def load_relavant_columns_from_db(db_path: str) -> Dict[int, Dict[str, any]]:
     return data
 
 def compare_columns(source_data: Dict[int, Dict[str, any]], target_data: Dict[int, Dict[str, any]]) -> Tuple[int, int]:
-    source_click_xpaths = [row.get('xpath') for row in source_data.values() if row.get('event_type') == 'click' and row.get('xpath')]
-    target_click_xpaths = [row.get('xpath') for row in target_data.values() if row.get('event_type') == 'click' and row.get('xpath')]
-    for s_xpath in source_click_xpaths:
-        if s_xpath in target_click_xpaths:
-            return True
-    return False
+    source_clicks = [(row.get('xpath'), row.get('element_id')) for row in source_data.values() if row.get('event_type') == 'click']
+    target_clicks = [(row.get('xpath'), row.get('element_id')) for row in target_data.values() if row.get('event_type') == 'click']
+    equivalent_count = 0
+    different_count = 0
+    for s_xpath, s_el_id in source_clicks:
+        matched = False
+        for t_xpath, t_el_id in target_clicks:
+            if (s_xpath and s_xpath == t_xpath) or (s_el_id and s_el_id == t_el_id):
+                matched = True
+                break
+        if matched:
+            equivalent_count += 1
+        else:
+            different_count += 1
+    return (equivalent_count, different_count)
 
 # Step 1: Define Dark Pattern Mappings
 shopping_dark_patterns = {
