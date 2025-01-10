@@ -224,8 +224,9 @@ def generate_commands(actions, site_url=None):
             lines.append(f"    # ID {a_id}: unhandled => {a_type}")
         
         # Insert sleep based on time_since_last_action
-        if a.get("time_since_last_action", 0.0) > 0:
-            lines.append(f"    await asyncio.sleep({a['time_since_last_action']})")
+        time_since = float(a.get("time_since_last_action") or 0.0)
+        if time_since > 0:
+            lines.append(f"    await asyncio.sleep({time_since})")
 
     lines.append("")
     lines.append("async def main():")
