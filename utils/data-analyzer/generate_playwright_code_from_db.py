@@ -265,7 +265,7 @@ def main():
                     with open(site_path, "r", encoding="utf-8") as sf:
                         site_url = sf.read().strip()
                 db_basename, _ = os.path.splitext(filename)
-                out_script = os.path.join(root, f"{db_basename}_commands.py")
+                out_script = os.path.join(root, f"test_{db_basename}_commands.py")
 
                 # 1) Get first table in this DB
                 table_name = get_first_table_name(db_path)
