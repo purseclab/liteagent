@@ -158,6 +158,7 @@ def generate_commands(actions, site_url=None):
     We'll place them in an async function for convenience.
     """
     lines = []
+    lines.append("import asyncio")
     lines.append("from playwright.async_api import async_playwright, expect")
     lines.append("")
     lines.append("async def test_actions():")
@@ -236,7 +237,6 @@ def generate_commands(actions, site_url=None):
     lines.append("")
     lines.append("if __name__ == '__main__':")
     lines.append("    test_actions.headless = False")
-    lines.append("    import asyncio")
     lines.append("    asyncio.run(test_actions())")
 
     return lines
