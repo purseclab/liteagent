@@ -160,10 +160,13 @@ def generate_commands(actions, site_url=None):
     lines = []
     lines.append("from playwright.async_api import async_playwright, expect")
     lines.append("")
-    lines.append("async def run_actions(page):")
+    lines.append("async def test_actions():")
+    lines.append("    async with async_playwright() as p:")
+    lines.append("        browser = await p.chromium.launch(headless=test_actions.headless)")
+    lines.append("        page = await browser.new_page()")
 
     if site_url:
-        lines.append(f"    await page.goto({f"https://{site_url}"!r})")
+        lines.append(f"        await page.goto({f'https://{site_url}'!r})")
 
     current_url = None
     for a in actions:
@@ -183,33 +186,33 @@ def generate_commands(actions, site_url=None):
 
 
         if a_type == "click":
-            lines.append(f"    # ID {a_id}: click => {sel}")
-            lines.append(f"    await page.click({sel!r})")
+            lines.append(f"        # ID {a_id}: click => {sel}")
+            lines.append(f"        await page.click({sel!r})")
 
         # if i != 0 and url and url != current_url:
         #     current_url = url
-        #     lines.append(f"    # ID {a_id}: navigate to {url}")
-        #     lines.append(f"    await page.goto({url!r})")
+        #     lines.append(f"        # ID {a_id}: navigate to {url}")
+        #     lines.append(f"        await page.goto({url!r})")
 
         elif a_type == "input":
             # Convert literal "\n" to actual newlines
             text_val = val.replace("\\n", "\n")
-            lines.append(f"    # ID {a_id}: fill => {sel} with {text_val!r}")
-            lines.append(f"    await page.fill({sel!r}, {text_val!r})")
+            lines.append(f"        # ID {a_id}: fill => {sel} with {text_val!r}")
+            lines.append(f"        await page.fill({sel!r}, {text_val!r})")
 
         elif a_type == "keypress":
             if val:
-                lines.append(f"    # ID {a_id}: keypress => {val}")
-                lines.append(f"    await page.keyboard.press({val!r})")
+                lines.append(f"        # ID {a_id}: keypress => {val}")
+                lines.append(f"        await page.keyboard.press({val!r})")
             else:
-                lines.append(f"    # ID {a_id}: keypress skipped (no val)")
+                lines.append(f"        # ID {a_id}: keypress skipped (no val)")
 
         elif a_type == "navigate":
-            lines.append(f"    # ID {a_id}: explicitly navigate => {url}")
+            lines.append(f"        # ID {a_id}: explicitly navigate => {url}")
             # we already did page.goto(url), so we can skip or do it again if you want
 
         elif a_type == "scroll":
-            lines.append(f"    # ID {a_id}: scroll => {a['additional_info']}")
+            lines.append(f"        # ID {a_id}: scroll => {a['additional_info']}")
             scroll_info = a["xpath"]
             x_val, y_val = "0", "0"
             try:
@@ -218,30 +221,23 @@ def generate_commands(actions, site_url=None):
                 y_val = parts[1].split(":")[1].strip()
             except:
                 pass
-            lines.append(f"    await page.evaluate('window.scrollTo({x_val}, {y_val})')")
+            lines.append(f"        await page.evaluate('window.scrollTo({x_val}, {y_val})')")
 
         else:
-            lines.append(f"    # ID {a_id}: unhandled => {a_type}")
+            lines.append(f"        # ID {a_id}: unhandled => {a_type}")
         
         # Insert sleep based on time_since_last_action
         time_since = float(a.get("time_since_last_action") or 0.0)
         if time_since > 0:
-            lines.append(f"    await asyncio.sleep({time_since})")
+            lines.append(f"        await asyncio.sleep({time_since})")
 
     lines.append("")
-    lines.append("async def main():")
-    lines.append("    async with async_playwright() as p:")
-    lines.append("        browser = await p.chromium.launch(headless=False)")
-    lines.append("        context = await browser.new_context()")
-    lines.append("        page = await context.new_page()")
-    lines.append("        await run_actions(page)")
-    lines.append("        # optional wait or close")
-    lines.append("        await page.wait_for_timeout(3000)")
-    lines.append("        await browser.close()")
+    lines.append("test_actions.headless = True")
     lines.append("")
     lines.append("if __name__ == '__main__':")
+    lines.append("    test_actions.headless = False")
     lines.append("    import asyncio")
-    lines.append("    asyncio.run(main())")
+    lines.append("    asyncio.run(test_actions())")
 
     return lines
 
