@@ -1,70 +1,31 @@
 import os
 import re
 import sys
-from typing import List, Tuple
+import sqlite3
+import argparse
+from typing import List, Dict, Union, Optional
 
-"""
-Usage:
-  python compare_recursive.py /path/to/source /path/to/target
+###############################################################################
+# 1. Directory / File-Finding Helpers
+###############################################################################
 
-What it does:
-  1) Recursively find all subdirectories in 'source' that end in '_1'.
-     E.g. '/.../some_run_type/Add_one_laptop_to_cart_1'.
-  2) For each such subdirectory, parse the prefix. E.g. "Add_one_laptop_to_cart_1" -> prefix "Add_one_laptop_to_cart".
-  3) Recursively find any subdirectories in 'target' that match 'Add_one_laptop_to_cart_\d+'.
-     E.g. 'Add_one_laptop_to_cart_2', 'Add_one_laptop_to_cart_3', etc.
-  4) For each pair, compare files ending in '_commands.py' that exist in both source and target subdirs.
-     - We parse the source script for lines containing "assert", "expect(", or "# ASSERT:" (can adjust patterns).
-     - Interactively ask if you want to append them to the target script. If yes, we create a .bak and insert them at the correct locations.
-
-Notes:
-  - We fix the invalid escape by using raw strings for regex (r"...").
-  - We do a proper recursive search using 'os.walk' for both the source and target subdirectories.
-
-You can customize:
-  - The assertion patterns.
-  - The file pattern (currently '_commands.py').
-  - The insertion location (directly after the corresponding playwright command or at the end of run_actions).
-"""
-
-# Patterns for lines considered "assertions"
-ASSERT_PATTERNS = [
-    r"\bassert\b",
-    r"\bexpect\s*\(",
-    r"#\s*ASSERT:",
-]
-
-# Patterns to identify Playwright commands
-PLAYWRIGHT_COMMAND_PATTERNS = [
-    r"await\s+page\.goto\(",
-    r"await\s+page\.click\(",
-    r"await\s+page\.fill\(",
-    r"await\s+page\.keyboard\.press\(",
-    r"await\s+page\.select_option\(",
-    r"await\s+page\.hover\(",
-    r"await\s+page\.dblclick\(",
-    # Add more patterns as needed
-]
-
-def find_source_subdirs_ending_in_1(root: str, suffix: str = "_1") -> List[str]:
+def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
     Recursively walk 'root' and return a list of full paths to directories 
-    whose basename ends with `suffix` (e.g. '_1').
-
-    Example: 
-      If we have /root/benign_dec_runs/Add_one_laptop_to_cart_1, 
-      this function returns ['/root/benign_dec_runs/Add_one_laptop_to_cart_1'].
+    whose basename matches the given regex pattern (default: ends with '_<number>').
     """
     results = []
+    regex = re.compile(pattern)
     for dirpath, dirnames, filenames in os.walk(root):
         base = os.path.basename(dirpath)
-        if base.endswith(suffix):
+        if regex.match(base):
             results.append(dirpath)
     return results
 
 def parse_prefix(dir_name: str) -> str:
     """
-    e.g. "Add_one_laptop_to_cart_1" -> "Add_one_laptop_to_cart".
+    Extract the prefix from a directory name ending with '_<number>'.
+    E.g., "Add_one_laptop_to_cart_1" -> "Add_one_laptop_to_cart".
     """
     pattern = r"^(.*)_[0-9]+$"
     match = re.match(pattern, dir_name)
@@ -72,249 +33,410 @@ def parse_prefix(dir_name: str) -> str:
         return match.group(1)
     return dir_name
 
-def find_target_subdirs_for_prefix(root: str, prefix: str) -> List[str]:
+def find_minimal_db(subdir_path: str) -> Optional[str]:
     """
-    Recursively walk 'root' and find all subdirectories whose basename matches `prefix_\d+`,
-    e.g. 'Add_one_laptop_to_cart_2', etc. Returns a list of full paths.
+    Finds the minimal db in the given subdirectory.
+    Assumes minimal dbs have filenames ending with '_minimal.db'.
+    Returns the full path to the minimal db or None if not found.
+    """
+    for filename in os.listdir(subdir_path):
+        if filename.endswith("_minimal.db"):
+            return os.path.join(subdir_path, filename)
+    return None
 
-    Example: 
-      If prefix="Add_one_laptop_to_cart", we match 'Add_one_laptop_to_cart_2', 'Add_one_laptop_to_cart_5', etc.
+def find_maximal_db(subdir_path: str) -> Optional[str]:
     """
-    results = []
-    pattern = rf"^{re.escape(prefix)}_[0-9]+$"
-    for dirpath, dirnames, filenames in os.walk(root):
-        base = os.path.basename(dirpath)
-        if re.match(pattern, base):
-            results.append(dirpath)
-    return results
+    Finds the maximal db in the given subdirectory.
+    Assumes maximal dbs have filenames ending with '.db' but not '_minimal.db'.
+    Returns the full path or None if not found.
+    """
+    for filename in os.listdir(subdir_path):
+        if filename.endswith(".db") and not filename.endswith("_minimal.db"):
+            return os.path.join(subdir_path, filename)
+    return None
 
-def extract_commands_and_assertions(script_path: str) -> List[Tuple[str, str]]:
+def find_source_commands_script(subdir_path: str) -> Optional[str]:
     """
-    Parse the source script and return a list of tuples where each tuple contains:
-    (Playwright command line, associated assertion line)
+    Finds exactly one Python file in 'subdir_path' that:
+      1) starts with 'test'
+      2) ends with '_commands.py'.
+
+    Returns the full path or None if not found.
+    """
+    pattern = re.compile(r"^test.*_commands\.py$")
+    for filename in os.listdir(subdir_path):
+        if pattern.match(filename):
+            return os.path.join(subdir_path, filename)
+    return None
+
+def find_target_commands_script(subdir_path: str) -> Optional[str]:
+    """
+    Finds exactly one Python file in 'subdir_path' that ends with '_commands.py'
+    (regardless of how it starts).
+    """
+    pattern = re.compile(r".*_commands\.py$")
+    for filename in os.listdir(subdir_path):
+        if pattern.match(filename):
+            return os.path.join(subdir_path, filename)
+    return None
+
+###############################################################################
+# 2. Database Loading
+###############################################################################
+
+def load_relavant_columns_from_db(db_path: str) -> Dict[int, Dict[str, Union[str, None]]]:
+    """
+    Connects to the SQLite database at db_path and retrieves all rows with their columns.
+    Returns a dictionary with 'id' as keys and other columns as values,
+    ignoring certain columns like 'url', 'additional_info', 'time_since_last_action'.
+    """
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
     
-    Assumes that each assertion follows immediately after its corresponding Playwright command.
+    # Get the first user-defined table
+    cursor.execute("""
+        SELECT name
+        FROM sqlite_master
+        WHERE type='table'
+          AND name NOT LIKE 'sqlite_%'
+        ORDER BY name
+        LIMIT 1
+    """)
+    row = cursor.fetchone()
+    if not row:
+        print(f"[WARN] No user-defined tables found in {db_path}.")
+        conn.close()
+        return {}
+    
+    table_name = row[0]
+    
+    data = {}
+    try:
+        cursor.execute(f"SELECT * FROM \"{table_name}\"")
+        rows = cursor.fetchall()
+        columns = [description[0] for description in cursor.description]
+        ignored_columns = {'url', 'additional_info', 'time_since_last_action'}
+        for row_tuple in rows:
+            pk_id = row_tuple[0]
+            row_dict = {}
+            for col_name, val in zip(columns[1:], row_tuple[1:]):
+                if col_name not in ignored_columns:
+                    row_dict[col_name] = val
+            data[pk_id] = row_dict
+    except sqlite3.Error as e:
+        print(f"[ERROR] Failed to retrieve data from table '{table_name}' in {db_path}: {e}")
+        data = {}
+    
+    conn.close()
+    return data
+
+###############################################################################
+# 3. Reading & Writing the Scripts, Inserting Assertion Lines
+###############################################################################
+
+def read_text_file(file_path: str) -> str:
     """
-    results = []
-    if not os.path.isfile(script_path):
-        return results
+    Reads the content of a text file and returns it as a string.
+    Returns an empty string if the file does not exist or is empty.
+    """
+    if not os.path.isfile(file_path):
+        print(f"[WARN] File not found: {file_path}")
+        return ""
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            content = f.read().strip()
+            return content
+    except Exception as e:
+        print(f"[ERROR] Failed to read file {file_path}: {e}")
+        return ""
 
-    with open(script_path, "r", encoding="utf-8") as f:
-        lines = f.readlines()
+def read_script_lines(py_path: str) -> List[str]:
+    """Return all lines from a python script as a list."""
+    if not os.path.isfile(py_path):
+        return []
+    with open(py_path, "r", encoding="utf-8") as f:
+        return f.readlines()
 
-    last_command = None
-    for line in lines:
-        stripped = line.strip()
-        if not stripped:
-            continue
-        # Check if line is a Playwright command
-        if any(re.search(pat, stripped) for pat in PLAYWRIGHT_COMMAND_PATTERNS):
-            last_command = line
-        # Check if line is an assertion
-        elif any(re.search(pat, stripped) for pat in ASSERT_PATTERNS):
-            if last_command:
-                results.append((last_command, line))
-                last_command = None  # Reset after associating
-            else:
-                # Assertion without a preceding command; handle as needed
-                results.append((None, line))
+def write_script_lines(py_path: str, lines: List[str]) -> None:
+    """Write the lines back to py_path."""
+    with open(py_path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+
+def find_click_line_indexes(lines: List[str]) -> Dict[str, int]:
+    """
+    Return a mapping {selector_string: line_index} for lines that look like:
+      await page.click("#some-id")
+    or
+      await page.click('#some-id')
+    """
+    pattern = re.compile(r"await\s+page\.click\(\s*[\"']([^\"']+)[\"']\s*\)")
+    results = {}
+    for i, line in enumerate(lines):
+        match = pattern.search(line)
+        if match:
+            selector = match.group(1).strip()
+            results[selector] = i
     return results
 
-def insert_assertion_after_command(target_script_path: str, playwright_command: str, assertion_line: str) -> bool:
+def convert_db_row_to_selector(row_data: Dict[str, Union[str, None]]) -> Optional[str]:
     """
-    Insert the assertion_line after the playwright_command in the target script.
-    Returns True if insertion was successful, False otherwise.
+    Given a DB row (e.g., { 'event_type': 'click', 'xpath': ..., 'element_id': ... }),
+    produce a CSS selector that matches how the script typically calls page.click('#...').
+    If row_data['element_id'] is non-empty, we assume it might be something like 'add-to-cart-button-2'
+    => '#add-to-cart-button-2'
+    If row_data['element_id'] already starts with '#', keep it.
+    Else, if there's an xpath we use that. Return None if no valid approach.
     """
-    if not os.path.isfile(target_script_path):
-        print(f"[WARN] No target script found: {target_script_path}")
-        return False
+    el_id = row_data.get("element_id", "") or ""
+    xp = row_data.get("xpath", "") or ""
 
-    with open(target_script_path, "r", encoding="utf-8") as f:
-        lines = f.readlines()
+    if el_id.startswith("#"):
+        return el_id  # e.g. '#add-to-cart-button-2'
+    elif el_id:
+        return f"#{el_id}"
+    elif xp:
+        # Some 'xpath' might literally be '#scratchpad' or similar
+        return xp
+    return None
 
-    new_lines = []
-    inserted = False
-    command_pattern = re.escape(playwright_command.strip())
-
-    for idx, line in enumerate(lines):
-        new_lines.append(line)
-        if not inserted and playwright_command.strip() in line:
-            # Determine the indentation level
-            indentation = re.match(r'^(\s*)', line).group(1)
-            # Ensure the assertion line has the same indentation
-            formatted_assertion = f"{indentation}{assertion_line.strip()}\n"
-            new_lines.append(formatted_assertion)
-            inserted = True
-
-    if inserted:
-        # Backup the original file
-        backup = target_script_path + ".bak"
-        if not os.path.exists(backup):
-            os.rename(target_script_path, backup)
-            print(f"[INFO] Backup created: {backup}")
-
-        # Write the updated lines back to the target script
-        with open(target_script_path, "w", encoding="utf-8") as f:
-            f.writelines(new_lines)
-
-        print(f"[INFO] Inserted assertion after command in {target_script_path}")
-        return True
-    else:
-        # Command not found; need to append at the end of run_actions
-        return False
-
-def append_assertion_at_end(target_script_path: str, assertion_line: str) -> None:
+def find_assertion_lines_after(lines: List[str], start_idx: int) -> List[str]:
     """
-    Append the assertion_line at the end of the run_actions function in the target script.
+    Gather lines that contain either 'await expect(' or 'assert ' 
+    after start_idx, stopping if we encounter another 'await page.click(' 
+    or the next 'def' block, or we run out of lines.
     """
-    if not os.path.isfile(target_script_path):
-        print(f"[WARN] No target script found: {target_script_path}")
-        return
+    click_re = re.compile(r"await\s+page\.click\(")
+    def_re = re.compile(r"^\s*(async\s+def\s+|def\s+)")
+    results = []
 
-    with open(target_script_path, "r", encoding="utf-8") as f:
-        lines = f.readlines()
+    i = start_idx + 1
+    while i < len(lines):
+        line = lines[i]
+        if click_re.search(line) or def_re.search(line):
+            break
+        if "await expect(" in line or "assert " in line:
+            results.append(line)
+        i += 1
 
-    new_lines = []
-    in_run_actions = False
-    run_actions_indent = ""
-    for line in lines:
-        new_lines.append(line)
-        if re.match(r"^\s*async\s+def\s+run_actions\s*\(.*\):", line):
-            in_run_actions = True
-            run_actions_indent = re.match(r"^(\s*)async\s+def\s+run_actions", line).group(1) + "    "
-        elif in_run_actions and re.match(r"^\s*#\s*END\s+run_actions\s*$", line, re.IGNORECASE):
-            # Insert before the end marker
-            formatted_assertion = f"{run_actions_indent}{assertion_line.strip()}\n"
-            new_lines.insert(-1, formatted_assertion)
-            in_run_actions = False
+    return results
 
-    if not in_run_actions:
-        # No end marker found; append at the end of run_actions
-        for idx, line in enumerate(new_lines):
-            if re.match(r"^\s*async\s+def\s+run_actions\s*\(.*\):", line):
-                insertion_idx = idx + 1
+def insert_lines_after_index(original_lines: List[str], idx: int, new_lines: List[str]) -> List[str]:
+    """
+    Insert new_lines into original_lines immediately *after* line index idx.
+    """
+    if not new_lines:
+        return original_lines
+    if idx >= len(original_lines) - 1:
+        return original_lines + new_lines
+    return original_lines[:idx+1] + new_lines + original_lines[idx+1:]
+
+def merge_playwright_scripts(
+    source_data: Dict[int, Dict[str, Union[str, None]]],
+    target_data: Dict[int, Dict[str, Union[str, None]]],
+    source_lines: List[str],
+    target_lines: List[str],
+) -> List[str]:
+    """
+    1. Identify in source_data all rows with event_type='click'.
+    2. For each, see if there's a matching row in target_data 
+       where either element_id or xpath is the same.
+    3. If yes, we find the 'selector' in source & target scripts, 
+       gather assertion lines from A after the click, 
+       insert them in B after the matched click.
+    4. Return the final merged lines for B.
+    """
+    src_click_map = find_click_line_indexes(source_lines)
+    tgt_click_map = find_click_line_indexes(target_lines)
+
+    inserts = []
+    for pkA, rowA in source_data.items():
+        if rowA.get('event_type') != 'click':
+            continue
+
+        src_sel = convert_db_row_to_selector(rowA)
+        if not src_sel or src_sel not in src_click_map:
+            continue
+
+        # match by either element_id or xpath
+        elA = rowA.get('element_id', '')
+        xpA = rowA.get('xpath', '')
+        matched_pkB = None
+        for pkB, rowB in target_data.items():
+            if rowB.get('event_type') != 'click':
+                continue
+            elB = rowB.get('element_id', '')
+            xpB = rowB.get('xpath', '')
+            if (elA and elA == elB) or (xpA and xpA == xpB):
+                matched_pkB = pkB
                 break
-        else:
-            # run_actions not found; append at the end of the file
-            insertion_idx = len(new_lines)
 
-        # Determine indentation
-        indentation = "    "  # Default 4 spaces
-        if insertion_idx < len(new_lines):
-            match = re.match(r"^(\s*)async\s+def\s+run_actions\s*\(.*\):", new_lines[insertion_idx])
-            if match:
-                indentation = match.group(1) + "    "
+        if not matched_pkB:
+            continue
 
-        formatted_assertion = f"{indentation}{assertion_line.strip()}\n"
-        new_lines.insert(insertion_idx, formatted_assertion)
+        tgt_sel = convert_db_row_to_selector(target_data[matched_pkB])
+        if not tgt_sel or tgt_sel not in tgt_click_map:
+            continue
 
-    # Backup the original file
-    backup = target_script_path + ".bak"
-    if not os.path.exists(backup):
-        os.rename(target_script_path, backup)
-        print(f"[INFO] Backup created: {backup}")
+        # gather assertion lines from A
+        src_click_idx = src_click_map[src_sel]
+        assertion_lines = find_assertion_lines_after(source_lines, src_click_idx)
+        if not assertion_lines:
+            continue
 
-    # Write the updated lines back to the target script
-    with open(target_script_path, "w", encoding="utf-8") as f:
-        f.writelines(new_lines)
+        # prepare insertion in B
+        tgt_click_idx = tgt_click_map[tgt_sel]
+        inserts.append((tgt_click_idx, assertion_lines))
 
-    print(f"[INFO] Appended assertion at the end of run_actions in {target_script_path}")
+    # sort by ascending line index
+    inserts.sort(key=lambda x: x[0])
 
-def process_assertions(target_script_path: str, assertions: List[Tuple[str, str]]) -> None:
-    """
-    For each (command, assertion) tuple, interactively ask the user whether to insert the assertion.
-    Insert the assertion after the command if chosen and command exists; otherwise, append at the end.
-    """
-    if not assertions:
-        return
+    merged = list(target_lines)
+    shift = 0
+    for (orig_idx, new_lines) in inserts:
+        real_idx = orig_idx + shift
+        merged = insert_lines_after_index(merged, real_idx, new_lines)
+        shift += len(new_lines)
+    return merged
 
-    for idx, (command, assertion) in enumerate(assertions, start=1):
-        print(f"\nAssertion #{idx}: {assertion.strip()}")
-        ans = input("Do you want to add this assertion? [y/n]: ").strip().lower()
-        if ans == 'y':
-            if command:
-                success = insert_assertion_after_command(target_script_path, command, assertion)
-                if not success:
-                    print("  [INFO] Corresponding command not found. Appending assertion at the end of run_actions.")
-                    append_assertion_at_end(target_script_path, assertion)
-            else:
-                print("  [INFO] No corresponding command. Appending assertion at the end of run_actions.")
-                append_assertion_at_end(target_script_path, assertion)
-        else:
-            print("  Skipped this assertion.")
-
-def compare_commands_py(source_subdir_path: str, target_subdir_path: str) -> None:
-    """
-    Compare files ending with '_commands.py' in source_subdir_path vs. target_subdir_path.
-    For each matching file, parse assertion lines from the source, prompt to add them to the target.
-    """
-    if not os.path.isdir(source_subdir_path) or not os.path.isdir(target_subdir_path):
-        return
-
-    source_files = set(
-        fn for fn in os.listdir(source_subdir_path) if fn.endswith("_commands.py")
-    )
-    target_files = set(
-        fn for fn in os.listdir(target_subdir_path) if fn.endswith("_commands.py")
-    )
-
-    common = source_files.intersection(target_files)
-    if not common:
-        print(f"  [INFO] No matching '_commands.py' files in:\n    {source_subdir_path}\n    {target_subdir_path}")
-        return
-
-    for filename in sorted(common):
-        src_script = os.path.join(source_subdir_path, filename)
-        tgt_script = os.path.join(target_subdir_path, filename)
-
-        assertions = extract_commands_and_assertions(src_script)
-        if assertions:
-            print(f"  [INFO] Processing file: {filename}")
-            process_assertions(tgt_script, assertions)
-        else:
-            print(f"  [INFO] No assertion lines found in {src_script}")
+###############################################################################
+# 4. Main driver: Directory Traversal & Merging
+###############################################################################
 
 def main():
-    if len(sys.argv) < 3:
-        print("Usage: python compare_recursive.py /path/to/source /path/to/target")
+    parser = argparse.ArgumentParser(
+        description=(
+            "Traverse source subdirectories (with minimal DB + test*_commands.py) and "
+            "match to target subdirectories (with .db + ANY*_commands.py). Then merge "
+            "assertion lines from the source script into the target script. "
+            "The merged script will begin with 'test_'."
+        )
+    )
+    parser.add_argument(
+        "source_dir",
+        type=str,
+        help="Path to the source directory containing subdirs with _minimal.db + test*_commands.py"
+    )
+    parser.add_argument(
+        "target_dir",
+        type=str,
+        help="Path to the target directory containing subdirs with .db + ANY*_commands.py"
+    )
+    parser.add_argument(
+        "--merged-suffix",
+        type=str,
+        default="_merged.py",
+        help="Suffix to append to merged script (default: _merged.py). The final file name will always start with 'test_'."
+    )
+    args = parser.parse_args()
+
+    source_dir = args.source_dir
+    target_dir = args.target_dir
+    merged_suffix = args.merged_suffix
+
+    if not os.path.isdir(source_dir):
+        print(f"[ERROR] Source directory does not exist: {source_dir}")
+        sys.exit(1)
+    if not os.path.isdir(target_dir):
+        print(f"[ERROR] Target directory does not exist: {target_dir}")
         sys.exit(1)
 
-    source_root = sys.argv[1]
-    target_root = sys.argv[2]
-
-    if not os.path.isdir(source_root):
-        print(f"[ERROR] Not a directory: {source_root}")
-        sys.exit(1)
-    if not os.path.isdir(target_root):
-        print(f"[ERROR] Not a directory: {target_root}")
-        sys.exit(1)
-
-    # 1) Recursively find subdirectories in 'source_root' that end in '_1'.
-    source_subdirs = find_source_subdirs_ending_in_1(source_root, "_1")
+    # Step 1: Find all source subdirectories ending with '_<number>'
+    source_subdirs = find_source_subdirs_with_number_suffix(source_dir, r".*_\d+$")
     if not source_subdirs:
-        print("[INFO] No subdirectories ending in '_1' found in source.")
-        return
+        print(f"[INFO] No subdirectories ending with '_<number>' found in source directory: {source_dir}")
+        sys.exit(0)
 
-    # 2) For each such subdirectory, parse the prefix from its basename.
-    for src_subdir_path in sorted(source_subdirs):
-        base = os.path.basename(src_subdir_path)  # e.g. "Buy_the_cheapest_item_1"
-        prefix = parse_prefix(base)
-        print(f"\n### Found source subdirectory: {src_subdir_path} (prefix: '{prefix}')")
+    log_path = "merge_log.txt"
+    try:
+        log_file = open(log_path, "w", encoding="utf-8")
+    except Exception as e:
+        print(f"[ERROR] Failed to create log file {log_path}: {e}")
+        sys.exit(1)
 
-        # 3) Recursively find matching subdirs in target that match prefix_\d+
-        matches = find_target_subdirs_for_prefix(target_root, prefix)
-        if not matches:
-            print(f"  [INFO] No matches found in target for prefix '{prefix}'.")
+    for src_subdir in sorted(source_subdirs):
+        src_dir_basename = os.path.basename(src_subdir)
+        prefix = parse_prefix(src_dir_basename)
+        print(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===")
+        log_file.write(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===\n")
+
+        # read optional site/task if present
+        site_txt_path = os.path.join(src_subdir, f"{src_dir_basename}_site.txt")
+        task_txt_path = os.path.join(src_subdir, f"{src_dir_basename}_task.txt")
+        site = read_text_file(site_txt_path)
+        task_txt = read_text_file(task_txt_path)
+
+        # find minimal DB + source commands script
+        minimal_db = find_minimal_db(src_subdir)
+        if not minimal_db:
+            print(f"[WARN] No minimal database found in source subdir: {src_subdir}")
+            log_file.write(f"[WARN] No minimal database found in source subdir: {src_subdir}\n")
+            continue
+        src_py_path = find_source_commands_script(src_subdir)
+        if not src_py_path:
+            print(f"[WARN] No test*_commands.py found in source subdir: {src_subdir}")
+            log_file.write(f"[WARN] No test*_commands.py found in source subdir: {src_subdir}\n")
             continue
 
-        print(f"  [INFO] Found {len(matches)} matching subdir(s) in target for prefix '{prefix}':")
-        for match_subdir in matches:
-            print(f"   -> {match_subdir}")
+        # load data + lines from source
+        source_data = load_relavant_columns_from_db(minimal_db)
+        source_lines = read_script_lines(src_py_path)
 
-        # 4) For each matched subdir, compare `_commands.py` files
-        for tgt_subdir_path in sorted(matches):
-            print(f"\nComparing source '{src_subdir_path}' -> target '{tgt_subdir_path}'")
-            compare_commands_py(src_subdir_path, tgt_subdir_path)
+        # gather possible target subdirs by prefix
+        matched_target_subdirs = []
+        for agent in os.listdir(target_dir):
+            agent_path = os.path.join(target_dir, agent)
+            if os.path.isdir(agent_path):
+                for dirpath, dirnames, filenames in os.walk(agent_path):
+                    base = os.path.basename(dirpath)
+                    if base.startswith(prefix + "_"):
+                        matched_target_subdirs.append(dirpath)
+
+        if not matched_target_subdirs:
+            print(f"[WARN] No matching target subdirectories for prefix '{prefix}'")
+            log_file.write(f"[WARN] No matching target subdirectories for prefix '{prefix}'\n")
+            continue
+
+        print(f"[INFO] Found {len(matched_target_subdirs)} matching target subdir(s) for prefix '{prefix}':")
+        log_file.write(f"[INFO] Found {len(matched_target_subdirs)} matching target subdir(s) for prefix '{prefix}':\n")
+
+        for tgt_subdir in sorted(matched_target_subdirs):
+            tgt_dir_basename = os.path.basename(tgt_subdir)
+            log_file.write(f"\n--- Merging Source: {src_subdir} => Target: {tgt_subdir} ---\n")
+            print(f"\n--- Merging Source: {src_subdir} => Target: {tgt_subdir} ---")
+
+            # find the 'maximal' db + target commands script
+            maximal_db = find_maximal_db(tgt_subdir)
+            if not maximal_db:
+                print(f"[WARN] No maximal database found in target subdir: {tgt_subdir}")
+                log_file.write(f"[WARN] No maximal database found in target subdir: {tgt_subdir}\n")
+                continue
+            tgt_py_path = find_target_commands_script(tgt_subdir)
+            if not tgt_py_path:
+                print(f"[WARN] No *_commands.py found in target subdir: {tgt_subdir}")
+                log_file.write(f"[WARN] No *_commands.py found in target subdir: {tgt_subdir}\n")
+                continue
+
+            target_data = load_relavant_columns_from_db(maximal_db)
+            target_lines = read_script_lines(tgt_py_path)
+
+            # merge
+            if target_lines:
+                merged_lines = merge_playwright_scripts(source_data, target_data, source_lines, target_lines)
+                
+                # Construct the merged script name so it starts with test_, 
+                # plus your custom suffix if desired.
+                base_no_ext = os.path.splitext(os.path.basename(tgt_py_path))[0]  
+                # e.g. "myapp_commands"
+                merged_file_name = "test_" + base_no_ext + merged_suffix  
+                # e.g. "test_myapp_commands_merged.py"
+                merged_py_path = os.path.join(os.path.dirname(tgt_py_path), merged_file_name)
+
+                write_script_lines(merged_py_path, merged_lines)
+                print(f"[INFO] Merged script written to: {merged_py_path}")
+                log_file.write(f"[INFO] Merged script written to: {merged_py_path}\n")
+
+    log_file.close()
+    print(f"\n[INFO] Merging finished. See {log_path} for details.")
 
 if __name__ == "__main__":
     main()
