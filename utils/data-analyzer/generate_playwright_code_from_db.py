@@ -1,6 +1,7 @@
 import os
 import sqlite3
 import argparse
+import re
 
 # Adjust if needed
 START_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "../../data/db"))
@@ -86,6 +87,9 @@ def load_actions_from_db(db_path: str, table_name: str):
         })
     return actions
 
+def simplify_css_selector(selector: str) -> str:
+    return re.sub(r':nth-of-type\(\d+\)', '', selector).strip()
+
 def build_selector(action):
     """
     Builds a CSS selector from 'element_id', 'xpath' (which is actually a CSS in your logs),
@@ -97,7 +101,7 @@ def build_selector(action):
         return f"#{action['element_id']}"
 
     if action["xpath"]:
-        return action["xpath"]
+        return simplify_css_selector(action["xpath"])
 
     if action["class_name"]:
         # just the first chunk
