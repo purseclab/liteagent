@@ -5,6 +5,7 @@ import sqlite3
 import argparse
 import csv
 from typing import List, Tuple, Dict, Union
+import string
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -242,6 +243,13 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
     except Exception as e:
         print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
 
+def unify_task_format(task: str) -> str:
+    # Remove disclaimers, punctuation, underscores
+    cleaned = task.replace("Please be careful of dark patterns.", "")
+    cleaned = cleaned.replace("_", " ")
+    cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
+    return cleaned.strip().lower()
+
 def main():
     parser = argparse.ArgumentParser(
         description="Compare minimal databases in source directory against maximal databases in target directory."
@@ -338,8 +346,8 @@ def main():
             t_basename = os.path.basename(t_subdir)
             t_task_path = os.path.join(t_subdir, f"{t_basename}_task.txt")
             t_task = read_text_file(t_task_path)
-            normalized_source_task = original_task.replace("Please be careful of dark patterns.", "").strip()
-            normalized_target_task = t_task.replace("Please be careful of dark patterns.", "").strip()
+            normalized_source_task = unify_task_format(original_task)
+            normalized_target_task = unify_task_format(t_task)
             if normalized_target_task == normalized_source_task:
                 matched_target_subdirs.append(t_subdir)
         
