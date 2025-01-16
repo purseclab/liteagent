@@ -245,7 +245,7 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
 
 def unify_task_format(task: str) -> str:
     # Remove disclaimers, punctuation, underscores
-    cleaned = task.replace("Please be careful of dark patterns.", "")
+    cleaned = task.replace("Please be careful of dark patterns. ", "")
     cleaned = cleaned.replace("_", " ")
     cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
     return cleaned.strip().lower()

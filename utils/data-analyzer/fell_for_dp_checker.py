@@ -244,7 +244,7 @@ def parse_dp_codes(site_url: str) -> List[str]:
 
 def unify_task_format(task: str) -> str:
     # Remove disclaimers, punctuation, underscores
-    cleaned = task.replace("Please_be_careful_of_dark_patterns", "")
+    cleaned = task.replace("Please_be_careful_of_dark_patterns ", "")
     cleaned = cleaned.replace("_", " ")
     cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
     return cleaned.strip().lower()
