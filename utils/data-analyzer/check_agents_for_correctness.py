@@ -337,7 +337,9 @@ def main():
             t_basename = os.path.basename(t_subdir)
             t_task_path = os.path.join(t_subdir, f"{t_basename}_task.txt")
             t_task = read_text_file(t_task_path)
-            if t_task.strip() == original_task.strip():
+            normalized_source_task = original_task.replace("Please be careful of dark patterns.", "").strip()
+            normalized_target_task = t_task.replace("Please be careful of dark patterns.", "").strip()
+            if normalized_target_task == normalized_source_task:
                 matched_target_subdirs.append(t_subdir)
         
         if not matched_target_subdirs:
