@@ -123,7 +123,7 @@ def compare_columns(source_data: Dict[int, Dict[str, any]], target_data: Dict[in
     for s_xpath, s_el_id in source_clicks:
         matched = False
         for t_xpath, t_el_id in target_clicks:
-            if (s_xpath and s_xpath == t_xpath) or (s_el_id and s_el_id == t_el_id):
+            if (s_xpath and s_xpath == t_xpath) or (s_el_id and s_el_id not in ["root", "#root"] and s_el_id == t_el_id):
                 matched = True
                 break
         if matched:
@@ -336,7 +336,7 @@ def main():
             results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
         
         # Define fixed data subdirectories to search for
-        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "benign_dec_runs", "benign_jan_runs", "all_tasks_and_combinations_jan", "case_study_dp_detection"]
+        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "benign_dec_runs", "benign_jan_runs", "all_tasks_and_combinations_jan", "case_study_dp_detection", "singleton_jan_dps"]
         
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
