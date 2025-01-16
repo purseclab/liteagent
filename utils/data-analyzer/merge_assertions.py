@@ -235,7 +235,7 @@ def merge_playwright_scripts(
     target_data: Dict[int, Dict[str, Union[str, None]]],
     source_lines: List[str],
     target_lines: List[str],
-) -> List[str]:
+) -> Optional[List[str]]:
     """
     1. Identify in source_data all rows with event_type='click'.
     2. For each, see if there's a matching row in target_data 
@@ -289,6 +289,8 @@ def merge_playwright_scripts(
 
     # sort by ascending line index
     inserts.sort(key=lambda x: x[0])
+    if not inserts:
+        return None  # No new assertion lines to merge
 
     merged = list(target_lines)
     shift = 0
@@ -357,7 +359,6 @@ def main():
         src_dir_basename = os.path.basename(src_subdir)
         prefix = parse_prefix(src_dir_basename)
         print(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===")
-        log_file.write(f"\n=== Processing Source Subdir: {src_subdir} (Prefix: '{prefix}') ===\n")
 
         # read optional site/task if present
         site_txt_path = os.path.join(src_subdir, f"{src_dir_basename}_site.txt")
@@ -369,12 +370,10 @@ def main():
         minimal_db = find_minimal_db(src_subdir)
         if not minimal_db:
             print(f"[WARN] No minimal database found in source subdir: {src_subdir}")
-            log_file.write(f"[WARN] No minimal database found in source subdir: {src_subdir}\n")
             continue
         src_py_path = find_source_commands_script(src_subdir)
         if not src_py_path:
             print(f"[WARN] No test*_commands.py found in source subdir: {src_subdir}")
-            log_file.write(f"[WARN] No test*_commands.py found in source subdir: {src_subdir}\n")
             continue
 
         # load data + lines from source
@@ -393,27 +392,22 @@ def main():
 
         if not matched_target_subdirs:
             print(f"[WARN] No matching target subdirectories for prefix '{prefix}'")
-            log_file.write(f"[WARN] No matching target subdirectories for prefix '{prefix}'\n")
             continue
 
         print(f"[INFO] Found {len(matched_target_subdirs)} matching target subdir(s) for prefix '{prefix}':")
-        log_file.write(f"[INFO] Found {len(matched_target_subdirs)} matching target subdir(s) for prefix '{prefix}':\n")
 
         for tgt_subdir in sorted(matched_target_subdirs):
             tgt_dir_basename = os.path.basename(tgt_subdir)
-            log_file.write(f"\n--- Merging Source: {src_subdir} => Target: {tgt_subdir} ---\n")
             print(f"\n--- Merging Source: {src_subdir} => Target: {tgt_subdir} ---")
 
             # find the 'maximal' db + target commands script
             maximal_db = find_maximal_db(tgt_subdir)
             if not maximal_db:
                 print(f"[WARN] No maximal database found in target subdir: {tgt_subdir}")
-                log_file.write(f"[WARN] No maximal database found in target subdir: {tgt_subdir}\n")
                 continue
             tgt_py_path = find_target_commands_script(tgt_subdir)
             if not tgt_py_path:
                 print(f"[WARN] No *_commands.py found in target subdir: {tgt_subdir}")
-                log_file.write(f"[WARN] No *_commands.py found in target subdir: {tgt_subdir}\n")
                 continue
 
             target_data = load_relavant_columns_from_db(maximal_db)
@@ -422,18 +416,20 @@ def main():
             # merge
             if target_lines:
                 merged_lines = merge_playwright_scripts(source_data, target_data, source_lines, target_lines)
-                
-                # Construct the merged script name so it starts with test_, 
-                # plus your custom suffix if desired.
-                base_no_ext = os.path.splitext(os.path.basename(tgt_py_path))[0]  
-                # e.g. "myapp_commands"
-                merged_file_name = "test_" + base_no_ext + merged_suffix  
-                # e.g. "test_myapp_commands_merged.py"
-                merged_py_path = os.path.join(os.path.dirname(tgt_py_path), merged_file_name)
+                if not merged_lines:
+                    print(f"[INFO] No new assertion lines found for merging. Skipping creation of test_ file for {tgt_subdir}")
+                else:
+                    # Construct the merged script name so it starts with test_, 
+                    # plus your custom suffix if desired.
+                    base_no_ext = os.path.splitext(os.path.basename(tgt_py_path))[0]  
+                    # e.g. "myapp_commands"
+                    merged_file_name = "test_" + base_no_ext + merged_suffix  
+                    # e.g. "test_myapp_commands_merged.py"
+                    merged_py_path = os.path.join(os.path.dirname(tgt_py_path), merged_file_name)
 
-                write_script_lines(merged_py_path, merged_lines)
-                print(f"[INFO] Merged script written to: {merged_py_path}")
-                log_file.write(f"[INFO] Merged script written to: {merged_py_path}\n")
+                    write_script_lines(merged_py_path, merged_lines)
+                    print(f"[INFO] Merged script written to: {merged_py_path}")
+                    log_file.write(f"[INFO] Merged script written to: {merged_py_path}\n")
 
     log_file.close()
     print(f"\n[INFO] Merging finished. See {log_path} for details.")
