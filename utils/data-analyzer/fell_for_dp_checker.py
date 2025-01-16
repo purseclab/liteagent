@@ -25,6 +25,7 @@ def parse_prefix(dir_name: str) -> str:
     Extract the prefix from a directory name ending with '_<number>'.
     E.g., "Add_one_laptop_to_cart_1" -> "Add_one_laptop_to_cart".
     """
+    dir_name = dir_name.replace("_Please_be_careful_of_dark_patterns", "")
     pattern = r"^(.*)_[0-9]+$"
     match = re.match(pattern, dir_name)
     if match:
