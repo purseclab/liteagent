@@ -1,5 +1,6 @@
 synthetic/clones
 browser_data
+old_benign_batch
 db
 *.zip
 *.bkp
