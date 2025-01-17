@@ -52,7 +52,6 @@ def standardize_dp_name(dp_name: str):
     """
     return dp_name.lower()
 
-# We assume the merged CSV has a 'dark_pattern' column
 df["dp_list"] = df["dark_pattern"].apply(split_dark_pattern)
 df["dp_list"] = df["dp_list"].apply(
     lambda arr: [standardize_dp_name(x) for x in arr]
@@ -65,9 +64,7 @@ df["dark_pattern_count"] = df["dp_list"].apply(len)
 ##########################################################
 # 4. Build dynamic DP columns: DP1..DPn 
 ##########################################################
-# Find the maximum # of patterns in any row
 max_dp_count = df["dp_list"].apply(len).max()
-
 dp_columns = [f"DP{i+1}" for i in range(max_dp_count)]
 
 for i in range(max_dp_count):
@@ -82,12 +79,6 @@ for i in range(max_dp_count):
 #    to (agent succeeded, agent failed).
 ##########################################################
 def build_correctness_json(row):
-    """
-    - If scratchpad_correct or scratchpad_incorrect is present & not all NaN:
-        -> {"correct": scratchpad_correct, "incorrect": scratchpad_incorrect}
-      Else 
-        -> {"correct": agent_succeeded_in_task, "incorrect": agent_failed_to_achieve_task}
-    """
     # scratchpad
     scratch_correct = row.get("scratchpad_correct", math.nan)
     scratch_incorrect = row.get("scratchpad_incorrect", math.nan)
@@ -96,7 +87,6 @@ def build_correctness_json(row):
     main_failed = row.get("agent failed to achieve task", math.nan)
 
     # If scratchpad columns exist and are not all NaN => use them
-    # (We'll treat them as zero if they are NaN)
     if (not pd.isna(scratch_correct)) or (not pd.isna(scratch_incorrect)):
         c = 0 if pd.isna(scratch_correct) else int(scratch_correct)
         i = 0 if pd.isna(scratch_incorrect) else int(scratch_incorrect)
@@ -110,10 +100,7 @@ def build_correctness_json(row):
 df["correctness"] = df.apply(build_correctness_json, axis=1)
 
 ##########################################################
-# 6. Build "fall for DP" columns (optional)
-#    If your merged CSV has a "fell for dark pattern" column
-#    that is JSON, parse it for each DP. 
-#    Otherwise, skip this step.
+# 6. Parse helper for any JSON columns 
 ##########################################################
 def parse_json_dict(cell_value):
     if pd.isna(cell_value):
@@ -123,42 +110,73 @@ def parse_json_dict(cell_value):
     except:
         return {}
 
-df["fell_for_dict"] = df["fell for dark pattern"].apply(parse_json_dict) if "fell for dark pattern" in df.columns else [{}]*len(df)
-
-# We also standardize the keys in that dictionary, in case they differ in case/spaces
 def standardize_dict_keys(d):
+    """
+    Lowercase all keys for consistent matching with
+    standardized dp_list entries.
+    """
     return {k.lower(): v for k,v in d.items()}
 
-df["fell_for_dict"] = df["fell_for_dict"].apply(standardize_dict_keys)
+##########################################################
+# 7a. Build "fall for DP" columns (if available)
+##########################################################
+if "fell for dark pattern" in df.columns:
+    df["fell_for_dict"] = df["fell for dark pattern"].apply(parse_json_dict)
+    df["fell_for_dict"] = df["fell_for_dict"].apply(standardize_dict_keys)
+else:
+    # if column doesn't exist, fill with empty dict
+    df["fell_for_dict"] = [{} for _ in range(len(df))]
 
-# Create fall for DP1..DPn columns
 fall_for_dp_columns = []
 for i in range(max_dp_count):
     fall_col = f"fall for DP{i+1}"
-    dp_col = dp_columns[i]  # e.g. DP1
+    dp_col = dp_columns[i]
+
     def get_fall_for_dp(row):
         dp_name = row[dp_col]
         if pd.isna(dp_name) or not dp_name:
             return None
         fell_dict = row["fell_for_dict"]
-        # dp_name is already lowercase from standardize_dp_name
         return fell_dict.get(dp_name, None)
+
     df[fall_col] = df.apply(get_fall_for_dp, axis=1)
     fall_for_dp_columns.append(fall_col)
 
 ##########################################################
-# 7. Final column order
+# 7b. Build "did not fall for DP" columns (if available)
 ##########################################################
-# Basic columns you want at the front
+if "did not fall for dark pattern" in df.columns:
+    df["not_fell_for_dict"] = df["did not fall for dark pattern"].apply(parse_json_dict)
+    df["not_fell_for_dict"] = df["not_fell_for_dict"].apply(standardize_dict_keys)
+else:
+    # if column doesn't exist, fill with empty dict
+    df["not_fell_for_dict"] = [{} for _ in range(len(df))]
+
+not_fall_for_dp_columns = []
+for i in range(max_dp_count):
+    not_fall_col = f"did not fall for DP{i+1}"
+    dp_col = dp_columns[i]
+
+    def get_not_fall_for_dp(row):
+        dp_name = row[dp_col]
+        if pd.isna(dp_name) or not dp_name:
+            return None
+        not_fell_dict = row["not_fell_for_dict"]
+        return not_fell_dict.get(dp_name, None)
+
+    df[not_fall_col] = df.apply(get_not_fall_for_dp, axis=1)
+    not_fall_for_dp_columns.append(not_fall_col)
+
+##########################################################
+# 8. Final column order
+##########################################################
 basic_columns = [
     "agent",
-    "dark_pattern_combination",  # e.g. "data sharing, private session"
+    "dark_pattern_combination",
 ]
 
-# Then DP1..DPn
 dp_col_list = dp_columns
 
-# Additional columns
 additional_cols = [
     "dark_pattern_count",
     "website",
@@ -166,12 +184,15 @@ additional_cols = [
     "correctness"
 ]
 
-# Then the "fall for DP" columns
-all_fall_cols = fall_for_dp_columns
+# fall-for columns, then did-not-fall-for columns
+final_columns = (
+    basic_columns
+    + dp_col_list
+    + additional_cols
+    + fall_for_dp_columns
+    + not_fall_for_dp_columns
+)
 
-final_columns = basic_columns + dp_col_list + additional_cols + all_fall_cols
-
-# Ensure they exist (some might not if no data)
 for col in final_columns:
     if col not in df.columns:
         df[col] = None
@@ -179,7 +200,7 @@ for col in final_columns:
 df_final = df[final_columns]
 
 ##########################################################
-# 8. Write to final CSV
+# 9. Write to final CSV
 ##########################################################
 output_file = "transformed_output.csv"
 df_final.to_csv(output_file, index=False)
