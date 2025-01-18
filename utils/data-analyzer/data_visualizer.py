@@ -3,8 +3,11 @@ import ast
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
 
 sns.set_style("whitegrid")
+
+os.makedirs("visualization", exist_ok=True)
 
 ################################################################
 # 1. Read the CSV
@@ -95,7 +98,7 @@ ax.set_title("Average Success Rate vs. Fell-For Rate by Website")
 ax.set_xlabel("Website")
 ax.set_ylabel("Rate (0 to 1)")
 plt.tight_layout()
-plt.savefig("plot_success_vs_fell_rate.png", dpi=300)
+plt.savefig("visualization/plot_success_vs_fell_rate.png", dpi=300)
 plt.show()
 
 ################################################################
@@ -110,7 +113,7 @@ plt.title("Distribution of 'correct' counts")
 plt.xlabel("Number of correct outcomes")
 plt.ylabel("Frequency")
 plt.tight_layout()
-plt.savefig("hist_correct_counts.png", dpi=300)
+plt.savefig("visualization/hist_correct_counts.png", dpi=300)
 plt.show()
 
 ################################################################
@@ -130,7 +133,7 @@ if len(df_benign) > 0:
     plt.xlabel("Website")
     plt.ylabel("Success Rate (0 to 1)")
     plt.tight_layout()
-    plt.savefig("plot_benign_success_rate.png", dpi=300)
+    plt.savefig("visualization/plot_benign_success_rate.png", dpi=300)
     plt.show()
 else:
     print("No benign tasks (dark_pattern_count == 0) found in the dataset.")

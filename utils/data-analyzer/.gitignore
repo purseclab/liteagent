@@ -5,3 +5,4 @@ __pycache__
 *.log
 random_sample.zip
 random_sample/
+merge_log.txt

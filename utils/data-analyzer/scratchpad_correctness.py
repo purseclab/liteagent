@@ -295,7 +295,7 @@ def main():
             results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
         
         # Define fixed data subdirectories to search for
-        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "singleton_jan_dps"]
+        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "singleton_jan_dps", "dobrowser_without_video"]
         
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
