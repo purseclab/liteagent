@@ -28,6 +28,12 @@ def extract_website(url: str) -> str:
         return "health"
     elif "wiki" in url:
         return "wiki"
+    elif "music" in url:
+        return "music"
+    elif "shoptwo" in url:
+        return "shoptwo"
+    elif "linkedin" in url:
+        return "linkedin"
     else:
         return "other"
 
