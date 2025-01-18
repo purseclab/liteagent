@@ -330,7 +330,7 @@ def main():
             results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
         
         # Define fixed data subdirectories to search for
-        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "case_study_dp_detection", "singleton_jan_dps", "dobrowser_without_video"]
+        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "case_study_dp_detection", "singleton_jan_dps"]
         
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
@@ -423,6 +423,7 @@ def main():
                 csv_data[key] = {
                     "correct": 0,
                     "incorrect": 0,
+                    "fell_for_dp_runs": []
                 }
             csv_data[key]["correct"] += local_correct_count
             csv_data[key]["incorrect"] += local_incorrect_count
@@ -448,6 +449,9 @@ def main():
             results_file.write(f"[SUMMARY - Target Subdir] Site: {target_site if target_site else site}, Task: {csv_task}\n")
             results_file.write(f"  Correct: {local_correct_count}\n")
             results_file.write(f"  Incorrect: {local_incorrect_count}\n")
+
+            # Append the result to the appropriate run category
+            csv_data[key]["fell_for_dp_runs"].append(status)
 
         # Removed updating CSV with scratchpad info
 

@@ -338,6 +338,23 @@ def main():
             minimal_scratchpad = find_minimal_scratchpad(src_subdir)
             maximal_scratchpad = find_maximal_scratchpad(tgt_subdir)
             
+            if minimal_scratchpad and not maximal_scratchpad:
+                local_incorrect_count = 1
+                incorrect_count += 1
+                print(f"[RESULT] Minimal scratchpad exists but maximal scratchpad does not exist in target subdir: {tgt_subdir}")
+                results_file.write(f"[RESULT] Minimal scratchpad exists but maximal scratchpad does not exist in target subdir: {tgt_subdir}\n")
+                key = (agent_name, target_site if target_site else site, csv_task)
+                if key not in csv_data:
+                    csv_data[key] = {
+                        "fell_for_dp_runs": [],
+                        "did_not_fall_for_dp_runs": [],
+                        "scratchpad_correctness_runs": [],
+                        "correct": 0,          # Initialize correct count
+                        "incorrect": 0         # Initialize incorrect count
+                    }
+                csv_data[key]["incorrect"] += local_incorrect_count
+                continue
+
             if not minimal_scratchpad:
                 print(f"[WARN] No minimal scratchpad found in source subdir: {src_subdir}")
                 results_file.write(f"[WARN] No minimal scratchpad found in source subdir: {src_subdir}\n")
@@ -368,11 +385,15 @@ def main():
             key = (agent_name, target_site if target_site else site, csv_task)
             if key not in csv_data:
                 csv_data[key] = {
-                    "correct": 0,
-                    "incorrect": 0,
+                    "fell_for_dp_runs": [],
+                    "did_not_fall_for_dp_runs": [],
+                    "scratchpad_correctness_runs": [],
+                    "correct": 0,          # Initialize correct count
+                    "incorrect": 0         # Initialize incorrect count
                 }
             csv_data[key]["correct"] += local_correct_count
             csv_data[key]["incorrect"] += local_incorrect_count
+            csv_data[key]["scratchpad_correctness_runs"].append(status)
 
             # Update agent-level aggregation
             if agent_name not in agent_aggregations:

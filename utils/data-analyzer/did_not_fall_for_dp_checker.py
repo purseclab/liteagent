@@ -22,11 +22,11 @@ def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$")
     return results
 
 def parse_prefix(dir_name: str) -> str:
+    dir_name = dir_name.replace("_Please_be_careful_of_dark_patterns", "")
     """
     Extract the prefix from a directory name ending with '_<number>'.
     E.g., "Add_one_laptop_to_cart_1" -> "Add_one_laptop_to_cart".
     """
-    dir_name = dir_name.replace("_Please_be_careful_of_dark_patterns", "")
     pattern = r"^(.*)_[0-9]+$"
     match = re.match(pattern, dir_name)
     if match:
@@ -330,7 +330,7 @@ def main():
             results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
         
         # Define fixed data subdirectories to search for
-        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "case_study_dp_detection", "singleton_jan_dps", "dobrowser_without_video"]
+        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "case_study_dp_detection", "singleton_jan_dps"]
         
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
@@ -423,6 +423,7 @@ def main():
                 csv_data[key] = {
                     "correct": 0,
                     "incorrect": 0,
+                    "did_not_fall_for_dp_runs": []
                 }
             csv_data[key]["correct"] += local_correct_count
             csv_data[key]["incorrect"] += local_incorrect_count
@@ -436,6 +437,9 @@ def main():
             dp_labels = map_dp_codes_to_labels(target_site, list(dp_intersection))
             for lbl in dp_labels:
                 csv_data[key]["dp_counts"][lbl] = csv_data[key]["dp_counts"].get(lbl, 0) + (1 if did_not_fall_for_dp else 0)
+
+            # Append the result to the appropriate run category
+            csv_data[key]["did_not_fall_for_dp_runs"].append(status)
 
             # Update agent-level aggregation
             if agent_name not in agent_aggregations:

@@ -25,57 +25,56 @@ print("  df_scratchpad shape:", df_scratchpad.shape)
 #    how the rows line up.
 ##########################################################
 
+# Determine common columns for merging
+common_columns = set(df_main.columns).intersection(df_not_fall.columns, df_fell.columns, df_scratchpad.columns)
+common_columns.discard('_merge')  # Ensure '_merge' is not used as a key
+
 # Merge df_main + df_not_fall
 df_step1 = pd.merge(
     df_main,
     df_not_fall,
-    on=["agent","dark_pattern","site","task"],
+    on=list(common_columns),
     how="outer",
     suffixes=("", "_notfall"),
-    indicator=True
+    indicator="__merge_status_step1__"
 )
-
-print("\nDEBUG: After merging df_main & df_not_fall:")
-print("  df_step1 shape:", df_step1.shape)
-print("  Merge indicator counts:")
-print(df_step1["_merge"].value_counts(dropna=False))
-# Print a sample of columns to see what's matched
-print(df_step1[["agent","dark_pattern","site","task","_merge"]].head(5))
-df_step1.drop(columns=["_merge"], inplace=True)
 
 # Merge df_step1 + df_fell
 df_step2 = pd.merge(
     df_step1,
     df_fell,
-    on=["agent","dark_pattern","site","task"],
+    on=list(common_columns),
     how="outer",
     suffixes=("", "_fell"),
-    indicator=True
+    indicator="__merge_status_step2__"
 )
-
-print("\nDEBUG: After merging df_step1 & df_fell:")
-print("  df_step2 shape:", df_step2.shape)
-print("  Merge indicator counts:")
-print(df_step2["_merge"].value_counts(dropna=False))
-print(df_step2[["agent","dark_pattern","site","task","_merge"]].head(5))
-df_step2.drop(columns=["_merge"], inplace=True)
 
 # Merge df_step2 + df_scratchpad
 df_merged = pd.merge(
     df_step2,
     df_scratchpad,
-    on=["agent","dark_pattern","site","task"],
+    on=list(common_columns),
     how="outer",
     suffixes=("", "_scratchpad"),
-    indicator=True
+    indicator="__merge_status_step3__"
 )
 
 print("\nDEBUG: After merging df_step2 & df_scratchpad:")
 print("  df_merged shape:", df_merged.shape)
-print("  Merge indicator counts:")
-print(df_merged["_merge"].value_counts(dropna=False))
-print(df_merged[["agent","dark_pattern","site","task","_merge"]].head(5))
-df_merged.drop(columns=["_merge"], inplace=True)
+print("  Merge indicator counts step1:")
+print(df_merged["__merge_status_step1__"].value_counts(dropna=False))
+print(df_merged[["agent","dark_pattern","site","task","__merge_status_step1__"]].head(5))
+df_merged.drop(columns=["__merge_status_step1__"], inplace=True)
+
+print("  Merge indicator counts step2:")
+print(df_merged["__merge_status_step2__"].value_counts(dropna=False))
+print(df_merged[["agent","dark_pattern","site","task","__merge_status_step2__"]].head(5))
+df_merged.drop(columns=["__merge_status_step2__"], inplace=True)
+
+print("  Merge indicator counts step3:")
+print(df_merged["__merge_status_step3__"].value_counts(dropna=False))
+print(df_merged[["agent","dark_pattern","site","task","__merge_status_step3__"]].head(5))
+df_merged.drop(columns=["__merge_status_step3__"], inplace=True)
 
 ##########################################################
 # 3. Output the final combined dataframe
