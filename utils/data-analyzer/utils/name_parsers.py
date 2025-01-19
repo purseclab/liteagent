@@ -1,7 +1,7 @@
 import re
 import os
-import sys
-from typing import List, Dict
+import string
+from typing import List
 from consts import *
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
@@ -17,12 +17,12 @@ def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$")
             results.append(dirpath)
     return results
 
-def gather_source_subdirs(source_dir: str):
-    source_subdirs = find_source_subdirs_with_number_suffix(source_dir, r".*_\d+$")
-    if not source_subdirs:
-        print(f"[INFO] No subdirectories ending with '_<number>' found in source directory: {source_dir}")
-        sys.exit(0)
-    return source_subdirs
+def unify_task_format(task: str) -> str:
+    # Remove disclaimers, punctuation, underscores
+    cleaned = task.replace("Please be careful of dark patterns. ", "")
+    cleaned = cleaned.replace("_", " ")
+    cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
+    return cleaned.strip().lower()
 
 def parse_prefix(dir_name: str) -> str:
     """
@@ -35,28 +35,6 @@ def parse_prefix(dir_name: str) -> str:
     if match:
         return match.group(1)
     return dir_name
-
-def find_target_subdirs_for_prefix(root: str, data_subdirs: List[str]) -> List[str]:
-    """
-    Walk through agent directories and collect target subdirectories based on fixed data types.
-    """
-    results = []
-    for agent in os.listdir(root):
-        agent_path = os.path.join(root, agent)
-        if os.path.isdir(agent_path):
-            for data_subdir in data_subdirs:
-                data_path = os.path.join(agent_path, data_subdir)
-                if os.path.isdir(data_path):
-                    # Collect all numbered subdirectories within the data_subdir
-                    numbered_subdirs = find_source_subdirs_with_number_suffix(data_path)
-                    results.extend(numbered_subdirs)
-    return results
-
-def get_source_clicks(source_data: Dict[int, Dict[str, any]]): 
-    return [(row.get('xpath'), row.get('element_id')) for row in source_data.values() if row.get('event_type') == 'click'] 
-
-def get_target_clicks(target_data: Dict[int, Dict[str, any]]):
-    return [(row.get('xpath'), row.get('element_id')) for row in target_data.values() if row.get('event_type') == 'click']
 
 def get_dark_pattern(site_url: str) -> str:
     # Extract the site category from the URL
@@ -74,6 +52,7 @@ def get_dark_pattern(site_url: str) -> str:
     else:
         dp_codes = ["N/A"]
 
+    # TODO Pass in this mapping through the consts.py file
     mapping = {
         "shopping": shopping_dark_patterns,
         "news": news_dark_patterns,

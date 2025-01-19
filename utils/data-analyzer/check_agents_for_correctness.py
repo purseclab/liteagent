@@ -5,10 +5,10 @@ import argparse
 import csv
 from typing import List, Tuple, Dict, Union
 import string
-from utils.parsers import gather_source_subdirs, parse_prefix, find_target_subdirs_for_prefix, get_dark_pattern
-from utils.db import load_relavant_columns_from_db, find_minimal_db, find_maximal_db
+from utils.db import get_source_clicks, get_target_clicks, load_relavant_columns_from_db, find_minimal_db, find_maximal_db
 from utils.file_utils import open_results_files, read_site_and_task_data, read_text_file, validate_directories
-from utils.parsers import get_source_clicks, get_target_clicks
+from utils.name_parsers import get_dark_pattern, parse_prefix, unify_task_format
+from utils.data_parsers import find_target_subdirs_for_prefix, gather_source_subdirs
 from consts import *
 
 def compare_columns(source_data: Dict[int, Dict[str, any]], target_data: Dict[int, Dict[str, any]]) -> Tuple[int, int]:
@@ -77,13 +77,6 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
         print(f"\n[INFO] CSV report written to {results_csv_path}")
     except Exception as e:
         print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
-
-def unify_task_format(task: str) -> str:
-    # Remove disclaimers, punctuation, underscores
-    cleaned = task.replace("Please be careful of dark patterns. ", "")
-    cleaned = cleaned.replace("_", " ")
-    cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
-    return cleaned.strip().lower()
 
 def find_matched_target_subdirs(target_dir: str, data_subdirs: List[str], original_task: str):
     target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
@@ -166,7 +159,7 @@ def process_single_source_subdir(
 ):
     site, original_task, csv_task = read_site_and_task_data(src_subdir, results_file)
 
-    # TODO Move these subdirs to the abstract base class
+    # TODO Move these subdirs to the abstract base class (have data_subdirs be a parameter so that you can make this function generic)
     data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "benign_dec_runs", "benign_jan_runs", "all_tasks_and_combinations_jan", "case_study_dp_detection", "singleton_jan_dps"]
     matched_target_subdirs = find_matched_target_subdirs(target_dir, data_subdirs, original_task)
     if not matched_target_subdirs:

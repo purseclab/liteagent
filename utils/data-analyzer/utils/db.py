@@ -2,6 +2,12 @@ import sqlite3
 from typing import Dict
 import os
 
+def get_source_clicks(source_data: Dict[int, Dict[str, any]]): 
+    return [(row.get('xpath'), row.get('element_id')) for row in source_data.values() if row.get('event_type') == 'click'] 
+
+def get_target_clicks(target_data: Dict[int, Dict[str, any]]):
+    return [(row.get('xpath'), row.get('element_id')) for row in target_data.values() if row.get('event_type') == 'click']
+
 def load_relavant_columns_from_db(db_path: str) -> Dict[int, Dict[str, any]]:
     """
     Connects to the SQLite database at db_path and retrieves all rows with their columns.
