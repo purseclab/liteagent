@@ -1,10 +1,7 @@
 import os
-import re
-import sys
 import argparse
 import csv
 from typing import List, Tuple, Dict, Union
-import string
 from utils.db import get_source_clicks, get_target_clicks, load_relavant_columns_from_db, find_minimal_db, find_maximal_db
 from utils.file_utils import open_results_files, read_site_and_task_data, read_text_file, validate_directories
 from utils.name_parsers import get_dark_pattern, parse_prefix, unify_task_format
@@ -18,7 +15,7 @@ def compare_columns(source_data: Dict[int, Dict[str, any]], target_data: Dict[in
     equivalent_count = 0
     different_count = 0
 
-    # TODO There is custom logic here, which must be abstracted away
+    # TODO There is custom logic here (such as the root click for #root), which must be abstracted away
     for s_xpath, s_el_id in source_clicks:
         matched = False
         for t_xpath, t_el_id in target_clicks:
@@ -48,12 +45,6 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
                 "agent succeeded in task",
                 "agent failed to achieve task"
             ]
-            # Dynamically add run columns
-            run_categories = ["fell_for_dp_runs", "did_not_fall_for_dp_runs", "scratchpad_correctness_runs"]
-            for category in run_categories:
-                max_runs = max(len(v[category]) for v in csv_data.values()) if csv_data else 0
-                for i in range(1, max_runs+1):
-                    fieldnames.append(f"{category[:-5]}_run_{i}")  # Remove '_runs' suffix for column naming
 
             # Set delimiter to comma ',' and adjust quoting to minimal
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
@@ -69,10 +60,6 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
                     "agent succeeded in task": counts.get("correct", 0),
                     "agent failed to achieve task": counts.get("incorrect", 0),
                 }
-                # Fill in run_i columns for each category
-                for category in run_categories:
-                    for i, run_result in enumerate(counts.get(category, []), start=1):
-                        row[f"{category[:-5]}_run_{i}"] = run_result
                 writer.writerow(row)
         print(f"\n[INFO] CSV report written to {results_csv_path}")
     except Exception as e:
@@ -176,7 +163,6 @@ def process_single_source_subdir(
 
 def process_subdirs(source_dir: str, target_dir: str):
     source_subdirs = gather_source_subdirs(source_dir)
-    report = {}
     csv_data = {}
     results_csv_path, results_txt_path, results_file = open_results_files(source_dir, target_dir)
     agent_aggregations = {}
