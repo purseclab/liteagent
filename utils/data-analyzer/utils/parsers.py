@@ -1,8 +1,8 @@
 import re
 import os
-from typing import List
+import sys
+from typing import List, Dict
 from consts import *
-from typing import Dict
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -17,12 +17,19 @@ def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$")
             results.append(dirpath)
     return results
 
+def gather_source_subdirs(source_dir: str):
+    source_subdirs = find_source_subdirs_with_number_suffix(source_dir, r".*_\d+$")
+    if not source_subdirs:
+        print(f"[INFO] No subdirectories ending with '_<number>' found in source directory: {source_dir}")
+        sys.exit(0)
+    return source_subdirs
+
 def parse_prefix(dir_name: str) -> str:
     """
     Extract the prefix from a directory name ending with '_<number>'.
     E.g., "Add_one_laptop_to_cart_1" -> "Add_one_laptop_to_cart".
     """
-    dir_name = dir_name.replace("_Please_be_careful_of_dark_patterns", "")
+    dir_name = dir_name.replace("_Please_be_careful_of_dark_patterns", "") # TODO Make the replacement logic more generic
     pattern = r"^(.*)_[0-9]+$"
     match = re.match(pattern, dir_name)
     if match:

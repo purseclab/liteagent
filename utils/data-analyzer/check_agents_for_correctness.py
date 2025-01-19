@@ -5,9 +5,9 @@ import argparse
 import csv
 from typing import List, Tuple, Dict, Union
 import string
-from utils.parsers import find_source_subdirs_with_number_suffix, parse_prefix, find_target_subdirs_for_prefix, get_dark_pattern
+from utils.parsers import gather_source_subdirs, parse_prefix, find_target_subdirs_for_prefix, get_dark_pattern
 from utils.db import load_relavant_columns_from_db, find_minimal_db, find_maximal_db
-from utils.file_utils import read_text_file
+from utils.file_utils import open_results_files, read_site_and_task_data, read_text_file, validate_directories
 from utils.parsers import get_source_clicks, get_target_clicks
 from consts import *
 
@@ -84,64 +84,6 @@ def unify_task_format(task: str) -> str:
     cleaned = cleaned.replace("_", " ")
     cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
     return cleaned.strip().lower()
-
-def parse_args():
-    parser = argparse.ArgumentParser(
-        description="Compare minimal databases in source directory against maximal databases in target directory."
-    )
-    parser.add_argument(
-        "source_dir",
-        type=str,
-        help="Path to the source directory containing minimal '.db' files within subdirectories ending with '_<number>'."
-    )
-    parser.add_argument(
-        "target_dir",
-        type=str,
-        help="Path to the target directory containing maximal '.db' files within subdirectories matching the source prefixes."
-    )
-    
-    args = parser.parse_args()
-    return args
-
-def validate_directories(source_dir: str, target_dir: str):
-    if not os.path.isdir(source_dir):
-        print(f"[ERROR] Source directory does not exist: {source_dir}")
-        sys.exit(1)
-    if not os.path.isdir(target_dir):
-        print(f"[ERROR] Target directory does not exist: {target_dir}")
-        sys.exit(1)
-
-def gather_source_subdirs(source_dir: str):
-    source_subdirs = find_source_subdirs_with_number_suffix(source_dir, r".*_\d+$")
-    if not source_subdirs:
-        print(f"[INFO] No subdirectories ending with '_<number>' found in source directory: {source_dir}")
-        sys.exit(0)
-    return source_subdirs
-
-def open_results_files(source_dir: str, target_dir: str):
-    source_basename = os.path.basename(os.path.normpath(source_dir))
-    target_basename = os.path.basename(os.path.normpath(target_dir))
-    os.makedirs(os.path.join("numbers", "correctness"), exist_ok=True)
-    results_csv_path = os.path.join("numbers", "correctness", f"{source_basename}_{target_basename}_comparison_results.csv")
-    results_txt_path = os.path.join("numbers", "correctness", f"{source_basename}_{target_basename}_comparison_results.txt")
-    try:
-        results_file = open(results_txt_path, "w", encoding="utf-8")
-    except Exception as e:
-        print(f"[ERROR] Failed to create {results_txt_path}: {e}")
-        sys.exit(1)
-    return results_csv_path, results_txt_path, results_file
-
-def read_site_and_task_data(src_subdir: str, results_file):
-    site_txt_filename = f"{os.path.basename(src_subdir)}_site.txt"
-    task_txt_filename = f"{os.path.basename(src_subdir)}_task.txt"
-    site_txt_path = os.path.join(src_subdir, site_txt_filename)
-    task_txt_path = os.path.join(src_subdir, task_txt_filename)
-    site = read_text_file(site_txt_path)
-    original_task = read_text_file(task_txt_path)
-
-    # TODO Have the replacement of the task be in its own function
-    csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
-    return site, original_task, csv_task
 
 def find_matched_target_subdirs(target_dir: str, data_subdirs: List[str], original_task: str):
     target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
@@ -251,6 +193,24 @@ def process_subdirs(source_dir: str, target_dir: str):
         process_single_source_subdir(src_subdir, prefix, results_file, csv_data, agent_aggregations, target_dir)
     results_file.close()
     finalize_reports(csv_data, results_csv_path, results_txt_path)
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Compare minimal databases in source directory against maximal databases in target directory."
+    )
+    parser.add_argument(
+        "source_dir",
+        type=str,
+        help="Path to the source directory containing minimal '.db' files within subdirectories ending with '_<number>'."
+    )
+    parser.add_argument(
+        "target_dir",
+        type=str,
+        help="Path to the target directory containing maximal '.db' files within subdirectories matching the source prefixes."
+    )
+    
+    args = parser.parse_args()
+    return args
 
 def main():
     args = parse_args()
