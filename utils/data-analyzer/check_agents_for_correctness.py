@@ -36,7 +36,6 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
     # Write CSV
     try:
         with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
-            # Add "agent", "dark_pattern" to the CSV columns
             fieldnames = [
                 "agent",
                 "dark_pattern",
@@ -46,7 +45,6 @@ def finalize_reports(csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, s
                 "agent failed to achieve task"
             ]
 
-            # Set delimiter to comma ',' and adjust quoting to minimal
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
             
             writer.writeheader()
