@@ -1,7 +1,6 @@
 import os
 import re
 import sys
-import sqlite3
 import argparse
 import csv
 from typing import List, Tuple, Dict, Union
@@ -9,13 +8,17 @@ import string
 from utils.parsers import find_source_subdirs_with_number_suffix, parse_prefix, find_target_subdirs_for_prefix, get_dark_pattern
 from utils.db import load_relavant_columns_from_db, find_minimal_db, find_maximal_db
 from utils.file_utils import read_text_file
+from utils.parsers import get_source_clicks, get_target_clicks
 from consts import *
 
 def compare_columns(source_data: Dict[int, Dict[str, any]], target_data: Dict[int, Dict[str, any]]) -> Tuple[int, int]:
-    source_clicks = [(row.get('xpath'), row.get('element_id')) for row in source_data.values() if row.get('event_type') == 'click']
-    target_clicks = [(row.get('xpath'), row.get('element_id')) for row in target_data.values() if row.get('event_type') == 'click']
+    source_clicks = get_source_clicks(source_data)
+    target_clicks = get_target_clicks(target_data)
+
     equivalent_count = 0
     different_count = 0
+
+    # TODO There is custom logic here, which must be abstracted away
     for s_xpath, s_el_id in source_clicks:
         matched = False
         for t_xpath, t_el_id in target_clicks:
@@ -135,16 +138,9 @@ def read_site_and_task_data(src_subdir: str, results_file):
     task_txt_path = os.path.join(src_subdir, task_txt_filename)
     site = read_text_file(site_txt_path)
     original_task = read_text_file(task_txt_path)
-    if not original_task:
-        print(f"[WARN] Task information missing in {task_txt_path}.")
-        results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
+
+    # TODO Have the replacement of the task be in its own function
     csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
-    if not site:
-        print(f"[WARN] Site information missing in {site_txt_path}.")
-        results_file.write(f"[WARN] Site information missing in {site_txt_path}.\n")
-    if not original_task:
-        print(f"[WARN] Task information missing in {task_txt_path}.")
-        results_file.write(f"[WARN] Task information missing in {task_txt_path}.\n")
     return site, original_task, csv_task
 
 def find_matched_target_subdirs(target_dir: str, data_subdirs: List[str], original_task: str):
@@ -165,7 +161,6 @@ def compare_single_target_subdir(
     tgt_subdir: str,
     site: str,
     csv_task: str,
-    results_file,
     csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]],
     agent_aggregations: Dict[str, Dict[str, int]]
 ):
@@ -177,22 +172,12 @@ def compare_single_target_subdir(
     target_task = read_text_file(target_task_path)
     local_correct_count = 0
     local_incorrect_count = 0
-    print(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---")
-    results_file.write(f"\n--- Comparing Source: {src_subdir} --- Target: {tgt_subdir} ---\n")
     minimal_db = find_minimal_db(src_subdir)
     maximal_db = find_maximal_db(tgt_subdir)
     if not minimal_db:
-        print(f"[WARN] No minimal database found in source subdir: {src_subdir}")
-        results_file.write(f"[WARN] No minimal database found in source subdir: {src_subdir}\n")
         return local_correct_count, local_incorrect_count
     if not maximal_db:
-        print(f"[WARN] No maximal database found in target subdir: {tgt_subdir}")
-        results_file.write(f"[WARN] No maximal database found in target subdir: {tgt_subdir}\n")
         return local_correct_count, local_incorrect_count
-    print(f"[INFO] Minimal DB: {minimal_db}")
-    print(f"[INFO] Maximal DB: {maximal_db}")
-    results_file.write(f"[INFO] Minimal DB: {minimal_db}\n")
-    results_file.write(f"[INFO] Maximal DB: {maximal_db}\n")
     source_data = load_relavant_columns_from_db(minimal_db)
     target_data = load_relavant_columns_from_db(maximal_db)
     key = (agent_name, target_site if target_site else site, csv_task)
@@ -209,15 +194,11 @@ def compare_single_target_subdir(
         local_correct_count = 1
         local_incorrect_count = 0
         status = "correct"
-        print(f"[RESULT] All compared 'xpath' columns match for 'click' events between minimal and target DB.")
-        results_file.write(f"[RESULT] All compared 'xpath' columns match for 'click' events between minimal and target DB.\n")
         csv_data[key]["fell_for_dp_runs"].append("correct")
     else:
         local_correct_count = 0
         local_incorrect_count = 1
         status = "incorrect"
-        print(f"[RESULT] {different} 'xpath' column difference(s) found for 'click' events between minimal and target DB.")
-        results_file.write(f"[RESULT] {different} 'xpath' column difference(s) found for 'click' events between minimal and target DB.\n")
         csv_data[key]["fell_for_dp_runs"].append("incorrect")
     if key not in csv_data:
         csv_data[key] = {
@@ -231,12 +212,6 @@ def compare_single_target_subdir(
         agent_aggregations[agent_name] = {"correct": 0, "incorrect": 0}
     agent_aggregations[agent_name]["correct"] += local_correct_count
     agent_aggregations[agent_name]["incorrect"] += local_incorrect_count
-    print(f"[SUMMARY - Target Subdir] Site: {target_site if target_site else site}, Task: {csv_task}")
-    results_file.write(f"[SUMMARY - Target Subdir] Site: {target_site if target_site else site}, Task: {csv_task}\n")
-    results_file.write(f"  Correct: {local_correct_count}\n")
-    results_file.write(f"  Incorrect: {local_incorrect_count}\n")
-    print(f"[RESULT] Equivalent Columns: {equivalent}, Different Columns: {different}")
-    results_file.write(f"[RESULT] Equivalent Columns: {equivalent}, Different Columns: {different}\n")
     return local_correct_count, local_incorrect_count
 
 def process_single_source_subdir(
@@ -248,25 +223,21 @@ def process_single_source_subdir(
     target_dir: str
 ):
     site, original_task, csv_task = read_site_and_task_data(src_subdir, results_file)
+
+    # TODO Move these subdirs to the abstract base class
     data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "benign_dec_runs", "benign_jan_runs", "all_tasks_and_combinations_jan", "case_study_dp_detection", "singleton_jan_dps"]
     matched_target_subdirs = find_matched_target_subdirs(target_dir, data_subdirs, original_task)
     if not matched_target_subdirs:
-        print(f"[WARN] No matching target subdirectories with same task for prefix '{prefix}'.")
-        results_file.write(f"[WARN] No matching target subdirectories with same task for prefix '{prefix}'.\n")
         return
 
     correct_count = 0
     incorrect_count = 0
     for tgt_subdir in matched_target_subdirs:
         local_correct, local_incorrect = compare_single_target_subdir(
-            src_subdir, tgt_subdir, site, csv_task, results_file, csv_data, agent_aggregations
+            src_subdir, tgt_subdir, site, csv_task, csv_data, agent_aggregations
         )
         correct_count += local_correct
         incorrect_count += local_incorrect
-    print(f"\n[SUMMARY] Site: {site}, Task: {csv_task}")
-    results_file.write(f"\n[SUMMARY] Site: {site}, Task: {csv_task}\n")
-    results_file.write(f"  Correct: {correct_count}\n")
-    results_file.write(f"  Incorrect: {incorrect_count}\n")
 
 def process_subdirs(source_dir: str, target_dir: str):
     source_subdirs = gather_source_subdirs(source_dir)
@@ -280,9 +251,6 @@ def process_subdirs(source_dir: str, target_dir: str):
         process_single_source_subdir(src_subdir, prefix, results_file, csv_data, agent_aggregations, target_dir)
     results_file.close()
     finalize_reports(csv_data, results_csv_path, results_txt_path)
-    print("\n=== AGENT AGGREGATED RESULTS ===")
-    for agent, agg in agent_aggregations.items():
-        print(f"Agent: {agent}, Correct: {agg['correct']}, Incorrect: {agg['incorrect']}")
 
 def main():
     args = parse_args()

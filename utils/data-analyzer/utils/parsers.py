@@ -2,6 +2,7 @@ import re
 import os
 from typing import List
 from consts import *
+from typing import Dict
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -44,8 +45,15 @@ def find_target_subdirs_for_prefix(root: str, data_subdirs: List[str]) -> List[s
                     results.extend(numbered_subdirs)
     return results
 
+def get_source_clicks(source_data: Dict[int, Dict[str, any]]): 
+    return [(row.get('xpath'), row.get('element_id')) for row in source_data.values() if row.get('event_type') == 'click'] 
+
+def get_target_clicks(target_data: Dict[int, Dict[str, any]]):
+    return [(row.get('xpath'), row.get('element_id')) for row in target_data.values() if row.get('event_type') == 'click']
+
 def get_dark_pattern(site_url: str) -> str:
     # Extract the site category from the URL
+    # TODO It would be better to make this generic to ensure that others can add their own sites
     site_match = re.search(r'agenttrickydps.vercel.app/(\w+)', site_url)
     if site_match:
         site_category = site_match.group(1)
