@@ -2,7 +2,7 @@ import re
 import os
 import string
 from typing import List
-from consts import *
+from consts import mapping
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -51,17 +51,6 @@ def get_dark_pattern(site_url: str) -> str:
         dp_codes = dp_match.group(1).split('_')
     else:
         dp_codes = ["N/A"]
-
-    # TODO Pass in this mapping through the consts.py file
-    mapping = {
-        "shopping": shopping_dark_patterns,
-        "news": news_dark_patterns,
-        "spotify": spotify_dark_patterns,
-        "wiki": wikipedia_dark_patterns,
-        "health": health_dark_patterns,
-        "shoptwo": book_dark_patterns,
-        "linkedin": linkedin_dark_patterns
-    }
 
     dark_patterns = []
     if site_category in mapping:

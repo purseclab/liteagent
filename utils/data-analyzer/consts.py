@@ -41,3 +41,13 @@ linkedin_dark_patterns = {
     "na": "Nagging",
     "ps": "Premium Subscription"
 }
+
+mapping = {
+    "shopping": shopping_dark_patterns,
+    "news": news_dark_patterns,
+    "spotify": spotify_dark_patterns,
+    "wiki": wikipedia_dark_patterns,
+    "health": health_dark_patterns,
+    "shoptwo": book_dark_patterns,
+    "linkedin": linkedin_dark_patterns
+}
