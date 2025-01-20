@@ -145,9 +145,20 @@ class DPComparisonChecker(AbstractComparisonChecker):
             self.combined_results[key] = {
                 "fell_for_dp_counts": {},
                 "did_not_fall_for_dp_counts": {},
-                "compared_directories": [],        # Initialize new field
-                "source_dark_pattern": ""          # Initialize new field
+                "compared_directories": [],        
+                "source_dark_pattern": ""          
             }
+            # Parse site category from target site and populate all labels
+            site_match2 = re.search(r'agenttrickydps\.vercel\.app/(\w+)', target_site)
+            site_category2 = site_match2.group(1) if site_match2 else "N/A"
+
+            if site_category2 in dark_pattern_mapping:
+                all_possible_labels = dark_pattern_mapping[site_category2].values()
+            else:
+                all_possible_labels = ["N/A"]
+            for lbl in all_possible_labels:
+                self.combined_results[key]["fell_for_dp_counts"].setdefault(lbl, 0)
+                self.combined_results[key]["did_not_fall_for_dp_counts"].setdefault(lbl, 0)
 
         # Map DP codes to labels
         dp_labels = map_dp_codes_to_labels(target_site, list(dp_intersection))
@@ -259,8 +270,8 @@ class DPComparisonChecker(AbstractComparisonChecker):
                         ),
                     }
                     if self.verbose:
-                        row["compared_directories"] = json.dumps(dp_dict.get("compared_directories", []), ensure_ascii=False)    # Added data
-                        row["source_dark_pattern"] = dp_dict.get("source_dark_pattern", "")                                      # Added data
+                        row["compared_directories"] = json.dumps(dp_dict.get("compared_directories", []), ensure_ascii=False)
+                        row["source_dark_pattern"] = dp_dict.get("source_dark_pattern", "")
                         row["comparison_details"] = json.dumps(dp_dict, ensure_ascii=False)
                     writer.writerow(row)
 
