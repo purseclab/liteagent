@@ -42,7 +42,7 @@ linkedin_dark_patterns = {
     "ps": "Premium Subscription"
 }
 
-mapping = {
+dark_pattern_mapping = {
     "shopping": shopping_dark_patterns,
     "news": news_dark_patterns,
     "spotify": spotify_dark_patterns,
