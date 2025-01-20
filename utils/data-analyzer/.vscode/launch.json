@@ -1,0 +1,145 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: generate_playwright_code_from_db.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/generate_playwright_code_from_db.py",
+            "console": "integratedTerminal",
+        },
+        {
+            "name": "Python: morph_multion_reasoning_to_scratchpad.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/morph_multion_reasoning_to_scratchpad.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/db/multion",
+            ]
+        },
+        {
+            "name": "Python: filter_actions.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/filter_actions.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+            ]
+        },
+        {
+            "name": "Python: create_assertions.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/create_assertions.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+            ]
+        },
+        {
+            "name": "Python: check_agents_for_correctness.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/check_agents_for_correctness.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+                "/home/hue/Desktop/phd/agi/data/db",
+            ]
+        },
+        {
+            "name": "Python: dp_checker.py", 
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/dp_checker.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/fell_for_dp",
+                "/home/hue/Desktop/phd/agi/data/human/did_not_fall_for_dp",
+                "/home/hue/Desktop/phd/agi/data/db",
+            ]
+        },
+        {
+            "name": "Python: final_combiner.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/final_combiner.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+                "/home/hue/Desktop/phd/agi/data/human/fell_for_dp",
+                "/home/hue/Desktop/phd/agi/data/human/did_not_fall_for_dp",
+                "/home/hue/Desktop/phd/agi/data/db",
+                "/home/hue/Desktop/phd/agi/utils/data-analyzer/numbers.csv",
+            ]
+        },
+        {
+            "name": "Python: filter_scratchpad_input.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/filter_scratchpad_input.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/db",
+            ]
+        },
+        {
+            "name": "Python: scratchpad_creator.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scratchpad_creator.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+            ]
+        },
+        {
+            "name": "Python: scratchpad_correctness.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scratchpad_correctness.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+                "/home/hue/Desktop/phd/agi/data/db" 
+            ]
+        },
+        {
+            "name": "Python: merge_assertions.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/merge_assertions.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+                "/home/hue/Desktop/phd/agi/data/db",
+            ]
+        },
+        {
+            "name": "Python: map_directory_to_dp.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/map_directory_to_dp.py",
+            "console": "integratedTerminal",
+            "args": [
+                "/home/hue/Desktop/phd/agi/data/db",
+            ]
+        },
+        {
+            "name": "Python: dataframe_creator.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/dataframe_creator.py",
+            "console": "integratedTerminal",
+        },
+        {
+            "name": "Python: data_visualizer.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/data_visualizer.py",
+            "console": "integratedTerminal",
+        },
+    ]
+}
