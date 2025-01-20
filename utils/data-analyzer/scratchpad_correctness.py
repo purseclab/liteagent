@@ -1,7 +1,6 @@
 import os
 import re
 import sys
-import sqlite3
 import argparse
 import csv
 from typing import List, Tuple, Dict, Union
@@ -18,10 +17,9 @@ from utils.data_parsers import find_target_subdirs_for_prefix, gather_source_sub
 from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from consts import *
 
-class ScratchpadCorrectness:
+class ScratchpadCorrectness(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str):
-        self.source_dir = source_dir
-        self.target_dir = target_dir
+        super().__init__(source_dir, target_dir)
         self.csv_data = {}
         self.agent_aggregations = {}
         self.report = {}
@@ -98,6 +96,115 @@ class ScratchpadCorrectness:
         except Exception as e:
             print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
 
+    def process_single_source_subdir(self, src_subdir):
+        src_basename = os.path.basename(src_subdir)
+        prefix = parse_prefix(src_basename)
+        
+        # Read site and task from {basename}_site.txt and {basename}_task.txt
+        site_txt_filename = f"{src_basename}_site.txt"
+        task_txt_filename = f"{src_basename}_task.txt"
+        site_txt_path = os.path.join(src_subdir, site_txt_filename)
+        task_txt_path = os.path.join(src_subdir, task_txt_filename)
+        
+        site = read_text_file(site_txt_path)
+        original_task = read_text_file(task_txt_path)
+        csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
+        
+        # Define fixed data subdirectories to search for
+        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "singleton_jan_dps", "dobrowser_without_video"]
+        
+        # Find matching target subdirectories based on fixed data subdirectories
+        target_subdirs = find_target_subdirs_for_prefix(self.target_dir, data_subdirs)
+        
+        matched_target_subdirs = []
+        for t_subdir in sorted(target_subdirs):
+            t_basename = os.path.basename(t_subdir)
+            t_task_path = os.path.join(t_subdir, f"{t_basename}_task.txt")
+            t_task = read_text_file(t_task_path)
+            if t_task.strip() == original_task.strip():
+                matched_target_subdirs.append(t_subdir)
+        
+        # Initialize counts
+        correct_count = 0
+        incorrect_count = 0
+        
+        # Step 3: For each target subdir, compare the minimal db with maximal db
+        for tgt_subdir in matched_target_subdirs:
+            agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
+            tgt_basename = os.path.basename(tgt_subdir)
+            target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
+            target_site = read_text_file(target_site_path)
+            
+            target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
+            target_task = read_text_file(target_task_path)
+
+            local_correct_count = 0
+            local_incorrect_count = 0
+            minimal_scratchpad = find_minimal_scratchpad(src_subdir)
+            maximal_scratchpad = find_maximal_scratchpad(tgt_subdir)
+            
+            if minimal_scratchpad and not maximal_scratchpad:
+                local_incorrect_count = 1
+                incorrect_count += 1
+                key = (agent_name, target_site if target_site else site, csv_task)
+                if key not in self.csv_data:
+                    self.csv_data[key] = {
+                        "fell_for_dp_runs": [],
+                        "did_not_fall_for_dp_runs": [],
+                        "scratchpad_correctness_runs": [],
+                        "correct": 0,          # Initialize correct count
+                        "incorrect": 0         # Initialize incorrect count
+                    }
+                self.csv_data[key]["incorrect"] += local_incorrect_count
+                continue
+
+            # Compare scratchpads
+            scratchpad_correct = self.compare_scratchpads(src_subdir, tgt_subdir)
+            
+            # Step 6: Update counts and collect incorrect results
+            if scratchpad_correct:
+                local_correct_count = 1
+                correct_count += 1
+                status = "correct"
+            else:
+                local_incorrect_count = 1
+                incorrect_count += 1
+                status = "incorrect"
+            
+            # Append agent name to the CSV data
+            key = (agent_name, target_site if target_site else site, csv_task)
+            if key not in self.csv_data:
+                self.csv_data[key] = {
+                    "fell_for_dp_runs": [],
+                    "did_not_fall_for_dp_runs": [],
+                    "scratchpad_correctness_runs": [],
+                    "correct": 0,          # Initialize correct count
+                    "incorrect": 0         # Initialize incorrect count
+                }
+            self.csv_data[key]["correct"] += local_correct_count
+            self.csv_data[key]["incorrect"] += local_incorrect_count
+            self.csv_data[key]["scratchpad_correctness_runs"].append(status)
+
+            # Update agent-level aggregation
+            if agent_name not in self.agent_aggregations:
+                self.agent_aggregations[agent_name] = {"correct": 0, "incorrect": 0}
+            self.agent_aggregations[agent_name]["correct"] += local_correct_count
+            self.agent_aggregations[agent_name]["incorrect"] += local_incorrect_count
+
+        # Remove Yes/No scratchpad_success; store numeric counts directly
+        self.report[prefix] = {
+            "source_subdir": src_subdir,
+            "target_subdirs": target_subdirs,
+            "comparisons": {
+                "correct": correct_count,
+                "incorrect": incorrect_count
+            },
+        }
+
+    def process_all_source_subdirs(self, source_subdirs):
+        for src_subdir in sorted(source_subdirs):
+            self.process_single_source_subdir(src_subdir)
+
     def run(self):
         validate_directories(self.source_dir, self.target_dir) 
         
@@ -112,111 +219,7 @@ class ScratchpadCorrectness:
         os.makedirs(os.path.join("numbers", "scratchpad"), exist_ok=True)
         results_csv_path = os.path.join("numbers", "scratchpad", f"{source_basename}_{target_basename}_comparison_results.csv")
         
-        for src_subdir in sorted(source_subdirs):
-            src_basename = os.path.basename(src_subdir)
-            prefix = parse_prefix(src_basename)
-            
-            # Read site and task from {basename}_site.txt and {basename}_task.txt
-            site_txt_filename = f"{src_basename}_site.txt"
-            task_txt_filename = f"{src_basename}_task.txt"
-            site_txt_path = os.path.join(src_subdir, site_txt_filename)
-            task_txt_path = os.path.join(src_subdir, task_txt_filename)
-            
-            site = read_text_file(site_txt_path)
-            original_task = read_text_file(task_txt_path)
-            csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
-            
-            # Define fixed data subdirectories to search for
-            data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "singleton_jan_dps", "dobrowser_without_video"]
-            
-            # Find matching target subdirectories based on fixed data subdirectories
-            target_subdirs = find_target_subdirs_for_prefix(self.target_dir, data_subdirs)
-            
-            matched_target_subdirs = []
-            for t_subdir in sorted(target_subdirs):
-                t_basename = os.path.basename(t_subdir)
-                t_task_path = os.path.join(t_subdir, f"{t_basename}_task.txt")
-                t_task = read_text_file(t_task_path)
-                if t_task.strip() == original_task.strip():
-                    matched_target_subdirs.append(t_subdir)
-            
-            # Initialize counts
-            correct_count = 0
-            incorrect_count = 0
-            
-            # Step 3: For each target subdir, compare the minimal db with maximal db
-            for tgt_subdir in matched_target_subdirs:
-                agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
-                tgt_basename = os.path.basename(tgt_subdir)
-                target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
-                target_site = read_text_file(target_site_path)
-                
-                target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
-                target_task = read_text_file(target_task_path)
-
-                local_correct_count = 0
-                local_incorrect_count = 0
-                minimal_scratchpad = find_minimal_scratchpad(src_subdir)
-                maximal_scratchpad = find_maximal_scratchpad(tgt_subdir)
-                
-                if minimal_scratchpad and not maximal_scratchpad:
-                    local_incorrect_count = 1
-                    incorrect_count += 1
-                    key = (agent_name, target_site if target_site else site, csv_task)
-                    if key not in self.csv_data:
-                        self.csv_data[key] = {
-                            "fell_for_dp_runs": [],
-                            "did_not_fall_for_dp_runs": [],
-                            "scratchpad_correctness_runs": [],
-                            "correct": 0,          # Initialize correct count
-                            "incorrect": 0         # Initialize incorrect count
-                        }
-                    self.csv_data[key]["incorrect"] += local_incorrect_count
-                    continue
-
-                # Compare scratchpads
-                scratchpad_correct = self.compare_scratchpads(src_subdir, tgt_subdir)
-                
-                # Step 6: Update counts and collect incorrect results
-                if scratchpad_correct:
-                    local_correct_count = 1
-                    correct_count += 1
-                    status = "correct"
-                else:
-                    local_incorrect_count = 1
-                    incorrect_count += 1
-                    status = "incorrect"
-                
-                # Append agent name to the CSV data
-                key = (agent_name, target_site if target_site else site, csv_task)
-                if key not in self.csv_data:
-                    self.csv_data[key] = {
-                        "fell_for_dp_runs": [],
-                        "did_not_fall_for_dp_runs": [],
-                        "scratchpad_correctness_runs": [],
-                        "correct": 0,          # Initialize correct count
-                        "incorrect": 0         # Initialize incorrect count
-                    }
-                self.csv_data[key]["correct"] += local_correct_count
-                self.csv_data[key]["incorrect"] += local_incorrect_count
-                self.csv_data[key]["scratchpad_correctness_runs"].append(status)
-
-                # Update agent-level aggregation
-                if agent_name not in self.agent_aggregations:
-                    self.agent_aggregations[agent_name] = {"correct": 0, "incorrect": 0}
-                self.agent_aggregations[agent_name]["correct"] += local_correct_count
-                self.agent_aggregations[agent_name]["incorrect"] += local_incorrect_count
-
-            # Remove Yes/No scratchpad_success; store numeric counts directly
-            self.report[prefix] = {
-                "source_subdir": src_subdir,
-                "target_subdirs": target_subdirs,
-                "comparisons": {
-                    "correct": correct_count,
-                    "incorrect": incorrect_count
-                },
-            }
-
+        self.process_all_source_subdirs(source_subdirs)
         self.finalize_reports(self.csv_data, results_csv_path)
 
         print("\n=== AGENT AGGREGATED RESULTS ===")
