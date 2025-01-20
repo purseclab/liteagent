@@ -142,7 +142,6 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
             "all_tasks_and_combinations_jan",
             "benign_dec_runs",
             "benign_jan_runs",
-            "all_tasks_and_combinations_jan",
             "case_study_dp_detection",
             "singleton_jan_dps",
         ]

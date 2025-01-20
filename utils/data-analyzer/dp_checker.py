@@ -200,7 +200,6 @@ class DPComparisonChecker(AbstractComparisonChecker):
             "all_combinations",
             "with_timing",
             "all_tasks_and_combinations_jan",
-            "all_tasks_and_combinations_jan",  # repeated in original
             "case_study_dp_detection",
             "singleton_jan_dps",
         ]
@@ -209,6 +208,7 @@ class DPComparisonChecker(AbstractComparisonChecker):
             data_subdirs,
             original_task
         )
+        matched_target_subdirs = list(set(matched_target_subdirs))
         if not matched_target_subdirs:
             return
 

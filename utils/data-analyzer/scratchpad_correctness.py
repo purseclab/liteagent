@@ -136,8 +136,14 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
         
         # Define fixed data subdirectories to search for
-        data_subdirs = ["all_combinations", "with_timing", "all_tasks_and_combinations_jan", "singleton_jan_dps", "dobrowser_without_video"]
-        
+        data_subdirs = [
+            "all_combinations",
+            "with_timing",
+            "all_tasks_and_combinations_jan",
+            "case_study_dp_detection",
+            "singleton_jan_dps",
+        ]
+
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(self.target_dir, data_subdirs)
         
