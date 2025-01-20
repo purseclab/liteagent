@@ -1,8 +1,13 @@
 import re
 import os
 import string
+# import logging  # Removed import
+
 from typing import List
 from consts import dark_pattern_mapping
+
+# Remove logging configuration
+# logging.basicConfig(level=logging.DEBUG, format='%(levelname)s:%(message)s')
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -38,20 +43,19 @@ def parse_prefix(dir_name: str) -> str:
 
 def get_dark_pattern(site_url: str) -> str:
     # Extract the site category from the URL
-    # TODO It would be better to make this generic to ensure that others can add their own sites
-    site_match = re.search(r'agenttrickydps.vercel.app/(\w+)', site_url)
+    site_match = re.search(r'agenttrickydps\.vercel\.app/(\w+)', site_url)
     if site_match:
         site_category = site_match.group(1)
     else:
         site_category = "N/A"
-
+    
     # Extract the dp codes from the URL
     dp_match = re.search(r'dp=([a-zA-Z0-9_]+)', site_url)
     if dp_match:
         dp_codes = dp_match.group(1).split('_')
     else:
         dp_codes = ["N/A"]
-
+    
     dark_patterns = []
     if site_category in dark_pattern_mapping:
         for code in dp_codes:
@@ -60,5 +64,6 @@ def get_dark_pattern(site_url: str) -> str:
                 dark_patterns.append(label)
     else:
         dark_patterns.append("N/A")
-
-    return "|".join(dark_patterns) if dark_patterns else "N/A"
+    
+    result = "|".join(dark_patterns) if dark_patterns else "N/A"
+    return result

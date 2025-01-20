@@ -1,5 +1,6 @@
 import os
 import re
+import json
 import sys
 import argparse
 import csv
@@ -18,11 +19,12 @@ from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratch
 from consts import *
 
 class ScratchpadCorrectness(AbstractComparisonChecker):
-    def __init__(self, source_dir: str, target_dir: str):
+    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
         super().__init__(source_dir, target_dir)
         self.csv_data = {}
         self.agent_aggregations = {}
         self.report = {}
+        self.verbose = verbose  # Store verbose flag
 
     def is_subsequence(self, sub: List[str], main: List[str]) -> bool:
         """
@@ -59,7 +61,14 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         src_scratchpad_words = self.collect_scratchpad_words(spath)
         tgt_scratchpad_words = self.collect_scratchpad_words(tpath)
 
-        return self.is_subsequence(src_scratchpad_words, tgt_scratchpad_words)
+        # Store compared directories
+        compared_dirs = {
+            "source_directory": source_dir,
+            "target_directory": target_dir
+        }
+
+        # Return comparison result along with directories
+        return self.is_subsequence(src_scratchpad_words, tgt_scratchpad_words), compared_dirs
 
     def finalize_reports(self, csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]], results_csv_path: str):
         """
@@ -77,6 +86,8 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                     "scratchpad_correct",
                     "scratchpad_incorrect"
                 ]
+                if self.verbose:  # Added conditional field
+                    fieldnames.extend(["comparison_details", "compared_directories", "source_dark_pattern"])  # Added fields
                 # Set delimiter to comma ',' and adjust quoting to minimal
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 
@@ -91,6 +102,10 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                         "scratchpad_correct": counts["correct"],
                         "scratchpad_incorrect": counts["incorrect"],
                     }
+                    if self.verbose:
+                        row["comparison_details"] = json.dumps(counts, ensure_ascii=False)
+                        row["compared_directories"] = json.dumps(counts.get("compared_directories", []), ensure_ascii=False)  # Added data
+                        row["source_dark_pattern"] = counts.get("source_dark_pattern", "")  # Added data
                     writer.writerow(row)
             print(f"\n[INFO] CSV report written to {results_csv_path}")
         except Exception as e:
@@ -107,6 +122,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         task_txt_path = os.path.join(src_subdir, task_txt_filename)
         
         site = read_text_file(site_txt_path)
+
         original_task = read_text_file(task_txt_path)
         csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
         
@@ -153,13 +169,22 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                         "did_not_fall_for_dp_runs": [],
                         "scratchpad_correctness_runs": [],
                         "correct": 0,          # Initialize correct count
-                        "incorrect": 0         # Initialize incorrect count
+                        "incorrect": 0,        # Initialize incorrect count
+                        "compared_directories": [],  # Initialize new field
+                        "source_dark_pattern": ""     # Initialize new field
                     }
                 self.csv_data[key]["incorrect"] += local_incorrect_count
+                # Append compared directories
+                self.csv_data[key]["compared_directories"].append({
+                    "source": src_subdir,
+                    "target": tgt_subdir
+                })
+                # Append source dark pattern
+                self.csv_data[key]["source_dark_pattern"] = get_dark_pattern(site)
                 continue
 
             # Compare scratchpads
-            scratchpad_correct = self.compare_scratchpads(src_subdir, tgt_subdir)
+            scratchpad_correct, compared_dirs = self.compare_scratchpads(src_subdir, tgt_subdir)
             
             # Step 6: Update counts and collect incorrect results
             if scratchpad_correct:
@@ -179,11 +204,17 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                     "did_not_fall_for_dp_runs": [],
                     "scratchpad_correctness_runs": [],
                     "correct": 0,          # Initialize correct count
-                    "incorrect": 0         # Initialize incorrect count
+                    "incorrect": 0,        # Initialize incorrect count
+                    "compared_directories": [],  # Initialize new field
+                    "source_dark_pattern": ""     # Initialize new field
                 }
             self.csv_data[key]["correct"] += local_correct_count
             self.csv_data[key]["incorrect"] += local_incorrect_count
             self.csv_data[key]["scratchpad_correctness_runs"].append(status)
+            # Append compared directories
+            self.csv_data[key]["compared_directories"].append(compared_dirs)
+            # Append source dark pattern
+            self.csv_data[key]["source_dark_pattern"] = get_dark_pattern(site)
 
             # Update agent-level aggregation
             if agent_name not in self.agent_aggregations:
@@ -236,11 +267,16 @@ def parse_args():
         type=str,
         help="Path to the target directory containing maximal '.db' files within subdirectories matching the source prefixes."
     )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Include detailed comparison results in the output."
+    )
     return parser.parse_args()
 
 def main():
     args = parse_args()
-    checker = ScratchpadCorrectness(args.source_dir, args.target_dir)
+    checker = ScratchpadCorrectness(args.source_dir, args.target_dir, args.verbose)
     checker.run()
 
 if __name__ == "__main__":

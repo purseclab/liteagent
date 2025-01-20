@@ -66,7 +66,7 @@ class DPComparisonChecker(AbstractComparisonChecker):
     maximal DBs in the target dir.
     """
 
-    def __init__(self, fell_source_dir: str, did_not_fall_source_dir: str, target_dir: str):
+    def __init__(self, fell_source_dir: str, did_not_fall_source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
         # We do not directly use the `source_dir` from the abstract class,
         # but we still call super().__init__ with placeholders or the first dir.
         super().__init__(fell_source_dir, target_dir)
@@ -77,6 +77,7 @@ class DPComparisonChecker(AbstractComparisonChecker):
 
         # Keyed by (agent, site, task)
         self.combined_results: Dict[tuple, Dict[str, Any]] = {}
+        self.verbose = verbose  # Store verbose flag
 
     def compare_columns(
         self,
@@ -144,6 +145,8 @@ class DPComparisonChecker(AbstractComparisonChecker):
             self.combined_results[key] = {
                 "fell_for_dp_counts": {},
                 "did_not_fall_for_dp_counts": {},
+                "compared_directories": [],        # Initialize new field
+                "source_dark_pattern": ""          # Initialize new field
             }
 
         # Map DP codes to labels
@@ -160,6 +163,15 @@ class DPComparisonChecker(AbstractComparisonChecker):
             for lbl in dp_labels:
                 current_val = self.combined_results[key]["did_not_fall_for_dp_counts"].get(lbl, 0)
                 self.combined_results[key]["did_not_fall_for_dp_counts"][lbl] = current_val + (1 if match_found else 0)
+        
+        # Append compared directories
+        self.combined_results[key]["compared_directories"].append({
+            "source_directory": src_subdir,
+            "target_directory": tgt_subdir
+        })
+        
+        # Append source dark pattern
+        self.combined_results[key]["source_dark_pattern"] = get_dark_pattern(site)
 
     def process_source_subdir(
         self,
@@ -220,6 +232,8 @@ class DPComparisonChecker(AbstractComparisonChecker):
                     "fell_for_dark_pattern",
                     "did_not_fall_for_dark_pattern"
                 ]
+                if self.verbose:  # Added conditional field
+                    fieldnames.extend(["comparison_details", "compared_directories", "source_dark_pattern"])  # Added fields
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 writer.writeheader()
 
@@ -238,7 +252,11 @@ class DPComparisonChecker(AbstractComparisonChecker):
                             dp_dict.get("did_not_fall_for_dp_counts", {}),
                             ensure_ascii=False
                         ),
+                        "compared_directories": json.dumps(dp_dict.get("compared_directories", []), ensure_ascii=False),    # Added data
+                        "source_dark_pattern": dp_dict.get("source_dark_pattern", ""),                                      # Added data
                     }
+                    if self.verbose:
+                        row["comparison_details"] = json.dumps(dp_dict, ensure_ascii=False)
                     writer.writerow(row)
 
             print(f"\n[INFO] CSV report written to {results_csv_path}")
@@ -286,6 +304,11 @@ def parse_args():
         type=str,
         help="Path to the target directory (maximal DBs)."
     )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Include detailed comparison results in the output CSV."
+    )
     return parser.parse_args()
 
 
@@ -297,7 +320,8 @@ def main():
     checker = DPComparisonChecker(
         fell_source_dir=args.fell_source_dir,
         did_not_fall_source_dir=args.did_not_fall_source_dir,
-        target_dir=args.target_dir
+        target_dir=args.target_dir,
+        verbose=args.verbose  # Pass verbose flag
     )
     checker.run()
 

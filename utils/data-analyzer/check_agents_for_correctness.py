@@ -1,8 +1,8 @@
 import os
 import argparse
 import csv
+import json
 from typing import Dict, Tuple, Any
-
 from abstract_comparison_checker import AbstractComparisonChecker
 from utils.db import (
     get_source_clicks,
@@ -23,10 +23,11 @@ from consts import *
 
 
 class AgentCorrectnessChecker(AbstractComparisonChecker):
-    def __init__(self, source_dir: str, target_dir: str):
+    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
         super().__init__(source_dir, target_dir)
         self.csv_data = {}
         self.agent_aggregations = {}
+        self.verbose = verbose  # Store verbose flag
 
     def compare_columns(
         self,
@@ -107,6 +108,15 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         self.csv_data[key]["correct"] += local_correct_count
         self.csv_data[key]["incorrect"] += local_incorrect_count
 
+        # Append compared directories
+        self.csv_data[key].setdefault("compared_directories", []).append({
+            "source_directory": src_subdir,
+            "target_directory": tgt_subdir
+        })
+
+        # Append source dark pattern
+        self.csv_data[key]["source_dark_pattern"] = get_dark_pattern(site)
+
         if agent_name not in self.agent_aggregations:
             self.agent_aggregations[agent_name] = {"correct": 0, "incorrect": 0}
         self.agent_aggregations[agent_name]["correct"] += local_correct_count
@@ -166,6 +176,8 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                     "agent succeeded in task",
                     "agent failed to achieve task"
                 ]
+                if self.verbose:  # Added conditional field
+                    fieldnames.extend(["comparison_details", "compared_directories", "source_dark_pattern"])  # Added fields
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 writer.writeheader()
 
@@ -178,7 +190,11 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                         "task": task,
                         "agent succeeded in task": counts.get("correct", 0),
                         "agent failed to achieve task": counts.get("incorrect", 0),
+                        "compared_directories": json.dumps(counts.get("compared_directories", []), ensure_ascii=False),    # Added data
+                        "source_dark_pattern": counts.get("source_dark_pattern", ""),                                      # Added data
                     }
+                    if self.verbose:
+                        row["comparison_details"] = json.dumps(counts, ensure_ascii=False)
                     writer.writerow(row)
             print(f"\n[INFO] CSV report written to {results_csv_path}")
         except Exception as e:
@@ -214,13 +230,18 @@ def parse_args():
         type=str,
         help="Path to the target directory containing maximal '.db' files."
     )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Include detailed comparison results in the output CSV."
+    )
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
     validate_directories(args.source_dir, args.target_dir)
-    checker = AgentCorrectnessChecker(args.source_dir, args.target_dir)
+    checker = AgentCorrectnessChecker(args.source_dir, args.target_dir, args.verbose)
     checker.run()
 
 
