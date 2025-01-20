@@ -162,7 +162,7 @@ def process_single_source_subdir(
 def process_subdirs(source_dir: str, target_dir: str):
     source_subdirs = gather_source_subdirs(source_dir)
     csv_data = {}
-    results_csv_path, results_txt_path, results_file = open_results_files(source_dir, target_dir)
+    results_csv_path, results_txt_path, results_file = open_results_files(source_dir, target_dir, "correctness")
     agent_aggregations = {}
     for src_subdir in sorted(source_subdirs):
         src_basename = os.path.basename(src_subdir)

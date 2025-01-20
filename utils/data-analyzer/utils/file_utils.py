@@ -25,12 +25,12 @@ def validate_directories(source_dir: str, target_dir: str):
         print(f"[ERROR] Target directory does not exist: {target_dir}")
         sys.exit(1)
 
-def open_results_files(source_dir: str, target_dir: str):
+def open_results_files(source_dir: str, target_dir: str, eval_type: str):
     source_basename = os.path.basename(os.path.normpath(source_dir))
     target_basename = os.path.basename(os.path.normpath(target_dir))
     os.makedirs(os.path.join("numbers", "correctness"), exist_ok=True)
-    results_csv_path = os.path.join("numbers", "correctness", f"{source_basename}_{target_basename}_comparison_results.csv")
-    results_txt_path = os.path.join("numbers", "correctness", f"{source_basename}_{target_basename}_comparison_results.txt")
+    results_csv_path = os.path.join("numbers", eval_type, f"{source_basename}_{target_basename}_comparison_results.csv")
+    results_txt_path = os.path.join("numbers", eval_type, f"{source_basename}_{target_basename}_comparison_results.txt")
     try:
         results_file = open(results_txt_path, "w", encoding="utf-8")
     except Exception as e:
