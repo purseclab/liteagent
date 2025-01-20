@@ -254,7 +254,7 @@ class DPComparisonChecker(AbstractComparisonChecker):
         results_csv_path = open_results_files(
             self.fell_source_dir,
             self.target_dir,
-            "combined_dp_results"
+            "dp_results"
         )
 
         # Process the "fell for DP" source directory
