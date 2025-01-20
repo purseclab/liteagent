@@ -12,7 +12,7 @@ os.makedirs("visualization", exist_ok=True)
 ################################################################
 # 1. Read the CSV
 ################################################################
-df = pd.read_csv("transformed_output.csv")
+df = pd.read_csv("transformed_numbers.csv")
 
 ################################################################
 # 2. Parse correctness from JSON into numeric columns

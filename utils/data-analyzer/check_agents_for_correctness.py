@@ -135,19 +135,9 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         """
         site, original_task, csv_task = read_site_and_task_data(src_subdir)
 
-        # The data subdirs we want to look for in target
-        data_subdirs = [
-            "all_combinations",
-            "with_timing",
-            "all_tasks_and_combinations_jan",
-            "benign_dec_runs",
-            "benign_jan_runs",
-            "case_study_dp_detection",
-            "singleton_jan_dps",
-        ]
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,
-            data_subdirs,
+            data_subdirs_with_benign,
             original_task
         )
         if not matched_target_subdirs:

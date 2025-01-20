@@ -51,3 +51,14 @@ dark_pattern_mapping = {
     "shoptwo": book_dark_patterns,
     "linkedin": linkedin_dark_patterns
 }
+
+data_subdirs = [
+    "all_combinations",
+    "with_timing",
+    "all_tasks_and_combinations_jan",
+    "case_study_dp_detection",
+    "singleton_dps",
+    "singleton_jan_dps",
+]
+
+data_subdirs_with_benign = data_subdirs + ["benign_dec_runs", "benign_jan_runs"]

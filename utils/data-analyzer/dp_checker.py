@@ -37,18 +37,10 @@ def map_dp_codes_to_labels(site_url: str, codes: List[str]) -> List[str]:
     site_match = re.search(r'agenttrickydps\.vercel\.app/(\w+)', site_url)
     site_category = site_match.group(1) if site_match else "N/A"
 
-    mapping = {
-        "shopping": shopping_dark_patterns,
-        "news": news_dark_patterns,
-        "spotify": spotify_dark_patterns,
-        "wiki": wikipedia_dark_patterns,
-        "health": health_dark_patterns,
-        "shoptwo": book_dark_patterns,
-    }
     labels = []
-    if site_category in mapping:
+    if site_category in dark_pattern_mapping:
         for c in codes:
-            label = mapping[site_category].get(c, "N/A")
+            label = dark_pattern_mapping[site_category].get(c, "N/A")
             if label != "N/A":
                 labels.append(label)
     else:
@@ -196,13 +188,6 @@ class DPComparisonChecker(AbstractComparisonChecker):
         """
         site, original_task, csv_task = read_site_and_task_data(src_subdir)
 
-        data_subdirs = [
-            "all_combinations",
-            "with_timing",
-            "all_tasks_and_combinations_jan",
-            "case_study_dp_detection",
-            "singleton_jan_dps",
-        ]
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,
             data_subdirs,
