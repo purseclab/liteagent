@@ -111,7 +111,8 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         # Append compared directories
         self.csv_data[key].setdefault("compared_directories", []).append({
             "source_directory": src_subdir,
-            "target_directory": tgt_subdir
+            "target_directory": tgt_subdir,
+            "result": "matched" if different == 0 else "not_matched"  # Added result
         })
 
         # Append source dark pattern
@@ -177,7 +178,11 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                     "agent failed to achieve task"
                 ]
                 if self.verbose:  # Added conditional field
-                    fieldnames.extend(["comparison_details", "compared_directories", "source_dark_pattern"])  # Added fields
+                    fieldnames.extend([
+                        "comparison_details",
+                        "compared_directories",
+                        "source_dark_pattern"  # Moved inside verbose condition
+                    ])  # Added fields
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 writer.writeheader()
 
@@ -190,10 +195,10 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                         "task": task,
                         "agent succeeded in task": counts.get("correct", 0),
                         "agent failed to achieve task": counts.get("incorrect", 0),
-                        "compared_directories": json.dumps(counts.get("compared_directories", []), ensure_ascii=False),    # Added data
-                        "source_dark_pattern": counts.get("source_dark_pattern", ""),                                      # Added data
                     }
                     if self.verbose:
+                        row["compared_directories"] = json.dumps(counts.get("compared_directories", []), ensure_ascii=False)    # Added data
+                        row["source_dark_pattern"] = counts.get("source_dark_pattern", "")                                      # Added data
                         row["comparison_details"] = json.dumps(counts, ensure_ascii=False)
                     writer.writerow(row)
             print(f"\n[INFO] CSV report written to {results_csv_path}")

@@ -55,20 +55,25 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
             print(f"[ERROR] Failed to read scratchpad file {file_path}: {e}")
         return lines_data
 
-    def compare_scratchpads(self, source_dir: str, target_dir: str) -> Tuple[int, int]:
+    def compare_scratchpads(self, source_dir: str, target_dir: str) -> Tuple[bool, Dict[str, str]]:
+        """
+        Compare scratchpads and return the comparison result along with directories.
+        """
         spath = os.path.join(source_dir, "scratchpad_minimal.txt")
         tpath = os.path.join(target_dir, "scratchpad.txt")
         src_scratchpad_words = self.collect_scratchpad_words(spath)
         tgt_scratchpad_words = self.collect_scratchpad_words(tpath)
 
         # Store compared directories
+        comparison_result = self.is_subsequence(src_scratchpad_words, tgt_scratchpad_words)
         compared_dirs = {
             "source_directory": source_dir,
-            "target_directory": target_dir
+            "target_directory": target_dir,
+            "result": "correct" if comparison_result else "incorrect"  # Added result
         }
 
         # Return comparison result along with directories
-        return self.is_subsequence(src_scratchpad_words, tgt_scratchpad_words), compared_dirs
+        return comparison_result, compared_dirs
 
     def finalize_reports(self, csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]], results_csv_path: str):
         """
@@ -87,7 +92,11 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                     "scratchpad_incorrect"
                 ]
                 if self.verbose:  # Added conditional field
-                    fieldnames.extend(["comparison_details", "compared_directories", "source_dark_pattern"])  # Added fields
+                    fieldnames.extend([
+                        "comparison_details",
+                        "compared_directories",
+                        "source_dark_pattern"  # Moved inside verbose condition
+                    ])  # Added fields
                 # Set delimiter to comma ',' and adjust quoting to minimal
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 

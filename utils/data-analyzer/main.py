@@ -62,8 +62,13 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             "compared_directories",          # Added field
             "source_dark_pattern",           # Added field
         ]
-        if verbose:  # Added conditional field
-            fieldnames.append("comparison_details")
+        if verbose:  # Added conditional fields
+            fieldnames.extend([
+                "ScratchpadCorrectness",
+                "DPComparisonChecker",
+                "AgentCorrectnessChecker",
+                "comparison_details"  # Added field
+            ])
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
 
@@ -84,6 +89,9 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             }
             if verbose:
                 row["comparison_details"] = json.dumps(value, ensure_ascii=False)
+                row["ScratchpadCorrectness"] = json.dumps(checker_scratch.csv_data.get(key, {}), ensure_ascii=False)  # Added data
+                row["DPComparisonChecker"] = json.dumps(checker_dp.combined_results.get(key, {}), ensure_ascii=False)  # Added data
+                row["AgentCorrectnessChecker"] = json.dumps(checker_agents.csv_data.get(key, {}), ensure_ascii=False)  # Added data
             writer.writerow(row)
 
 if __name__ == "__main__":

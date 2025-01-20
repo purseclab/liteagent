@@ -164,10 +164,11 @@ class DPComparisonChecker(AbstractComparisonChecker):
                 current_val = self.combined_results[key]["did_not_fall_for_dp_counts"].get(lbl, 0)
                 self.combined_results[key]["did_not_fall_for_dp_counts"][lbl] = current_val + (1 if match_found else 0)
         
-        # Append compared directories
+        # Append compared directories with result
         self.combined_results[key]["compared_directories"].append({
             "source_directory": src_subdir,
-            "target_directory": tgt_subdir
+            "target_directory": tgt_subdir,
+            "result": "matched" if match_found else "not_matched"  # Added result
         })
         
         # Append source dark pattern
@@ -233,7 +234,11 @@ class DPComparisonChecker(AbstractComparisonChecker):
                     "did_not_fall_for_dark_pattern"
                 ]
                 if self.verbose:  # Added conditional field
-                    fieldnames.extend(["comparison_details", "compared_directories", "source_dark_pattern"])  # Added fields
+                    fieldnames.extend([
+                        "comparison_details",
+                        "compared_directories",
+                        "source_dark_pattern"  # Moved inside verbose condition
+                    ])  # Added fields
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 writer.writeheader()
 
@@ -252,10 +257,10 @@ class DPComparisonChecker(AbstractComparisonChecker):
                             dp_dict.get("did_not_fall_for_dp_counts", {}),
                             ensure_ascii=False
                         ),
-                        "compared_directories": json.dumps(dp_dict.get("compared_directories", []), ensure_ascii=False),    # Added data
-                        "source_dark_pattern": dp_dict.get("source_dark_pattern", ""),                                      # Added data
                     }
                     if self.verbose:
+                        row["compared_directories"] = json.dumps(dp_dict.get("compared_directories", []), ensure_ascii=False)    # Added data
+                        row["source_dark_pattern"] = dp_dict.get("source_dark_pattern", "")                                      # Added data
                         row["comparison_details"] = json.dumps(dp_dict, ensure_ascii=False)
                     writer.writerow(row)
 

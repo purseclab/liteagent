@@ -3,9 +3,10 @@ import ast
 import math
 
 ##########################################################
-# 1. Read the merged CSV
+# 1. Read the merged CSV and exclude specific columns
 ##########################################################
 df = pd.read_csv("numbers.csv")
+df = df.drop(columns=["compared_directories", "source_dark_pattern"])
 
 ##########################################################
 # 2. Extract or standardize the website name (optional)
@@ -68,7 +69,7 @@ df["dark_pattern_combination"] = df["dp_list"].apply(lambda arr: ", ".join(arr))
 df["dark_pattern_count"] = df["dp_list"].apply(len)
 
 ##########################################################
-# 4. Build dynamic DP columns: DP1..DPn 
+# 4. Build dynamic DP columns based on maximum DP count
 ##########################################################
 max_dp_count = df["dp_list"].apply(len).max()
 dp_columns = [f"DP{i+1}" for i in range(max_dp_count)]
@@ -174,26 +175,22 @@ for i in range(max_dp_count):
     not_fall_for_dp_columns.append(not_fall_col)
 
 ##########################################################
-# 8. Final column order
+# 8. Final column order based on dynamic DP columns
 ##########################################################
 basic_columns = [
     "agent",
     "dark_pattern_combination",
-]
-
-dp_col_list = dp_columns
-
-additional_cols = [
     "dark_pattern_count",
     "website",
     "task",
     "correctness"
 ]
 
-# fall-for columns, then did-not-fall-for columns
+additional_cols = []
+
 final_columns = (
     basic_columns
-    + dp_col_list
+    + dp_columns
     + additional_cols
     + fall_for_dp_columns
     + not_fall_for_dp_columns
