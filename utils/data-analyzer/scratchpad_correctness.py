@@ -222,10 +222,6 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         self.process_all_source_subdirs(source_subdirs)
         self.finalize_reports(self.csv_data, results_csv_path)
 
-        print("\n=== AGENT AGGREGATED RESULTS ===")
-        for agent, agg in self.agent_aggregations.items():
-            print(f"Agent: {agent}, Correct: {agg['correct']}, Incorrect: {agg['incorrect']}")
-
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Compare minimal scratchpads in source directory against maximal scratchpads in target directory."

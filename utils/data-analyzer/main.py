@@ -52,12 +52,12 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv):
             "dark_pattern",
             "site",
             "task",
-            "scratchpad_correct",
-            "scratchpad_incorrect",
+            "agent succeeded in task",
+            "agent failed to achieve task",
             "fell_for_dark_pattern",
             "did_not_fall_for_dark_pattern",
-            "agent succeeded in task",
-            "agent failed to achieve task"
+            "scratchpad_correct",
+            "scratchpad_incorrect",
         ]
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()

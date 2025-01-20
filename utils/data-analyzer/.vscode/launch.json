@@ -65,7 +65,7 @@
             "name": "Python: main.py",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/final_combiner.py",
+            "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "args": [
                 "/home/hue/Desktop/phd/agi/data/human/benign_batch",
