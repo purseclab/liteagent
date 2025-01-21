@@ -86,8 +86,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                 if self.verbose:
                     fieldnames.extend([
                         "comparison_details",
-                        "compared_directories",
-                        "source_dark_pattern"
+                        "compared_directories"
                     ])
                 # Set delimiter to comma ',' and adjust quoting to minimal
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
@@ -105,8 +104,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                     }
                     if self.verbose:
                         row["comparison_details"] = json.dumps(counts, ensure_ascii=False)
-                        row["compared_directories"] = json.dumps(counts.get("compared_directories", []), ensure_ascii=False)  # Added data
-                        row["source_dark_pattern"] = counts.get("source_dark_pattern", "")  # Added data
+                        row["compared_directories"] = json.dumps(counts.get("compared_directories", []), ensure_ascii=False)
                     writer.writerow(row)
             print(f"\n[INFO] CSV report written to {results_csv_path}")
         except Exception as e:
@@ -128,9 +126,6 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         key = (agent_name, target_site if target_site else site, csv_task)
         if key not in self.csv_data:
             self.csv_data[key] = {
-                "fell_for_dp_runs": [],
-                "did_not_fall_for_dp_runs": [],
-                "scratchpad_correctness_runs": [],
                 "correct": 0,
                 "incorrect": 0,
                 "compared_directories": [],
@@ -144,13 +139,26 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
 
         if minimal_scratchpad and not maximal_scratchpad:
             self.csv_data[key]["incorrect"] += 1
+            self.csv_data[key].setdefault("compared_directories", []).append({
+                "source_directory": src_subdir,
+                "target_directory": tgt_subdir,
+                "result": "not_matched"
+            })
             return 
 
         is_scratchpad_correct = self.compare_scratchpad(minimal_scratchpad, maximal_scratchpad)
         if is_scratchpad_correct:
-            self.csv_data[key]["correct"] += 1 
+            self.csv_data[key]["correct"] += 1
+            result = "matched"
         else:
             self.csv_data[key]["incorrect"] += 1
+            result = "not_matched"
+
+        self.csv_data[key].setdefault("compared_directories", []).append({
+            "source_directory": src_subdir,
+            "target_directory": tgt_subdir,
+            "result": result
+        })
 
     def process_single_source_subdir(self, src_subdir):
         site, original_task, csv_task = read_site_and_task_data(src_subdir)
