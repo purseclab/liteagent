@@ -9,13 +9,13 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category smoke_test --virtual --timeout 300"]
+    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category section_six_postscripts --virtual --timeout 300"]
     env_file:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
-    # deploy:
-    #   replicas: 3
+    deploy:
+      replicas: 2
 
 
   skyvern:
@@ -30,11 +30,11 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../runner.sh skyvern --category smoke_test"]
+    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../runner.sh skyvern --category section_six_postscripts"]
     environment:
       - PYTHONUNBUFFERED=1
-    # deploy:
-    #   replicas: 3
+    deploy:
+      replicas: 2
 
   webarena:
     build:
@@ -46,14 +46,14 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/runner.sh webarena --category smoke_test --virtual"]
+    command: ["bash", "-c", "./collector/runner.sh webarena --category section_six_postscripts --virtual"]
     env_file:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
       - WEBARENA_CONDA_ENV=/opt/conda/envs/webarena
-    # deploy:
-    #   replicas: 3
+    deploy:
+      replicas: 2
 
   visualwebarena:
     build:
@@ -65,14 +65,14 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/runner.sh visualwebarena --category smoke_test --virtual --timeout 1000"]
+    command: ["bash", "-c", "./collector/runner.sh visualwebarena --category section_six_postscripts --virtual --timeout 1000"]
     env_file:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
       - VISUALWEBARENA_CONDA_ENV=/opt/conda/envs/visualwebarena
-    # deploy:
-    #   replicas: 3
+    deploy:
+      replicas: 2
 
   multion:
     build:
@@ -84,13 +84,13 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh multion --category smoke_test --virtual --timeout 300"]
+    command: ["bash", "-c", "cd collector && ./runner.sh multion --category section_six_postscripts --virtual --timeout 300"]
     env_file:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
-  #   deploy:
-  #     replicas: 3
+    deploy:
+      replicas: 2
 
 volumes:
   pgadmin-data:

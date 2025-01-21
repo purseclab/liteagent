@@ -133,8 +133,7 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         For a given source subdir, find matching target subdirs, compare them,
         and accumulate correctness stats in self.csv_data.
         """
-        site, original_task = read_site_and_task_data(src_subdir)
-        csv_task = remove_apostrophe(remove_postscript(original_task))
+        site, original_task, csv_task = read_site_and_task_data(src_subdir)
 
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,

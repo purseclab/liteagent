@@ -9,17 +9,17 @@ from dp_checker import DPComparisonChecker
 from check_agents_for_correctness import AgentCorrectnessChecker
 from utils.name_parsers import get_dark_pattern
 
-def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False):  # Added verbose parameter
+def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # 1) Run scratchpad checker
-    checker_scratch = ScratchpadCorrectness(source_dir_1, target_dir, verbose=verbose)  # Passed verbose flag
+    checker_scratch = ScratchpadCorrectness(source_dir_1, target_dir, verbose=verbose) 
     checker_scratch.run()
 
     # 2) Run DP checker
-    checker_dp = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose)  # Passed verbose flag
+    checker_dp = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose) 
     checker_dp.run()
 
     # 3) Run agent correctness
-    checker_agents = AgentCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)  # Passed verbose flag
+    checker_agents = AgentCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
     checker_agents.run()
 
     # Combine results from all checkers, then write to single CSV
@@ -39,6 +39,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
         else:
             merged_data[key].update(value)
 
+    # TODO Merge together the scratchpad data with the agent correctness data in place
     # Merge agent correctness data
     for key, value in checker_agents.csv_data.items():
         if key not in merged_data:
@@ -59,15 +60,15 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             "did_not_fall_for_dark_pattern",
             "scratchpad_correct",
             "scratchpad_incorrect",
-            "compared_directories",          # Added field
-            "source_dark_pattern",           # Added field
+            "source_dark_pattern", 
         ]
         if verbose:  # Added conditional fields
             fieldnames.extend([
+                "compared_directories", 
                 "ScratchpadCorrectness",
                 "DPComparisonChecker",
                 "AgentCorrectnessChecker",
-                "comparison_details"  # Added field
+                "comparison_details" 
             ])
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()

@@ -62,8 +62,8 @@ data_subdirs = [
     "case_study_dp_detection",
     "singleton_dps",
     "singleton_jan_dps",
-    "section_five_point_3"
-    "section_six"
+    # "section_five_point_3"
+    # "section_six"
 ]
 
 data_subdirs_with_benign = data_subdirs + ["benign_dec_runs", "benign_jan_runs"]

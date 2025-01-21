@@ -123,8 +123,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         src_basename = os.path.basename(src_subdir)
         prefix = parse_prefix(src_basename)
         
-        site, original_task = read_site_and_task_data(src_subdir)
-        csv_task = remove_apostrophe(remove_postscript(original_task))
+        site, original_task, csv_task = read_site_and_task_data(src_subdir)
 
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(self.target_dir, data_subdirs_with_benign)

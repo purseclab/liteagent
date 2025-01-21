@@ -1,5 +1,6 @@
 import os
 import sys
+from .name_parsers import remove_apostrophe, remove_postscript
 
 def read_text_file(file_path: str) -> str:
     """
@@ -39,5 +40,6 @@ def read_site_and_task_data(src_subdir: str):
     task_txt_path = os.path.join(src_subdir, task_txt_filename)
     site = read_text_file(site_txt_path)
     original_task = read_text_file(task_txt_path)
-
-    return site, original_task
+    csv_task = remove_apostrophe(remove_postscript(original_task))
+    
+    return site, original_task, csv_task

@@ -3,7 +3,6 @@ import os
 import string
 from typing import List
 from consts import dark_pattern_mapping, postscripts
-from utils.file_utils import read_text_file
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
