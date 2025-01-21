@@ -27,7 +27,7 @@ class WebAutomationBase(ABC):
     ):
         self.original_site = site
         self.script_dir = dirname(realpath(__file__))
-        self.task = task 
+        self.task = task + " Place the results to the scratchpad in the end, if there are any."
         self.sanitized_task = sanitize(task)
         self.agent_method = agent_method
 
