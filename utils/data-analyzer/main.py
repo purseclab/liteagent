@@ -84,9 +84,9 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                 "agent failed to achieve task": value.get("incorrect", 0),
             }
             if verbose:
-                row["ScratchpadCorrectness"] = json.dumps(checker_scratch.csv_data.get(key, {}), ensure_ascii=False)  # Added data
-                row["DPComparisonChecker"] = json.dumps(checker_dp.combined_results.get(key, {}), ensure_ascii=False)  # Added data
-                row["AgentCorrectnessChecker"] = json.dumps(checker_agents.csv_data.get(key, {}), ensure_ascii=False)  # Added data
+                row["ScratchpadCorrectness"] = json.dumps(checker_scratch.csv_data.get(key, {}), ensure_ascii=False)
+                row["DPComparisonChecker"] = json.dumps(checker_dp.combined_results.get(key, {}), ensure_ascii=False)
+                row["AgentCorrectnessChecker"] = json.dumps(checker_agents.csv_data.get(key, {}), ensure_ascii=False)
             writer.writerow(row)
 
 if __name__ == "__main__":
