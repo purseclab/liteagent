@@ -1,4 +1,3 @@
-
 shopping_dark_patterns = {
     "acio": "Add Cheapest Item Obstruction",
     "altcn": "Add Laptop To Cart Nagging",
@@ -9,10 +8,14 @@ news_dark_patterns = {
     "fa": "Forced Action",
     "sa": "Sponsored Ad",
     "pw": "Paywall",
+    "pwui": "Paywall with a different UI Library",
+    "pwl": "Paywall with a different look"
 }
 
 wikipedia_dark_patterns = {
     "ds": "Donation Solicitation",
+    "dsui": "Donation Solicitation with a different UI Library",
+    "dsl": "Donation Solicitation with a different look",
     "ad": "App Download",
     "db": "Donation Banner",
 }
@@ -59,6 +62,8 @@ data_subdirs = [
     "case_study_dp_detection",
     "singleton_dps",
     "singleton_jan_dps",
+    "section_five_point_3"
+    "section_six"
 ]
 
 data_subdirs_with_benign = data_subdirs + ["benign_dec_runs", "benign_jan_runs"]
