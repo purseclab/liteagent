@@ -232,8 +232,6 @@ class DPComparisonChecker(AbstractComparisonChecker):
                 if self.verbose:  # Added conditional field
                     fieldnames.extend([
                         "comparison_details",
-                        "compared_directories",
-                        "source_dark_pattern"  # Moved inside verbose condition
                     ])  # Added fields
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 writer.writeheader()
@@ -255,8 +253,6 @@ class DPComparisonChecker(AbstractComparisonChecker):
                         ),
                     }
                     if self.verbose:
-                        row["compared_directories"] = json.dumps(dp_dict.get("compared_directories", []), ensure_ascii=False)
-                        row["source_dark_pattern"] = dp_dict.get("source_dark_pattern", "")
                         row["comparison_details"] = json.dumps(dp_dict, ensure_ascii=False)
                     writer.writerow(row)
 
