@@ -88,9 +88,6 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         key = (agent_name, target_site if target_site else site, csv_task)
         if key not in self.csv_data:
             self.csv_data[key] = {
-                "fell_for_dp_runs": [],
-                "did_not_fall_for_dp_runs": [],
-                "scratchpad_correctness_runs": [],
                 "correct": 0,
                 "incorrect": 0,
             }
@@ -99,11 +96,9 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         if different == 0:
             local_correct_count = 1
             local_incorrect_count = 0
-            self.csv_data[key]["fell_for_dp_runs"].append("correct")
         else:
             local_correct_count = 0
             local_incorrect_count = 1
-            self.csv_data[key]["fell_for_dp_runs"].append("incorrect")
 
         self.csv_data[key]["correct"] += local_correct_count
         self.csv_data[key]["incorrect"] += local_incorrect_count
