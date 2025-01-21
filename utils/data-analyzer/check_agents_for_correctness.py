@@ -17,7 +17,7 @@ from utils.file_utils import (
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dark_pattern, parse_prefix, unify_task_format
+from utils.name_parsers import get_dark_pattern, parse_prefix, unify_task_format, remove_postscript, remove_apostrophe
 from utils.data_parsers import find_target_subdirs_for_prefix, gather_source_subdirs
 from consts import *
 
@@ -133,7 +133,8 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         For a given source subdir, find matching target subdirs, compare them,
         and accumulate correctness stats in self.csv_data.
         """
-        site, original_task, csv_task = read_site_and_task_data(src_subdir)
+        site, original_task = read_site_and_task_data(src_subdir)
+        csv_task = remove_apostrophe(remove_postscript(original_task))
 
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,

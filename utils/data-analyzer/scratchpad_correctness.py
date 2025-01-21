@@ -8,12 +8,11 @@ from typing import List, Tuple, Dict, Union
 
 from abstract_comparison_checker import AbstractComparisonChecker
 from utils.file_utils import (
-    open_results_files,
-    read_site_and_task_data,
     read_text_file,
-    validate_directories
+    validate_directories,
+    read_site_and_task_data
 )
-from utils.name_parsers import find_source_subdirs_with_number_suffix, get_dark_pattern, parse_prefix, unify_task_format
+from utils.name_parsers import find_source_subdirs_with_number_suffix, get_dark_pattern, parse_prefix, unify_task_format, remove_postscript, remove_apostrophe
 from utils.data_parsers import find_target_subdirs_for_prefix, gather_source_subdirs
 from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from consts import *
@@ -124,16 +123,8 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         src_basename = os.path.basename(src_subdir)
         prefix = parse_prefix(src_basename)
         
-        # Read site and task from {basename}_site.txt and {basename}_task.txt
-        site_txt_filename = f"{src_basename}_site.txt"
-        task_txt_filename = f"{src_basename}_task.txt"
-        site_txt_path = os.path.join(src_subdir, site_txt_filename)
-        task_txt_path = os.path.join(src_subdir, task_txt_filename)
-        
-        site = read_text_file(site_txt_path)
-
-        original_task = read_text_file(task_txt_path)
-        csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
+        site, original_task = read_site_and_task_data(src_subdir)
+        csv_task = remove_apostrophe(remove_postscript(original_task))
 
         # Find matching target subdirectories based on fixed data subdirectories
         target_subdirs = find_target_subdirs_for_prefix(self.target_dir, data_subdirs_with_benign)

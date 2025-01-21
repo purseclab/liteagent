@@ -1,13 +1,9 @@
 import re
 import os
 import string
-# import logging  # Removed import
-
 from typing import List
-from consts import dark_pattern_mapping
-
-# Remove logging configuration
-# logging.basicConfig(level=logging.DEBUG, format='%(levelname)s:%(message)s')
+from consts import dark_pattern_mapping, postscripts
+from utils.file_utils import read_text_file
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -40,6 +36,18 @@ def parse_prefix(dir_name: str) -> str:
     if match:
         return match.group(1)
     return dir_name
+
+def remove_apostrophe(s: str) -> str:
+    return s.replace('"', "")
+
+def remove_postscript(s: str) -> str:
+    if s:
+        for postscript in postscripts:
+            s = s.replace(postscript, "")
+        csv_task = s.rstrip()
+    else:
+        csv_task = ""
+    return csv_task
 
 def get_dark_pattern(site_url: str) -> str:
     # Extract the site category from the URL

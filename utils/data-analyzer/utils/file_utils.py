@@ -40,6 +40,4 @@ def read_site_and_task_data(src_subdir: str):
     site = read_text_file(site_txt_path)
     original_task = read_text_file(task_txt_path)
 
-    # TODO Have the replacement of the task be in its own function
-    csv_task = original_task.replace('"', "").replace("Place the results to the scratchpad in the end, if there are any.", "").rstrip() if original_task else ""
-    return site, original_task, csv_task
+    return site, original_task
