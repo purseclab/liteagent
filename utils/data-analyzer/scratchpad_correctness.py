@@ -58,13 +58,12 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         """
         Compare scratchpads and return the comparison result along with directories.
         """
-        spath = os.path.join(source_dir, "scratchpad_minimal.txt")
-        tpath = os.path.join(target_dir, "scratchpad.txt")
-        src_scratchpad_words = self.collect_scratchpad_words(spath)
-        tgt_scratchpad_words = self.collect_scratchpad_words(tpath)
+        src_scratchpad_words = self.collect_scratchpad_words(source_dir)
+        tgt_scratchpad_words = self.collect_scratchpad_words(target_dir)
 
         # Store compared directories
         comparison_result = self.is_subsequence(src_scratchpad_words, tgt_scratchpad_words)
+
         return comparison_result
 
     def finalize_reports(self, csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]], results_csv_path: str):
@@ -93,6 +92,9 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                 
                 writer.writeheader()
                 for (agent, site, task), counts in csv_data.items():
+                    # Skip if no scratchpad comparisons
+                    if counts["correct"] + counts["incorrect"] == 0:
+                        continue
                     dark_pattern = get_dark_pattern(site)
                     row = {
                         "agent": agent,
