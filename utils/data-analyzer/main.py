@@ -2,7 +2,7 @@ import csv
 import os
 import sys
 import json
-import argparse  # Added import
+import argparse 
 
 from scratchpad_correctness import ScratchpadCorrectness
 from dp_checker import DPComparisonChecker
@@ -60,15 +60,12 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             "did_not_fall_for_dark_pattern",
             "scratchpad_correct",
             "scratchpad_incorrect",
-            "source_dark_pattern", 
         ]
-        if verbose:  # Added conditional fields
+        if verbose:
             fieldnames.extend([
-                "compared_directories", 
                 "ScratchpadCorrectness",
                 "DPComparisonChecker",
                 "AgentCorrectnessChecker",
-                "comparison_details" 
             ])
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
@@ -85,11 +82,8 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                 "did_not_fall_for_dark_pattern": json.dumps(value.get("did_not_fall_for_dp_counts", {})),
                 "agent succeeded in task": value.get("correct", 0),
                 "agent failed to achieve task": value.get("incorrect", 0),
-                "compared_directories": json.dumps(value.get("compared_directories", [])),       # Populated field
-                "source_dark_pattern": value.get("source_dark_pattern", ""),                     # Populated field
             }
             if verbose:
-                row["comparison_details"] = json.dumps(value, ensure_ascii=False)
                 row["ScratchpadCorrectness"] = json.dumps(checker_scratch.csv_data.get(key, {}), ensure_ascii=False)  # Added data
                 row["DPComparisonChecker"] = json.dumps(checker_dp.combined_results.get(key, {}), ensure_ascii=False)  # Added data
                 row["AgentCorrectnessChecker"] = json.dumps(checker_agents.csv_data.get(key, {}), ensure_ascii=False)  # Added data
@@ -141,5 +135,5 @@ if __name__ == "__main__":
         args.source_dir_3,
         args.target_dir,
         args.output_csv,
-        verbose=args.verbose  # Passed verbose flag
+        verbose=args.verbose
     )
