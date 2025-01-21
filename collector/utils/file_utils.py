@@ -57,6 +57,10 @@ def shorten_url(long_url):
 def get_new_db_path(db_directory_path: str) -> str:
     dirname, basename = os.path.split(db_directory_path)
 
+    # Truncate basename if it is longer than 100 characters
+    if len(basename) > 100:
+        basename = basename[:100]
+
     # Ensure the dirname exists
     lock_path = dirname + ".lock"
     with FileLock(lock_path):
@@ -75,19 +79,10 @@ def get_new_db_path(db_directory_path: str) -> str:
     new_db_path = os.path.join(dirname, f"{basename}_{max_num + 1}")
 
     # Ensure the new directory is created with a unique path
-    try:
-        if not os.path.exists(new_db_path):
-            os.makedirs(new_db_path, exist_ok=True)
-    except OSError as e:
-        if 'path too long' in str(e).lower():
-            basename = sanitize_filename(basename)
-            new_db_path = os.path.join(dirname, f"{basename}_{max_num + 1}")
-            os.makedirs(new_db_path, exist_ok=True)
-        else:
-            raise
+    if not os.path.exists(new_db_path):
+        os.makedirs(new_db_path, exist_ok=True)
 
     return new_db_path
-
 
 def write_file(
     file_path: str, content: str, mode: str = "w", encoding: str = "utf-8"
