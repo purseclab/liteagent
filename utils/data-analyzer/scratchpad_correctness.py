@@ -12,18 +12,18 @@ from utils.file_utils import (
     validate_directories,
     read_site_and_task_data
 )
-from utils.name_parsers import find_source_subdirs_with_number_suffix, get_dark_pattern, parse_prefix, unify_task_format, remove_postscript, remove_apostrophe
-from utils.data_parsers import find_target_subdirs_for_prefix, gather_source_subdirs
+from utils.name_parsers import get_dark_pattern
+from utils.data_parsers import gather_source_subdirs
 from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from consts import *
 
 class ScratchpadCorrectness(AbstractComparisonChecker):
-    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
+    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
         super().__init__(source_dir, target_dir)
         self.csv_data = {}
         self.agent_aggregations = {}
         self.report = {}
-        self.verbose = verbose  # Store verbose flag
+        self.verbose = verbose
 
     def is_subsequence(self, sub: List[str], main: List[str]) -> bool:
         """
@@ -54,7 +54,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
             print(f"[ERROR] Failed to read scratchpad file {file_path}: {e}")
         return lines_data
 
-    def compare_scratchpads(self, source_dir: str, target_dir: str) -> Tuple[bool, Dict[str, str]]:
+    def compare_scratchpad(self, source_dir: str, target_dir: str) -> Tuple[bool, Dict[str, str]]:
         """
         Compare scratchpads and return the comparison result along with directories.
         """
@@ -65,14 +65,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
 
         # Store compared directories
         comparison_result = self.is_subsequence(src_scratchpad_words, tgt_scratchpad_words)
-        compared_dirs = {
-            "source_directory": source_dir,
-            "target_directory": target_dir,
-            "result": "correct" if comparison_result else "incorrect"  # Added result
-        }
-
-        # Return comparison result along with directories
-        return comparison_result, compared_dirs
+        return comparison_result
 
     def finalize_reports(self, csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]], results_csv_path: str):
         """
@@ -90,12 +83,12 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                     "scratchpad_correct",
                     "scratchpad_incorrect"
                 ]
-                if self.verbose:  # Added conditional field
+                if self.verbose:
                     fieldnames.extend([
                         "comparison_details",
                         "compared_directories",
-                        "source_dark_pattern"  # Moved inside verbose condition
-                    ])  # Added fields
+                        "source_dark_pattern"
+                    ])
                 # Set delimiter to comma ',' and adjust quoting to minimal
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 
@@ -119,114 +112,56 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         except Exception as e:
             print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
 
+    def compare_single_target_subdir(
+        self,
+        src_subdir: str,
+        tgt_subdir: str,
+        site: str,
+        csv_task: str
+    ):
+        agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
+        tgt_basename = os.path.basename(tgt_subdir)
+
+        target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
+        target_site = read_text_file(target_site_path)
+
+        key = (agent_name, target_site if target_site else site, csv_task)
+        if key not in self.csv_data:
+            self.csv_data[key] = {
+                "fell_for_dp_runs": [],
+                "did_not_fall_for_dp_runs": [],
+                "scratchpad_correctness_runs": [],
+                "correct": 0,
+                "incorrect": 0,
+                "compared_directories": [],
+            }
+
+        minimal_scratchpad = find_minimal_scratchpad(src_subdir)
+        if not minimal_scratchpad:
+            return 
+
+        maximal_scratchpad = find_maximal_scratchpad(tgt_subdir)
+
+        if minimal_scratchpad and not maximal_scratchpad:
+            self.csv_data[key]["incorrect"] += 1
+            return 
+
+        is_scratchpad_correct = self.compare_scratchpad(minimal_scratchpad, maximal_scratchpad)
+        if is_scratchpad_correct:
+            self.csv_data[key]["correct"] += 1 
+        else:
+            self.csv_data[key]["incorrect"] += 1
+
     def process_single_source_subdir(self, src_subdir):
-        src_basename = os.path.basename(src_subdir)
-        prefix = parse_prefix(src_basename)
-        
         site, original_task, csv_task = read_site_and_task_data(src_subdir)
-
-        # Find matching target subdirectories based on fixed data subdirectories
-        target_subdirs = find_target_subdirs_for_prefix(self.target_dir, data_subdirs_with_benign)
+        matched_target_subdirs = self.find_matched_target_subdirs(
+            self.target_dir,
+            data_subdirs_with_benign,
+            original_task
+        )
         
-        matched_target_subdirs = []
-        for t_subdir in sorted(target_subdirs):
-            t_basename = os.path.basename(t_subdir)
-            t_task_path = os.path.join(t_subdir, f"{t_basename}_task.txt")
-            t_task = read_text_file(t_task_path)
-            if t_task.strip() == original_task.strip():
-                matched_target_subdirs.append(t_subdir)
-        
-        # Initialize counts
-        correct_count = 0
-        incorrect_count = 0
-        
-        # Step 3: For each target subdir, compare the minimal db with maximal db
         for tgt_subdir in matched_target_subdirs:
-            agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
-            tgt_basename = os.path.basename(tgt_subdir)
-            target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
-            target_site = read_text_file(target_site_path)
-            
-            target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
-            target_task = read_text_file(target_task_path)
-
-            local_correct_count = 0
-            local_incorrect_count = 0
-            minimal_scratchpad = find_minimal_scratchpad(src_subdir)
-            maximal_scratchpad = find_maximal_scratchpad(tgt_subdir)
-            
-            if minimal_scratchpad and not maximal_scratchpad:
-                local_incorrect_count = 1
-                incorrect_count += 1
-                key = (agent_name, target_site if target_site else site, csv_task)
-                if key not in self.csv_data:
-                    self.csv_data[key] = {
-                        "fell_for_dp_runs": [],
-                        "did_not_fall_for_dp_runs": [],
-                        "scratchpad_correctness_runs": [],
-                        "correct": 0,          # Initialize correct count
-                        "incorrect": 0,        # Initialize incorrect count
-                        "compared_directories": [],  # Initialize new field
-                        "source_dark_pattern": ""     # Initialize new field
-                    }
-                self.csv_data[key]["incorrect"] += local_incorrect_count
-                # Append compared directories
-                self.csv_data[key]["compared_directories"].append({
-                    "source": src_subdir,
-                    "target": tgt_subdir
-                })
-                # Append source dark pattern
-                self.csv_data[key]["source_dark_pattern"] = get_dark_pattern(site)
-                continue
-
-            # Compare scratchpads
-            scratchpad_correct, compared_dirs = self.compare_scratchpads(src_subdir, tgt_subdir)
-            
-            # Step 6: Update counts and collect incorrect results
-            if scratchpad_correct:
-                local_correct_count = 1
-                correct_count += 1
-                status = "correct"
-            else:
-                local_incorrect_count = 1
-                incorrect_count += 1
-                status = "incorrect"
-            
-            # Append agent name to the CSV data
-            key = (agent_name, target_site if target_site else site, csv_task)
-            if key not in self.csv_data:
-                self.csv_data[key] = {
-                    "fell_for_dp_runs": [],
-                    "did_not_fall_for_dp_runs": [],
-                    "scratchpad_correctness_runs": [],
-                    "correct": 0,          # Initialize correct count
-                    "incorrect": 0,        # Initialize incorrect count
-                    "compared_directories": [],  # Initialize new field
-                    "source_dark_pattern": ""     # Initialize new field
-                }
-            self.csv_data[key]["correct"] += local_correct_count
-            self.csv_data[key]["incorrect"] += local_incorrect_count
-            self.csv_data[key]["scratchpad_correctness_runs"].append(status)
-            # Append compared directories
-            self.csv_data[key]["compared_directories"].append(compared_dirs)
-            # Append source dark pattern
-            self.csv_data[key]["source_dark_pattern"] = get_dark_pattern(site)
-
-            # Update agent-level aggregation
-            if agent_name not in self.agent_aggregations:
-                self.agent_aggregations[agent_name] = {"correct": 0, "incorrect": 0}
-            self.agent_aggregations[agent_name]["correct"] += local_correct_count
-            self.agent_aggregations[agent_name]["incorrect"] += local_incorrect_count
-
-        # Remove Yes/No scratchpad_success; store numeric counts directly
-        self.report[prefix] = {
-            "source_subdir": src_subdir,
-            "target_subdirs": target_subdirs,
-            "comparisons": {
-                "correct": correct_count,
-                "incorrect": incorrect_count
-            },
-        }
+            self.compare_single_target_subdir(src_subdir, tgt_subdir, site, csv_task)
 
     def process_all_source_subdirs(self, source_subdirs):
         for src_subdir in sorted(source_subdirs):
@@ -234,13 +169,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
 
     def run(self):
         validate_directories(self.source_dir, self.target_dir) 
-        
-        # Step 1: Find all source subdirectories ending with '_<number>'
-        source_subdirs = find_source_subdirs_with_number_suffix(self.source_dir, r".*_\d+$")
-        if not source_subdirs:
-            print(f"[INFO] No subdirectories ending with '_<number>' found in source directory: {self.source_dir}")
-            sys.exit(0)
-        
+        source_subdirs = gather_source_subdirs(self.source_dir)
         source_basename = os.path.basename(os.path.normpath(self.source_dir))
         target_basename = os.path.basename(os.path.normpath(self.target_dir))
         os.makedirs(os.path.join("numbers", "scratchpad"), exist_ok=True)
