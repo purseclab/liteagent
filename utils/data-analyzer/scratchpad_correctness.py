@@ -79,35 +79,31 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                     "dark_pattern",
                     "site",
                     "task",
-                    "scratchpad_correct",
-                    "scratchpad_incorrect"
+                    "scratchpad_result",
+                    "source_directory",
+                    "target_directory"
                 ]
                 if self.verbose:
-                    fieldnames.extend([
-                        "comparison_details",
-                        "compared_directories"
-                    ])
+                    fieldnames.append("comparison_details")
                 # Set delimiter to comma ',' and adjust quoting to minimal
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 
                 writer.writeheader()
                 for (agent, site, task), counts in csv_data.items():
-                    # Skip if no scratchpad comparisons
-                    if counts["correct"] + counts["incorrect"] == 0:
-                        continue
-                    dark_pattern = get_dark_pattern(site)
-                    row = {
-                        "agent": agent,
-                        "dark_pattern": dark_pattern,
-                        "site": site,
-                        "task": task,
-                        "scratchpad_correct": counts["correct"],
-                        "scratchpad_incorrect": counts["incorrect"],
-                    }
-                    if self.verbose:
-                        row["comparison_details"] = json.dumps(counts, ensure_ascii=False)
-                        row["compared_directories"] = json.dumps(counts.get("compared_directories", []), ensure_ascii=False)
-                    writer.writerow(row)
+                    for comp in counts.get("compared_directories", []):
+                        scratchpad_result = "correct" if comp["result"] == "matched" else "incorrect"
+                        row = {
+                            "agent": agent,
+                            "dark_pattern": get_dark_pattern(site),
+                            "site": site,
+                            "task": task,
+                            "scratchpad_result": scratchpad_result,
+                            "source_directory": comp["source_directory"],
+                            "target_directory": comp["target_directory"]
+                        }
+                        if self.verbose:
+                            row["comparison_details"] = json.dumps(comp, ensure_ascii=False)
+                        writer.writerow(row)
             print(f"\n[INFO] CSV report written to {results_csv_path}")
         except Exception as e:
             print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")

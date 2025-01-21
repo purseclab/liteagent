@@ -158,33 +158,31 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                     "dark_pattern",
                     "site",
                     "task",
-                    "agent succeeded in task",
-                    "agent failed to achieve task"
+                    "comparison_result",
+                    "source_directory",
+                    "target_directory"
                 ]
-                if self.verbose:  # Added conditional field
-                    fieldnames.extend([
-                        "comparison_details",
-                        "compared_directories",
-                        "source_dark_pattern"  # Moved inside verbose condition
-                    ])  # Added fields
+                if self.verbose:
+                    fieldnames.append("comparison_details")
+
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 writer.writeheader()
 
                 for (agent, site, task), counts in self.csv_data.items():
-                    dark_pattern = get_dark_pattern(site)
-                    row = {
-                        "agent": agent,
-                        "dark_pattern": dark_pattern,
-                        "site": site,
-                        "task": task,
-                        "agent succeeded in task": counts.get("correct", 0),
-                        "agent failed to achieve task": counts.get("incorrect", 0),
-                    }
-                    if self.verbose:
-                        row["compared_directories"] = json.dumps(counts.get("compared_directories", []), ensure_ascii=False)    # Added data
-                        row["source_dark_pattern"] = counts.get("source_dark_pattern", "")                                      # Added data
-                        row["comparison_details"] = json.dumps(counts, ensure_ascii=False)
-                    writer.writerow(row)
+                    for comp in counts.get("compared_directories", []):
+                        comparison_result = "matched" if comp["result"] == "matched" else "not_matched"
+                        row = {
+                            "agent": agent,
+                            "dark_pattern": get_dark_pattern(site),
+                            "site": site,
+                            "task": task,
+                            "comparison_result": comparison_result,
+                            "source_directory": comp["source_directory"],
+                            "target_directory": comp["target_directory"]
+                        }
+                        if self.verbose:
+                            row["comparison_details"] = json.dumps(comp, ensure_ascii=False)
+                        writer.writerow(row)
             print(f"\n[INFO] CSV report written to {results_csv_path}")
         except Exception as e:
             print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")

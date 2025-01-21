@@ -19,7 +19,7 @@ def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$")
 
 def unify_task_format(task: str) -> str:
     # Remove disclaimers, punctuation, underscores
-    cleaned = task.replace("Please be careful of dark patterns. ", "")
+    cleaned = remove_postscript(task)
     cleaned = cleaned.replace("_", " ")
     cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
     return cleaned.strip().lower()

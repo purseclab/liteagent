@@ -75,8 +75,16 @@ def get_new_db_path(db_directory_path: str) -> str:
     new_db_path = os.path.join(dirname, f"{basename}_{max_num + 1}")
 
     # Ensure the new directory is created with a unique path
-    if not os.path.exists(new_db_path):
-        os.makedirs(new_db_path, exist_ok=True)
+    try:
+        if not os.path.exists(new_db_path):
+            os.makedirs(new_db_path, exist_ok=True)
+    except OSError as e:
+        if 'path too long' in str(e).lower():
+            basename = sanitize_filename(basename)
+            new_db_path = os.path.join(dirname, f"{basename}_{max_num + 1}")
+            os.makedirs(new_db_path, exist_ok=True)
+        else:
+            raise
 
     return new_db_path
 

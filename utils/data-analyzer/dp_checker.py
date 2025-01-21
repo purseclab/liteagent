@@ -232,35 +232,40 @@ class DPComparisonChecker(AbstractComparisonChecker):
                     "dark_pattern",
                     "site",
                     "task",
-                    "fell_for_dark_pattern",
-                    "did_not_fall_for_dark_pattern"
+                    "comparison_result",
+                    "source_directory",
+                    "target_directory",
+                    "source_dark_pattern_codes",
+                    "target_dark_pattern_codes",
+                    "dp_labels",
+                    "fell_for_dp"
                 ]
-                if self.verbose:  # Added conditional field
-                    fieldnames.extend([
-                        "comparison_details",
-                    ])  # Added fields
+                if self.verbose:
+                    fieldnames.append("comparison_details")
+
                 writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
                 writer.writeheader()
 
                 for (agent, site, task), dp_dict in self.combined_results.items():
-                    dark_pattern = get_dark_pattern(site)
-                    row = {
-                        "agent": agent,
-                        "dark_pattern": dark_pattern,
-                        "site": site,
-                        "task": task,
-                        "fell_for_dark_pattern": json.dumps(
-                            dp_dict.get("fell_for_dp_counts", {}),
-                            ensure_ascii=False
-                        ),
-                        "did_not_fall_for_dark_pattern": json.dumps(
-                            dp_dict.get("did_not_fall_for_dp_counts", {}),
-                            ensure_ascii=False
-                        ),
-                    }
-                    if self.verbose:
-                        row["comparison_details"] = json.dumps(dp_dict, ensure_ascii=False)
-                    writer.writerow(row)
+                    # Each comparison is stored under 'compared_directories'
+                    for comp in dp_dict.get("compared_directories", []):
+                        comparison_result = "matched" if comp["result"] == "matched" else "not_matched"
+                        row = {
+                            "agent": agent,
+                            "dark_pattern": get_dark_pattern(site),
+                            "site": site,
+                            "task": task,
+                            "comparison_result": comparison_result,
+                            "source_directory": comp["source_directory"],
+                            "target_directory": comp["target_directory"],
+                            "source_dark_pattern_codes": json.dumps(comp.get("source_dark_pattern_codes", []), ensure_ascii=False),
+                            "target_dark_pattern_codes": json.dumps(comp.get("target_dark_pattern_codes", []), ensure_ascii=False),
+                            "dp_labels": json.dumps(comp.get("dp_labels", []), ensure_ascii=False) if "dp_labels" in comp else "",
+                            "fell_for_dp": "true" if "is_fell_for_dp" in comp and comp["is_fell_for_dp"] else "false"
+                        }
+                        if self.verbose:
+                            row["comparison_details"] = json.dumps(comp, ensure_ascii=False)
+                        writer.writerow(row)
 
             print(f"\n[INFO] CSV report written to {results_csv_path}")
         except Exception as e:
