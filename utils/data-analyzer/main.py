@@ -7,7 +7,7 @@ import argparse
 from scratchpad_correctness import ScratchpadCorrectness
 from dp_checker import DPComparisonChecker
 from check_agents_for_correctness import AgentCorrectnessChecker
-from utils.name_parsers import get_dark_pattern
+from utils.name_parsers import get_dark_pattern, remove_apostrophe, remove_postscript, remove_prompt_helper
 
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.
@@ -89,7 +89,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                 "agent": agent,
                 "dark_pattern": get_dark_pattern(site),
                 "site": site,
-                "task": task,
+                "task": remove_apostrophe(remove_prompt_helper(task)),
                 "correctness_result": correctness_dict.get((agent, site, task), {}).get("correctness_result", "N/A"),
                 "dp_result": dp_dict.get((agent, site, task), {}).get("dp_result", "N/A"),
                 "scratchpad_result": scratchpad_dict.get((agent, site, task), {}).get("scratchpad_result", "N/A"),

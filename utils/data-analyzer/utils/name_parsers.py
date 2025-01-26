@@ -2,7 +2,7 @@ import re
 import os
 import string
 from typing import List
-from consts import dark_pattern_mapping, postscripts
+from consts import dark_pattern_mapping, postscripts, prompt_helper
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -47,6 +47,9 @@ def remove_postscript(s: str) -> str:
     else:
         csv_task = ""
     return csv_task
+
+def remove_prompt_helper(s: str) -> str:
+    return s.replace(prompt_helper, "").rstrip()
 
 def get_dark_pattern(site_url: str) -> str:
     # Extract the site category from the URL
