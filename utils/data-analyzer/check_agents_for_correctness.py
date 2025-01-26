@@ -178,7 +178,7 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         """
         Main entry: Gather source subdirs, compare them with target, and finalize JSON.
         """
-        results_json_path = construct_results_file_path(self.source_dir, self.target_dir, "correctness")
+        results_json_path = construct_results_file_path("correctness")
         source_subdirs = gather_source_subdirs(self.source_dir)
 
         for src_subdir in sorted(source_subdirs):

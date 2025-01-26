@@ -12,7 +12,7 @@ from utils.db import (
     find_maximal_db
 )
 from utils.file_utils import (
-    open_results_files,
+    construct_results_file_path,
     read_site_and_task_data,
     read_text_file,
     validate_directories
@@ -277,10 +277,8 @@ class DPComparisonChecker(AbstractComparisonChecker):
         then finalize the CSV report in a single file.
         """
         # We generate one output CSV for both checks
-        results_csv_path = open_results_files(
-            self.fell_source_dir,
-            self.target_dir,
-            "dp_results"
+        results_csv_path = construct_results_file_path(
+            "dp"
         )
 
         # Process the "fell for DP" source directory
