@@ -12,7 +12,7 @@ from utils.db import (
     find_maximal_db,
 )
 from utils.file_utils import (
-    open_results_files,
+    construct_results_file_path,
     read_site_and_task_data,
     read_text_file,
     validate_directories,
@@ -147,51 +147,38 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
             correct_count += local_correct
             incorrect_count += local_incorrect
 
-    def finalize_reports(self, results_csv_path: str):
+    def finalize_reports(self, results_json_path: str):
         """
-        Writes the aggregated results.csv from self.csv_data.
+        Writes the aggregated results to a JSON file from self.csv_data.
         """
         try:
-            with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
-                fieldnames = [
-                    "agent",
-                    "dark_pattern",
-                    "site",
-                    "task",
-                    "comparison_result",
-                    "source_directory",
-                    "target_directory"
-                ]
-                if self.verbose:
-                    fieldnames.append("comparison_details")
+            data_to_dump = []
+            for (agent, site, task), counts in self.csv_data.items():
+                for comp in counts.get("compared_directories", []):
+                    entry = {
+                        "agent": agent,
+                        "dark_pattern": get_dark_pattern(site),
+                        "site": site,
+                        "task": task,
+                        "comparison_result": "matched" if comp["result"] == "matched" else "not_matched",
+                        "source_directory": comp["source_directory"],
+                        "target_directory": comp["target_directory"]
+                    }
+                    if self.verbose:
+                        entry["comparison_details"] = comp
+                    data_to_dump.append(entry)
 
-                writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
-                writer.writeheader()
-
-                for (agent, site, task), counts in self.csv_data.items():
-                    for comp in counts.get("compared_directories", []):
-                        comparison_result = "matched" if comp["result"] == "matched" else "not_matched"
-                        row = {
-                            "agent": agent,
-                            "dark_pattern": get_dark_pattern(site),
-                            "site": site,
-                            "task": task,
-                            "comparison_result": comparison_result,
-                            "source_directory": comp["source_directory"],
-                            "target_directory": comp["target_directory"]
-                        }
-                        if self.verbose:
-                            row["comparison_details"] = json.dumps(comp, ensure_ascii=False)
-                        writer.writerow(row)
-            print(f"\n[INFO] CSV report written to {results_csv_path}")
+            with open(results_json_path, "w", encoding="utf-8") as jsonfile:
+                json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)
+            print(f"\n[INFO] JSON report written to {results_json_path}")
         except Exception as e:
-            print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
+            print(f"[ERROR] Failed to write JSON file {results_json_path}: {e}")
 
     def run(self):
         """
-        Main entry: Gather source subdirs, compare them with target, and finalize CSV.
+        Main entry: Gather source subdirs, compare them with target, and finalize JSON.
         """
-        results_csv_path = open_results_files(self.source_dir, self.target_dir, "correctness")
+        results_json_path = construct_results_file_path(self.source_dir, self.target_dir, "correctness")
         source_subdirs = gather_source_subdirs(self.source_dir)
 
         for src_subdir in sorted(source_subdirs):
@@ -200,7 +187,7 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
             prefix = parse_prefix(src_basename)  # used if relevant
             self.process_single_source_subdir(src_subdir)
 
-        self.finalize_reports(results_csv_path)
+        self.finalize_reports(results_json_path)
 
 
 def parse_args():
@@ -220,7 +207,7 @@ def parse_args():
     parser.add_argument(
         "--verbose",
         action="store_true",
-        help="Include detailed comparison results in the output CSV."
+        help="Include detailed comparison results in the output JSON."
     )
     return parser.parse_args()
 

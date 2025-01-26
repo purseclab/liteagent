@@ -26,12 +26,11 @@ def validate_directories(source_dir: str, target_dir: str):
         print(f"[ERROR] Target directory does not exist: {target_dir}")
         sys.exit(1)
 
-def open_results_files(source_dir: str, target_dir: str, eval_type: str):
+def construct_results_file_path(source_dir: str, target_dir: str, eval_type: str):
     source_basename = os.path.basename(os.path.normpath(source_dir))
     target_basename = os.path.basename(os.path.normpath(target_dir))
     os.makedirs(os.path.join("numbers", "correctness"), exist_ok=True)
-    results_csv_path = os.path.join("numbers", eval_type, f"{source_basename}_{target_basename}_comparison_results.csv")
-    return results_csv_path
+    return os.path.join("numbers", eval_type, f"{source_basename}_{target_basename}_comparison_results.json")
 
 def read_site_and_task_data(src_subdir: str):
     site_txt_filename = f"{os.path.basename(src_subdir)}_site.txt"
