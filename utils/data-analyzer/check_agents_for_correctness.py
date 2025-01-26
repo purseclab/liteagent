@@ -161,11 +161,9 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                         "site": site,
                         "task": task,
                         "comparison_result": "matched" if comp["result"] == "matched" else "not_matched",
-                        "source_directory": comp["source_directory"],
-                        "target_directory": comp["target_directory"]
                     }
                     if self.verbose:
-                        entry["comparison_details"] = comp
+                        entry["details"] = comp
                     data_to_dump.append(entry)
 
             with open(results_json_path, "w", encoding="utf-8") as jsonfile:
