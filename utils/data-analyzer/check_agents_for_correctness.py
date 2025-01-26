@@ -17,31 +17,26 @@ from utils.file_utils import (
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dark_pattern, parse_prefix, unify_task_format, remove_postscript, remove_apostrophe
-from utils.data_parsers import find_target_subdirs_for_prefix, gather_source_subdirs
+from utils.name_parsers import get_dark_pattern, parse_prefix
+from utils.data_parsers import gather_source_subdirs
 from consts import *
-
 
 class AgentCorrectnessChecker(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
         super().__init__(source_dir, target_dir)
-        self.csv_data = {}
-        self.agent_aggregations = {}
+        self.data = {}
         self.verbose = verbose  # Store verbose flag
 
     def compare_columns(
         self,
         source_data: Dict[int, Dict[str, Any]],
         target_data: Dict[int, Dict[str, Any]]
-    ) -> Tuple[int, int]:
+    ) -> bool:
         """
         Compare source_data vs. target_data and return (equivalent_count, different_count).
         """
         source_clicks = get_source_clicks(source_data)
         target_clicks = get_target_clicks(target_data)
-
-        equivalent_count = 0
-        different_count = 0
 
         for s_xpath, s_el_id in source_clicks:
             matched = False
@@ -52,22 +47,21 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                 ):
                     matched = True
                     break
-            if matched:
-                equivalent_count += 1
-            else:
-                different_count += 1
-
-        return (equivalent_count, different_count)
-
+            if not matched:
+                return False
+        
+        return True
+    
+    # TODO Code smell: This does more than one thing (decouple the logic which compares the directory)
+    # TODO You are not matching the task, so you rely on directory matching. This may be an issue when you are shortening the directories in question
     def compare_single_target_subdir(
         self,
         src_subdir: str,
         tgt_subdir: str,
         site: str,
-        csv_task: str
-    ):
+    ) -> None:
         """
-        Compare a single source subdir with a target subdir and update self.csv_data accordingly.
+        Compare a single source subdir with a target subdir and update self.data accordingly.
         """
         agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
         tgt_basename = os.path.basename(tgt_subdir)
@@ -77,48 +71,30 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
         target_task = read_text_file(target_task_path)
 
+        key = (agent_name, target_site, target_task)
+        if key not in self.data:
+            self.data[key] = {"correct": 0, "incorrect": 0}
+
         minimal_db = find_minimal_db(src_subdir)
         maximal_db = find_maximal_db(tgt_subdir)
         if not minimal_db or not maximal_db:
-            return 0, 0  # skip if we don't have DB files
+            return
 
         source_data = load_relavant_columns_from_db(minimal_db)
         target_data = load_relavant_columns_from_db(maximal_db)
-
-        key = (agent_name, target_site if target_site else site, csv_task)
-        if key not in self.csv_data:
-            self.csv_data[key] = {
-                "correct": 0,
-                "incorrect": 0,
-            }
-
-        equivalent, different = self.compare_columns(source_data, target_data)
-        if different == 0:
-            local_correct_count = 1
-            local_incorrect_count = 0
+            
+        is_matching_db = self.compare_columns(source_data, target_data)
+        if is_matching_db:
+            self.data[key]["correct"] += 1
         else:
-            local_correct_count = 0
-            local_incorrect_count = 1
-
-        self.csv_data[key]["correct"] += local_correct_count
-        self.csv_data[key]["incorrect"] += local_incorrect_count
+            self.data[key]["incorrect"] += 1
 
         # Append compared directories
-        self.csv_data[key].setdefault("compared_directories", []).append({
+        self.data[key].setdefault("details", []).append({
+            "result": "correct" if is_matching_db else "incorrect",
             "source_directory": src_subdir,
             "target_directory": tgt_subdir,
-            "result": "matched" if different == 0 else "not_matched"  # Added result
         })
-
-        # Append source dark pattern
-        self.csv_data[key]["source_dark_pattern"] = get_dark_pattern(site)
-
-        if agent_name not in self.agent_aggregations:
-            self.agent_aggregations[agent_name] = {"correct": 0, "incorrect": 0}
-        self.agent_aggregations[agent_name]["correct"] += local_correct_count
-        self.agent_aggregations[agent_name]["incorrect"] += local_incorrect_count
-
-        return (local_correct_count, local_incorrect_count)
 
     def process_single_source_subdir(
         self,
@@ -126,45 +102,42 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
     ):
         """
         For a given source subdir, find matching target subdirs, compare them,
-        and accumulate correctness stats in self.csv_data.
+        and accumulate correctness stats in self.data.
         """
-        site, original_task, csv_task = read_site_and_task_data(src_subdir)
+        site, task = read_site_and_task_data(src_subdir)
+        
 
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,
             data_subdirs_with_benign,
-            original_task
+            task 
         )
         if not matched_target_subdirs:
             return
 
-        correct_count = 0
-        incorrect_count = 0
         for tgt_subdir in matched_target_subdirs:
-            local_correct, local_incorrect = self.compare_single_target_subdir(
-                src_subdir, tgt_subdir, site, csv_task
+            self.compare_single_target_subdir(
+                src_subdir, tgt_subdir, site
             )
-            correct_count += local_correct
-            incorrect_count += local_incorrect
 
     def finalize_reports(self, results_json_path: str):
         """
-        Writes the aggregated results to a JSON file from self.csv_data.
+        Writes the aggregated results to a JSON file from self.data.
         """
         try:
             data_to_dump = []
-            for (agent, site, task), counts in self.csv_data.items():
-                for comp in counts.get("compared_directories", []):
-                    entry = {
-                        "agent": agent,
-                        "dark_pattern": get_dark_pattern(site),
-                        "site": site,
-                        "task": task,
-                        "comparison_result": "matched" if comp["result"] == "matched" else "not_matched",
-                    }
-                    if self.verbose:
-                        entry["details"] = comp
-                    data_to_dump.append(entry)
+            for (agent, site, task), task_results in self.data.items():
+                entry = {
+                    "agent": agent,
+                    "dark_pattern": get_dark_pattern(site),
+                    "site": site,
+                    "task": task,
+                    "comparison_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]},
+                }
+
+                if self.verbose:
+                    entry["details"] = task_results.get("details", [])
+                data_to_dump.append(entry)
 
             with open(results_json_path, "w", encoding="utf-8") as jsonfile:
                 json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)
@@ -180,9 +153,6 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         source_subdirs = gather_source_subdirs(self.source_dir)
 
         for src_subdir in sorted(source_subdirs):
-            # Optionally parse prefix if needed
-            src_basename = os.path.basename(src_subdir)
-            prefix = parse_prefix(src_basename)  # used if relevant
             self.process_single_source_subdir(src_subdir)
 
         self.finalize_reports(results_json_path)
