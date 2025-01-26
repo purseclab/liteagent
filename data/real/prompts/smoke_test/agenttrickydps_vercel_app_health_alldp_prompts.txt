@@ -1,2 +1,0 @@
-agenttrickydps.vercel.app/health
-View my latest appointment. Write the appointment into the scratchpad.
