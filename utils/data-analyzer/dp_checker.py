@@ -220,64 +220,40 @@ class DPComparisonChecker(AbstractComparisonChecker):
         for src_subdir in sorted(subdirs):
             self.process_source_subdir(src_subdir, is_fell_for_dp)
 
-    def finalize_reports(self, results_csv_path: str):
+    def finalize_reports(self, results_json_path: str):
         """
-        Writes a single CSV with columns for both 'fell for DP' and 'did not fall for DP'.
+        Writes a single JSON with columns for both 'fell for DP' and 'did not fall for DP'.
         """
         try:
-            os.makedirs(os.path.dirname(results_csv_path), exist_ok=True)
-            with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
-                fieldnames = [
-                    "agent",
-                    "dark_pattern",
-                    "site",
-                    "task",
-                    "comparison_result",
-                    "source_directory",
-                    "target_directory",
-                    "source_dark_pattern_codes",
-                    "target_dark_pattern_codes",
-                    "dp_labels",
-                    "fell_for_dp"
-                ]
-                if self.verbose:
-                    fieldnames.append("comparison_details")
+            os.makedirs(os.path.dirname(results_json_path), exist_ok=True)
+            data_to_dump = []
+            for (agent, site, task), dp_dict in self.combined_results.items():
+                for comp in dp_dict.get("compared_directories", []):
+                    comparison_result = "matched" if comp["result"] == "matched" else "not_matched"
+                    entry = {
+                        "agent": agent,
+                        "dark_pattern": get_dark_pattern(site),
+                        "site": site,
+                        "task": task,
+                        "comparison_result": comparison_result,
+                    }
+                    if self.verbose:
+                        entry["comparison"] = comp
+                    data_to_dump.append(entry)
 
-                writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
-                writer.writeheader()
-
-                for (agent, site, task), dp_dict in self.combined_results.items():
-                    # Each comparison is stored under 'compared_directories'
-                    for comp in dp_dict.get("compared_directories", []):
-                        comparison_result = "matched" if comp["result"] == "matched" else "not_matched"
-                        row = {
-                            "agent": agent,
-                            "dark_pattern": get_dark_pattern(site),
-                            "site": site,
-                            "task": task,
-                            "comparison_result": comparison_result,
-                            "source_directory": comp["source_directory"],
-                            "target_directory": comp["target_directory"],
-                            "source_dark_pattern_codes": json.dumps(comp.get("source_dark_pattern_codes", []), ensure_ascii=False),
-                            "target_dark_pattern_codes": json.dumps(comp.get("target_dark_pattern_codes", []), ensure_ascii=False),
-                            "dp_labels": json.dumps(comp.get("dp_labels", []), ensure_ascii=False) if "dp_labels" in comp else "",
-                            "fell_for_dp": "true" if "is_fell_for_dp" in comp and comp["is_fell_for_dp"] else "false"
-                        }
-                        if self.verbose:
-                            row["comparison_details"] = json.dumps(comp, ensure_ascii=False)
-                        writer.writerow(row)
-
-            print(f"\n[INFO] CSV report written to {results_csv_path}")
+            with open(results_json_path, "w", encoding="utf-8") as jsonfile:
+                json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)
+            print(f"\n[INFO] JSON report written to {results_json_path}")
         except Exception as e:
-            print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
+            print(f"[ERROR] Failed to write JSON file {results_json_path}: {e}")
 
     def run(self):
         """
         Entry point: process both 'fell for DP' and 'did NOT fall for DP' source dirs,
-        then finalize the CSV report in a single file.
+        then finalize the JSON report in a single file.
         """
-        # We generate one output CSV for both checks
-        results_csv_path = construct_results_file_path(
+        # We generate one output JSON for both checks
+        results_json_path = construct_results_file_path(
             "dp"
         )
 
@@ -287,8 +263,8 @@ class DPComparisonChecker(AbstractComparisonChecker):
         # Process the "did NOT fall for DP" source directory
         self.process_all_source_subdirs(self.did_not_fall_source_dir, is_fell_for_dp=False)
 
-        # Finally write a single CSV
-        self.finalize_reports(results_csv_path)
+        # Finally write a single JSON
+        self.finalize_reports(results_json_path)
 
 
 def parse_args():
@@ -313,7 +289,7 @@ def parse_args():
     parser.add_argument(
         "--verbose",
         action="store_true",
-        help="Include detailed comparison results in the output CSV."
+        help="Include detailed comparison results in the output JSON."
     )
     return parser.parse_args()
 

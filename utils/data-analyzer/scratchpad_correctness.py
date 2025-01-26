@@ -10,7 +10,8 @@ from abstract_comparison_checker import AbstractComparisonChecker
 from utils.file_utils import (
     read_text_file,
     validate_directories,
-    read_site_and_task_data
+    read_site_and_task_data,
+    construct_results_file_path
 )
 from utils.name_parsers import get_dark_pattern
 from utils.data_parsers import gather_source_subdirs
@@ -66,47 +67,29 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
 
         return comparison_result
 
-    def finalize_reports(self, csv_data: Dict[Tuple[str, str, str], Dict[str, Union[int, str]]], results_csv_path: str):
-        """
-        Writes the aggregated results.csv.
-        """
-        # Write CSV
+    def finalize_reports(self, csv_data, results_json_path: str):
+        # Remove CSV writer; output as JSON
         try:
-            with open(results_csv_path, "w", newline='', encoding="utf-8") as csvfile:
-                # Add "agent", "dark_pattern" to the CSV columns
-                fieldnames = [
-                    "agent",
-                    "dark_pattern",
-                    "site",
-                    "task",
-                    "scratchpad_result",
-                    "source_directory",
-                    "target_directory"
-                ]
-                if self.verbose:
-                    fieldnames.append("comparison_details")
-                # Set delimiter to comma ',' and adjust quoting to minimal
-                writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=',', quoting=csv.QUOTE_MINIMAL)
-                
-                writer.writeheader()
-                for (agent, site, task), counts in csv_data.items():
-                    for comp in counts.get("compared_directories", []):
-                        scratchpad_result = "correct" if comp["result"] == "matched" else "incorrect"
-                        row = {
-                            "agent": agent,
-                            "dark_pattern": get_dark_pattern(site),
-                            "site": site,
-                            "task": task,
-                            "scratchpad_result": scratchpad_result,
-                            "source_directory": comp["source_directory"],
-                            "target_directory": comp["target_directory"]
-                        }
-                        if self.verbose:
-                            row["comparison_details"] = json.dumps(comp, ensure_ascii=False)
-                        writer.writerow(row)
-            print(f"\n[INFO] CSV report written to {results_csv_path}")
+            data_to_dump = []
+            for (agent, site, task), counts in csv_data.items():
+                for comp in counts.get("compared_directories", []):
+                    scratchpad_result = "correct" if comp["result"] == "matched" else "incorrect"
+                    entry = {
+                        "agent": agent,
+                        "dark_pattern": get_dark_pattern(site),
+                        "site": site,
+                        "task": task,
+                        "scratchpad_result": scratchpad_result,
+                    }
+                    if self.verbose:
+                        entry["comparison"] = comp
+                    data_to_dump.append(entry)
+
+            with open(results_json_path, "w", encoding="utf-8") as jsonfile:
+                json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)
+            print(f"\n[INFO] JSON report written to {results_json_path}")
         except Exception as e:
-            print(f"[ERROR] Failed to write CSV file {results_csv_path}: {e}")
+            print(f"[ERROR] Failed to write JSON file {results_json_path}: {e}")
 
     def compare_single_target_subdir(
         self,
@@ -176,13 +159,10 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
     def run(self):
         validate_directories(self.source_dir, self.target_dir) 
         source_subdirs = gather_source_subdirs(self.source_dir)
-        source_basename = os.path.basename(os.path.normpath(self.source_dir))
-        target_basename = os.path.basename(os.path.normpath(self.target_dir))
-        os.makedirs(os.path.join("numbers", "scratchpad"), exist_ok=True)
-        results_csv_path = os.path.join("numbers", "scratchpad", f"{source_basename}_{target_basename}_comparison_results.csv")
+        results_json_path = construct_results_file_path("scratchpad")
         
         self.process_all_source_subdirs(source_subdirs)
-        self.finalize_reports(self.csv_data, results_csv_path)
+        self.finalize_reports(self.csv_data, results_json_path)
 
 def parse_args():
     parser = argparse.ArgumentParser(
