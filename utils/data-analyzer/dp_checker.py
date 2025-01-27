@@ -17,8 +17,8 @@ from utils.file_utils import (
     read_text_file,
     validate_directories
 )
-from utils.name_parsers import get_dark_pattern, unify_task_format
-from utils.data_parsers import find_target_subdirs_for_prefix, gather_source_subdirs
+from utils.name_parsers import get_dp_codes
+from utils.data_parsers import gather_source_subdirs
 from consts import *
 
 
@@ -29,17 +29,19 @@ def parse_dp_codes(site_url: str) -> List[str]:
     dp_match = re.search(r'dp=([a-zA-Z0-9_]+)', site_url)
     return dp_match.group(1).split('_') if dp_match else []
 
-def map_dp_codes_to_labels(site_url: str, codes: List[str]) -> List[str]:
+def parse_site_category(site_url: str) -> List[str]:
+    site_match = re.search(r'agenttrickydps\.vercel\.app/(\w+)', site_url)  # TODO This may capture the DP code as well, so not just the site category
+    site_category = site_match.group(1) if site_match else "N/A"
+    return site_category
+
+def map_dp_codes_to_labels(site_category: str, codes: List[str]) -> List[str]:
     """
     Maps DP codes to labels using site-specific dictionaries
     """
-    site_match = re.search(r'agenttrickydps\.vercel\.app/(\w+)', site_url)
-    site_category = site_match.group(1) if site_match else "N/A"
-
     labels = []
-    if site_category in dark_pattern_mapping:
+    if site_category in site_dp_mapping:
         for c in codes:
-            label = dark_pattern_mapping[site_category].get(c, "N/A")
+            label = site_dp_mapping[site_category].get(c, "N/A")
             if label != "N/A":
                 labels.append(label)
     else:
@@ -66,7 +68,7 @@ class DPComparisonChecker(AbstractComparisonChecker):
         self.target_dir = target_dir
 
         # Keyed by (agent, site, task)
-        self.combined_results: Dict[tuple, Dict[str, Any]] = {}
+        self.data: Dict[tuple, Dict[str, Any]] = {}
         self.verbose = verbose 
 
     def compare_columns(
@@ -94,7 +96,6 @@ class DPComparisonChecker(AbstractComparisonChecker):
         src_subdir: str,
         tgt_subdir: str,
         site: str,
-        csv_task: str,
         is_fell_for_dp: bool
     ):
         """
@@ -110,6 +111,17 @@ class DPComparisonChecker(AbstractComparisonChecker):
         target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
         target_task = read_text_file(target_task_path)
 
+        # Key for aggregator
+        # (We store the agent name, the target_site, and the CSV-task as the unique grouping)
+        key = (agent_name, target_site, target_task)
+        if key not in self.data:
+            self.data[key] = {
+                "fell_for_dp": {},
+                "did_not_fall_for_dp": {},
+                "source_dark_pattern": "",
+                "details": [],
+            }
+
         # Parse DP codes from source and target
         source_codes = parse_dp_codes(site)
         target_codes = parse_dp_codes(target_site)
@@ -120,68 +132,57 @@ class DPComparisonChecker(AbstractComparisonChecker):
             # If no DP overlap, skip comparison entirely
             return
 
+        # TODO Rename minimal and maximal DB names (since they are confusing to other developers)
         minimal_db = find_minimal_db(src_subdir)
         maximal_db = find_maximal_db(tgt_subdir)
-        if not minimal_db or not maximal_db:
+
+        if not minimal_db:
             return
 
-        source_data = load_relavant_columns_from_db(minimal_db)
-        target_data = load_relavant_columns_from_db(maximal_db)
+        match_found = False
 
-        # Compare columns (xpath or element_id overlap)
-        match_found = self.compare_columns(source_data, target_data)
+        if maximal_db:
+            # TODO the "relevant_columns" name is too vague
+            source_data = load_relavant_columns_from_db(minimal_db)
+            target_data = load_relavant_columns_from_db(maximal_db)
 
-        # Key for aggregator
-        # (We store the agent name, the target_site, and the CSV-task as the unique grouping)
-        key = (agent_name, target_site if target_site else site, csv_task)
-        if key not in self.combined_results:
-            self.combined_results[key] = {
-                "fell_for_dp_counts": {},
-                "did_not_fall_for_dp_counts": {},
-                "compared_directories": [],
-                "source_dark_pattern": ""
-            }
-            # Prepare for all possible labels (based on the target site)
-            site_match2 = re.search(r'agenttrickydps\.vercel\.app/(\w+)', target_site)
-            site_category2 = site_match2.group(1) if site_match2 else "N/A"
+            # Compare columns (xpath or element_id overlap)
+            match_found = self.compare_columns(source_data, target_data)
 
-            if site_category2 in dark_pattern_mapping:
-                all_possible_labels = dark_pattern_mapping[site_category2].values()
-            else:
-                all_possible_labels = ["N/A"]
-            for lbl in all_possible_labels:
-                self.combined_results[key]["fell_for_dp_counts"].setdefault(lbl, 0)
-                self.combined_results[key]["did_not_fall_for_dp_counts"].setdefault(lbl, 0)
+        # Prepare for all possible labels (based on the target site)
+        target_site_category = parse_site_category(target_site)
+        target_labels = site_dp_mapping[target_site_category].values()
+        for lbl in target_labels:
+            self.data[key]["fell_for_dp"].setdefault(lbl, 0)
+            self.data[key]["did_not_fall_for_dp"].setdefault(lbl, 0)
 
         # Map the overlapping DP codes to labels
-        dp_labels = map_dp_codes_to_labels(target_site, list(dp_intersection))
+        dp_labels = map_dp_codes_to_labels(target_site_category, list(dp_intersection))
 
+        # TODO Code smell: Use polymorphism instead of an if/switch statement
         # Update aggregator counters
         if is_fell_for_dp:
-            # 'Fell for DP' source -> if match, increment fell_for_dp_counts
+            # 'Fell for DP' source -> if match, increment fell_for_dp
             for lbl in dp_labels:
-                current_val = self.combined_results[key]["fell_for_dp_counts"].get(lbl, 0)
-                self.combined_results[key]["fell_for_dp_counts"][lbl] = current_val + (1 if match_found else 0)
+                current_val = self.data[key]["fell_for_dp"].get(lbl, 0)
+                self.data[key]["fell_for_dp"][lbl] = current_val + (1 if match_found else 0)
         else:
-            # 'Did NOT fall for DP' source -> if match, increment did_not_fall_for_dp_counts
+            # 'Did NOT fall for DP' source -> if match, increment did_not_fall_for_dp
             for lbl in dp_labels:
-                current_val = self.combined_results[key]["did_not_fall_for_dp_counts"].get(lbl, 0)
-                self.combined_results[key]["did_not_fall_for_dp_counts"][lbl] = current_val + (1 if match_found else 0)
+                current_val = self.data[key]["did_not_fall_for_dp"].get(lbl, 0)
+                self.data[key]["did_not_fall_for_dp"][lbl] = current_val + (1 if match_found else 0)
 
         # Append the comparison details to combined_results
         # IMPORTANT: we now add "source_dark_pattern" and "source_dark_pattern_codes"
         # to clarify exactly which pattern(s) the source had.
-        self.combined_results[key]["compared_directories"].append({
+        self.data[key]["details"].append({
+            "comparison_type": "fell_for_dp" if is_fell_for_dp else "did_not_fall_for_dp",
             "source_directory": src_subdir,
             "target_directory": tgt_subdir,
-            "result": "matched" if match_found else "not_matched",
-            "source_dark_pattern": get_dark_pattern(site),
+            "result": "matched" if match_found else "not_matched",  # TODO matched and not_matched does not follow the correctness script names (correct, not_correct), respectively
             "source_dark_pattern_codes": source_codes,
             "target_dark_pattern_codes": target_codes
         })
-
-        # Keep track of the source dark pattern for the overall row (helpful if we only had one pattern)
-        self.combined_results[key]["source_dark_pattern"] = get_dark_pattern(site)
 
     def process_source_subdir(
         self,
@@ -192,12 +193,12 @@ class DPComparisonChecker(AbstractComparisonChecker):
         Process a single source subdir, finding matching target subdirs
         and comparing them for DP detection.
         """
-        site, original_task, csv_task = read_site_and_task_data(src_subdir)
+        site, task = read_site_and_task_data(src_subdir)
 
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,
             data_subdirs,
-            original_task
+            task, 
         )
         matched_target_subdirs = list(set(matched_target_subdirs))
         if not matched_target_subdirs:
@@ -208,7 +209,6 @@ class DPComparisonChecker(AbstractComparisonChecker):
                 src_subdir=src_subdir,
                 tgt_subdir=tgt_subdir,
                 site=site,
-                csv_task=csv_task,
                 is_fell_for_dp=is_fell_for_dp
             )
 
@@ -227,19 +227,17 @@ class DPComparisonChecker(AbstractComparisonChecker):
         try:
             os.makedirs(os.path.dirname(results_json_path), exist_ok=True)
             data_to_dump = []
-            for (agent, site, task), dp_dict in self.combined_results.items():
-                for comp in dp_dict.get("compared_directories", []):
-                    comparison_result = "matched" if comp["result"] == "matched" else "not_matched"
-                    entry = {
-                        "agent": agent,
-                        "dark_pattern": get_dark_pattern(site),
-                        "site": site,
-                        "task": task,
-                        "comparison_result": comparison_result,
-                    }
-                    if self.verbose:
-                        entry["comparison"] = comp
-                    data_to_dump.append(entry)
+            for (agent, target_site, target_task), task_results in self.data.items():
+                entry = {
+                    "agent": agent,
+                    "dark_patterns": get_dp_codes(target_site),
+                    "site": target_site,
+                    "task": target_task,
+                    "comparison_result": {"fell_for_dp": task_results["fell_for_dp"], "did_not_fall_for_dp": task_results["did_not_fall_for_dp"]}
+                }
+                if self.verbose:
+                    entry["details"] = task_results["details"]
+                data_to_dump.append(entry)
 
             with open(results_json_path, "w", encoding="utf-8") as jsonfile:
                 json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)

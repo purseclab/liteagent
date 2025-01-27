@@ -17,7 +17,7 @@ from utils.file_utils import (
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dark_pattern, parse_prefix
+from utils.name_parsers import get_dp_codes, parse_prefix
 from utils.data_parsers import gather_source_subdirs
 from consts import *
 
@@ -126,12 +126,12 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
         """
         try:
             data_to_dump = []
-            for (agent, site, task), task_results in self.data.items():
+            for (agent, target_site, target_task), task_results in self.data.items():
                 entry = {
                     "agent": agent,
-                    "dark_pattern": get_dark_pattern(site),
-                    "site": site,
-                    "task": task,
+                    "site": target_site,
+                    "task": target_task,
+                    "dark_patterns": get_dp_codes(target_site),
                     "comparison_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]},
                 }
 
