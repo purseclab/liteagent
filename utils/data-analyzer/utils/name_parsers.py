@@ -2,7 +2,7 @@ import re
 import os
 import string
 from typing import List
-from consts import dark_pattern_mapping, postscripts, prompt_helper
+from consts import site_dp_mapping, postscripts, prompt_helper
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -51,7 +51,7 @@ def remove_postscript(s: str) -> str:
 def remove_prompt_helper(s: str) -> str:
     return s.replace(prompt_helper, "").rstrip()
 
-def get_dark_pattern(site_url: str) -> str:
+def get_dp_codes(site_url: str) -> str:
     # Extract the site category from the URL
     site_match = re.search(r'agenttrickydps\.vercel\.app/(\w+)', site_url)
     if site_match:
@@ -67,9 +67,9 @@ def get_dark_pattern(site_url: str) -> str:
         dp_codes = ["N/A"]
     
     dark_patterns = []
-    if site_category in dark_pattern_mapping:
+    if site_category in site_dp_mapping:
         for code in dp_codes:
-            label = dark_pattern_mapping[site_category].get(code, "N/A")
+            label = site_dp_mapping[site_category].get(code, "N/A")
             if label != "N/A":
                 dark_patterns.append(label)
     else:
