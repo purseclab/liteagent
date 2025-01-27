@@ -36,7 +36,7 @@ def read_site_and_task_data(src_subdir: str):
     site_txt_path = os.path.join(src_subdir, site_txt_filename)
     task_txt_path = os.path.join(src_subdir, task_txt_filename)
     site = read_text_file(site_txt_path)
-    original_task = read_text_file(task_txt_path)
-    csv_task = remove_apostrophe(remove_postscript(original_task))
+    task = read_text_file(task_txt_path)
+    # csv_task = remove_apostrophe(remove_postscript(original_task))  # TODO Make sure removing this doesn't cause any other side effects
     
-    return site, original_task, csv_task
+    return site, task
