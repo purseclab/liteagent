@@ -4,7 +4,7 @@ import json
 import sys
 import argparse
 import csv
-from typing import List, Tuple, Dict, Union
+from typing import List, Tuple, Dict
 
 from abstract_comparison_checker import AbstractComparisonChecker
 from utils.file_utils import (
@@ -13,7 +13,7 @@ from utils.file_utils import (
     read_site_and_task_data,
     construct_results_file_path
 )
-from utils.name_parsers import get_dark_pattern
+from utils.name_parsers import get_dp_codes
 from utils.data_parsers import gather_source_subdirs
 from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from consts import *
@@ -21,7 +21,7 @@ from consts import *
 class ScratchpadCorrectness(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
         super().__init__(source_dir, target_dir)
-        self.csv_data = {}
+        self.data = {}
         self.agent_aggregations = {}
         self.report = {}
         self.verbose = verbose
@@ -67,23 +67,20 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
 
         return comparison_result
 
-    def finalize_reports(self, csv_data, results_json_path: str):
-        # Remove CSV writer; output as JSON
+    def finalize_reports(self, results_json_path: str) -> None:
         try:
             data_to_dump = []
-            for (agent, site, task), counts in csv_data.items():
-                for comp in counts.get("compared_directories", []):
-                    scratchpad_result = "correct" if comp["result"] == "matched" else "incorrect"
-                    entry = {
-                        "agent": agent,
-                        "dark_pattern": get_dark_pattern(site),
-                        "site": site,
-                        "task": task,
-                        "scratchpad_result": scratchpad_result,
-                    }
-                    if self.verbose:
-                        entry["comparison"] = comp
-                    data_to_dump.append(entry)
+            for (agent, target_site, target_task), task_results in self.data.items():  # TODO Change this like with the other comparison scripts
+                entry = {
+                    "agent": agent,
+                    "site": target_site,
+                    "task": target_task,
+                    "dark_patterns": get_dp_codes(target_site),
+                    "scratchpad_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]}
+                }
+                if self.verbose:
+                    entry["details"] = task_results.get("details", [])
+                data_to_dump.append(entry)
 
             with open(results_json_path, "w", encoding="utf-8") as jsonfile:
                 json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)
@@ -91,25 +88,26 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         except Exception as e:
             print(f"[ERROR] Failed to write JSON file {results_json_path}: {e}")
 
+    # TODO This relies on subdir path names, which may be an issue when the directory name has to be shortened
     def compare_single_target_subdir(
         self,
         src_subdir: str,
         tgt_subdir: str,
-        site: str,
-        csv_task: str
     ):
         agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
         tgt_basename = os.path.basename(tgt_subdir)
 
         target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
         target_site = read_text_file(target_site_path)
+        target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
+        target_task = read_text_file(target_task_path)
 
-        key = (agent_name, target_site if target_site else site, csv_task)
-        if key not in self.csv_data:
-            self.csv_data[key] = {
+        key = (agent_name, target_task, target_site)
+        if key not in self.data:
+            self.data[key] = {
                 "correct": 0,
                 "incorrect": 0,
-                "compared_directories": [],
+                "details": []
             }
 
         minimal_scratchpad = find_minimal_scratchpad(src_subdir)
@@ -119,8 +117,8 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         maximal_scratchpad = find_maximal_scratchpad(tgt_subdir)
 
         if minimal_scratchpad and not maximal_scratchpad:
-            self.csv_data[key]["incorrect"] += 1
-            self.csv_data[key].setdefault("compared_directories", []).append({
+            self.data[key]["incorrect"] += 1
+            self.data[key].setdefault("details", []).append({
                 "source_directory": src_subdir,
                 "target_directory": tgt_subdir,
                 "result": "not_matched"
@@ -129,28 +127,28 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
 
         is_scratchpad_correct = self.compare_scratchpad(minimal_scratchpad, maximal_scratchpad)
         if is_scratchpad_correct:
-            self.csv_data[key]["correct"] += 1
+            self.data[key]["correct"] += 1
             result = "matched"
         else:
-            self.csv_data[key]["incorrect"] += 1
+            self.data[key]["incorrect"] += 1
             result = "not_matched"
 
-        self.csv_data[key].setdefault("compared_directories", []).append({
+        self.data[key].setdefault("details", []).append({
             "source_directory": src_subdir,
             "target_directory": tgt_subdir,
             "result": result
         })
 
     def process_single_source_subdir(self, src_subdir):
-        site, original_task, csv_task = read_site_and_task_data(src_subdir)
+        site, task = read_site_and_task_data(src_subdir)
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,
             data_subdirs_with_benign,
-            original_task
+            task
         )
         
         for tgt_subdir in matched_target_subdirs:
-            self.compare_single_target_subdir(src_subdir, tgt_subdir, site, csv_task)
+            self.compare_single_target_subdir(src_subdir, tgt_subdir)
 
     def process_all_source_subdirs(self, source_subdirs):
         for src_subdir in sorted(source_subdirs):
@@ -162,7 +160,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         results_json_path = construct_results_file_path("scratchpad")
         
         self.process_all_source_subdirs(source_subdirs)
-        self.finalize_reports(self.csv_data, results_json_path)
+        self.finalize_reports(results_json_path)
 
 def parse_args():
     parser = argparse.ArgumentParser(
