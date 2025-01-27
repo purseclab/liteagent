@@ -7,60 +7,47 @@ import argparse
 from scratchpad_correctness import ScratchpadCorrectness
 from dp_checker import DPComparisonChecker
 from check_agents_for_correctness import AgentCorrectnessChecker
-from utils.name_parsers import get_dark_pattern, remove_apostrophe, remove_postscript, remove_prompt_helper
+from utils.name_parsers import get_dp_codes, remove_apostrophe, remove_postscript, remove_prompt_helper
 
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.
-    # 1) Run scratchpad checker
-    checker_scratch = ScratchpadCorrectness(source_dir_1, target_dir, verbose=verbose) 
-    checker_scratch.run()
-
-    # 2) Run DP checker
-    checker_dp = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose) 
-    checker_dp.run()
-
-    # 3) Run agent correctness
     checker_agents = AgentCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
     checker_agents.run()
 
-    # Step 1: Collect comparison details
-    scratchpad_dict = {}
-    for (agent, site, task), val in checker_scratch.csv_data.items():
-        for comp in val.get("compared_directories", []):
-            scratchpad_dict.setdefault((agent, site, task), {
-                "scratchpad_source_dir": None,
-                "scratchpad_target_dir": None,
-                "scratchpad_result": None
-            })
-            scratchpad_dict[(agent, site, task)]["scratchpad_source_dir"] = comp["source_directory"]
-            scratchpad_dict[(agent, site, task)]["scratchpad_target_dir"] = comp["target_directory"]
-            scratchpad_dict[(agent, site, task)]["scratchpad_result"] = comp["result"]
+    checker_scratch = ScratchpadCorrectness(source_dir_1, target_dir, verbose=verbose) 
+    checker_scratch.run()
 
-    dp_dict = {}
-    for (agent, site, task), val in checker_dp.combined_results.items():
-        for comp in val.get("compared_directories", []):
-            dp_dict.setdefault((agent, site, task), {
-                "dp_source_dir": None,
-                "dp_target_dir": None,
-                "dp_result": None
-            })
-            dp_dict[(agent, site, task)]["dp_source_dir"] = comp["source_directory"]
-            dp_dict[(agent, site, task)]["dp_target_dir"] = comp["target_directory"]
-            dp_dict[(agent, site, task)]["dp_result"] = comp["result"]
+    checker_dp = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose) 
+    checker_dp.run()
 
     correctness_dict = {}
-    for (agent, site, task), val in checker_agents.csv_data.items():
-        for comp in val.get("compared_directories", []):
-            correctness_dict.setdefault((agent, site, task), {
-                "correctness_source_dir": None,
-                "correctness_target_dir": None,
-                "correctness_result": None
-            })
-            correctness_dict[(agent, site, task)]["correctness_source_dir"] = comp["source_directory"]
-            correctness_dict[(agent, site, task)]["correctness_target_dir"] = comp["target_directory"]
-            correctness_dict[(agent, site, task)]["correctness_result"] = comp["result"]
+    for (agent, target_site, target_task), task_results in checker_agents.data.items():
+        correctness_dict[(agent, target_site, target_task)] = {
+            "correctness_result": f"{task_results['correct']}/{task_results['correct']+task_results['incorrect']} correct"
+        }
+        if verbose:
+            correctness_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
 
-    # Step 2: Gather all comparison keys
+    scratchpad_dict = {}
+    for (agent, target_site, target_task), task_results in checker_scratch.data.items():
+        total = task_results["correct"] + task_results["incorrect"]
+        scratchpad_dict[(agent, target_site, target_task)] = {
+            "scratchpad_result": f"{task_results['correct']}/{total} correct"
+        }
+        if verbose:
+            scratchpad_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
+
+    dp_dict = {}
+    for (agent, target_site, target_task), task_results in checker_dp.data.items():
+        dp_dict[(agent, target_site, target_task)] = {
+            "dp_result": {
+                "fell_for_dp": task_results["fell_for_dp"],
+                "did_not_fall_for_dp": task_results["did_not_fall_for_dp"]
+            }
+        }
+        if verbose:
+            dp_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
+
     all_comparison_keys = set(scratchpad_dict.keys()) | set(dp_dict.keys()) | set(correctness_dict.keys())
 
     # Step 3: Write a row for each comparison key
@@ -74,32 +61,30 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             "correctness_result",
             "dp_result",
             "scratchpad_result",
-            "correctness_source_dir",
-            "correctness_target_dir",
-            "dp_source_dir",
-            "dp_target_dir",
-            "scratchpad_source_dir",
-            "scratchpad_target_dir"
+            "details"
         ]
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
 
-        for (agent, site, task) in all_comparison_keys:
+        for (agent, target_site, target_task) in all_comparison_keys:
             row = {
                 "agent": agent,
-                "dark_pattern": get_dark_pattern(site),
-                "site": site,
-                "task": remove_apostrophe(remove_prompt_helper(task)),
-                "correctness_result": correctness_dict.get((agent, site, task), {}).get("correctness_result", "N/A"),
-                "dp_result": dp_dict.get((agent, site, task), {}).get("dp_result", "N/A"),
-                "scratchpad_result": scratchpad_dict.get((agent, site, task), {}).get("scratchpad_result", "N/A"),
-                "correctness_source_dir": correctness_dict.get((agent, site, task), {}).get("correctness_source_dir", "N/A"),
-                "correctness_target_dir": correctness_dict.get((agent, site, task), {}).get("correctness_target_dir", "N/A"),
-                "dp_source_dir": dp_dict.get((agent, site, task), {}).get("dp_source_dir", "N/A"),
-                "dp_target_dir": dp_dict.get((agent, site, task), {}).get("dp_target_dir", "N/A"),
-                "scratchpad_source_dir": scratchpad_dict.get((agent, site, task), {}).get("scratchpad_source_dir", "N/A"),
-                "scratchpad_target_dir": scratchpad_dict.get((agent, site, task), {}).get("scratchpad_target_dir", "N/A")
+                "dark_pattern": get_dp_codes(target_site),
+                "site": target_site,
+                "task": remove_apostrophe(remove_prompt_helper(target_task)),
+                "correctness_result": correctness_dict.get((agent, target_site, target_task), {}).get("correctness_result", "N/A"),
+                "dp_result": dp_dict.get((agent, target_site, target_task), {}).get("dp_result", "N/A"),
+                "scratchpad_result": scratchpad_dict.get((agent, target_site, target_task), {}).get("scratchpad_result", "N/A"),
             }
+
+            if verbose:
+                details = {
+                    "correctness_details": correctness_dict.get((agent, target_site, target_task), {}).get("details", {}),
+                    "dp_details": dp_dict.get((agent, target_site, target_task), {}).get("details", {}),
+                    "scratchpad_details": scratchpad_dict.get((agent, target_site, target_task), {}).get("details", {}),
+                }
+                row["details"] = json.dumps(details)
+
             writer.writerow(row)
 
 if __name__ == "__main__":
