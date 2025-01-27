@@ -70,7 +70,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
     def finalize_reports(self, results_json_path: str) -> None:
         try:
             data_to_dump = []
-            for (agent, target_site, target_task), task_results in self.data.items():  # TODO Change this like with the other comparison scripts
+            for (agent, target_site, target_task), task_results in self.data.items():
                 entry = {
                     "agent": agent,
                     "site": target_site,
@@ -102,7 +102,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
         target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
         target_task = read_text_file(target_task_path)
 
-        key = (agent_name, target_task, target_site)
+        key = (agent_name, target_site, target_task)  # TODO Place this in the abstract base class, since it is in common with all checkers
         if key not in self.data:
             self.data[key] = {
                 "correct": 0,

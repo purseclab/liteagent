@@ -67,7 +67,6 @@ class DPComparisonChecker(AbstractComparisonChecker):
         self.did_not_fall_source_dir = did_not_fall_source_dir
         self.target_dir = target_dir
 
-        # Keyed by (agent, site, task)
         self.data: Dict[tuple, Dict[str, Any]] = {}
         self.verbose = verbose 
 
