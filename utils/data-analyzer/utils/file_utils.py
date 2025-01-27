@@ -27,7 +27,7 @@ def validate_directories(source_dir: str, target_dir: str):
         sys.exit(1)
 
 def construct_results_file_path(eval_type: str):
-    os.makedirs(os.path.join("numbers", "correctness"), exist_ok=True)
+    os.makedirs("numbers", exist_ok=True)
     return os.path.join("numbers", f"{eval_type}_comparison_results.json")
 
 def read_site_and_task_data(src_subdir: str):
