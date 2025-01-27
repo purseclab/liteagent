@@ -41,7 +41,7 @@ class AbstractComparisonChecker(ABC):
         """
         target_subdirs = find_target_subdirs_for_prefix(target_dir, data_subdirs)
         matched_target_subdirs = []
-        normalized_source_task = unify_task_format(original_task)
+        normalized_source_task = unify_task_format(original_task)  # TODO This has the same logic that was in the csv_task removal (when doing the postscript)
 
         for t_subdir in sorted(target_subdirs):
             t_basename = os.path.basename(t_subdir)
@@ -53,6 +53,12 @@ class AbstractComparisonChecker(ABC):
                 matched_target_subdirs.append(t_subdir)
 
         return matched_target_subdirs
+
+    # TODO Add more abstract methods that have common logic
+
+    @abstractmethod
+    def finalize_reports(self, results_json_path: str) -> None:
+        pass
 
     @abstractmethod
     def run(self):
