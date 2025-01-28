@@ -166,7 +166,6 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
                             self.page.context,
                             self.cookies_dir,
                         )
-                    await self.scrape_with_scrapy(page_counter, new_url)
                     page_counter += 1
                     await inject_rrweb_script(self.page)
                     await self.page.evaluate(
@@ -182,32 +181,6 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
             except Exception as e:
                 logger.error(f"Exception during page load monitoring: {e}")
             await asyncio.sleep(0.1)
-
-    async def scrape_with_scrapy(self, page_counter: int, current_url: str) -> None:
-        try:
-            if self.page.is_closed():
-                logger.error("Page is closed. Exiting scrape_with_scrapy.")
-                return
-            try:
-                await self.page.wait_for_load_state("networkidle", timeout=5000)
-            except PlaywrightTimeoutError:
-                logger.warning(
-                    f"Timeout while waiting for network idle at {self.page.url}, proceeding with scraping."
-                )
-            page_html = await self.page.content()
-            response = HtmlResponse(url=current_url, body=page_html, encoding="utf-8")
-            selector = Selector(response)
-            title = selector.xpath("//title/text()").get()
-            logger.info(f"Page title: {title}")
-            sanitized_url = sanitize_filename(current_url)
-            html_dir = join(self.db_directory_path, "html")
-            makedirs(html_dir, exist_ok=True)
-            html_filename = join(html_dir, f"{sanitized_url}_page_{page_counter}.html")
-            write_file(html_filename, page_html, mode="w", encoding="utf-8")
-            logger.debug(f"HTML content saved to {html_filename}")
-        except Exception as e:
-            logger.error(f"Failed to scrape page content: {e}")
-            raise
 
     async def setup_cdp_session(self):
         self.cdp_session = await self.page.context.new_cdp_session(self.page)

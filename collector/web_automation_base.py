@@ -121,6 +121,8 @@ class WebAutomationBase(ABC):
 
     async def initialize_event_capture(self):
         """Initialize event capture by exposing functions and injecting JavaScript."""
+        self.database_manager.page = self.page
+        self.database_manager.db_directory_path = self.db_directory_path
         await self.database_manager.expose_functions(self.context, self.InteractionEvent)
         await self.database_manager.inject_javascript(self.page, self.context)
         
@@ -149,3 +151,8 @@ class WebAutomationBase(ABC):
     def stop_screen_recording(self):
         if self.recorder:
             self.recorder.stop()
+
+    def set_page(self, new_page):
+        self.page = new_page
+        if self.database_manager:
+            self.database_manager.page = new_page

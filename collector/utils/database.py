@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 
 from utils import logger
-
+from utils.html_utils import scrape_with_scrapy
 
 class ElementInteractionDatabaseManager:
     def __init__(
@@ -29,6 +29,9 @@ class ElementInteractionDatabaseManager:
         self.start_time = time.time()
         self.recorded_actions = []  # Change to store tuples of (timestamp, action)
         self.last_event_time = None
+        self.page = None 
+        self.db_directory_path = None
+        self.click_count = 0
 
     def get_time_since_last_action(self) -> float:
         current_time = time.time()
@@ -256,6 +259,12 @@ class ElementInteractionDatabaseManager:
             )
 
         await self._retry_with_backoff(operation)
+
+        self.click_count += 1
+        if self.page and self.db_directory_path:
+            await scrape_with_scrapy(
+                self.page, self.click_count, url, self.db_directory_path
+            )
 
         # Escape double quotes and backslashes in the selector
         selector_escaped = selector.replace("\\", "\\\\").replace('"', '\\"')
