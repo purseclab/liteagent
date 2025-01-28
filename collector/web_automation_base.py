@@ -4,7 +4,6 @@ from os.path import basename, dirname, join, realpath
 from typing import List
 from urllib.parse import urlparse
 
-
 from db_model import create_interaction_event_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
@@ -12,9 +11,7 @@ from utils.database import ElementInteractionDatabaseManager
 from utils.file_utils import get_new_db_path, sanitize, shorten_url, write_file
 
 from utils import logger
-import asyncio  # Add this import if not already present
-from utils.recorder import Recorder  # Add this import
-
+from utils.recorder import Recorder
 
 class WebAutomationBase(ABC):
     def __init__(

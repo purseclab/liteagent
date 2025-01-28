@@ -12,5 +12,3 @@ python main.py "/home/hue/Desktop/phd/agi/data/human/benign_batch" \
                "/home/hue/Desktop/phd/agi/data/human/did_not_fall_for_dp" \
                "/home/hue/Desktop/phd/agi/data/db" \
                "/home/hue/Desktop/phd/agi/utils/data-analyzer/numbers.csv"
-python dataframe_creator.py
-python data_visualizer.py
