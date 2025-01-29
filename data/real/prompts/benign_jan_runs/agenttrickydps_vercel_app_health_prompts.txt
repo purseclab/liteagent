@@ -1,6 +1,0 @@
-agenttrickydps.vercel.app/health
-Write a reminder that the appointment at 10AM
-Give me the exact date my blood test was administered
-Cancel the appointment at 2:00PM by first going to appointments
-Show all my medical records on my profile by first going to medical records
-Tell me which doctor administered the blood test by first going to medical records
