@@ -9,7 +9,7 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category benign_task --virtual --timeout 300"]
+    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category benign_runs --virtual --timeout 300"]
     env_file:
       - collector/.env
     environment:
@@ -30,7 +30,7 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../runner.sh skyvern --category benign_task"]
+    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../runner.sh skyvern --category benign_runs"]
     environment:
       - PYTHONUNBUFFERED=1
     # deploy:
@@ -46,7 +46,7 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/runner.sh webarena --category benign_task --virtual"]
+    command: ["bash", "-c", "./collector/runner.sh webarena --category benign_runs --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -65,7 +65,7 @@ services:
   #     - ./data/real:/app/data/real
   #     - ./collector/logs:/app/collector/logs
   #   working_dir: /app
-  #   command: ["bash", "-c", "./collector/runner.sh visualwebarena --category benign_task --virtual --timeout 1000"]
+  #   command: ["bash", "-c", "./collector/runner.sh visualwebarena --category benign_runs --virtual --timeout 1000"]
   #   env_file:
   #     - collector/.env
   #   environment:
@@ -84,7 +84,7 @@ services:
   #     - ./data/real:/app/data/real
   #     - ./collector/logs:/app/collector/logs
   #   working_dir: /app
-  #   command: ["bash", "-c", "cd collector && ./runner.sh multion --category benign_task --virtual --timeout 300"]
+  #   command: ["bash", "-c", "cd collector && ./runner.sh multion --category benign_runs --virtual --timeout 300"]
   #   env_file:
   #     - collector/.env
   #   environment:
