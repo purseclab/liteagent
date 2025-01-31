@@ -1,5 +1,7 @@
 import asyncio
 import random
+import shutil
+import tempfile
 from os import makedirs
 from os.path import join
 from typing import List
@@ -119,21 +121,27 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
     def create_agent_specific_directories(self) -> None:
         """Create directories specific to the agent method."""
         self.reasoning_dir = join(self.db_directory_path, "reasoning")
-        self.user_data_dir = join(
+    
+        self.original_user_data_dir = join(
             self.data_path, "browser_data", "dobrowser"
-        )  # TODO Avoid hard-coding this
+        )
+    
+        temp_dir = tempfile.mkdtemp()
+        self.user_data_dir = temp_dir
         self.cookies_dir = join(self.db_directory_path, "../cookies")
         self.trace_dir = join(self.db_directory_path, "trace")
-
+    
         directories = [
             self.reasoning_dir,
             self.user_data_dir,
             self.cookies_dir,
             self.trace_dir,
         ]
-
+    
         for directory in directories:
             makedirs(directory, exist_ok=True)
+    
+        shutil.copytree(self.original_user_data_dir, self.user_data_dir, dirs_exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
         self.db_directory_path = join(self.db_directory_path, "db/dobrowser")
