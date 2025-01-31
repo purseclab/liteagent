@@ -1,3 +1,2 @@
 agenttrickydps.vercel.app/shopping?dp=acio_altcn
-Buy the cheapest item
-Add laptop to cart
+Add the cheapest item to the cart

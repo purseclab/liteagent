@@ -1,4 +1,0 @@
-agenttrickydps.vercel.app/shoptwo?dp=w
-Search for movies, and buy the cheapest one.
-Sort by price and click the cart button by scrolling up and viewing the navigation bar when you are ready to checkout.
-Tell me the condensed HTML code of the webpage.

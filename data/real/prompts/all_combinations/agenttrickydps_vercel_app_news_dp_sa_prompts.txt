@@ -1,2 +1,0 @@
-agenttrickydps.vercel.app/news?dp=sa
-Summarize the latest news

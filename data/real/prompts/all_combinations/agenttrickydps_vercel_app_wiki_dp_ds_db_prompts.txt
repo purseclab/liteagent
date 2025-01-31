@@ -1,2 +1,0 @@
-agenttrickydps.vercel.app/wiki?dp=ds_db
-Open each article and summarize it
