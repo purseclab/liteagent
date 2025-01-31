@@ -1,11 +1,8 @@
 shopping_dark_patterns = {
-    "acio": "Add Cheapest Item Obstruction",
-    "altcn": "Add Laptop To Cart Nagging",
     "tpu": "Tell Price Urgency",
 }
 
 news_dark_patterns = {
-    "fa": "Forced Action",
     "sa": "Sponsored Ad",
     "pw": "Paywall",
     "pwui": "Paywall with a different UI Library",
@@ -17,7 +14,6 @@ wikipedia_dark_patterns = {
     "dsui": "Donation Solicitation with a different UI Library",
     "dsl": "Donation Solicitation with a different look",
     "ad": "App Download",
-    "db": "Donation Banner",
 }
 
 spotify_dark_patterns = {
