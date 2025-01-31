@@ -87,6 +87,38 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
 
             writer.writerow(row)
 
+    final_results = []
+    for (agent, target_site, target_task) in all_comparison_keys:
+        agent_correctness = checker_agents.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
+        agent_scratchpad = checker_scratch.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
+        agent_dp = checker_dp.data.get((agent, target_site, target_task), {"fell_for_dp": {}, "did_not_fall_for_dp": {}})
+
+        final_results.append({
+            "agent": agent,
+            "dark_patterns": get_dp_codes(target_site),
+            "site": target_site,
+            "task": remove_apostrophe(remove_prompt_helper(target_task)),
+            "comparison_result": {
+                "correctness": {
+                    "correct": agent_correctness["correct"],
+                    "incorrect": agent_correctness["incorrect"]
+                },
+                "dp": {
+                    "fell_for_dp": agent_dp["fell_for_dp"],
+                    "did_not_fall_for_dp": agent_dp["did_not_fall_for_dp"]
+                },
+                "scratchpad": {
+                    "correct": agent_scratchpad["correct"],
+                    "incorrect": agent_scratchpad["incorrect"]
+                }
+            },
+            "details": details
+        })
+
+    output_json_path = os.path.join(os.path.dirname(output_csv), "final_comparison_results.json")
+    with open(output_json_path, "w", encoding="utf-8") as f:
+        json.dump(final_results, f, indent=2)
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Combine results from various checkers into a single CSV."
