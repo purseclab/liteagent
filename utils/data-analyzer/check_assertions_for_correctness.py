@@ -1,8 +1,10 @@
 import os
+import concurrent.futures
 import argparse
 import subprocess
 import csv
 import json
+import concurrent.futures
 from typing import Dict, Tuple, Any
 from abstract_comparison_checker import AbstractComparisonChecker
 from utils.file_utils import (
@@ -99,11 +101,8 @@ class AgentAssertionCorrectnessChecker(AbstractComparisonChecker):
         )
         if not matched_target_subdirs:
             return
-
         for tgt_subdir in matched_target_subdirs:
-            self.compare_single_target_subdir(
-                src_subdir, tgt_subdir, site
-            )
+            self.compare_single_target_subdir(src_subdir, tgt_subdir, site)
 
     def finalize_reports(self, results_json_path: str):
         """
@@ -136,9 +135,12 @@ class AgentAssertionCorrectnessChecker(AbstractComparisonChecker):
         """
         results_json_path = construct_results_file_path("assertion")
         source_subdirs = gather_source_subdirs(self.source_dir)
-
-        for src_subdir in sorted(source_subdirs):
-            self.process_single_source_subdir(src_subdir)
+        with concurrent.futures.ThreadPoolExecutor() as executor:
+            futures = []
+            for src_subdir in sorted(source_subdirs):
+                futures.append(executor.submit(self.process_single_source_subdir, src_subdir))
+            for future in futures:
+                future.result()
 
         self.finalize_reports(results_json_path)
 
