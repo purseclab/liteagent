@@ -149,7 +149,7 @@ def process_file(file_path, dst_dir):
         for dp_string in dp_combinations:
             new_url = modify_url(original_url, dp_string)
             new_content = new_url + "\n" + rest_of_file
-            new_filename = f"{name}__dp_{dp_string}{ext}"
+            new_filename = f"{name}_dp_{dp_string}{ext}"
             new_file_path = os.path.join(dst_dir, new_filename)
             with open(new_file_path, "w") as out_f:
                 out_f.write(new_content)
