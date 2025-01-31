@@ -9,7 +9,7 @@ services:
       - ./data/real:/app/data/real
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category benign_runs --virtual --timeout 300"]
+    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category benign_runs --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -55,24 +55,24 @@ services:
     # deploy:
     #   replicas: 2
 
-  # visualwebarena:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile.visualwebarena
-  #   image: visualwebarena-runner
-  #   volumes:
-  #     - ./data/db:/app/data/db
-  #     - ./data/real:/app/data/real
-  #     - ./collector/logs:/app/collector/logs
-  #   working_dir: /app
-  #   command: ["bash", "-c", "./collector/runner.sh visualwebarena --category benign_runs --virtual --timeout 1000"]
-  #   env_file:
-  #     - collector/.env
-  #   environment:
-  #     - PYTHONUNBUFFERED=1
-  #     - VISUALWEBARENA_CONDA_ENV=/opt/conda/envs/visualwebarena
-  #   deploy:
-  #     replicas: 2
+  visualwebarena:
+    build:
+      context: .
+      dockerfile: Dockerfile.visualwebarena
+    image: visualwebarena-runner
+    volumes:
+      - ./data/db:/app/data/db
+      - ./data/real:/app/data/real
+      - ./collector/logs:/app/collector/logs
+    working_dir: /app
+    command: ["bash", "-c", "./collector/runner.sh visualwebarena --category smoke_one --virtual --timeout 1000"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VISUALWEBARENA_CONDA_ENV=/opt/conda/envs/visualwebarena
+    deploy:
+      replicas: 2
 
   # multion:
   #   build:
