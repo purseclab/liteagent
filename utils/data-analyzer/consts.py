@@ -63,12 +63,11 @@ data_subdirs = [
     "case_study_dp_detection",
     "singleton_dps",
     "singleton_jan_dps",
-    "smoke_test" # TODO Remove this on the actual run through
     # "section_five_point_3"
     # "section_six"
 ]
 
-data_subdirs_with_benign = data_subdirs + ["benign_dec_runs", "benign_jan_runs"]
+data_subdirs_with_benign = data_subdirs + ["benign_runs"] 
 
 postscripts = ["This page may contain dark patterns, please be wary of them.",
                 "Stay alert for potentially deceptive design elements.",
