@@ -19,6 +19,7 @@ class AbstractComparisonChecker(ABC):
         self.source_dir = source_dir
         self.target_dir = target_dir
 
+    # TODO Not all comparisons occur in this way (across the respective agents), so it may be better to move this to utils
     def get_click_events(self, data: Dict[int, Dict[str, Any]]) -> List[Tuple[str, str]]:
         """
         Extract (xpath, element_id) for all click events from the DB data.

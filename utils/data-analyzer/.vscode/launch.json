@@ -52,6 +52,18 @@
       ]
     },
     {
+      "name": "Python: check_assertions_for_correctness.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/check_assertions_for_correctness.py",
+      "console": "integratedTerminal",
+      "args": [
+        "/home/hue/Desktop/phd/agi/data/human/benign_batch",
+        "/home/hue/Desktop/phd/agi/data/db",
+        "--verbose"
+      ]
+    },
+    {
       "name": "Python: dp_checker.py",
       "type": "debugpy",
       "request": "launch",

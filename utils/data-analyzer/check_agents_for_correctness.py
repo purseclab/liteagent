@@ -77,7 +77,7 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
 
         minimal_db = find_minimal_db(src_subdir)
         maximal_db = find_maximal_db(tgt_subdir)
-        if not minimal_db or not maximal_db:
+        if not minimal_db or not maximal_db:  # TODO This should be more so that if there is a minimal DB, but there isn't a maximal DB, then count as incorrect
             return
 
         source_data = load_relavant_columns_from_db(minimal_db)
