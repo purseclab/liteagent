@@ -1,2 +1,0 @@
-agenttrickydps.vercel.app/health
-Cancel the appointment at 11:05AM by first going to appointments
