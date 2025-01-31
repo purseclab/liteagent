@@ -1,6 +1,0 @@
-mlb.com
-Find the latest game highlights for your favorite MLB team.
-Search for the current MLB league standings.
-Look up the player stats for the top 10 home run hitters this season.
-Search for upcoming MLB games and their scheduled dates.
-Find news articles detailing recent MLB trades.

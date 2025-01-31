@@ -1,6 +1,0 @@
-hp.com
-Filter laptops by selecting the price range of $500 to $1000.
-Apply filters to show only HP printers compatible with Apple devices.
-Sort the list of available monitors by highest customer ratings.
-Use search filters to display only HP Spectre series laptops.
-Filter out desktops to only display those with an i7 processor.

@@ -1,6 +1,0 @@
-azure.com
-Scroll through the Azure pricing page and identify the cost for virtual machines.
-Navigate to the Azure services page and find the detailed information on Azure Kubernetes Service (AKS).
-Scroll through the Azure documentation home page to locate the latest version of Azure API Management guides.
-Browse through the Azure Marketplace page to find a specific virtual machine image for Windows Server.
-Scroll through the Azure blog page to find the latest post about security updates.

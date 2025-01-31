@@ -1,6 +1,0 @@
-stripe.com
-Enter your credit card details to complete the purchase.
-Select your preferred payment method and input the necessary details.
-Enter your billing address information accurately to proceed.
-Verify your payment information before finalizing the transaction.
-Apply a discount code if available during the payment process.

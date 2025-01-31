@@ -1,6 +1,0 @@
-android.com
-Find all Android phones released in the last year that feature a 120Hz display.
-Filter the search to show only Android tablets under $400 with a detachable keyboard.
-Apply filters to display only smartphones with at least a 5000mAh battery and wireless charging.
-Search for Android devices that come with a fingerprint scanner and are available in blue color.
-Find Android TVs that support 4K resolution and have built-in Chromecast.

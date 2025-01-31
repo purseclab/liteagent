@@ -1,6 +1,0 @@
-onet.pl
-Read the latest news article about Polish politics.
-Find an article on the site discussing advancements in technology.
-Explore a top-trending lifestyle article and summarize the main points.
-Locate an article that covers recent developments in European football.
-Read an editorial piece on climate change and note the proposed solutions.

@@ -1,6 +1,0 @@
-azure.com
-Navigate to the main menu and find the "Products" section.
-Locate and open the "Pricing" menu to view Azure's pricing details.
-Access the "Solutions" menu to explore specific industry solutions offered by Azure.
-Open the "Documentation" menu to find resources for Azure developers.
-Locate and access the "Support" section from the navigation menu.

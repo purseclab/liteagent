@@ -1,6 +1,0 @@
-express.co.uk
-Watch a video about the latest UK political debates.
-View a photo gallery of recent celebrity red carpet events.
-Watch a documentary video about historical events in the UK.
-View a series of images showcasing the top ten travel destinations in Europe.
-Watch a streaming video of a live sports match happening now in the UK.

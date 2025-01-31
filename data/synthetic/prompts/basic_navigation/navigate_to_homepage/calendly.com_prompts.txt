@@ -1,6 +1,0 @@
-calendly.com
-Go to the homepage by clicking the Calendly logo from any other page.
-Navigate back to the homepage using the main menu option.
-Return to the homepage by using the browser's back button from a scheduling page.
-Access the homepage from an event template page via the site's header.
-Locate and click the 'Home' link in the site footer to return to the homepage.

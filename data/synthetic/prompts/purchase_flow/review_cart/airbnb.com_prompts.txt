@@ -1,6 +1,0 @@
-airbnb.com
-View the contents of your Airbnb cart and verify that all selected listings are correct.
-Update the dates for one of the listings in your Airbnb cart to match your travel plans.
-Remove a listing from your Airbnb cart that you no longer wish to book.
-Confirm the total price of all items in your Airbnb cart, including taxes and fees.
-Apply a promotional code or discount to your Airbnb cart and ensure it has been applied correctly.

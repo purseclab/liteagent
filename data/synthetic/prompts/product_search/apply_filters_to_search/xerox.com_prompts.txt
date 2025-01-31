@@ -1,6 +1,0 @@
-xerox.com
-Filter search results to show only inkjet printers under $200
-Apply the color filter to find black and white laser printers
-Use the sort feature to display multifunction printers by highest customer rating
-Limit search results to devices with weekly or monthly sales promotions
-Select the eco-friendly filter to find energy-efficient office copiers

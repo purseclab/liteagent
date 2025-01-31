@@ -1,6 +1,0 @@
-stripe.com
-View the items in your shopping cart.
-Update the quantity of a selected item in your shopping cart.
-Remove an item from your shopping cart.
-Apply a discount code to your current purchase in the cart.
-Check the total cost of items in your shopping cart with taxes and shipping included.

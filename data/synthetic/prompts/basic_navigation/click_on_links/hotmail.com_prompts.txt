@@ -1,6 +1,0 @@
-hotmail.com
-Click on the "Inbox" link to view all unread emails.
-Navigate to the "Sent" folder by clicking on the appropriate link to review sent messages.
-Click on the "Junk Email" link to check for any mistakenly filtered emails.
-Locate and click on a link to "Drafts" to review and edit any unsent email drafts.
-Find and click the "Deleted Items" link to permanently delete emails from the trash.

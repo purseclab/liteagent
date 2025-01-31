@@ -1,6 +1,0 @@
-office365.com
-Visit office365.com and successfully click on the "Sign In" link to log into your Office 365 account.
-Navigate to office365.com and click on the "Apps" link to access the list of available Microsoft Office applications.
-Click on the "Outlook" link on office365.com to open and check your email inbox.
-On office365.com, find and click the "OneDrive" link to access your cloud storage files.
-Access office365.com and click the "Word" link to start a new Microsoft Word document.

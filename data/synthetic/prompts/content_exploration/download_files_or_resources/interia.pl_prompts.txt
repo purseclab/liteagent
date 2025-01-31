@@ -1,6 +1,0 @@
-interia.pl
-Download the latest political news articles in PDF format.
-Download a high-resolution image from the travel section.
-Download a recent video interview with a celebrity from the entertainment section.
-Download an interactive infographic from the health section in PDF form.
-Download a scholarly article related to current economic trends in Poland in PDF format.

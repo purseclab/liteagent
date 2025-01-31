@@ -1,6 +1,0 @@
-okta.com
-Log in to the Okta dashboard to view your applications.
-Open the navigation menu to access your security settings.
-Find and navigate to the 'My Applications' section to view all available apps.
-Access the Okta Help Center from the main menu to find support resources.
-Navigate to 'Reports' through the menu to generate a user login report.

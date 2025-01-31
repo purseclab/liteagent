@@ -1,6 +1,0 @@
-newrelic.com
-Click on the "Products" link to explore the features of New Relic Full-Stack Observability.
-Navigate to the "Pricing" page to compare different New Relic subscription plans.
-Visit the "Solutions" section and click on "DevOps" to learn how New Relic can support DevOps practices.
-Go to the "Developers" link and explore the API documentation section.
-Click on the "Customers" link to read success stories and case studies from New Relic users.

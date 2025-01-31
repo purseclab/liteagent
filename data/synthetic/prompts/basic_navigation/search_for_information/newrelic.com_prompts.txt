@@ -1,6 +1,0 @@
-newrelic.com
-Search for the most recent blog post about application performance monitoring on New Relic's blog.
-Find and read a case study on how a specific company improved their digital infrastructure using New Relic.
-Locate a guide on New Relic's website about setting up synthetic monitoring for your web application.
-Identify information about the different data sources supported by New Relic’s platform.
-Look up a tutorial on how to integrate New Relic APM with a Java application.

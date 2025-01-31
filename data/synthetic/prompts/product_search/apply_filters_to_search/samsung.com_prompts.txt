@@ -1,6 +1,0 @@
-samsung.com
-Filter the search results to only show Samsung mobile phones under $500.
-Apply filters to display only Samsung laptops with Intel i7 processors.
-Find Samsung televisions that have a screen size of 55 inches and above.
-Filter search results to show Samsung tablets with at least 128GB of storage.
-Refine the search to list Samsung smartwatches with a battery life of over 2 days.

@@ -1,6 +1,0 @@
-onet.pl
-Read the latest news headline about politics and find an article discussing changes in government policies.
-Explore the lifestyle section to find an article about the latest fashion trends for the upcoming season.
-Discover an opinion piece in the sports section about the impact of a recent major football match.
-Browse the technology section and find an article discussing advancements in artificial intelligence.
-Search the entertainment section for an interview with a popular movie star and summarize their next big project.

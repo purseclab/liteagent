@@ -1,6 +1,0 @@
-cloudns.net
-Scroll down to find and list all DNS zone templates available under 'DNS Zones.'
-Navigate through the website to identify and bookmark the support contact page.
-Explore the pricing section and document the different plans offered by cloudns.net.
-Scroll through the homepage and list down all the various types of DNS services provided.
-Find and summarize the FAQs related to Dynamic DNS service on cloudns.net.

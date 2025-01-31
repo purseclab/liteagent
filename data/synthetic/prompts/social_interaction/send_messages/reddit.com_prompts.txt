@@ -1,6 +1,0 @@
-reddit.com
-Send a private message to a new Redditor welcoming them to the community.
-Reply to someone’s comment in a subreddit to show appreciation for their insight.
-Send a direct message to the moderator of a subreddit to inquire about submission guidelines.
-Message a fellow Redditor to collaborate on an upcoming AMA (Ask Me Anything) session.
-Respond to an inbox notification about a comment mentioning you, continuing the discussion.

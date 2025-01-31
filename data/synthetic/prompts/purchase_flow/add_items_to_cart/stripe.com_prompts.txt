@@ -1,6 +1,0 @@
-stripe.com
-Select an item from the featured products list and add it to your cart.
-Choose a recommended product from the homepage and add one to your cart.
-Search for a specific item by name in the search bar and add it to your cart.
-Navigate to the sale section, pick an item, and place it in your cart.
-Visit a product’s detail page and select a different size or color before adding it to your cart.

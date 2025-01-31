@@ -1,6 +1,0 @@
-express.co.uk
-Read the latest article about the UK economy on express.co.uk and summarize its main points.
-Find and read a celebrity interview published this week, then write down three interesting facts you learned.
-Locate and read a recent article on Brexit, then identify two potential impacts mentioned in the piece.
-Read a featured article on a trending health topic and list the benefits of a new treatment discussed.
-Search for a recent opinion piece on climate change and note down the author's main argument and conclusion.

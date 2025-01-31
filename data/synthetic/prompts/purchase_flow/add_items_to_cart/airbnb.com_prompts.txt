@@ -1,6 +1,0 @@
-airbnb.com
-- Search for a vacation home rental in Paris and add it to your cart.
-- Select a weekend getaway in the "Experiences" tab and place it in your cart for purchase.
-- Find a luxury villa in Bali, check availability for a week in December, and add it to your cart.
-- Browse for a pet-friendly home in the mountains and add it to your cart for a summer trip.
-- Use the filter to find a beachfront property in Hawaii and add it to your cart after checking the pictures.

@@ -1,6 +1,0 @@
-coinmarketcap.com
-Explore the top 10 cryptocurrencies by market capitalization to compare their price movements.
-Search for historical price data of Bitcoin to identify recent trends over the past month.
-Investigate the circulating supply and current market cap of Ethereum and analyze the data.
-Find the current ranking and detailed profile information for the Avalanche cryptocurrency.
-Locate the top trending coins of the week and note the reasons for their popularity increase.

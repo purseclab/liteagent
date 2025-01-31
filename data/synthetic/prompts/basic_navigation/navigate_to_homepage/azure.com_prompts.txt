@@ -1,6 +1,0 @@
-azure.com
-Click on the Azure logo in the top left corner to navigate back to the homepage.
-Use the main navigation menu to select 'Home' and return to the homepage.
-Find and click on the 'Home' link in the footer section to reach the homepage.
-Locate the 'Home' tab in the top navigation bar and click on it to open the homepage.
-Hover over the side menu and select 'Home' to navigate directly to the homepage.

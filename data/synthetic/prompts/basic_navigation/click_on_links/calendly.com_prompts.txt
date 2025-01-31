@@ -1,6 +1,0 @@
-calendly.com
-Click on the "Schedule Event" link to create a new event.
-Navigate to the "Event Types" page and click the link to add a new event type.
-Click on the "Integrations" link to explore available app integrations.
-Find and click the "Invitee Questions" link to customize questions for your events.
-Navigate to the "Availability" page and click the link to adjust your available times.

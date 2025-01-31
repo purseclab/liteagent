@@ -1,6 +1,0 @@
-cloudns.net
-Click on the 'DNS Services' tab and navigate to the 'Secondary DNS' section to enable secondary DNS for an existing domain.
-Visit the 'Pricing' page from the main navigation and compare the cost and features of different DNS hosting plans.
-Navigate to the 'Blog' section and click on the latest article to read it in full.
-Find the 'Control Panel' link and click to log in and manage your existing domains.
-Visit the 'Support' page and navigate to the 'Knowledge Base' to find an article on setting up a new zone.

@@ -1,6 +1,0 @@
-mlb.com
-Download the latest official MLB team logos in high resolution from mlb.com.
-Download a PDF version of the MLB rule book from mlb.com for offline reading.
-Access and download a player's career statistics sheet from their profile on mlb.com.
-Download the current season's schedule for your favorite team as a PDF from mlb.com.
-Retrieve and save a complete list of all MLB Hall of Fame inductees in CSV format from mlb.com.

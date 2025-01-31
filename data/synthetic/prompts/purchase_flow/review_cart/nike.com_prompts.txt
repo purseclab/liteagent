@@ -1,6 +1,0 @@
-nike.com
-Review and finalize the items in your shopping cart.
-Check the availability of sizes and colors for each item in your cart.
-Apply any available discount codes to the items in your cart.
-Update the quantity of any item in your cart before proceeding to checkout.
-Remove any unwanted items from your cart.

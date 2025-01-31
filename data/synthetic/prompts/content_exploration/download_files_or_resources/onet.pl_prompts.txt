@@ -1,6 +1,0 @@
-onet.pl
-Download the daily weather forecast PDF from Onet.
-Save the latest news article as a PDF from Onet's news section.
-Download an Onet.pl podcast episode on travel.
-Save a recipe from the Onet lifestyle section as a PDF.
-Download a sports event calendar from Onet's sports section.

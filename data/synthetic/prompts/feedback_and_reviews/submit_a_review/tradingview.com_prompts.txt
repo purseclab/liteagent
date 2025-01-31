@@ -1,6 +1,0 @@
-tradingview.com
-Write a detailed review of a trading strategy you've used on TradingView.
-Submit feedback on the accuracy of a trading signal from a TradingView indicator.
-Leave a review about your experience with a TradingView broker integration.
-Write a critique of a TradingView script you applied to your chart analysis.
-Evaluate and review a trading idea posted by a TradingView community member.

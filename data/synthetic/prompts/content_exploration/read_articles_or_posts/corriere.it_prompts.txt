@@ -1,6 +1,0 @@
-corriere.it
-Read an article about the latest updates in Italian politics and summarize the key points.
-Explore a featured opinion piece and identify the main argument presented by the author.
-Find and read a feature article on Italian cuisine, then note down three traditional recipes mentioned.
-Read a travel article about a specific Italian city and list five tourist attractions highlighted in the piece.
-Investigate a current sports news article and summarize the outcome of a recent Serie A match.

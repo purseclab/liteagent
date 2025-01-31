@@ -1,6 +1,0 @@
-express.co.uk
-Read an opinion piece on the latest political developments and summarize the author's viewpoint in your own words.
-Find an article about a recent royal event and note down three interesting facts shared in the article.
-Explore the latest celebrity news and identify two stories that involve global stars, summarizing each in a sentence.
-Search for a health and lifestyle tip article and list two actionable recommendations it suggests.
-Locate a technology-focused piece and evaluate its claims about a new gadget's impact on everyday life.

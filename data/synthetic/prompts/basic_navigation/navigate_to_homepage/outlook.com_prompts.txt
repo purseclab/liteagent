@@ -1,6 +1,0 @@
-outlook.com
-Log in to your Outlook account to reach the homepage.
-Click on the Outlook logo to return to the homepage from any page.
-Locate and click on the 'Home' option in the navigation menu to go to the homepage.
-Navigate back to the homepage after reading an email.
-Use the breadcrumb navigation to return to the homepage.

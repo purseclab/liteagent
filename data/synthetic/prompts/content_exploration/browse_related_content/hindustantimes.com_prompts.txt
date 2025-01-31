@@ -1,6 +1,0 @@
-hindustantimes.com
-Find and summarize the top news article of the day from the Hindustan Times homepage.
-Explore and identify five lifestyle articles focused on Indian culture and summarize key insights.
-Locate a sports article about the latest cricket match and list three major highlights from the report.
-Search for an interview with a prominent Indian personality and extract five interesting facts from the discussion.
-Browse the entertainment section and select a movie review, noting the final verdict and recommendation.

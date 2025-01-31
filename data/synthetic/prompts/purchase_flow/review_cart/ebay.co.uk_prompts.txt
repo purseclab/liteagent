@@ -1,6 +1,0 @@
-ebay.co.uk
-Review the items currently in your eBay cart and ensure they are the correct products and quantities you wish to purchase.
-Check the total cost of all items in your eBay cart, including any applied discounts, and verify it fits within your budget.
-Remove any items from your eBay cart that you have decided not to purchase.
-Add a delivery address for each item in your eBay cart to confirm they can all be delivered to your location.
-Apply any eBay discount codes or vouchers you have for purchases in your cart to see the updated total cost.

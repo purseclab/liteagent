@@ -1,6 +1,0 @@
-cloudns.net
-Find the DNS settings for a specific domain in your account.
-Search for how to configure a custom TTL for your domain's records.
-Locate and view the tutorial for setting up a secondary DNS server.
-Identify the support page to understand pricing details for DNS services.
-Explore and find the page that explains the difference between various DNS record types.

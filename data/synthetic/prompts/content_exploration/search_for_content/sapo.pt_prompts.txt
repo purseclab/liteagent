@@ -1,6 +1,0 @@
-sapo.pt
-Find the latest news article on technology advancements and summarize the key points.
-Locate the most popular recipe on the site and list its main ingredients.
-Search for the most recent interview with a Portuguese artist and extract three interesting quotes.
-Discover the current top trending topic in the entertainment section and describe what it's about.
-Identify a recently published article about environmental issues and outline its main solutions proposed.

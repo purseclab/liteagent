@@ -1,6 +1,0 @@
-linode.com
-Access the Linode dashboard by clicking the "Log in" button and entering your credentials.
-Navigate to the "Create" menu and click on "Linode" to launch a new virtual machine.
-Click on the "Marketplace" tab and deploy a LAMP stack on a Linode instance.
-Find and click on the "Billing & Payments" section, then update your payment method information.
-Go to the "Account" settings and click on "Users & Permissions" to add a new user to your account.

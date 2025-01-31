@@ -1,6 +1,0 @@
-atlassian.com
-Search for information on how to integrate Jira with other tools.
-Find detailed documentation on setting up Confluence for a new team.
-Locate the tutorials for using Trello effectively for project management.
-Discover the pricing plans available for Bitbucket and their features.
-Explore the security measures Atlassian implements for data protection.

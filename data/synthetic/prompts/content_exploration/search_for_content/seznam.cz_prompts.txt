@@ -1,6 +1,0 @@
-seznam.cz
-Explore trending news articles and summarize the top story from the homepage.
-Search for the latest weather forecast in Prague and note the 7-day outlook.
-Find a Czech celebrity's recent interview and extract three interesting facts.
-Locate a popular Czech recipe and document the step-by-step cooking instructions.
-Search for current stock market updates and report one significant change in the Czech market.

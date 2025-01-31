@@ -1,6 +1,0 @@
-f5.com
-Find a recent whitepaper on application security solutions.
-Locate the customer support contact information specific to cybersecurity products.
-Search for a guide on deploying F5 advanced web application firewall.
-Look up recent F5 blog posts on cloud infrastructure optimization.
-Find the documentation page for automating tasks with F5 APIs.

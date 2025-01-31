@@ -1,6 +1,0 @@
-smartthings.com
-Filter search results to show only SmartThings-compatible devices under $100.
-Apply a filter to find energy-efficient smart bulbs suitable for bedrooms.
-Refine the search results to list only smart home hubs with voice control compatibility.
-Use filters to locate smart locks that offer biometric security features.
-Adjust search filters to display only Wi-Fi-enabled smart thermostats.

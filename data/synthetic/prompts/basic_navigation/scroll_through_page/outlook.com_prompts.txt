@@ -1,6 +1,0 @@
-outlook.com
-Scroll through your inbox to locate an unread email from a specific contact.
-Scroll through your inbox to find an email with an attachment for download.
-Scroll through the contact list to locate a specific contact's email address.
-Scroll through the calendar to find an upcoming event scheduled for next week.
-Scroll through the 'Sent Items' folder to find the last email you sent on a specific date.

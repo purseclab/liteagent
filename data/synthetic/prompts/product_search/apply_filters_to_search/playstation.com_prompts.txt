@@ -1,6 +1,0 @@
-playstation.com
-Filter the PlayStation Store search to show only PS5 games.
-Apply a filter to find VR-supported games on PlayStation Store.
-Use the filter to display PlayStation exclusives only.
-Refine your search to only show games on sale.
-Filter the search to show only new releases.

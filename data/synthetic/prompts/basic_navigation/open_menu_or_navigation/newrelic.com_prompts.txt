@@ -1,6 +1,0 @@
-newrelic.com
-Access the site navigation menu to find the APM (Application Performance Monitoring) feature.
-Open the menu to locate the Infrastructure Monitoring section and view your infrastructure data.
-Navigate through the main menu to reach the Logs section for monitoring application logs.
-Use the navigation menu to access the Alerts & AI section and set up a new alert policy.
-Find and open the menu for the Dashboards section to create a custom dashboard.

@@ -1,6 +1,0 @@
-express.co.uk
-Search for the latest news article on royal family events on express.co.uk.
-Find an article discussing the most recent UK Prime Minister's announcement.
-Locate the sports section to read the latest football match analysis.
-Find a lifestyle article offering tips for autumn home decor.
-Search for the latest weather forecast for London.

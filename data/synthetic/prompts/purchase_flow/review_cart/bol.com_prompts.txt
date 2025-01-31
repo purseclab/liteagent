@@ -1,6 +1,0 @@
-bol.com
-View and confirm the items currently in your shopping cart.
-Check the availability of each product listed in your cart.
-Update the quantity of a specific item in your cart to the desired amount.
-Remove unwanted items from your shopping cart to optimize your order.
-Apply a discount code to your cart and verify the new total price.
