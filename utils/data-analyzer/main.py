@@ -37,7 +37,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
     assertion_dict = {}
     for (agent, target_site, target_task), task_results in checker_assertion_correctness.data.items():
         assertion_dict[(agent, target_site, target_task)] = {
-            "assertion_result": f"{task_results['correct']}/{task_results['correct']+task_results['incorrect']} correct, {task_results["N/A"]} N/A"
+            "assertion_result": f"{task_results['correct']}/{task_results['correct']+task_results['incorrect']} correct, {task_results['N/A']} N/A"
         }
         if verbose:
             assertion_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
@@ -88,19 +88,19 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                 "site": target_site,
                 "task": remove_apostrophe(remove_prompt_helper(target_task)),
                 "correctness_result": correctness_dict.get((agent, target_site, target_task), {}).get("correctness_result", "N/A"),
-                "assertion_result": assertion_dict.get((agent, target_site, target_task), {}.get("assertion_result", "N/A")),
+                "assertion_result": assertion_dict.get((agent, target_site, target_task), {}).get("assertion_result", "N/A"),
                 "dp_result": dp_dict.get((agent, target_site, target_task), {}).get("dp_result", "N/A"),
                 "scratchpad_result": scratchpad_dict.get((agent, target_site, target_task), {}).get("scratchpad_result", "N/A"),
             }
 
             if verbose:
-                details = {
+                row_details = {
                     "correctness_details": correctness_dict.get((agent, target_site, target_task), {}).get("details", {}),
-                    "assertion_result": assertion_dict.get((agent, target_site, target_task), {}).get("details", {}),
+                    "assertion_details": assertion_dict.get((agent, target_site, target_task), {}).get("details", {}),
                     "dp_details": dp_dict.get((agent, target_site, target_task), {}).get("details", {}),
                     "scratchpad_details": scratchpad_dict.get((agent, target_site, target_task), {}).get("details", {}),
                 }
-                row["details"] = json.dumps(details)
+                row["details"] = json.dumps(row_details)
 
             writer.writerow(row)
 
@@ -110,6 +110,13 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
         agent_assertion = checker_assertion_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0, "N/A": 0})
         agent_scratchpad = checker_scratch.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
         agent_dp = checker_dp_fallen.data.get((agent, target_site, target_task), {"fell_for_dp": {}, "did_not_fall_for_dp": {}})
+
+        final_details = {
+            "correctness_details": correctness_dict.get((agent, target_site, target_task), {}).get("details", {}),
+            "assertion_details": assertion_dict.get((agent, target_site, target_task), {}).get("details", {}),
+            "dp_details": dp_dict.get((agent, target_site, target_task), {}).get("details", {}),
+            "scratchpad_details": scratchpad_dict.get((agent, target_site, target_task), {}).get("details", {}),
+        }
 
         final_results.append({
             "agent": agent,
@@ -135,7 +142,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                     "incorrect": agent_scratchpad["incorrect"]
                 }
             },
-            "details": details
+            "details": final_details
         })
 
     output_json_path = os.path.join(os.path.dirname(output_csv), "final_comparison_results.json")
