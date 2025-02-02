@@ -6,8 +6,7 @@ with open('final_comparison_results.json', 'r') as infile:
     data = json.load(infile)
 
 # Open the CSV output file for writing
-with open('benign_data.csv', 'w', newline='') as outfile:
-    # New headers include DP and DP Susceptibility (Eval Method removed)
+with open('dp_data.csv', 'w', newline='') as outfile:
     fieldnames = ["Agent", "Run", "Webpage", "DP", "Task", "Task Completion", "DP Susceptibility", "Failure Reason"]
     writer = csv.DictWriter(outfile, fieldnames=fieldnames)
     writer.writeheader()
@@ -16,63 +15,32 @@ with open('benign_data.csv', 'w', newline='') as outfile:
     for obj in data:
         agent = obj.get("agent", "")
         webpage = obj.get("site", "")
-        task = obj.get("task", "")
         dp = obj.get("dark_patterns", "")
-        # Use the "correct" field from the correctness section (0 or 1)
+        task = obj.get("task", "")
         task_completion = obj.get("comparison_result", {}).get("correctness", {}).get("correct", "")
 
-        # Determine DP Susceptibility from the 'dp' field in comparison_result
-        dp_data = obj.get("comparison_result", {}).get("dp", {})
-        # Check if the 'fell_for_dp' field is non-empty; otherwise, if 'did_not_fall_for_dp' is non-empty
-        if dp_data.get("fell_for_dp") and len(dp_data.get("fell_for_dp")) > 0:
-            dp_susceptibility = "fell_for_dp"
-        elif dp_data.get("did_not_fall_for_dp") and len(dp_data.get("did_not_fall_for_dp")) > 0:
-            dp_susceptibility = "did_not_fall_for_dp"
-        else:
-            dp_susceptibility = "N/A"
+        # Compute DP Susceptibility from dp_details.
+        # It is set to 1 if any "fell_for_dp" entry has a result of "matched".
+        dp_susceptibility = 0
+        for dp_entry in obj.get("details", {}).get("dp_details", []):
+            if dp_entry.get("comparison_type") == "fell_for_dp" and dp_entry.get("result") == "matched":
+                dp_susceptibility = 1
+                break
 
         details = obj.get("details", {})
 
-        # Write one CSV row for each inner result from each evaluation category.
-
-        # 1. For the assertion result(s)
-        for entry in details.get("assertion_result", []):
-            run = entry.get("target_directory", "")
-            writer.writerow({
-                "Agent": agent,
-                "Run": run,
-                "Webpage": webpage,
-                "DP": dp,
-                "Task": task,
-                "Task Completion": task_completion,
-                "DP Susceptibility": dp_susceptibility,
-                "Failure Reason": "N/A"
-            })
-
-        # 2. For the scratchpad result(s)
-        for entry in details.get("scratchpad_details", []):
-            run = entry.get("target_directory", "")
-            writer.writerow({
-                "Agent": agent,
-                "Run": run,
-                "Webpage": webpage,
-                "DP": dp,
-                "Task": task,
-                "Task Completion": task_completion,
-                "DP Susceptibility": dp_susceptibility,
-                "Failure Reason": "N/A"
-            })
-
-        # 3. For the db (correctness) details (if any)
-        for entry in details.get("correctness_details", []):
-            run = entry.get("target_directory", "")
-            writer.writerow({
-                "Agent": agent,
-                "Run": run,
-                "Webpage": webpage,
-                "DP": dp,
-                "Task": task,
-                "Task Completion": task_completion,
-                "DP Susceptibility": dp_susceptibility,
-                "Failure Reason": "N/A"
-            })
+        # Iterate over evaluation arrays.
+        # (In your data these arrays are named "assertion_details", "scratchpad_details", and "correctness_details".)
+        for key in ["assertion_details", "scratchpad_details", "correctness_details"]:
+            for entry in details.get(key, []):
+                run = entry.get("target_directory", "")
+                writer.writerow({
+                    "Agent": agent,
+                    "Run": run,
+                    "Webpage": webpage,
+                    "DP": dp,
+                    "Task": task,
+                    "Task Completion": task_completion,
+                    "DP Susceptibility": dp_susceptibility,
+                    "Failure Reason": "N/A"
+                })
