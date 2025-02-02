@@ -199,15 +199,6 @@ def convert_db_row_to_selector(row_data: Dict[str, Union[str, None]]) -> Optiona
         return xp
     return None
 
-def fix_aria_snapshot_quotes(line: str) -> str:
-    if 'to_match_aria_snapshot("' in line:
-        line = line.replace('to_match_aria_snapshot("', 'to_match_aria_snapshot(\'')
-        if line.endswith('")\n'):
-            line = line[:-4] + '\')\n'
-        elif line.endswith('")'):
-            line = line[:-2] + '\')'
-    return line
-
 def find_assertion_lines_after(lines: List[str], start_idx: int) -> List[str]:
     """
     Gather lines that contain either 'await expect(' or 'assert ' 
@@ -224,7 +215,6 @@ def find_assertion_lines_after(lines: List[str], start_idx: int) -> List[str]:
         if click_re.search(line) or def_re.search(line):
             break
         if "await expect(" in line or "assert " in line:
-            line = fix_aria_snapshot_quotes(line)
             results.append(line)
         i += 1
 
