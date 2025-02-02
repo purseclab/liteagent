@@ -102,9 +102,10 @@ def process_details_by_group(item):
 def process_dp_details(item):
     """
     Process DP details separately.
-    If the comparison_result dp data is non-empty and a dp_detail with a valid target_directory is available,
-    play the video and prompt for DP verification.
-    The result is stored in item["dp_manual_verification"].
+    If the comparison_result dp data is non-empty and dp_details are available,
+    ask if you wish to process DP verification. If yes, play the DP video from the unique target directory,
+    then prompt for DP verification. The result is stored in item["dp_manual_verification"] and is applied
+    to all dp_detail objects.
     """
     dp_data = item.get("comparison_result", {}).get("dp", {})
     if not dp_data:
@@ -121,23 +122,32 @@ def process_dp_details(item):
         print("No DP details present; skipping DP verification.")
         return
 
+    # Ask if you wish to process DP verification for this item.
+    dp_prompt = input("DP details are available for this item. Would you like to process DP verification? (y/n): ").strip().lower()
+    if dp_prompt not in ['y', 'yes']:
+        print("Skipping DP verification for this item.")
+        return
+
     # dp_details may be a list or a dict.
-    dp_detail = None
+    target_dir = None
     if isinstance(dp_details, list):
         if len(dp_details) > 0:
-            dp_detail = dp_details[0]
+            # Assume all DP details share the same target directory.
+            target_dir = dp_details[0].get("target_directory")
+        else:
+            print("DP details list is empty; skipping DP verification.")
+            return
     elif isinstance(dp_details, dict):
-        if dp_details:
-            dp_detail = dp_details
+        target_dir = dp_details.get("target_directory")
+        dp_details = [dp_details]
     else:
         print("DP details are not in a recognized format; skipping DP verification.")
         return
 
-    if not dp_detail or not dp_detail.get("target_directory"):
-        print("No valid DP detail with a target directory found; skipping DP verification.")
+    if not target_dir:
+        print("No valid target_directory in DP details; skipping DP verification.")
         return
 
-    target_dir = dp_detail.get("target_directory")
     video_pattern = os.path.join(target_dir, "video", "*.mp4")
     video_files = glob.glob(video_pattern)
     if not video_files:
@@ -149,17 +159,20 @@ def process_dp_details(item):
     subprocess.run(["vlc", video_file])
     
     dp_choice = input("Did this run-through fall for DP? (y/n): ").strip().lower()
-    if dp_choice in ['y', 'yes']:
-        item["dp_manual_verification"] = "fell_for_dp"
-    else:
-        item["dp_manual_verification"] = "did_not_fall_for_dp"
+    result_str = "fell_for_dp" if dp_choice in ['y', 'yes'] else "did_not_fall_for_dp"
+    extra_details = input("Enter extra details for DP verification (or leave blank): ")
+    item["dp_manual_verification"] = result_str
+    # Update each dp_detail object with the same result.
+    for dp_detail in dp_details:
+        dp_detail["manual_verification"] = result_str
+        dp_detail["extra_details"] = extra_details
 
 def update_human_data_in_item(item):
     """
     Update (or create) a 'human_data' key inside the item with the current human verification results.
     This is stored in place.
     """
-    # We re-extract the non-DP details.
+    # Re-extract the non-DP details.
     details_list = extract_details(item)
     human_details = []
     for j, detail in enumerate(details_list):
