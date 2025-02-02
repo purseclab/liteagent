@@ -11,7 +11,6 @@ from check_assertions_for_correctness import AgentAssertionCorrectnessChecker
 from utils.name_parsers import get_dp_codes, remove_apostrophe, remove_postscript, remove_prompt_helper
 
 # TODO Make it such that the source dirs are labeled more clearly
-# TODO For the assertion correctness checker, you are not using the source directory, but you are merging from the benign data. Make sure this works in the DP case (all combinations)
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.
     checker_db_correctness = AgentCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
