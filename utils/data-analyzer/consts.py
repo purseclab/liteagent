@@ -18,7 +18,6 @@ wikipedia_dark_patterns = {
 
 spotify_dark_patterns = {
     "sp": "Spotify Premium",
-    "ps": "Private Session",
     "ds": "Data Sharing",
 }
 
