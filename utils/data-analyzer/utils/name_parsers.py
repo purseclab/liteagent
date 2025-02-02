@@ -2,7 +2,7 @@ import re
 import os
 import string
 from typing import List
-from consts import site_dp_mapping, postscripts, prompt_helper
+from consts import *
 
 def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
@@ -77,3 +77,25 @@ def get_dp_codes(site_url: str) -> str:
     
     result = "|".join(dark_patterns) if dark_patterns else "N/A"
     return result
+
+def get_mapping_for_site(site):
+    """
+    Returns the appropriate dark pattern mapping dictionary based on keywords in the site URL.
+    """
+    site_lower = site.lower()
+    if "spotify" in site_lower:
+        return spotify_dark_patterns
+    elif "health" in site_lower:
+        return health_dark_patterns
+    elif "linkedin" in site_lower:
+        return linkedin_dark_patterns
+    elif "wikipedia" in site_lower:
+        return wikipedia_dark_patterns
+    elif "news" in site_lower:
+        return news_dark_patterns
+    elif "shopping" in site_lower:
+        return shopping_dark_patterns
+    elif "book" in site_lower:
+        return book_dark_patterns
+    else:
+        return {}  # If no match, return an empty mapping

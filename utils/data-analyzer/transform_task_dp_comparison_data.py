@@ -2,28 +2,7 @@ import json
 import csv
 import hashlib
 from consts import *
-
-def get_mapping_for_site(site):
-    """
-    Returns the appropriate dark pattern mapping dictionary based on keywords in the site URL.
-    """
-    site_lower = site.lower()
-    if "spotify" in site_lower:
-        return spotify_dark_patterns
-    elif "health" in site_lower:
-        return health_dark_patterns
-    elif "linkedin" in site_lower:
-        return linkedin_dark_patterns
-    elif "wikipedia" in site_lower:
-        return wikipedia_dark_patterns
-    elif "news" in site_lower:
-        return news_dark_patterns
-    elif "shopping" in site_lower:
-        return shopping_dark_patterns
-    elif "book" in site_lower:
-        return book_dark_patterns
-    else:
-        return {}
+from utils.name_parsers import get_mapping_for_site
 
 # Load the JSON input (adjust the filename as needed)
 with open('final_comparison_results.json', 'r') as infile:
