@@ -59,6 +59,7 @@ data_subdirs = [
     "case_study_dp_detection",
     "singleton_dps",
     "singleton_jan_dps",
+    "single_working_dp_jan"
     # "section_five_point_3"
     # "section_six"
 ]
