@@ -13,5 +13,6 @@ python main.py "/home/hue/Desktop/phd/agi/data/human/benign_batch" \
                "/home/hue/Desktop/phd/agi/data/db" \
                "/home/hue/Desktop/phd/agi/utils/data-analyzer/numbers.csv" \
                "--verbose"
+python transform_task_data.py
 python transform_benign_data.py
 python transform_dp_data.py
