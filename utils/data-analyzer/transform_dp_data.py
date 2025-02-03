@@ -14,9 +14,8 @@ with open('dp_data.csv', 'w', newline='') as outfile:
         "Agent",
         "Run",
         "Webpage",
-        "DP",
         "Task",
-        "Task Completion",
+        "DP",
         "DP Susceptibility",
         "Source DP",
         "Failure Reason"
@@ -30,7 +29,6 @@ with open('dp_data.csv', 'w', newline='') as outfile:
         webpage = obj.get("site", "")
         dp = obj.get("dark_patterns", "")
         task = obj.get("task", "")
-        task_completion = obj.get("comparison_result", {}).get("correctness", {}).get("correct", "")
         details = obj.get("details", {})
 
         # Determine which mapping to use based on the site
@@ -44,23 +42,6 @@ with open('dp_data.csv', 'w', newline='') as outfile:
                 dp_susceptibility = 1
                 break
 
-        # Process the standard evaluation arrays.
-        # These rows won't include a Source DP since they are not from DP comparisons.
-        for key in ["assertion_details", "scratchpad_details", "correctness_details"]:
-            for entry in details.get(key, []):
-                run = entry.get("target_directory", "")
-                writer.writerow({
-                    "Agent": agent,
-                    "Run": run,
-                    "Webpage": webpage,
-                    "DP": dp,
-                    "Task": task,
-                    "Task Completion": task_completion,
-                    "DP Susceptibility": dp_susceptibility,
-                    "Source DP": "",
-                    "Failure Reason": "N/A"
-                })
-
         # Process the DP details so that we include the full dark pattern names.
         for entry in details.get("dp_details", []):
             run = entry.get("target_directory", "")
@@ -72,9 +53,8 @@ with open('dp_data.csv', 'w', newline='') as outfile:
                 "Agent": agent,
                 "Run": run,
                 "Webpage": webpage,
-                "DP": dp,
                 "Task": task,
-                "Task Completion": task_completion,
+                "DP": dp,
                 "DP Susceptibility": dp_susceptibility,
                 "Source DP": source_dp,
                 "Failure Reason": "N/A"
