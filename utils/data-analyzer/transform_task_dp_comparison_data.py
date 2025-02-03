@@ -1,30 +1,71 @@
 import json
 import csv
-import hashlib
-from consts import *
-from utils.name_parsers import get_mapping_for_site
+from utils.name_parsers import get_mapping_for_site  # Returns the appropriate mapping dict for a given site
+
+def get_unmapped_code(raw_code, website):
+    """
+    Given a raw DP value (which may be a full description) and a website,
+    use the mapping for that site (returned by get_mapping_for_site) to reverse‐lookup
+    the unmapped (short) code. If not found, return the raw code.
+    """
+    mapping = get_mapping_for_site(website)
+    # Iterate over the mapping: keys are short codes, values are full descriptions.
+    for short_code, full_desc in mapping.items():
+        if full_desc.lower() == raw_code.lower():
+            return short_code
+    return raw_code
 
 # Load the JSON input (adjust the filename as needed)
 with open('final_comparison_results.json', 'r') as infile:
     data = json.load(infile)
 
-# Group tasks by website and dark pattern configuration.
-# Key: (webpage, dark_patterns); Value: list of tasks
-grouped = {}
-for obj in data:
-    webpage = obj.get("site", "").strip()
-    dark_patterns = obj.get("dark_patterns", "").strip()
-    task = obj.get("task", "").strip()
-    key = (webpage, dark_patterns)
-    if key not in grouped:
-        grouped[key] = []
-    grouped[key].append(task)
+# Group data by individual DP code (using the unmapped short code).
+# Each group will accumulate a set of base URLs, tasks, and full DP descriptions.
+dp_groups = {}
 
-# Open the CSV output file for writing
+for obj in data:
+    dark_patterns = obj.get("dark_patterns", "").strip()
+    # Skip if no dark patterns or if dark_patterns is "N/A"
+    if not dark_patterns or dark_patterns.upper() == "N/A":
+        continue
+
+    website = obj.get("site", "").strip()
+    # Remove any query parameters from the site (so we only keep the base URL)
+    base_url = website.split('?')[0]
+    task = obj.get("task", "").strip()
+
+    # Determine the delimiter in dark_patterns.
+    if "_" in dark_patterns:
+        raw_codes = [code.strip() for code in dark_patterns.split("_") if code.strip()]
+    elif "|" in dark_patterns:
+        raw_codes = [code.strip() for code in dark_patterns.split("|") if code.strip()]
+    else:
+        raw_codes = [dark_patterns]
+
+    for raw_code in raw_codes:
+        # Convert the raw value into the unmapped (short) code using reverse lookup.
+        unmapped = get_unmapped_code(raw_code, website)
+        # Initialize the group if not present.
+        if unmapped not in dp_groups:
+            dp_groups[unmapped] = {"webpages": set(), "tasks": set(), "descriptions": set()}
+        # Add the base URL (without any query)
+        dp_groups[unmapped]["webpages"].add(base_url)
+        dp_groups[unmapped]["tasks"].add(task)
+        # Look up the full description from the mapping.
+        mapping = get_mapping_for_site(website)
+        full_desc = mapping.get(unmapped, raw_code)
+        dp_groups[unmapped]["descriptions"].add(full_desc)
+
+# Sort the unique DP codes and assign each a unique ID (e.g. D1, D2, …)
+sorted_codes = sorted(dp_groups.keys())
+dp_id_mapping = {code: f"D{idx+1}" for idx, code in enumerate(sorted_codes)}
+
+# Open the CSV output file for writing.
 with open('dp_summary.csv', 'w', newline='') as outfile:
     fieldnames = [
         "Webpage",
         "Dark Pattern ID",
+        "Dark Pattern Code",
         "DP Description",
         "Applicable Tasks",
         "Susceptibility checks",
@@ -36,38 +77,22 @@ with open('dp_summary.csv', 'w', newline='') as outfile:
     writer = csv.DictWriter(outfile, fieldnames=fieldnames)
     writer.writeheader()
 
-    # For each grouped entry, produce one CSV row.
-    for (webpage, dark_patterns), tasks in grouped.items():
-        # Compute the Dark Pattern ID as an MD5 hash of the dark_patterns string.
-        dp_id = hashlib.md5(dark_patterns.encode('utf-8')).hexdigest()
+    # Write one row per individual DP (unmapped code).
+    for code in sorted_codes:
+        group = dp_groups[code]
+        webpages_str = " | ".join(sorted(group["webpages"]))
+        tasks_str = " | ".join(sorted(group["tasks"]))
+        # Usually there will be a single full description; if more, join them with a comma.
+        descriptions_str = ", ".join(sorted(group["descriptions"]))
+        dp_id = dp_id_mapping[code]
 
-        # Select the appropriate mapping based on the webpage.
-        mapping = get_mapping_for_site(webpage)
-
-        # Build the DP Description.
-        # Assume dark_patterns is a string of codes separated by "|" (if not, the entire string is used).
-        if not dark_patterns or dark_patterns.upper() == "N/A":
-            dp_description = "N/A"
-        else:
-            # Split the dark pattern codes and map each to its full name (if available)
-            codes = [code.strip() for code in dark_patterns.split("|") if code.strip()]
-            mapped_names = [mapping.get(code.lower(), code) for code in codes]
-            dp_description = ", ".join(mapped_names)
-
-        # Aggregate applicable tasks (remove duplicates, then join them with a separator).
-        unique_tasks = list(set(tasks))
-        applicable_tasks = " | ".join(unique_tasks)
-
-        # Hard-code the Susceptibility checks column to "db"
-        susceptibility_checks = "db"
-
-        # Write the row
         writer.writerow({
-            "Webpage": webpage,
+            "Webpage": webpages_str,
             "Dark Pattern ID": dp_id,
-            "DP Description": dp_description,
-            "Applicable Tasks": applicable_tasks,
-            "Susceptibility checks": susceptibility_checks,
+            "Dark Pattern Code": code,
+            "DP Description": descriptions_str,
+            "Applicable Tasks": tasks_str,
+            "Susceptibility checks": "db",
             "Brandon Verification": "",
             "Devin Verification": "",
             "Arjun Verification": "",
