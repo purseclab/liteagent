@@ -61,7 +61,7 @@ sorted_codes = sorted(dp_groups.keys())
 dp_id_mapping = {code: f"D{idx+1}" for idx, code in enumerate(sorted_codes)}
 
 # Open the CSV output file for writing.
-with open('dp_summary.csv', 'w', newline='') as outfile:
+with open('numbers/dp_summary.csv', 'w', newline='') as outfile:
     fieldnames = [
         "Webpage",
         "Dark Pattern ID",

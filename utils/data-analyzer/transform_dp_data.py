@@ -9,7 +9,7 @@ with open('final_comparison_results.json', 'r') as infile:
     data = json.load(infile)
 
 # Open the CSV output file for writing
-with open('dp_data.csv', 'w', newline='') as outfile:
+with open('numbers/dp_data.csv', 'w', newline='') as outfile:
     fieldnames = [
         "Agent",
         "Run",

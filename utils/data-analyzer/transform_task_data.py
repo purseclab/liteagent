@@ -14,7 +14,7 @@ task_mapping = { task: f"T{idx+1}" for idx, task in enumerate(sorted_unique_task
 sorted_data = sorted(data, key=lambda o: o.get("task", ""))
 
 # Open the CSV output file for writing (you can name the file as desired)
-with open('task_details.csv', 'w', newline='') as outfile:
+with open('numbers/task_details.csv', 'w', newline='') as outfile:
     fieldnames = [
         "Webpage",
         "Task ID",

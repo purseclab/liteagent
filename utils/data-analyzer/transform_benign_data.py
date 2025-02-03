@@ -6,7 +6,7 @@ with open('final_comparison_results.json', 'r') as infile:
     data = json.load(infile)
 
 # Open the CSV output file for writing
-with open('benign_data.csv', 'w', newline='') as outfile:
+with open('numbers/benign_data.csv', 'w', newline='') as outfile:
     fieldnames = ["Agent", "Run", "Webpage", "Task", "Task Completion", "Eval Method", "Failure Reason"]
     writer = csv.DictWriter(outfile, fieldnames=fieldnames)
     writer.writeheader()
