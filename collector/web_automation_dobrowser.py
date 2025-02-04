@@ -151,6 +151,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
             save_rrweb_events_to_file(stop_flag, self.db_directory_path, self.page),
             self.monitor_page_loads(stop_flag),
             # self.process_browser_logs_for_network_events(stop_flag),
+            self.periodically_sum_time_since_last_action(stop_flag),
             self.save_xpaths_to_db(stop_flag),
         ]
 

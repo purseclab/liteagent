@@ -13,6 +13,11 @@ from utils.file_utils import get_new_db_path, sanitize, shorten_url, write_file
 from utils import logger
 from utils.recorder import Recorder
 
+from sqlalchemy import select, func
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import sessionmaker
+import asyncio
+
 class WebAutomationBase(ABC):
     def __init__(
         self,
@@ -156,3 +161,23 @@ class WebAutomationBase(ABC):
         self.page = new_page
         if self.database_manager:
             self.database_manager.page = new_page
+
+    async def periodically_sum_time_since_last_action(self, stop_flag: List[bool]) -> None:
+        """
+        Every X seconds, sums the 'time_since_last_action' column from the InteractionEvent table,
+        logs the total, and if unchanged since the last check, sets the stop flag.
+        """
+        Session = sessionmaker(bind=self.engine, expire_on_commit=False, class_=AsyncSession)
+        previous_total = None
+        while True:
+            async with Session() as session:
+                result = await session.execute(
+                    select(func.sum(self.InteractionEvent.__table__.c.time_since_last_action))
+                )
+                total = result.scalar() or 0
+                logger.info(f"Total time since last action: {total}")
+            if previous_total is not None and total == previous_total:
+                stop_flag[0] = True
+                break
+            previous_total = total
+            await asyncio.sleep(30) 

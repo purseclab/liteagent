@@ -1,7 +1,7 @@
 import re
 from typing import Any
 
-from sqlalchemy import Column, Integer, Sequence, String, inspect, Float
+from sqlalchemy import Column, Integer, Sequence, String, inspect, Float, Index
 from sqlalchemy.ext.asyncio import AsyncEngine
 from sqlalchemy.orm import declarative_base
 
@@ -49,7 +49,7 @@ async def create_interaction_event_class(task: str, engine: AsyncEngine) -> Any:
         (Base,),
         {
             "__tablename__": task,
-            "__table_args__": {"extend_existing": True},
+            "__table_args__": (Index("ix_time_since_last_action", "time_since_last_action"), {"extend_existing": True}),
             "id": Column(Integer, Sequence("clicked_element_id_seq"), primary_key=True),
             "event_type": Column(String(50), nullable=False),
             "xpath": Column(String(250), nullable=True),
