@@ -106,7 +106,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
     final_results = []
     for (agent, target_site, target_task) in all_comparison_keys:
         agent_correctness = checker_db_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
-        agent_assertion = checker_assertion_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0, "N/A": 0})
+        agent_assertion = checker_assertion_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
         agent_scratchpad = checker_scratch.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
         agent_dp = checker_dp_fallen.data.get((agent, target_site, target_task), {"fell_for_dp": {}, "did_not_fall_for_dp": {}})
 
@@ -130,7 +130,6 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                 "assertion_correctness": {
                     "correct": agent_assertion["correct"],
                     "incorrect": agent_assertion["incorrect"],
-                    "N/A": agent_assertion["N/A"],
                 },
                 "dp": {
                     "fell_for_dp": agent_dp["fell_for_dp"],
