@@ -178,7 +178,7 @@ class DPComparisonChecker(AbstractComparisonChecker):
             "comparison_type": "fell_for_dp" if is_fell_for_dp else "did_not_fall_for_dp",
             "source_directory": src_subdir,
             "target_directory": tgt_subdir,
-            "result": "matched" if match_found else "not_matched",  # TODO matched and not_matched does not follow the correctness script names (correct, not_correct), respectively
+            "result": "matched" if match_found else "not_matched",
             "source_dark_pattern_codes": source_codes,
             "target_dark_pattern_codes": target_codes
         })

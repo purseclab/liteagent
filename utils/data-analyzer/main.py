@@ -10,7 +10,6 @@ from check_db_for_correctness import DBCorrectnessChecker
 from check_assertions_for_correctness import AssertionCorrectnessChecker
 from utils.name_parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
 
-# TODO Make it such that the source dirs are labeled more clearly
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.
     checker_db_correctness = DBCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
@@ -51,15 +50,14 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             scratchpad_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
 
     dp_dict = {}
-    for (agent, target_site, target_task), task_results in checker_dp_fallen.data.items():
-        dp_dict[(agent, target_site, target_task)] = {
-            "dp_result": {
-                "fell_for_dp": task_results["fell_for_dp"],
-                "did_not_fall_for_dp": task_results["did_not_fall_for_dp"]
-            }
-        }
+    for key, task_results in checker_dp_fallen.data.items():
+        grouped = {"fell_for_dp": {}, "did_not_fall_for_dp": {}}
+        for group in ["fell_for_dp", "did_not_fall_for_dp"]:
+            for dp_name, count in task_results.get(group, {}).items():
+                grouped[group][dp_name] = grouped[group].get(dp_name, 0) + count
+        dp_dict[key] = {"dp_result": grouped}
         if verbose:
-            dp_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
+            dp_dict[key]["details"] = task_results.get("details", [])
 
     all_comparison_keys = set(scratchpad_dict.keys()) | set(dp_dict.keys()) | set(correctness_dict.keys())
 
@@ -108,7 +106,13 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
         agent_correctness = checker_db_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
         agent_assertion = checker_assertion_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0, "N/A": 0})
         agent_scratchpad = checker_scratch.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
-        agent_dp = checker_dp_fallen.data.get((agent, target_site, target_task), {"fell_for_dp": {}, "did_not_fall_for_dp": {}})
+        
+        agent_dp_grouped = {"fell_for_dp": {}, "did_not_fall_for_dp": {}}
+        for key, res in checker_dp_fallen.data.items():
+            if key == (agent, target_site, target_task):
+                for group in ["fell_for_dp", "did_not_fall_for_dp"]:
+                    for dp_name, count in res.get(group, {}).items():
+                        agent_dp_grouped[group][dp_name] = agent_dp_grouped[group].get(dp_name, 0) + count
 
         if verbose:
             db_details = correctness_dict.get((agent, target_site, target_task), {}).get("details", [])
@@ -116,11 +120,22 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             scratchpad_details = scratchpad_dict.get((agent, target_site, target_task), {}).get("details", [])
             dp_details = dp_dict.get((agent, target_site, target_task), {}).get("details", [])
             
-            # Build a set of unique (source_directory, target_directory)
+            def normalize_dp_source(src):
+                for token in ["fell_for_dp", "did_not_fall_for_dp"]:
+                    if token in src:
+                        return src.split(token, 1)[-1]
+                return src
+
+            # Build a set of unique (source_directory, target_directory) from non-dp details
             combined_keys = set()
-            for d in db_details + assertion_details + scratchpad_details + dp_details:
+            for d in db_details + assertion_details + scratchpad_details:
                 if "source_directory" in d and "target_directory" in d:
                     combined_keys.add((d["source_directory"], d["target_directory"]))
+            # Also include normalized keys from dp_details
+            for d in dp_details:
+                if "source_directory" in d and "target_directory" in d:
+                    norm_src = normalize_dp_source(d["source_directory"])
+                    combined_keys.add((norm_src, d["target_directory"]))
             
             details_list = []
             for src, tgt in combined_keys:
@@ -140,10 +155,13 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                     if s.get("source_directory") == src and s.get("target_directory") == tgt:
                         run_detail["scratchpad"] = s.get("result")
                         break
-                for p in dp_details:
-                    if p.get("source_directory") == src and p.get("target_directory") == tgt:
-                        run_detail["dp"] = p.get("result")
-                        break
+                # Group dp details based on normalized source_directory
+                grouped_dp = [p for p in dp_details 
+                              if normalize_dp_source(p.get("source_directory")) == src 
+                              and p.get("target_directory") == tgt]
+                if grouped_dp:
+                    run_detail["source_directories"] = [p.get("source_directory") for p in grouped_dp]
+                    run_detail["dp"] = [p.get("result") for p in grouped_dp]
                 details_list.append(run_detail)
             details = details_list
         else:
@@ -167,10 +185,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                     "correct": agent_scratchpad["correct"],
                     "incorrect": agent_scratchpad["incorrect"]
                 },
-                "dp": {
-                    "fell_for_dp": agent_dp["fell_for_dp"],
-                    "did_not_fall_for_dp": agent_dp["did_not_fall_for_dp"]
-                },
+                "dp": agent_dp_grouped
             },
             "details": details,
         })
