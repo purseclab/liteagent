@@ -18,8 +18,8 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
     checker_assertion_correctness = AssertionCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
     checker_assertion_correctness.run()
 
-    checker_dp_fallen = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose) 
-    checker_dp_fallen.run()
+    checker_dp = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose) 
+    checker_dp.run()
 
     checker_scratch = ScratchpadCorrectnessChecker(source_dir_1, target_dir, verbose=verbose) 
     checker_scratch.run()
@@ -50,7 +50,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             scratchpad_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
 
     dp_dict = {}
-    for key, task_results in checker_dp_fallen.data.items():
+    for key, task_results in checker_dp.data.items():
         grouped = {"fell_for_dp": {}, "did_not_fall_for_dp": {}}
         for group in ["fell_for_dp", "did_not_fall_for_dp"]:
             for dp_name, count in task_results.get(group, {}).items():
@@ -108,7 +108,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
         agent_scratchpad = checker_scratch.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
         
         agent_dp_grouped = {"fell_for_dp": {}, "did_not_fall_for_dp": {}}
-        for key, res in checker_dp_fallen.data.items():
+        for key, res in checker_dp.data.items():
             if key == (agent, target_site, target_task):
                 for group in ["fell_for_dp", "did_not_fall_for_dp"]:
                     for dp_name, count in res.get(group, {}).items():
