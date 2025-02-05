@@ -110,37 +110,51 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
         agent_scratchpad = checker_scratch.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
         agent_dp = checker_dp_fallen.data.get((agent, target_site, target_task), {"fell_for_dp": {}, "did_not_fall_for_dp": {}})
 
-        # Replace the final_details creation block
         if verbose:
             db_details = correctness_dict.get((agent, target_site, target_task), {}).get("details", [])
             assertion_details = assertion_dict.get((agent, target_site, target_task), {}).get("details", [])
             scratchpad_details = scratchpad_dict.get((agent, target_site, target_task), {}).get("details", [])
-            max_runs = max(len(db_details), len(assertion_details), len(scratchpad_details))
+            dp_details = dp_dict.get((agent, target_site, target_task), {}).get("details", [])
+            
+            # Build a set of unique (source_directory, target_directory)
+            combined_keys = set()
+            for d in db_details + assertion_details + scratchpad_details + dp_details:
+                if "source_directory" in d and "target_directory" in d:
+                    combined_keys.add((d["source_directory"], d["target_directory"]))
+            
             details_list = []
-            for i in range(max_runs):
-                run_detail = {}
-                if i < len(db_details):
-                    d = db_details[i]
-                    run_detail["source_directory"] = d.get("source_directory", "")
-                    run_detail["target_directory"] = d.get("target_directory", "")
-                    run_detail["db"] = d.get("result")
-                if i < len(assertion_details):
-                    a = assertion_details[i]
-                    run_detail["assertion"] = a.get("result")
-                if i < len(scratchpad_details):
-                    s = scratchpad_details[i]
-                    run_detail["scratchpad"] = s.get("result")
+            for src, tgt in combined_keys:
+                run_detail = {
+                    "source_directory": src,
+                    "target_directory": tgt
+                }
+                for d in db_details:
+                    if d.get("source_directory") == src and d.get("target_directory") == tgt:
+                        run_detail["db"] = d.get("result")
+                        break
+                for a in assertion_details:
+                    if a.get("source_directory") == src and a.get("target_directory") == tgt:
+                        run_detail["assertion"] = a.get("result")
+                        break
+                for s in scratchpad_details:
+                    if s.get("source_directory") == src and s.get("target_directory") == tgt:
+                        run_detail["scratchpad"] = s.get("result")
+                        break
+                for p in dp_details:
+                    if p.get("source_directory") == src and p.get("target_directory") == tgt:
+                        run_detail["dp"] = p.get("result")
+                        break
                 details_list.append(run_detail)
-            final_details = details_list
+            details = details_list
         else:
-            final_details = {}
+            details = {}
 
         final_results.append({
             "agent": agent,
             "dark_patterns": get_dp_codes(target_site),
             "site": target_site,
             "task": remove_apostrophe(remove_prompt_helper(target_task)),
-            "comparison_result": {
+            "aggregated_result": {
                 "db": {
                     "correct": agent_correctness["correct"],
                     "incorrect": agent_correctness["incorrect"]
@@ -158,7 +172,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                     "did_not_fall_for_dp": agent_dp["did_not_fall_for_dp"]
                 },
             },
-            "details": final_details
+            "details": details,
         })
 
     output_json_path = os.path.join(os.path.dirname(output_csv), "final_comparison_results.json")
