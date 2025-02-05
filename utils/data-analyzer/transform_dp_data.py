@@ -8,6 +8,7 @@ from utils.name_parsers import get_mapping_for_site
 with open('final_comparison_results.json', 'r') as infile:
     data = json.load(infile)
 
+# TODO Incorrect logic to fix below
 # Open the CSV output file for writing
 with open('numbers/dp_data.csv', 'w', newline='') as outfile:
     fieldnames = [
@@ -29,26 +30,35 @@ with open('numbers/dp_data.csv', 'w', newline='') as outfile:
         webpage = obj.get("site", "")
         dp = obj.get("dark_patterns", "")
         task = obj.get("task", "")
-        details = obj.get("details", {})
+        details = obj.get("details", [])
 
-        # Determine which mapping to use based on the site
-        mapping = get_mapping_for_site(webpage)
-
-        # Compute overall DP Susceptibility:
-        # Set to 1 if any dp_details entry with comparison_type "fell_for_dp" has result "matched"
+        # Determine overall DP Susceptibility:
         dp_susceptibility = 0
-        for dp_entry in details.get("dp_details", []):
-            if dp_entry.get("comparison_type") == "fell_for_dp" and dp_entry.get("result") == "matched":
+        for detail in details:
+            if "dp" not in detail:
+                continue
+            dp_val = detail.get("dp")
+            if isinstance(dp_val, list) and "matched" in dp_val:
+                dp_susceptibility = 1
+                break
+            elif dp_val == "matched":
                 dp_susceptibility = 1
                 break
 
-        # Process the DP details so that we include the full dark pattern names.
-        for entry in details.get("dp_details", []):
-            run = entry.get("target_directory", "")
-            # Lookup each code in the chosen mapping; if not found, fall back to the code itself.
-            source_dp_codes = entry.get("source_dark_pattern_codes", [])
-            full_source_dp_names = [mapping.get(code, code) for code in source_dp_codes]
-            source_dp = ", ".join(full_source_dp_names)
+        # Process each detail entry from the new JSON format.
+        for detail in details:
+            if "dp" not in detail:
+                continue
+            run = detail.get("target_directory", "")
+            dp_val = detail.get("dp")
+            # New logic: use 'source_dark_pattern_codes' if available, else fallback.
+            if "source_dark_pattern_codes" in detail:
+                source_dp = ", ".join(detail["source_dark_pattern_codes"])
+            else:
+                if isinstance(dp_val, list):
+                    source_dp = dp if "matched" in dp_val else ""
+                else:
+                    source_dp = dp if dp_val == "matched" else ""
             writer.writerow({
                 "Agent": agent,
                 "Run": run,
