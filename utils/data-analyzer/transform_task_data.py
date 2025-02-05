@@ -33,15 +33,14 @@ with open('numbers/task_details.csv', 'w', newline='') as outfile:
         webpage = obj.get("site", "")
         task = obj.get("task", "")
         task_id = task_mapping.get(task, "")  # Retrieve task ID from mapping.
-        details = obj.get("details", {})
-
-        # Determine which correctness checks were performed.
+        # Replace old details-based check with aggregated_result-based checks.
+        agg = obj.get("aggregated_result", {})
         checks = []
-        if details.get("assertion_details", []):
+        if agg.get("assertion", {}).get("correct", 0) > 0:
             checks.append("assertion")
-        if details.get("scratchpad_details", []):
+        if agg.get("scratchpad", {}).get("correct", 0) > 0:
             checks.append("scratchpad")
-        if details.get("correctness_details", []):
+        if agg.get("db", {}).get("correct", 0) > 0:
             checks.append("db")
         checks_for_correctness = ", ".join(checks)
 
