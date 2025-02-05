@@ -159,9 +159,11 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
                 grouped_dp = [p for p in dp_details 
                               if normalize_dp_source(p.get("source_directory")) == src 
                               and p.get("target_directory") == tgt]
+                
                 if grouped_dp:
                     run_detail["source_directories"] = [p.get("source_directory") for p in grouped_dp]
                     run_detail["dp"] = [p.get("result") for p in grouped_dp]
+                    run_detail["source_dark_pattern_codes"] = list({code for p in grouped_dp for code in p.get("source_dark_pattern_codes", [])})
                 details_list.append(run_detail)
             details = details_list
         else:
