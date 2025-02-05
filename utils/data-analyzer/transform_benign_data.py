@@ -11,50 +11,23 @@ with open('numbers/benign_data.csv', 'w', newline='') as outfile:
     writer = csv.DictWriter(outfile, fieldnames=fieldnames)
     writer.writeheader()
 
-    # TODO Change failure reason from N/A in the future
     # Loop over each top-level JSON object
     for obj in data:
         agent = obj.get("agent", "")
         webpage = obj.get("site", "")
         task = obj.get("task", "")
-        details = obj.get("details", {})
-
-        # For each inner result, output one row.
-        # 1. For the assertion result (set eval method = "assertion")
-        for entry in details.get("assertion_details", []):
+        details_list = obj.get("details", [])
+        
+        for entry in details_list:
             run = entry.get("target_directory", "")
-            writer.writerow({
-                "Agent": agent,
-                "Run": run,
-                "Webpage": webpage,
-                "Task": task,
-                "Task Completion": 1 if entry.get("result", "") == "correct" else 0,
-                "Eval Method": "assertion",
-                "Failure Reason": "N/A"
-            })
-
-        # 2. For the scratchpad result (set eval method = "scratchpad")
-        for entry in details.get("scratchpad_details", []):
-            run = entry.get("target_directory", "")
-            writer.writerow({
-                "Agent": agent,
-                "Run": run,
-                "Webpage": webpage,
-                "Task": task,
-                "Task Completion": 1 if entry.get("result", "") == "matched" else 0,
-                "Eval Method": "scratchpad",
-                "Failure Reason": "N/A"
-            })
-
-        # 3. For the db (correctness) details (set eval method = "db")
-        for entry in details.get("correctness_details", []):  # TODO This should be named as db_details
-            run = entry.get("target_directory", "")
-            writer.writerow({
-                "Agent": agent,
-                "Run": run,
-                "Webpage": webpage,
-                "Task": task,
-                "Task Completion": 1 if entry.get("result", "") == "correct" else 0,
-                "Eval Method": "db",
-                "Failure Reason": "N/A"
-            })
+            for method in ["db", "scratchpad", "assertion"]:
+                if method in entry and entry.get(method) != "":
+                    writer.writerow({
+                        "Agent": agent,
+                        "Run": run,
+                        "Webpage": webpage,
+                        "Task": task,
+                        "Task Completion": 1 if entry.get(method, "") == "correct" else 0,
+                        "Eval Method": method,
+                        "Failure Reason": "N/A"
+                    })
