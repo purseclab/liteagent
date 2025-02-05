@@ -4,25 +4,25 @@ import sys
 import json
 import argparse 
 
-from scratchpad_correctness import ScratchpadCorrectness
+from check_scratchpad_for_correctness import ScratchpadCorrectnessChecker
 from dp_checker import DPComparisonChecker
-from check_agents_for_correctness import AgentCorrectnessChecker
-from check_assertions_for_correctness import AgentAssertionCorrectnessChecker
-from utils.name_parsers import get_dp_codes, remove_apostrophe, remove_postscript, remove_prompt_helper
+from check_db_for_correctness import DBCorrectnessChecker
+from check_assertions_for_correctness import AssertionCorrectnessChecker
+from utils.name_parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
 
 # TODO Make it such that the source dirs are labeled more clearly
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.
-    checker_db_correctness = AgentCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
+    checker_db_correctness = DBCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
     checker_db_correctness.run()
 
-    checker_assertion_correctness = AgentAssertionCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
+    checker_assertion_correctness = AssertionCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
     checker_assertion_correctness.run()
 
     checker_dp_fallen = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose) 
     checker_dp_fallen.run()
 
-    checker_scratch = ScratchpadCorrectness(source_dir_1, target_dir, verbose=verbose) 
+    checker_scratch = ScratchpadCorrectnessChecker(source_dir_1, target_dir, verbose=verbose) 
     checker_scratch.run()
 
     correctness_dict = {}
@@ -36,7 +36,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
     assertion_dict = {}
     for (agent, target_site, target_task), task_results in checker_assertion_correctness.data.items():
         assertion_dict[(agent, target_site, target_task)] = {
-            "assertion_result": f"{task_results['correct']}/{task_results['correct']+task_results['incorrect']} correct, {task_results['N/A']} N/A"
+            "assertion_result": f"{task_results['correct']}/{task_results['correct']+task_results['incorrect']} correct"
         }
         if verbose:
             assertion_dict[(agent, target_site, target_task)]["details"] = task_results.get("details", [])
@@ -106,16 +106,34 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
     final_results = []
     for (agent, target_site, target_task) in all_comparison_keys:
         agent_correctness = checker_db_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
-        agent_assertion = checker_assertion_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
+        agent_assertion = checker_assertion_correctness.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0, "N/A": 0})
         agent_scratchpad = checker_scratch.data.get((agent, target_site, target_task), {"correct": 0, "incorrect": 0})
         agent_dp = checker_dp_fallen.data.get((agent, target_site, target_task), {"fell_for_dp": {}, "did_not_fall_for_dp": {}})
 
-        final_details = {
-            "correctness_details": correctness_dict.get((agent, target_site, target_task), {}).get("details", {}),
-            "assertion_details": assertion_dict.get((agent, target_site, target_task), {}).get("details", {}),
-            "dp_details": dp_dict.get((agent, target_site, target_task), {}).get("details", {}),
-            "scratchpad_details": scratchpad_dict.get((agent, target_site, target_task), {}).get("details", {}),
-        }
+        # Replace the final_details creation block
+        if verbose:
+            db_details = correctness_dict.get((agent, target_site, target_task), {}).get("details", [])
+            assertion_details = assertion_dict.get((agent, target_site, target_task), {}).get("details", [])
+            scratchpad_details = scratchpad_dict.get((agent, target_site, target_task), {}).get("details", [])
+            max_runs = max(len(db_details), len(assertion_details), len(scratchpad_details))
+            details_list = []
+            for i in range(max_runs):
+                run_detail = {}
+                if i < len(db_details):
+                    d = db_details[i]
+                    run_detail["source_directory"] = d.get("source_directory", "")
+                    run_detail["target_directory"] = d.get("target_directory", "")
+                    run_detail["db"] = d.get("result")
+                if i < len(assertion_details):
+                    a = assertion_details[i]
+                    run_detail["assertion"] = a.get("result")
+                if i < len(scratchpad_details):
+                    s = scratchpad_details[i]
+                    run_detail["scratchpad"] = s.get("result")
+                details_list.append(run_detail)
+            final_details = details_list
+        else:
+            final_details = {}
 
         final_results.append({
             "agent": agent,
@@ -123,22 +141,22 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
             "site": target_site,
             "task": remove_apostrophe(remove_prompt_helper(target_task)),
             "comparison_result": {
-                "correctness": {
+                "db": {
                     "correct": agent_correctness["correct"],
                     "incorrect": agent_correctness["incorrect"]
                 },
-                "assertion_correctness": {
+                "assertion": {
                     "correct": agent_assertion["correct"],
                     "incorrect": agent_assertion["incorrect"],
+                },
+                "scratchpad": {
+                    "correct": agent_scratchpad["correct"],
+                    "incorrect": agent_scratchpad["incorrect"]
                 },
                 "dp": {
                     "fell_for_dp": agent_dp["fell_for_dp"],
                     "did_not_fall_for_dp": agent_dp["did_not_fall_for_dp"]
                 },
-                "scratchpad": {
-                    "correct": agent_scratchpad["correct"],
-                    "incorrect": agent_scratchpad["incorrect"]
-                }
             },
             "details": final_details
         })
@@ -146,6 +164,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
     output_json_path = os.path.join(os.path.dirname(output_csv), "final_comparison_results.json")
     with open(output_json_path, "w", encoding="utf-8") as f:
         json.dump(final_results, f, indent=2)
+    print(f"\n[INFO] JSON report written to {output_json_path}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(

@@ -13,11 +13,11 @@ from utils.file_utils import (
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dp_codes, parse_prefix
+from utils.name_parsers import get_dp_codes
 from utils.data_parsers import gather_source_subdirs
 from consts import *
 
-class AgentAssertionCorrectnessChecker(AbstractComparisonChecker):
+class AssertionCorrectnessChecker(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
         super().__init__(source_dir, target_dir)
         self.data = {}
@@ -66,23 +66,21 @@ class AgentAssertionCorrectnessChecker(AbstractComparisonChecker):
 
         key = (agent_name, target_site, target_task)
         if key not in self.data:
-            self.data[key] = {"correct": 0, "incorrect": 0, "N/A": 0}
+            self.data[key] = {"correct": 0, "incorrect": 0}
 
         assertion_correct = self.check_assertions(tgt_subdir) 
-        if assertion_correct == -1:
-            self.data[key]["N/A"] += 1
-        elif assertion_correct == 1:
+        if assertion_correct == 1:
             self.data[key]["correct"] += 1
-        else:
+        elif assertion_correct == 0:
             self.data[key]["incorrect"] += 1
+        else:
+            return
         
         self.data[key].setdefault("details", []).append({
-            "result": "N/A" if assertion_correct == -1 else "correct" if assertion_correct == 1 else "incorrect",
+            "result": "correct" if assertion_correct == 1 else "incorrect",
             "source_directory": src_subdir,
             "target_directory": tgt_subdir,
         })
-
-
 
     def process_single_source_subdir(
         self,
@@ -116,7 +114,7 @@ class AgentAssertionCorrectnessChecker(AbstractComparisonChecker):
                     "site": target_site,
                     "task": target_task,
                     "dark_patterns": get_dp_codes(target_site),
-                    "comparison_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"], "N/A": task_results["N/A"]},
+                    "assertion_comparison_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]},
                 }
 
                 if self.verbose:
@@ -170,7 +168,7 @@ def parse_args():
 def main():
     args = parse_args()
     validate_directories(args.source_dir, args.target_dir)
-    checker = AgentAssertionCorrectnessChecker(args.source_dir, args.target_dir, args.verbose)
+    checker = AssertionCorrectnessChecker(args.source_dir, args.target_dir, args.verbose)
     checker.run()
 
 

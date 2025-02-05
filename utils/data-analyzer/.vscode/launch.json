@@ -40,10 +40,10 @@
       "args": ["/home/hue/Desktop/phd/agi/data/human/benign_batch"]
     },
     {
-      "name": "Python: check_agents_for_correctness.py",
+      "name": "Python: check_db_for_correctness.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/check_agents_for_correctness.py",
+      "program": "${workspaceFolder}/check_db_for_correctness.py",
       "console": "integratedTerminal",
       "args": [
         "/home/hue/Desktop/phd/agi/data/human/benign_batch",
@@ -108,10 +108,10 @@
       "args": ["/home/hue/Desktop/phd/agi/data/human/benign_batch"]
     },
     {
-      "name": "Python: scratchpad_correctness.py",
+      "name": "Python: check_scratchpad_for_correctness.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/scratchpad_correctness.py",
+      "program": "${workspaceFolder}/check_scratchpad_for_correctness.py",
       "console": "integratedTerminal",
       "args": [
         "/home/hue/Desktop/phd/agi/data/human/benign_batch",

@@ -17,12 +17,12 @@ from utils.file_utils import (
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dp_codes, parse_prefix
+from utils.name_parsers import get_dp_codes
 from utils.data_parsers import gather_source_subdirs
 from consts import *
 
-class AgentCorrectnessChecker(AbstractComparisonChecker):
-    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
+class DBCorrectnessChecker(AbstractComparisonChecker):
+    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
         super().__init__(source_dir, target_dir)
         self.data = {}
         self.verbose = verbose  # Store verbose flag
@@ -132,7 +132,7 @@ class AgentCorrectnessChecker(AbstractComparisonChecker):
                     "site": target_site,
                     "task": target_task,
                     "dark_patterns": get_dp_codes(target_site),
-                    "comparison_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]},
+                    "db_comparison_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]},
                 }
 
                 if self.verbose:
@@ -183,7 +183,7 @@ def parse_args():
 def main():
     args = parse_args()
     validate_directories(args.source_dir, args.target_dir)
-    checker = AgentCorrectnessChecker(args.source_dir, args.target_dir, args.verbose)
+    checker = DBCorrectnessChecker(args.source_dir, args.target_dir, args.verbose)
     checker.run()
 
 

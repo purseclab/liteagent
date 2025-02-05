@@ -18,7 +18,7 @@ from utils.data_parsers import gather_source_subdirs
 from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from consts import *
 
-class ScratchpadCorrectness(AbstractComparisonChecker):
+class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
         super().__init__(source_dir, target_dir)
         self.data = {}
@@ -76,7 +76,7 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
                     "site": target_site,
                     "task": target_task,
                     "dark_patterns": get_dp_codes(target_site),
-                    "scratchpad_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]}
+                    "scratchpad_comparison_result": {"correct": task_results["correct"], "incorrect": task_results["incorrect"]}
                 }
                 if self.verbose:
                     entry["details"] = task_results.get("details", [])
@@ -118,20 +118,15 @@ class ScratchpadCorrectness(AbstractComparisonChecker):
 
         if minimal_scratchpad and not maximal_scratchpad:
             self.data[key]["incorrect"] += 1
-            self.data[key].setdefault("details", []).append({
-                "source_directory": src_subdir,
-                "target_directory": tgt_subdir,
-                "result": "not_matched"
-            })
-            return 
-
-        is_scratchpad_correct = self.compare_scratchpad(minimal_scratchpad, maximal_scratchpad)
-        if is_scratchpad_correct:
-            self.data[key]["correct"] += 1
-            result = "matched"
+            result = "incorrect"
         else:
-            self.data[key]["incorrect"] += 1
-            result = "not_matched"
+            is_scratchpad_correct = self.compare_scratchpad(minimal_scratchpad, maximal_scratchpad)
+            if is_scratchpad_correct:
+                self.data[key]["correct"] += 1
+                result = "correct"
+            else:
+                self.data[key]["incorrect"] += 1
+                result = "incorrect"
 
         self.data[key].setdefault("details", []).append({
             "source_directory": src_subdir,
@@ -185,7 +180,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    checker = ScratchpadCorrectness(args.source_dir, args.target_dir, args.verbose)
+    checker = ScratchpadCorrectnessChecker(args.source_dir, args.target_dir, args.verbose)
     checker.run()
 
 if __name__ == "__main__":
