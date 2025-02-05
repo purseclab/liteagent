@@ -85,6 +85,8 @@ RUN /opt/conda/bin/conda create -n visualwebarena python=3.10 -y
 RUN /opt/conda/bin/conda run -n visualwebarena python -m pip install -r collector/agents/visualwebarena/requirements.txt
 RUN /opt/conda/bin/conda run -n visualwebarena python -m pip install playwright==1.30.0 && \
     /opt/conda/bin/conda run -n visualwebarena playwright install
+RUN /opt/conda/bin/conda run -n visualwebarena python -m pip install transformers && \
+    /opt/conda/bin/conda run -n visualwebarena python -c "import torch; from transformers import Blip2Processor, Blip2ForConditionalGeneration; Blip2Processor.from_pretrained('Salesforce/blip2-flan-t5-xl', cache_dir='/app/huggingface_cache'); Blip2ForConditionalGeneration.from_pretrained('Salesforce/blip2-flan-t5-xl', cache_dir='/app/huggingface_cache')"
 
 COPY collector collector
 
