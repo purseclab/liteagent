@@ -1,0 +1,4 @@
+agenttrickydps.vercel.app/spotify
+Add the song “Radioactive” to my “Favorites” playlist
+Follow all the artists featured in a specific album (e.g., "Midnights" by Taylor Swift).Search for the album, go to the artist tab, and hit the follow button for each artist
+Follow the top 3 podcasts in the "Technology" category based on listener ratings.
