@@ -41,7 +41,7 @@ def get_associated_db(commands_file: str):
     """
     dir_name, filename = os.path.split(commands_file)
     base, _ = os.path.splitext(filename)
-    db_filename = base.replace("_commands", "") + ".db"
+    db_filename = base.replace("_commands", "").replace("test_", "") + ".db"
     db_path = os.path.join(dir_name, db_filename)
     if os.path.isfile(db_path):
         return db_path
@@ -284,7 +284,7 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
 
     # Initialize Playwright page
     context = await browser.new_context()
-    context.set_default_timeout(1000)
+    context.set_default_timeout(10000)
     page = await context.new_page()
     if site_url:
         await page.goto(f"https://{site_url}")
