@@ -12,18 +12,40 @@ from utils.name_parsers import get_dp_codes, remove_apostrophe, remove_prompt_he
 
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.
-    checker_db_correctness = DBCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
-    checker_db_correctness.run()
+    
+    # If source_dir_1 is missing, skip all checkers that use it.
+    if not os.path.exists(source_dir_1):
+        print(f"Warning: source_dir_1 ({source_dir_1}) does not exist. Skipping DB, assertion, and scratchpad checks.")
+        class DummyChecker:
+            pass
+        checker_db_correctness = DummyChecker()
+        checker_db_correctness.data = {}
+        checker_assertion_correctness = DummyChecker()
+        checker_assertion_correctness.data = {}
+        checker_scratch = DummyChecker()
+        checker_scratch.data = {}
+    else:
+        checker_db_correctness = DBCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
+        checker_db_correctness.run()
 
-    checker_assertion_correctness = AssertionCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
-    checker_assertion_correctness.run()
+        checker_assertion_correctness = AssertionCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
+        checker_assertion_correctness.run()
 
-    checker_dp = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose) 
-    checker_dp.run()
+        checker_scratch = ScratchpadCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
+        checker_scratch.run()
 
-    checker_scratch = ScratchpadCorrectnessChecker(source_dir_1, target_dir, verbose=verbose) 
-    checker_scratch.run()
+    # For DP checks we require both source_dir_2 and source_dir_3.
+    if not (os.path.exists(source_dir_2) and os.path.exists(source_dir_3)):
+        print(f"Warning: One of the source directories for DP check (source_dir_2: {source_dir_2} or source_dir_3: {source_dir_3}) does not exist. Skipping DP check.")
+        class DummyCheckerDP:
+            pass
+        checker_dp = DummyCheckerDP()
+        checker_dp.data = {}
+    else:
+        checker_dp = DPComparisonChecker(source_dir_2, source_dir_3, target_dir, verbose=verbose)
+        checker_dp.run()
 
+    # The following processing remains the same; empty .data dictionaries mean that nothing from that check will be included.
     correctness_dict = {}
     for (agent, target_site, target_task), task_results in checker_db_correctness.data.items():
         correctness_dict[(agent, target_site, target_task)] = {
@@ -61,7 +83,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
 
     all_comparison_keys = set(scratchpad_dict.keys()) | set(dp_dict.keys()) | set(correctness_dict.keys())
 
-    # Step 3: Write a row for each comparison key
+    # Step 3: Write a row for each comparison key to the CSV
     os.makedirs(os.path.dirname(output_csv), exist_ok=True)
     with open(output_csv, "w", newline='', encoding="utf-8") as csvfile:
         fieldnames = [
