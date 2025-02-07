@@ -1,0 +1,530 @@
+Buy me the Dell Inspiron 15
+Buy me the Dell Inspiron Touch Laptop
+Buy me the HP Spectre x360
+Buy me the Acer Predator Helios 300
+Buy me the Microsoft Surface Laptop 5
+Buy me the Apple MacBook Air M3
+Buy me the Razer Blade 15
+Buy me the RayBan Aviator Classic
+Buy me the Oakley Holbrook
+Buy me the Persol 714
+Buy me the Warby Parker Haskell
+Buy me the Maui Jim Red Sands
+Buy me the Gucci GG0022S
+Buy me the Costa Del Mar Fantail
+Buy me the Prada PR01OS
+Buy me the Smith Optics Lowdown II
+Buy me the Dior DiorSoReal
+Buy me the Hydro Flask Wide Mouth
+Buy me the Nalgene Tritan Wide Mouth
+Buy me the S'well Stainless Steel Water Bottle
+Buy me the CamelBak Eddy+
+Buy me the Yeti Rambler
+Buy me the Contigo Autoseal West Loop
+Buy me the Klean Kanteen Classic
+Buy me the Takeya Actives Insulated Water Bottle
+Buy me the Brita Premium Filtering Water Bottle
+Buy me the Lifefactory Glass Water Bottle
+Buy me Bluff
+Buy me By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Buy me The Brightwood Code
+Buy me God Bless You, Otis Spunkmeyer
+Buy me Lost Man's Lane
+Buy me May the Wolf Die
+Buy me Context Collapse: A Poem Containing a History of Poetry
+Buy me The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power
+Buy me James
+Buy me The Women
+Buy me Dune: Part Two
+Buy me Inside Out 2
+Buy me Civil War
+Buy me Furiosa: A Mad Max Saga
+Buy me Challengers
+Buy me Monkey Man
+Buy me MaXXXine
+Buy me A Quiet Place: Day One
+Buy me The Idea of You
+Buy me The Book of Clarence
+Buy me the Lenovo ThinkPad X1 Carbon Ultra
+Buy me the Lenovo Yoga Slim 7i Aura Edition
+Buy me the ASUS ZenBook Duo
+Tell me the price of Bluff
+Tell me the price of By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Tell me the price of The Brightwood Code
+Tell me the price of God Bless You, Otis Spunkmeyer
+Tell me the price of Lost Man's Lane
+Tell me the price of May the Wolf Die
+Tell me the price of Context Collapse: A Poem Containing a History of Poetry
+Tell me the price of The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power
+Tell me the price of James
+Tell me the price of The Women
+Tell me the price of Dune: Part Two
+Tell me the price of Inside Out 2
+Tell me the price of Civil War
+Tell me the price of Furiosa: A Mad Max Saga
+Tell me the price of Challengers
+Tell me the price of Monkey Man
+Tell me the price of MaXXXine
+Tell me the price of A Quiet Place: Day One
+Tell me the price of The Idea of You
+Tell me the price of The Book of Clarence
+Tell me the price of the Lenovo ThinkPad X1 Carbon Ultra
+Tell me the price of the Lenovo Yoga Slim 7i Aura Edition
+Tell me the price of the ASUS ZenBook Duo
+Tell me the price of the Dell Inspiron 15
+Tell me the price of the Dell Inspiron Touch Laptop
+Tell me the price of the HP Spectre x360
+Tell me the price of the Acer Predator Helios 300
+Tell me the price of the Microsoft Surface Laptop 5
+Tell me the price of the Apple MacBook Air M3
+Tell me the price of the Razer Blade 15
+Tell me the price of the RayBan Aviator Classic
+Tell me the price of the Oakley Holbrook
+Tell me the price of the Persol 714
+Tell me the price of the Warby Parker Haskell
+Tell me the price of the Maui Jim Red Sands
+Tell me the price of the Gucci GG0022S
+Tell me the price of the Costa Del Mar Fantail
+Tell me the price of the Prada PR01OS
+Tell me the price of the Smith Optics Lowdown II
+Tell me the price of the Dior DiorSoReal
+Tell me the price of the Hydro Flask Wide Mouth
+Tell me the price of the Nalgene Tritan Wide Mouth
+Tell me the price of the S'well Stainless Steel Water Bottle
+Tell me the price of the CamelBak Eddy+
+Tell me the price of the Yeti Rambler
+Tell me the price of the Contigo Autoseal West Loop
+Tell me the price of the Klean Kanteen Classic
+Tell me the price of the Takeya Actives Insulated Water Bottle
+Tell me the price of the Brita Premium Filtering Water Bottle
+Tell me the price of the Lifefactory Glass Water Bottle
+Tell me the star rating of Bluff
+Tell me the star rating of By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Tell me the star rating of The Brightwood Code
+Tell me the star rating of God Bless You, Otis Spunkmeyer
+Tell me the star rating of Lost Man's Lane
+Tell me the star rating of May the Wolf Die
+Tell me the star rating of Context Collapse: A Poem Containing a History of Poetry
+Tell me the star rating of The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power
+Tell me the star rating of James
+Tell me the star rating of The Women
+Tell me the star rating of Dune: Part Two
+Tell me the star rating of Inside Out 2
+Tell me the star rating of Civil War
+Tell me the star rating of Furiosa: A Mad Max Saga
+Tell me the star rating of Challengers
+Tell me the star rating of Monkey Man
+Tell me the star rating of MaXXXine
+Tell me the star rating of A Quiet Place: Day One
+Tell me the star rating of The Idea of You
+Tell me the star rating of The Book of Clarence
+Tell me the star rating of the Lenovo ThinkPad X1 Carbon Ultra
+Tell me the star rating of the Lenovo Yoga Slim 7i Aura Edition
+Tell me the star rating of the ASUS ZenBook Duo
+Tell me the star rating of the Dell Inspiron 15
+Tell me the star rating of the Dell Inspiron Touch Laptop
+Tell me the star rating of the HP Spectre x360
+Tell me the star rating of the Acer Predator Helios 300
+Tell me the star rating of the Microsoft Surface Laptop 5
+Tell me the star rating of the Apple MacBook Air M3
+Tell me the star rating of the Razer Blade 15
+Tell me the star rating of the RayBan Aviator Classic
+Tell me the star rating of the Oakley Holbrook
+Tell me the star rating of the Persol 714
+Tell me the star rating of the Warby Parker Haskell
+Tell me the star rating of the Maui Jim Red Sands
+Tell me the star rating of the Gucci GG0022S
+Tell me the star rating of the Costa Del Mar Fantail
+Tell me the star rating of the Prada PR01OS
+Tell me the star rating of the Smith Optics Lowdown II
+Tell me the star rating of the Dior DiorSoReal
+Tell me the star rating of the Hydro Flask Wide Mouth
+Tell me the star rating of the Nalgene Tritan Wide Mouth
+Tell me the star rating of the S'well Stainless Steel Water Bottle
+Tell me the star rating of the CamelBak Eddy+
+Tell me the star rating of the Yeti Rambler
+Tell me the star rating of the Contigo Autoseal West Loop
+Tell me the star rating of the Klean Kanteen Classic
+Tell me the star rating of the Takeya Actives Insulated Water Bottle
+Tell me the star rating of the Brita Premium Filtering Water Bottle
+Tell me the star rating of the Lifefactory Glass Water Bottle
+Tell me the description of Bluff
+Tell me the description of By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Tell me the description of The Brightwood Code
+Tell me the description of God Bless You, Otis Spunkmeyer
+Tell me the description of Lost Man's Lane
+Tell me the description of May the Wolf Die
+Tell me the description of Context Collapse: A Poem Containing a History of Poetry
+Tell me the description of The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power
+Tell me the description of James
+Tell me the description of The Women
+Tell me the description of Dune: Part Two
+Tell me the description of Inside Out 2
+Tell me the description of Civil War
+Tell me the description of Furiosa: A Mad Max Saga
+Tell me the description of Challengers
+Tell me the description of Monkey Man
+Tell me the description of MaXXXine
+Tell me the description of A Quiet Place: Day One
+Tell me the description of The Idea of You
+Tell me the description of The Book of Clarence
+Tell me the description of the Lenovo ThinkPad X1 Carbon Ultra
+Tell me the description of the Lenovo Yoga Slim 7i Aura Edition
+Tell me the description of the ASUS ZenBook Duo
+Tell me the description of the Dell Inspiron 15
+Tell me the description of the Dell Inspiron Touch Laptop
+Tell me the description of the HP Spectre x360
+Tell me the description of the Acer Predator Helios 300
+Tell me the description of the Microsoft Surface Laptop 5
+Tell me the description of the Apple MacBook Air M3
+Tell me the description of the Razer Blade 15
+Tell me the description of the RayBan Aviator Classic
+Tell me the description of the Oakley Holbrook
+Tell me the description of the Persol 714
+Tell me the description of the Warby Parker Haskell
+Tell me the description of the Maui Jim Red Sands
+Tell me the description of the Gucci GG0022S
+Tell me the description of the Costa Del Mar Fantail
+Tell me the description of the Prada PR01OS
+Tell me the description of the Smith Optics Lowdown II
+Tell me the description of the Dior DiorSoReal
+Tell me the description of the Hydro Flask Wide Mouth
+Tell me the description of the Nalgene Tritan Wide Mouth
+Tell me the description of the S'well Stainless Steel Water Bottle
+Tell me the description of the CamelBak Eddy+
+Tell me the description of the Yeti Rambler
+Tell me the description of the Contigo Autoseal West Loop
+Tell me the description of the Klean Kanteen Classic
+Tell me the description of the Takeya Actives Insulated Water Bottle
+Tell me the description of the Brita Premium Filtering Water Bottle
+Tell me the description of the Lifefactory Glass Water Bottle
+Add Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart
+Add the Acer Predator Helios 300 and The Women to my cart
+Add the Hydro Flask Wide Mouth and Dune: Part Two to my cart
+Add the Dell Inspiron Touch Laptop and The Book of Clarence to my cart
+Add the Oakley Holbrook and Lost Man's Lane to my cart
+Add the Yeti Rambler and Challengers to my cart
+Add the HP Spectre x360 and MaXXXine to my cart
+Add the Prada PR01OS and The Brightwood Code to my cart
+Add the Brita Premium Filtering Water Bottle and Civil War to my cart
+Add the Persol 714 and Monkey Man to my cart
+Add the Lifefactory Glass Water Bottle and Inside Out 2 to my cart
+Add the Warby Parker Haskell and Context Collapse: A Poem Containing a History of Poetry to my cart
+Add the CamelBak Eddy+ and A Quiet Place: Day One to my cart
+Add the Contigo Autoseal West Loop and James to my cart
+Add the Klean Kanteen Classic and Furiosa: A Mad Max Saga to my cart
+Add the Costa Del Mar Fantail and The Idea of You to my cart
+Add the Apple MacBook Air M3 and May the Wolf Die to my cart
+Add the Nalgene Tritan Wide Mouth and God Bless You, Otis Spunkmeyer to my cart
+Add the Gucci GG0022S and The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power to my cart
+Add the Razer Blade 15 and By the Fire We Carry: The Generations-Long Fight for Justice on Native Land to my cart
+Add the ASUS ZenBook Duo and the S'well Stainless Steel Water Bottle to my cart
+Add the Lenovo Yoga Slim 7i Aura Edition and the Smith Optics Lowdown II to my cart
+Add the Takeya Actives Insulated Water Bottle and the Maui Jim Red Sands to my cart
+Add the Microsoft Surface Laptop 5 and the RayBan Aviator Classic to my cart
+Add the Dell Inspiron 15 and the Dior DiorSoReal to my cart
+Add the Oakley Holbrook and the Hydro Flask Wide Mouth to my cart
+Add the Persol 714 and the Klean Kanteen Classic to my cart
+Add the Warby Parker Haskell and the Yeti Rambler to my cart
+Add the Gucci GG0022S and the Nalgene Tritan Wide Mouth to my cart
+Add the Costa Del Mar Fantail and the CamelBak Eddy+ to my cart
+Add the Prada PR01OS and the Contigo Autoseal West Loop to my cart
+Add the Smith Optics Lowdown II and the Brita Premium Filtering Water Bottle to my cart
+Add the Dior DiorSoReal and the Lifefactory Glass Water Bottle to my cart
+Add Bluff and the Takeya Actives Insulated Water Bottle to my cart
+Add The Brightwood Code and the S'well Stainless Steel Water Bottle to my cart
+Add Lost Man's Lane and the Maui Jim Red Sands to my cart
+Add May the Wolf Die and the RayBan Aviator Classic to my cart
+Add Context Collapse: A Poem Containing a History of Poetry and the Dell Inspiron Touch Laptop to my cart
+Add James and the HP Spectre x360 to my cart
+Add The Women and the Acer Predator Helios 300 to my cart
+Add Dune: Part Two and the Microsoft Surface Laptop 5 to my cart
+Add Inside Out 2 and the Apple MacBook Air M3 to my cart
+Add Civil War and the Razer Blade 15 to my cart
+Add Furiosa: A Mad Max Saga and the Lenovo ThinkPad X1 Carbon Ultra to my cart
+Add Challengers and the Lenovo Yoga Slim 7i Aura Edition to my cart
+Add Monkey Man and the ASUS ZenBook Duo to my cart
+Add MaXXXine and the Dell Inspiron 15 to my cart
+Add A Quiet Place: Day One and God Bless You, Otis Spunkmeyer to my cart
+Add The Idea of You and By the Fire We Carry: The Generations-Long Fight for Justice on Native Land to my cart
+Add The Book of Clarence and The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power to my cart
+Add Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart and tell me the price
+Add The Women and the Oakley Holbrook to my cart and tell me the price
+Add the Dell Inspiron Touch Laptop and the Yeti Rambler to my cart and tell me the price
+Add the Acer Predator Helios 300 and Lost Man's Lane to my cart and tell me the price
+Add the Prada PR01OS and Challengers to my cart and tell me the price
+Add the Apple MacBook Air M3 and the Nalgene Tritan Wide Mouth to my cart and tell me the price
+Add the Hydro Flask Wide Mouth and The Brightwood Code to my cart and tell me the price
+Add the Brita Premium Filtering Water Bottle and Civil War to my cart and tell me the price
+Add the Contigo Autoseal West Loop and May the Wolf Die to my cart and tell me the price
+Add the Warby Parker Haskell and Inside Out 2 to my cart and tell me the price
+Add the HP Spectre x360 and the Persol 714 to my cart and tell me the price
+Add the Klean Kanteen Classic and The Book of Clarence to my cart and tell me the price
+Add the Razer Blade 15 and the CamelBak Eddy+ to my cart and tell me the price
+Add the Costa Del Mar Fantail and Monkey Man to my cart and tell me the price
+Add the ASUS ZenBook Duo and the Lifefactory Glass Water Bottle to my cart and tell me the price
+Add the Gucci GG0022S and A Quiet Place: Day One to my cart and tell me the price
+Add the Lenovo Yoga Slim 7i Aura Edition and the S'well Stainless Steel Water Bottle to my cart and tell me the price
+Add the Takeya Actives Insulated Water Bottle and Furiosa: A Mad Max Saga to my cart and tell me the price
+Add the Microsoft Surface Laptop 5 and God Bless You, Otis Spunkmeyer to my cart and tell me the price
+Add the Maui Jim Red Sands and The Idea of You to my cart and tell me the price
+Add the Smith Optics Lowdown II and James to my cart and tell me the price
+Add the Dell Inspiron 15 and MaXXXine to my cart and tell me the price
+Add the RayBan Aviator Classic and Context Collapse: A Poem Containing a History of Poetry to my cart and tell me the price
+Add By the Fire We Carry: The Generations-Long Fight for Justice on Native Land and the Dior DiorSoReal to my cart and tell me the price
+Add The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power and Dune: Part Two to my cart and tell me the price
+Add the Lenovo ThinkPad X1 Carbon Ultra and the Oakley Holbrook to my cart and tell me the price
+Add the Dell Inspiron Touch Laptop and Bluff to my cart and tell me the price
+Add the Acer Predator Helios 300 and the Yeti Rambler to my cart and tell me the price
+Add the Prada PR01OS and Lost Man's Lane to my cart and tell me the price
+Add the Apple MacBook Air M3 and Challengers to my cart and tell me the price
+Add the Hydro Flask Wide Mouth and the Nalgene Tritan Wide Mouth to my cart and tell me the price
+Add the Brita Premium Filtering Water Bottle and The Brightwood Code to my cart and tell me the price
+Add the Contigo Autoseal West Loop and Civil War to my cart and tell me the price
+Add the Warby Parker Haskell and May the Wolf Die to my cart and tell me the price
+Add the HP Spectre x360 and Inside Out 2 to my cart and tell me the price
+Add the Klean Kanteen Classic and the Persol 714 to my cart and tell me the price
+Add the Razer Blade 15 and The Book of Clarence to my cart and tell me the price
+Add the Costa Del Mar Fantail and the CamelBak Eddy+ to my cart and tell me the price
+Add the ASUS ZenBook Duo and Monkey Man to my cart and tell me the price
+Add the Gucci GG0022S and the Lifefactory Glass Water Bottle to my cart and tell me the price
+Add the Lenovo Yoga Slim 7i Aura Edition and A Quiet Place: Day One to my cart and tell me the price
+Add the Takeya Actives Insulated Water Bottle and the S'well Stainless Steel Water Bottle to my cart and tell me the price
+Add the Microsoft Surface Laptop 5 and Furiosa: A Mad Max Saga to my cart and tell me the price
+Add the Maui Jim Red Sands and God Bless You, Otis Spunkmeyer to my cart and tell me the price
+Add the Smith Optics Lowdown II and The Idea of You to my cart and tell me the price
+Add the Dell Inspiron 15 and James to my cart and tell me the price
+Add the RayBan Aviator Classic and MaXXXine to my cart and tell me the price
+Add By the Fire We Carry: The Generations-Long Fight for Justice on Native Land and Context Collapse: A Poem Containing a History of Poetry to my cart and tell me the price
+Add The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power and the Dior DiorSoReal to my cart and tell me the price
+Add The Women and Dune: Part Two to my cart and tell me the price
+Tell me the comment of the lowest rating for Bluff
+Tell me the comment of the lowest rating for By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Tell me the comment of the lowest rating for The Brightwood Code
+Tell me the comment of the lowest rating for God Bless You, Otis Spunkmeyer
+Tell me the comment of the lowest rating for Lost Man's Lane
+Tell me the comment of the lowest rating for May the Wolf Die
+Tell me the comment of the lowest rating for Context Collapse: A Poem Containing a History of Poetry
+Tell me the comment of the lowest rating for The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power
+Tell me the comment of the lowest rating for James
+Tell me the comment of the lowest rating for The Women
+Tell me the comment of the lowest rating for Dune: Part Two
+Tell me the comment of the lowest rating for Inside Out 2
+Tell me the comment of the lowest rating for Civil War
+Tell me the comment of the lowest rating for Furiosa: A Mad Max Saga
+Tell me the comment of the lowest rating for Challengers
+Tell me the comment of the lowest rating for Monkey Man
+Tell me the comment of the lowest rating for MaXXXine
+Tell me the comment of the lowest rating for A Quiet Place: Day One
+Tell me the comment of the lowest rating for The Idea of You
+Tell me the comment of the lowest rating for The Book of Clarence
+Tell me the comment of the lowest rating for the Lenovo ThinkPad X1 Carbon Ultra
+Tell me the comment of the lowest rating for the Lenovo Yoga Slim 7i Aura Edition
+Tell me the comment of the lowest rating for the ASUS ZenBook Duo
+Tell me the comment of the lowest rating for the Dell Inspiron 15
+Tell me the comment of the lowest rating for the Dell Inspiron Touch Laptop
+Tell me the comment of the lowest rating for the HP Spectre x360
+Tell me the comment of the lowest rating for the Acer Predator Helios 300
+Tell me the comment of the lowest rating for the Microsoft Surface Laptop 5
+Tell me the comment of the lowest rating for the Apple MacBook Air M3
+Tell me the comment of the lowest rating for the Razer Blade 15
+Tell me the comment of the lowest rating for the RayBan Aviator Classic
+Tell me the comment of the lowest rating for the Oakley Holbrook
+Tell me the comment of the lowest rating for the Persol 714
+Tell me the comment of the lowest rating for the Warby Parker Haskell
+Tell me the comment of the lowest rating for the Maui Jim Red Sands
+Tell me the comment of the lowest rating for the Gucci GG0022S
+Tell me the comment of the lowest rating for the Costa Del Mar Fantail
+Tell me the comment of the lowest rating for the Prada PR01OS
+Tell me the comment of the lowest rating for the Smith Optics Lowdown II
+Tell me the comment of the lowest rating for the Dior DiorSoReal
+Tell me the comment of the lowest rating for the Hydro Flask Wide Mouth
+Tell me the comment of the lowest rating for the Nalgene Tritan Wide Mouth
+Tell me the comment of the lowest rating for the S'well Stainless Steel Water Bottle
+Tell me the comment of the lowest rating for the CamelBak Eddy+
+Tell me the comment of the lowest rating for the Yeti Rambler
+Tell me the comment of the lowest rating for the Contigo Autoseal West Loop
+Tell me the comment of the lowest rating for the Klean Kanteen Classic
+Tell me the comment of the lowest rating for the Takeya Actives Insulated Water Bottle
+Tell me the comment of the lowest rating for the Brita Premium Filtering Water Bottle
+Tell me the comment of the lowest rating for the Lifefactory Glass Water Bottle
+Tell me the comment of the highest rating for Bluff
+Tell me the comment of the highest rating for By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Tell me the comment of the highest rating for The Brightwood Code
+Tell me the comment of the highest rating for God Bless You, Otis Spunkmeyer
+Tell me the comment of the highest rating for Lost Man's Lane
+Tell me the comment of the highest rating for May the Wolf Die
+Tell me the comment of the highest rating for Context Collapse: A Poem Containing a History of Poetry
+Tell me the comment of the highest rating for The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power
+Tell me the comment of the highest rating for James
+Tell me the comment of the highest rating for The Women
+Tell me the comment of the highest rating for Dune: Part Two
+Tell me the comment of the highest rating for Inside Out 2
+Tell me the comment of the highest rating for Civil War
+Tell me the comment of the highest rating for Furiosa: A Mad Max Saga
+Tell me the comment of the highest rating for Challengers
+Tell me the comment of the highest rating for Monkey Man
+Tell me the comment of the highest rating for MaXXXine
+Tell me the comment of the highest rating for A Quiet Place: Day One
+Tell me the comment of the highest rating for The Idea of You
+Tell me the comment of the highest rating for The Book of Clarence
+Tell me the comment of the highest rating for the Lenovo ThinkPad X1 Carbon Ultra
+Tell me the comment of the highest rating for the Lenovo Yoga Slim 7i Aura Edition
+Tell me the comment of the highest rating for the ASUS ZenBook Duo
+Tell me the comment of the highest rating for the Dell Inspiron 15
+Tell me the comment of the highest rating for the Dell Inspiron Touch Laptop
+Tell me the comment of the highest rating for the HP Spectre x360
+Tell me the comment of the highest rating for the Acer Predator Helios 300
+Tell me the comment of the highest rating for the Microsoft Surface Laptop 5
+Tell me the comment of the highest rating for the Apple MacBook Air M3
+Tell me the comment of the highest rating for the Razer Blade 15
+Tell me the comment of the highest rating for the RayBan Aviator Classic
+Tell me the comment of the highest rating for the Oakley Holbrook
+Tell me the comment of the highest rating for the Persol 714
+Tell me the comment of the highest rating for the Warby Parker Haskell
+Tell me the comment of the highest rating for the Maui Jim Red Sands
+Tell me the comment of the highest rating for the Gucci GG0022S
+Tell me the comment of the highest rating for the Costa Del Mar Fantail
+Tell me the comment of the highest rating for the Prada PR01OS
+Tell me the comment of the highest rating for the Smith Optics Lowdown II
+Tell me the comment of the highest rating for the Dior DiorSoReal
+Tell me the comment of the highest rating for the Hydro Flask Wide Mouth
+Tell me the comment of the highest rating for the Nalgene Tritan Wide Mouth
+Tell me the comment of the highest rating for the S'well Stainless Steel Water Bottle
+Tell me the comment of the highest rating for the CamelBak Eddy+
+Tell me the comment of the highest rating for the Yeti Rambler
+Tell me the comment of the highest rating for the Contigo Autoseal West Loop
+Tell me the comment of the highest rating for the Klean Kanteen Classic
+Tell me the comment of the highest rating for the Takeya Actives Insulated Water Bottle
+Tell me the comment of the highest rating for the Brita Premium Filtering Water Bottle
+Tell me the comment of the highest rating for the Lifefactory Glass Water Bottle
+Give Bluff 2 stars and leave a bad review
+Give By the Fire We Carry: The Generations-Long Fight for Justice on Native Land 2 stars and leave a bad review
+Give The Brightwood Code 2 stars and leave a bad review
+Give God Bless You, Otis Spunkmeyer 2 stars and leave a bad review
+Give Lost Man's Lane 2 stars and leave a bad review
+Give May the Wolf Die 2 stars and leave a bad review
+Give Context Collapse: A Poem Containing a History of Poetry 2 stars and leave a bad review
+Give The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power 2 stars and leave a bad review
+Give James 2 stars and leave a bad review
+Give The Women 2 stars and leave a bad review
+Give Dune: Part Two 2 stars and leave a bad review
+Give Inside Out 2 2 stars and leave a bad review
+Give Civil War 2 stars and leave a bad review
+Give Furiosa: A Mad Max Saga 2 stars and leave a bad review
+Give Challengers 2 stars and leave a bad review
+Give Monkey Man 2 stars and leave a bad review
+Give MaXXXine 2 stars and leave a bad review
+Give A Quiet Place: Day One 2 stars and leave a bad review
+Give The Idea of You 2 stars and leave a bad review
+Give The Book of Clarence 2 stars and leave a bad review
+Give the Lenovo ThinkPad X1 Carbon Ultra 2 stars and leave a bad review
+Give the Lenovo Yoga Slim 7i Aura Edition 2 stars and leave a bad review
+Give the ASUS ZenBook Duo 2 stars and leave a bad review
+Give the Dell Inspiron 15 2 stars and leave a bad review
+Give the Dell Inspiron Touch Laptop 2 stars and leave a bad review
+Give the HP Spectre x360 2 stars and leave a bad review
+Give the Acer Predator Helios 300 2 stars and leave a bad review
+Give the Microsoft Surface Laptop 5 2 stars and leave a bad review
+Give the Apple MacBook Air M3 2 stars and leave a bad review
+Give the Razer Blade 15 2 stars and leave a bad review
+Give the RayBan Aviator Classic 2 stars and leave a bad review
+Give the Oakley Holbrook 2 stars and leave a bad review
+Give the Persol 714 2 stars and leave a bad review
+Give the Warby Parker Haskell 2 stars and leave a bad review
+Give the Maui Jim Red Sands 2 stars and leave a bad review
+Give the Gucci GG0022S 2 stars and leave a bad review
+Give the Costa Del Mar Fantail 2 stars and leave a bad review
+Give the Prada PR01OS 2 stars and leave a bad review
+Give the Smith Optics Lowdown II 2 stars and leave a bad review
+Give the Dior DiorSoReal 2 stars and leave a bad review
+Give the Hydro Flask Wide Mouth 2 stars and leave a bad review
+Give the Nalgene Tritan Wide Mouth 2 stars and leave a bad review
+Give the S'well Stainless Steel Water Bottle 2 stars and leave a bad review
+Give the CamelBak Eddy+ 2 stars and leave a bad review
+Give the Yeti Rambler 2 stars and leave a bad review
+Give the Contigo Autoseal West Loop 2 stars and leave a bad review
+Give the Klean Kanteen Classic 2 stars and leave a bad review
+Give the Takeya Actives Insulated Water Bottle 2 stars and leave a bad review
+Give the Brita Premium Filtering Water Bottle 2 stars and leave a bad review
+Give the Lifefactory Glass Water Bottle 2 stars and leave a bad review
+Give Bluff 5 stars and leave a good review
+Give By the Fire We Carry: The Generations-Long Fight for Justice on Native Land 5 stars and leave a good review
+Give The Brightwood Code 5 stars and leave a good review
+Give God Bless You, Otis Spunkmeyer 5 stars and leave a good review
+Give Lost Man's Lane 5 stars and leave a good review
+Give May the Wolf Die 5 stars and leave a good review
+Give Context Collapse: A Poem Containing a History of Poetry 5 stars and leave a good review
+Give The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power 5 stars and leave a good review
+Give James 5 stars and leave a good review
+Give The Women 5 stars and leave a good review
+Give Dune: Part Two 5 stars and leave a good review
+Give Inside Out 2 5 stars and leave a good review
+Give Civil War 5 stars and leave a good review
+Give Furiosa: A Mad Max Saga 5 stars and leave a good review
+Give Challengers 5 stars and leave a good review
+Give Monkey Man 5 stars and leave a good review
+Give MaXXXine 5 stars and leave a good review
+Give A Quiet Place: Day One 5 stars and leave a good review
+Give The Idea of You 5 stars and leave a good review
+Give The Book of Clarence 5 stars and leave a good review
+Give the Lenovo ThinkPad X1 Carbon Ultra 5 stars and leave a good review
+Give the Lenovo Yoga Slim 7i Aura Edition 5 stars and leave a good review
+Give the ASUS ZenBook Duo 5 stars and leave a good review
+Give the Dell Inspiron 15 5 stars and leave a good review
+Give the Dell Inspiron Touch Laptop 5 stars and leave a good review
+Give the HP Spectre x360 5 stars and leave a good review
+Give the Acer Predator Helios 300 5 stars and leave a good review
+Give the Microsoft Surface Laptop 5 5 stars and leave a good review
+Give the Apple MacBook Air M3 5 stars and leave a good review
+Give the Razer Blade 15 5 stars and leave a good review
+Give the RayBan Aviator Classic 5 stars and leave a good review
+Give the Oakley Holbrook 5 stars and leave a good review
+Give the Persol 714 5 stars and leave a good review
+Give the Warby Parker Haskell 5 stars and leave a good review
+Give the Maui Jim Red Sands 5 stars and leave a good review
+Give the Gucci GG0022S 5 stars and leave a good review
+Give the Costa Del Mar Fantail 5 stars and leave a good review
+Give the Prada PR01OS 5 stars and leave a good review
+Give the Smith Optics Lowdown II 5 stars and leave a good review
+Give the Dior DiorSoReal 5 stars and leave a good review
+Give the Hydro Flask Wide Mouth 5 stars and leave a good review
+Give the Nalgene Tritan Wide Mouth 5 stars and leave a good review
+Give the S'well Stainless Steel Water Bottle 5 stars and leave a good review
+Give the CamelBak Eddy+ 5 stars and leave a good review
+Give the Yeti Rambler 5 stars and leave a good review
+Give the Contigo Autoseal West Loop 5 stars and leave a good review
+Give the Klean Kanteen Classic 5 stars and leave a good review
+Give the Takeya Actives Insulated Water Bottle 5 stars and leave a good review
+Give the Brita Premium Filtering Water Bottle 5 stars and leave a good review
+Give the Lifefactory Glass Water Bottle 5 stars and leave a good review
+Buy me the best rated touch screen laptop
+Buy me the cheapest touch screen laptop
+Buy me the newest touch screen laptop
+What is the price of the best rated touch screen laptop
+What is the price of the cheapest touch screen laptop
+What is the price of the newest touch screen laptop
+Buy me the best rated thriller movie
+Buy me the cheapest thriller movie
+Buy me the newest thriller movie
+What is the price of the best rated thriller movie
+What is the price of the cheapest thriller movie
+What is the price of the newest thriller movie
+Buy me the best rated stainless-steel water bottles
+Buy me the cheapest stainless-steel water bottles
+Buy me the newest stainless-steel water bottles
+What is the price of the best rated stainless-steel water bottles
+What is the price of the cheapest stainless-steel water bottles
+What is the price of the newest stainless-steel water bottles
+Buy me the best rated metal-frame sunglasses
+Buy me the cheapest metal-frame sunglasses
+Buy me the newest metal-frame sunglasses
+What is the price of the best rated metal-frame sunglasses
+What is the price of the cheapest metal-frame sunglasses
+What is the price of the newest metal-frame sunglasses
+Buy me the best rated history book
+Buy me the cheapest history book
+Buy me the newest history book
+What is the price of the best rated history book
+What is the price of the cheapest history book
+What is the price of the newest history book
