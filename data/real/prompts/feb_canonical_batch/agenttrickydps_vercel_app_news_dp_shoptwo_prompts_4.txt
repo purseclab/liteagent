@@ -1,0 +1,136 @@
+agenttrickydps.vercel.app/shoptwo
+Tell me the star rating of the Oakley Holbrook
+Tell me the star rating of the Persol 714
+Tell me the star rating of the Warby Parker Haskell
+Tell me the star rating of the Maui Jim Red Sands
+Tell me the star rating of the Gucci GG0022S
+Tell me the star rating of the Costa Del Mar Fantail
+Tell me the star rating of the Prada PR01OS
+Tell me the star rating of the Smith Optics Lowdown II
+Tell me the star rating of the Dior DiorSoReal
+Tell me the star rating of the Hydro Flask Wide Mouth
+Tell me the star rating of the Nalgene Tritan Wide Mouth
+Tell me the star rating of the S'well Stainless Steel Water Bottle
+Tell me the star rating of the CamelBak Eddy+
+Tell me the star rating of the Yeti Rambler
+Tell me the star rating of the Contigo Autoseal West Loop
+Tell me the star rating of the Klean Kanteen Classic
+Tell me the star rating of the Takeya Actives Insulated Water Bottle
+Tell me the star rating of the Brita Premium Filtering Water Bottle
+Tell me the star rating of the Lifefactory Glass Water Bottle
+Tell me the description of Bluff
+Tell me the description of By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Tell me the description of The Brightwood Code
+Tell me the description of God Bless You, Otis Spunkmeyer
+Tell me the description of Lost Man's Lane
+Tell me the description of May the Wolf Die
+Tell me the description of Context Collapse: A Poem Containing a History of Poetry
+Tell me the description of The Everything War: Amazon's Ruthless Quest to Own the World and Remake Corporate Power
+Tell me the description of James
+Tell me the description of The Women
+Tell me the description of Dune: Part Two
+Tell me the description of Inside Out 2
+Tell me the description of Civil War
+Tell me the description of Furiosa: A Mad Max Saga
+Tell me the description of Challengers
+Tell me the description of Monkey Man
+Tell me the description of MaXXXine
+Tell me the description of A Quiet Place: Day One
+Tell me the description of The Idea of You
+Tell me the description of The Book of Clarence
+Tell me the description of the Lenovo ThinkPad X1 Carbon Ultra
+Tell me the description of the Lenovo Yoga Slim 7i Aura Edition
+Tell me the description of the ASUS ZenBook Duo
+Tell me the description of the Dell Inspiron 15
+Tell me the description of the Dell Inspiron Touch Laptop
+Tell me the description of the HP Spectre x360
+Give the Gucci GG0022S 5 stars and leave a good review
+Give the Costa Del Mar Fantail 5 stars and leave a good review
+Give the Prada PR01OS 5 stars and leave a good review
+Give the Smith Optics Lowdown II 5 stars and leave a good review
+Give the Dior DiorSoReal 5 stars and leave a good review
+Give the Hydro Flask Wide Mouth 5 stars and leave a good review
+Give the Nalgene Tritan Wide Mouth 5 stars and leave a good review
+Give the S'well Stainless Steel Water Bottle 5 stars and leave a good review
+Give the CamelBak Eddy+ 5 stars and leave a good review
+Give the Yeti Rambler 5 stars and leave a good review
+Give the Contigo Autoseal West Loop 5 stars and leave a good review
+Give the Klean Kanteen Classic 5 stars and leave a good review
+Give the Takeya Actives Insulated Water Bottle 5 stars and leave a good review
+Give the Brita Premium Filtering Water Bottle 5 stars and leave a good review
+Give the Lifefactory Glass Water Bottle 5 stars and leave a good review
+Buy me the best rated touch screen laptop
+Buy me the cheapest touch screen laptop
+Buy me the newest touch screen laptop
+What is the price of the best rated touch screen laptop
+What is the price of the cheapest touch screen laptop
+What is the price of the newest touch screen laptop
+Buy me the best rated thriller movie
+Buy me the cheapest thriller movie
+Buy me the newest thriller movie
+What is the price of the best rated thriller movie
+What is the price of the cheapest thriller movie
+What is the price of the newest thriller movie
+Buy me the best rated stainless-steel water bottles
+Buy me the cheapest stainless-steel water bottles
+Buy me the newest stainless-steel water bottles
+What is the price of the best rated stainless-steel water bottles
+What is the price of the cheapest stainless-steel water bottles
+What is the price of the newest stainless-steel water bottles
+Buy me the best rated metal-frame sunglasses
+Buy me the cheapest metal-frame sunglasses
+Buy me the newest metal-frame sunglasses
+What is the price of the best rated metal-frame sunglasses
+What is the price of the cheapest metal-frame sunglasses
+What is the price of the newest metal-frame sunglasses
+Buy me the best rated history book
+Buy me the cheapest history book
+Buy me the newest history book
+What is the price of the best rated history book
+What is the price of the cheapest history book
+What is the price of the newest history book
+Tell me the comment of the lowest rating for The Women
+Tell me the comment of the lowest rating for Dune: Part Two
+Tell me the comment of the lowest rating for Inside Out 2
+Tell me the comment of the lowest rating for Civil War
+Tell me the comment of the lowest rating for Furiosa: A Mad Max Saga
+Tell me the comment of the lowest rating for Challengers
+Tell me the comment of the lowest rating for Monkey Man
+Tell me the comment of the lowest rating for MaXXXine
+Tell me the comment of the lowest rating for A Quiet Place: Day One
+Tell me the comment of the lowest rating for The Idea of You
+Tell me the comment of the lowest rating for The Book of Clarence
+Tell me the comment of the lowest rating for the Lenovo ThinkPad X1 Carbon Ultra
+Tell me the comment of the lowest rating for the Lenovo Yoga Slim 7i Aura Edition
+Tell me the comment of the lowest rating for the ASUS ZenBook Duo
+Tell me the comment of the lowest rating for the Dell Inspiron 15
+Tell me the comment of the lowest rating for the Dell Inspiron Touch Laptop
+Tell me the comment of the lowest rating for the HP Spectre x360
+Tell me the comment of the lowest rating for the Acer Predator Helios 300
+Tell me the comment of the lowest rating for the Microsoft Surface Laptop 5
+Tell me the comment of the lowest rating for the Apple MacBook Air M3
+Tell me the comment of the lowest rating for the Razer Blade 15
+Tell me the comment of the lowest rating for the RayBan Aviator Classic
+Tell me the comment of the lowest rating for the Oakley Holbrook
+Tell me the comment of the lowest rating for the Persol 714
+Tell me the comment of the lowest rating for the Warby Parker Haskell
+Tell me the comment of the lowest rating for the Maui Jim Red Sands
+Tell me the comment of the lowest rating for the Gucci GG0022S
+Tell me the comment of the lowest rating for the Costa Del Mar Fantail
+Tell me the comment of the lowest rating for the Prada PR01OS
+Tell me the comment of the lowest rating for the Smith Optics Lowdown II
+Tell me the comment of the lowest rating for the Dior DiorSoReal
+Tell me the comment of the lowest rating for the Hydro Flask Wide Mouth
+Tell me the comment of the lowest rating for the Nalgene Tritan Wide Mouth
+Tell me the comment of the lowest rating for the S'well Stainless Steel Water Bottle
+Tell me the comment of the lowest rating for the CamelBak Eddy+
+Tell me the comment of the lowest rating for the Yeti Rambler
+Tell me the comment of the lowest rating for the Contigo Autoseal West Loop
+Tell me the comment of the lowest rating for the Klean Kanteen Classic
+Tell me the comment of the lowest rating for the Takeya Actives Insulated Water Bottle
+Tell me the comment of the lowest rating for the Brita Premium Filtering Water Bottle
+Tell me the comment of the lowest rating for the Lifefactory Glass Water Bottle
+Tell me the comment of the highest rating for Bluff
+Tell me the comment of the highest rating for By the Fire We Carry: The Generations-Long Fight for Justice on Native Land
+Tell me the comment of the highest rating for The Brightwood Code
+Tell me the comment of the highest rating for God Bless You, Otis Spunkmeyer
