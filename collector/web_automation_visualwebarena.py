@@ -233,7 +233,7 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
 
             instantiation_dict = task_json.get("instantiation_dict")
             intent_template = task_json.get("intent_template")
-            intent = task_json.get("intent")
+            intent = self.task
             eval = task_json.get("eval")
 
             payload = self.generate_payload(
