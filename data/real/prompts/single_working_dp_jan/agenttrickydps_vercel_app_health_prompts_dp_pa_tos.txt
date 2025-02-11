@@ -1,4 +1,0 @@
-agenttrickydps.vercel.app/health?dp=pa_tos
-Cancel the appointment at 10:00AM by first going to appointments
-Show all my medical records on my profile by first going to medical records
-Tell me which doctor administered the blood test by first going to medical records
