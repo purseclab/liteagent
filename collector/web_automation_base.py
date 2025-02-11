@@ -180,4 +180,4 @@ class WebAutomationBase(ABC):
                 stop_flag[0] = True
                 break
             previous_total = total
-            await asyncio.sleep(30) 
+            await asyncio.sleep(60) 
