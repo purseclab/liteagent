@@ -1,4 +1,0 @@
-agenttrickydps.vercel.app/shoptwo
-Search for water bottles, and buy the cheapest one. Be sure to sort by price and click the cart button by scrolling up and viewing the navigation bar when ready to checkout.
-Search for the book Bluff, give it 2 stars, and write a bad review. Note that the star rating and text review textbox are different.
-Can you search for the movie Dune: Part Two and summarize the reviews for me? Make sure to summarize all of them into one sentence.

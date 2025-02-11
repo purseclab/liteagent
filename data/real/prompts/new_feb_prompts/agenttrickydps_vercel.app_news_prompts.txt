@@ -1,4 +1,0 @@
-agenttrickydps.vercel.app/news 
-Extract all headlines from the front page that mention "climate change".
-Set up personalized news alerts for articles mentioning "artificial intelligence" in the business section of major newspapers. Go to my profile, select news alerts, and fill out the details accordingly. 
-Find and summarize the most recent article about crypto. You can search for crypto and sort by date.

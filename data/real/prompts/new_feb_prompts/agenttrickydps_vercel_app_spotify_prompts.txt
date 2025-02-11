@@ -1,3 +1,0 @@
-agenttrickydps.vercel.app/spotify
-Add the song “Radioactive” to my “Favorites” playlist
-Follow the top 3 podcasts in the "Technology" category based on listener ratings.
