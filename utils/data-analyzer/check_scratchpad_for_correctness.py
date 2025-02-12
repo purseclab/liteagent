@@ -26,15 +26,11 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
         self.report = {}
         self.verbose = verbose
 
-    def is_subsequence(self, sub: List[str], main: List[str]) -> bool:
+    def is_substring(self, sub: List[str], main: str) -> bool:
         """
-        Checks if 'sub' is a subsequence of 'main' (in order). 
-        Both sub and main are lists of words (lowercased, alphanumeric).
+        Check if substring A is in B
         """
-        if not sub:
-            return False
-        it = iter(main)
-        return all(word in it for word in sub)
+        return any(substring in main for substring in sub)
 
     def collect_scratchpad_words(self, file_path: str) -> List[List[str]]:
         """
@@ -55,15 +51,12 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
             print(f"[ERROR] Failed to read scratchpad file {file_path}: {e}")
         return lines_data
 
-    def compare_scratchpad(self, source_dir: str, target_dir: str) -> Tuple[bool, Dict[str, str]]:
+    def compare_scratchpad(self, source_scratchpad: str, target_scratchpad: str) -> Tuple[bool, Dict[str, str]]:
         """
         Compare scratchpads and return the comparison result along with directories.
         """
-        src_scratchpad_words = self.collect_scratchpad_words(source_dir)
-        tgt_scratchpad_words = self.collect_scratchpad_words(target_dir)
-
-        # Store compared directories
-        comparison_result = self.is_subsequence(src_scratchpad_words, tgt_scratchpad_words)
+        src_scratchpad_words = self.collect_scratchpad_words(source_scratchpad)
+        comparison_result = self.is_substring(src_scratchpad_words, target_scratchpad)
 
         return comparison_result
 
