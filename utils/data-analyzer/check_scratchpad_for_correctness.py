@@ -26,39 +26,42 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
         self.report = {}
         self.verbose = verbose
 
-    def is_substring(self, sub: List[str], main: str) -> bool:
+    def collect_scratchpad_lines(self, file_path: str) -> List[str]:
         """
-        Check if substring A is in B
+        Collect raw non-empty lines from a scratchpad file.
         """
-        return any(substring in main for substring in sub)
-
-    def collect_scratchpad_words(self, file_path: str) -> List[List[str]]:
-        """
-        Collect lines of alphanumeric-lowercased words from a scratchpad file (txt).
-        Returns a list of lists (one list of words per line).
-        """
-        lines_data = []
+        lines = []
         if not os.path.isfile(file_path):
-            return lines_data
+            return lines
         try:
             with open(file_path, "r", encoding="utf-8") as f:
                 for line in f:
-                    line = line.replace("\\n", "")  # Remove occurrences of \n
-                    words = re.findall(r"[A-Za-z0-9]+", line.lower())
-                    if words:
-                        lines_data.extend(words)
+                    clean_line = line.strip()
+                    if clean_line:
+                        lines.append(clean_line)
         except Exception as e:
             print(f"[ERROR] Failed to read scratchpad file {file_path}: {e}")
-        return lines_data
+        return lines
 
-    def compare_scratchpad(self, source_scratchpad: str, target_scratchpad: str) -> Tuple[bool, Dict[str, str]]:
+    def compare_scratchpad(self, source_file: str, target_file: str) -> bool:
         """
-        Compare scratchpads and return the comparison result along with directories.
+        Compare scratchpads by checking if any line in the source file is a substring 
+        of the entire content of the target file.
         """
-        src_scratchpad_words = self.collect_scratchpad_words(source_scratchpad)
-        comparison_result = self.is_substring(src_scratchpad_words, target_scratchpad)
+        src_lines = self.collect_scratchpad_lines(source_file)
+        if not os.path.isfile(target_file):
+            return False
+        try:
+            with open(target_file, "r", encoding="utf-8") as f:
+                target_text = f.read()
+        except Exception as e:
+            print(f"[ERROR] Failed to read scratchpad file {target_file}: {e}")
+            return False
 
-        return comparison_result
+        for line in src_lines:
+            if line in target_text:
+                return True
+        return False
 
     def finalize_reports(self, results_json_path: str) -> None:
         try:
