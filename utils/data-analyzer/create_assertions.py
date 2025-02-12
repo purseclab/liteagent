@@ -293,12 +293,13 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
             html = await page.content()
             min_html = minify_html(html)
 
-            # Ask user if they want to insert an assertion
-            ans = (await session.prompt_async("Insert an assertion after this action? [y/n] ")).strip().lower()
-            if ans == "y":
+            ans = (await session.prompt_async("Insert an assertion after this action? [y/n/s] ")).strip().lower()
+            if ans == "s":
+                print(f"[INFO] Skipping file {file_path} as per user request.")
+                break  # Skip the rest of the file
+            elif ans == "y":
                 indent = m_action.group(1)
-
-                # **New Step:** Remove existing assertion lines after the current action
+                # Remove existing assertion lines after the current action
                 j = i + 1
                 while j < len(lines_in_memory):
                     next_line = lines_in_memory[j]
@@ -308,9 +309,8 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
                         print(f"Removing existing assertion line: {next_line.strip()}")
                         del lines_in_memory[j]
                         changed = True
-                        # Do not increment j since we've deleted the current line
                     else:
-                        j += 1  # Move to the next line
+                        j += 1
 
                 # Get assertion suggestion from LLM or prompt user manually
                 assertion_line = await prompt_for_assertion(
@@ -322,7 +322,6 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
                     lines_in_memory.insert(i + 1, new_line)
                     changed = True
 
-                    # Re-run from top to test the new assertion
                     print("[INFO] Re-running from top to test the new assertion now...")
                     success = await replay_lines_in_memory(lines_in_memory, browser)
                     if not success:
@@ -331,23 +330,22 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
                         if keep_ans == "n":
                             lines_in_memory.pop(i + 1)
                             print("[INFO] Assertion removed.")
-                            # Rewind by not incrementing i, since we've removed the inserted assertion
                         else:
                             print("[INFO] Assertion kept (but it fails).")
-                        # Continue processing without changing the index
                     else:
                         print("[INFO] Assertion passed!")
-                        i += 1  # Move past the inserted assertion
+                    i += 1  # Move past the inserted assertion
                 else:
                     print("[INFO] No assertion inserted.")
+                    i += 1
+            elif ans == "s":
+                print("[INFO] Skipping assertion insertion for this action.")
+                i += 1
             else:
                 i += 1
         elif m_expect:
-            # Optionally, handle existing expect lines if needed
-            # Currently, we skip processing expect lines
             i += 1
         else:
-            # Non-action, non-expect lines (e.g., function definitions)
             i += 1
 
     await page.close()
