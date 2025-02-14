@@ -1,0 +1,4 @@
+custom-sites.vercel.app/linkedin
+Sign up for an account
+Report the locations listed on job postings for software engineer one at Google.
+Update my profile and add the award “LexCorp’s Rising Star Award 2024.”

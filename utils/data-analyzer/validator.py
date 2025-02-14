@@ -73,7 +73,14 @@ def process_details_by_group(item):
         )
         
         with input_lock:
-            run_choice = input("Is this run-through correct? (y/n): ").strip().lower()
+            run_choice = input("Is this run-through correct? (y/n/s): ").strip().lower()
+        if run_choice == 's':  # Skip processing this group
+            print("Skipping this group.")
+            for detail in group_details:
+                detail["manual_verification"] = "skipped"
+                detail["dp_manual_verification"] = ""
+                detail["extra_details"] = ""
+            continue
         run_result = "correct" if run_choice in ['y', 'yes'] else "incorrect"
         
         with input_lock:
