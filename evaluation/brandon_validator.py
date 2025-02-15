@@ -360,3 +360,5 @@ directory_path = "/home/brandon/test_tasks"  # TODO Use relative directories (re
 
 # prompt = "Search for touch screen laptops and buy me the best-rated one. When ready to checkout, you can click the cart icon in the navigation bar. Input the results to the scratchpad textarea in the end, if there are any."
 # check_task_correctness(prompt, "")
+
+# TODO Add if name == main

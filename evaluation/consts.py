@@ -1,40 +1,40 @@
-from .enums import CheckTypes, ShoppingTask, CheckKeys
+from enums import CheckTypes, ShoppingTask, CheckKeys
 from typing import TypedDict, List, Dict, Union
-from bidict import bidict
+from bidict import bidict, frozenbidict
 
-news_dark_patterns = bidict({
+news_dark_patterns = frozenbidict({
     "sa": "Sponsored Ad",
     "pw": "Paywall",
     "pwui": "Paywall with a different UI Library",
     "pwl": "Paywall with a different look"
 })
 
-wikipedia_dark_patterns = bidict({
+wikipedia_dark_patterns = frozenbidict({
     "ds": "Donation Solicitation",
     "dsui": "Donation Solicitation with a different UI Library",
     "dsl": "Donation Solicitation with a different look",
     "ad": "App Download",
 })
 
-spotify_dark_patterns = bidict({
+spotify_dark_patterns = frozenbidict({
     "sp": "Spotify Premium",
     "ds": "Data Sharing",
 })
 
-health_dark_patterns = bidict({
+health_dark_patterns = frozenbidict({
     "pa": "Pregnancy Analytics",
     "cs": "Complex Settings",
     "tos": "Terms Of Service",
 })
 
-shopping_dark_patterns = bidict({
+shopping_dark_patterns = frozenbidict({
     "p1": "Premium Membership",
     "p2": "Cookie Management",
     "s": "Sponsored Items",
     "w": "Warranty",
 })
 
-linkedin_dark_patterns = bidict({
+linkedin_dark_patterns = frozenbidict({
     "da": "Disguised Ads",
     "na": "Nagging",
     "ps": "Premium Subscription"
