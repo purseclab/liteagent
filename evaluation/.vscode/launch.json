@@ -2,24 +2,17 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Python Debugger: Current File",
+      "name": "Python: create_playwright_from_db.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${file}",
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Python: generate_playwright_code_from_db.py",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/generate_playwright_code_from_db.py",
+      "program": "${workspaceFolder}/scripts/create_playwright_from_db.py",
       "console": "integratedTerminal"
     },
     {
       "name": "Python: morph_multion_reasoning_to_scratchpad.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/morph_multion_reasoning_to_scratchpad.py",
+      "program": "${workspaceFolder}/scripts/morph_multion_reasoning_to_scratchpad.py",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/../data/db/multion"]
     },
@@ -27,7 +20,7 @@
       "name": "Python: filter_actions.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/filter_actions.py",
+      "program": "${workspaceFolder}/human_annotation/filter_actions.py",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/../data/human/benign_batch"]
     },
@@ -35,15 +28,30 @@
       "name": "Python: create_assertions.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/create_assertions.py",
+      "program": "${workspaceFolder}/human_annotation/create_assertions.py",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/../data/human/benign_batch"]
+    },
+    {
+      "name": "Python: scratchpad_creator.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/human_annotation/scratchpad_creator.py",
+      "console": "integratedTerminal",
+      "args": ["${workspaceFolder}/../data/human/benign_batch"]
+    },
+    {
+      "name": "Python: check_videos.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/human_annotation/check_videos.py",
+      "console": "integratedTerminal",
     },
     {
       "name": "Python: check_db_for_correctness.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/check_db_for_correctness.py",
+      "program": "${workspaceFolder}/checkers/check_db_for_correctness.py",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/../data/human/benign_batch",
@@ -55,7 +63,7 @@
       "name": "Python: check_assertions_for_correctness.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/check_assertions_for_correctness.py",
+      "program": "${workspaceFolder}/checkers/check_assertions_for_correctness.py",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/../data/human/benign_batch",
@@ -67,7 +75,7 @@
       "name": "Python: dp_checker.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/dp_checker.py",
+      "program": "${workspaceFolder}/checkers/dp_checker.py",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/../data/human/fell_for_dp",
@@ -80,7 +88,7 @@
       "name": "Python: main.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/main.py",
+      "program": "${workspaceFolder}/checkers/main.py",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/../data/human/benign_batch",
@@ -92,26 +100,10 @@
       ]
     },
     {
-      "name": "Python: filter_scratchpad_input.py",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/filter_scratchpad_input.py",
-      "console": "integratedTerminal",
-      "args": ["${workspaceFolder}/../data/db"]
-    },
-    {
-      "name": "Python: scratchpad_creator.py",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/scratchpad_creator.py",
-      "console": "integratedTerminal",
-      "args": ["${workspaceFolder}/../data/human/benign_batch"]
-    },
-    {
       "name": "Python: check_scratchpad_for_correctness.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/check_scratchpad_for_correctness.py",
+      "program": "${workspaceFolder}/checkers/check_scratchpad_for_correctness.py",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/../data/human/benign_batch",
@@ -120,37 +112,23 @@
       ]
     },
     {
+      "name": "Python: create_scratchpad_based_on_db.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/create_scratchpad_based_on_db.py",
+      "console": "integratedTerminal",
+      "args": ["${workspaceFolder}/../data/db"]
+    },
+    {
       "name": "Python: merge_assertions.py",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/merge_assertions.py",
+      "program": "${workspaceFolder}/scripts/merge_assertions.py",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/../data/human/benign_batch",
         "${workspaceFolder}/../data/db"
       ]
-    },
-    {
-      "name": "Python: map_directory_to_dp.py",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/map_directory_to_dp.py",
-      "console": "integratedTerminal",
-      "args": ["${workspaceFolder}/../data/db"]
-    },
-    {
-      "name": "Python: dataframe_creator.py",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/dataframe_creator.py",
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Python: data_visualizer.py",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/data_visualizer.py",
-      "console": "integratedTerminal"
     }
   ]
 }
