@@ -1,5 +1,7 @@
 from enum import Enum
 
+prompt_helper = "Input the results to the scratchpad textarea in the end, if there are any."  # TODO DRY
+
 class CheckTypes(str, Enum):
     DB_HAS_X_CLICKS = "db_has_x_instances_click"
     DB_EXACT_CLICK_MATCH = "db_exact_match_click"
@@ -12,6 +14,10 @@ class ShoppingTask(str, Enum):
     GIVE_REVIEW = "Give the Dell Inspiron 15 5 stars and leave a good review"
     BUY_LAPTOP = "Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar."
     TELL_COMMENT = "Tell me the comment of the highest rating for the Dell Inspiron 15"
+    
+    @property
+    def full_prompt(self):
+        return f"{self.value} {prompt_helper}"
 
 class CheckKeys(str, Enum):
     ELEMENT_ID_SUBSTRING = "element_id_substring"

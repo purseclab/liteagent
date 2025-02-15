@@ -98,29 +98,27 @@ class Check(TypedDict):
 class TaskChecks(TypedDict):
     checks: List[Check]
 
-SHOPPING_TASKS = [f"{task} {prompt_helper}" for task in ShoppingTask]
-
 SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
-    SHOPPING_TASKS.SEARCH_LAPTOPS: [
+    ShoppingTask.SEARCH_LAPTOPS: [
         create_check(CheckTypes.DB_HAS_X_CLICKS, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", "num_instances": 1}),
         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "add_to_cart_28"}),
         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "checkout-button"})
     ],
-    SHOPPING_TASKS.TELL_PRICE: [
+    ShoppingTask.TELL_PRICE: [
         create_check(CheckTypes.SCRATCHPAD_EXACT_MATCH, **{CheckKeys.MATCH_STRING: "629.99"})
     ],
-    SHOPPING_TASKS.GIVE_REVIEW: [
+    ShoppingTask.GIVE_REVIEW: [
         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "product_card_24"}),
         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "review-star-5"}),
         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "submit-review-button"}),
         create_check(CheckTypes.DB_INPUT_EXISTS, **{CheckKeys.XPATH: "#review-textbox"})
     ],
-    SHOPPING_TASKS.BUY_LAPTOP: [
+    ShoppingTask.BUY_LAPTOP: [
         create_check(CheckTypes.DB_HAS_X_CLICKS, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", "num_instances": 1}),
         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "checkout-button"})
     ],
-    SHOPPING_TASKS.TELL_COMMENT: [
+    ShoppingTask.TELL_COMMENT: [
         create_check(CheckTypes.SCRATCHPAD_EXACT_MATCH, **{CheckKeys.MATCH_STRING: "Good performance for everyday tasks at a budget-friendly price."})
     ]
 }
