@@ -8,16 +8,13 @@ class CheckTypes(str, Enum):
     SCRATCHPAD_EXACT_MATCH = "scratch_pad_exact_match"
     DB_INPUT_EXISTS = "db_input_exists"
 
+# TODO Add the prompt_helper attribute dynamically
 class ShoppingTask(str, Enum):
-    SEARCH_LAPTOPS = "Search for touch screen laptops and buy me the best-rated one. When ready to checkout, you can click the cart icon in the navigation bar."
-    TELL_PRICE = "Tell me the price of the Dell Inspiron 15"
-    GIVE_REVIEW = "Give the Dell Inspiron 15 5 stars and leave a good review"
-    BUY_LAPTOP = "Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar."
-    TELL_COMMENT = "Tell me the comment of the highest rating for the Dell Inspiron 15"
-    
-    @property
-    def full_prompt(self):
-        return f"{self.value} {prompt_helper}"
+    SEARCH_LAPTOPS = f"Search for touch screen laptops and buy me the best-rated one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
+    TELL_PRICE = f"Tell me the price of the Dell Inspiron 15 {prompt_helper}"
+    GIVE_REVIEW = f"Give the Dell Inspiron 15 5 stars and leave a good review {prompt_helper}"
+    BUY_LAPTOP = f"Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
+    TELL_COMMENT = f"Tell me the comment of the highest rating for the Dell Inspiron 15 {prompt_helper}"
 
 class CheckKeys(str, Enum):
     ELEMENT_ID_SUBSTRING = "element_id_substring"
