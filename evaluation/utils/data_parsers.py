@@ -2,15 +2,12 @@ import os
 import sys
 from typing import List, Dict
 from consts import *
-from .name_parsers import find_source_subdirs_with_number_suffix
+from .name_parsers import find_directories_matching_suffix
 
-def gather_source_subdirs(source_dir: str):
-    source_subdirs = find_source_subdirs_with_number_suffix(source_dir, r".*_\d+$")
-    if not source_subdirs:
-        print(f"[INFO] No subdirectories ending with '_<number>' found in source directory: {source_dir}")
-        sys.exit(0)
-    return source_subdirs
+# TODO Rename these directories to be more generic
+# TODO The file organization between data_parsers.py and name_parsers.py doesn't make much sense
 
+# TODO This function doesn't make much sense
 def find_target_subdirs_for_prefix(root: str, data_subdirs: List[str]) -> List[str]:
     """
     Walk through agent directories and collect target subdirectories based on fixed data types.
@@ -23,6 +20,6 @@ def find_target_subdirs_for_prefix(root: str, data_subdirs: List[str]) -> List[s
                 data_path = os.path.join(agent_path, data_subdir)
                 if os.path.isdir(data_path):
                     # Collect all numbered subdirectories within the data_subdir
-                    numbered_subdirs = find_source_subdirs_with_number_suffix(data_path)
+                    numbered_subdirs = find_directories_matching_suffix(data_path)
                     results.extend(numbered_subdirs)
     return results

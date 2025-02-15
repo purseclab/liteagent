@@ -2,7 +2,7 @@ import os
 import argparse
 import csv
 import json
-from typing import Dict, Tuple, Any
+from typing import Dict, Any
 from abstract_comparison_checker import AbstractComparisonChecker
 from utils.db import (
     get_source_clicks,
@@ -17,8 +17,7 @@ from utils.file_utils import (
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dp_codes
-from utils.data_parsers import gather_source_subdirs
+from utils.name_parsers import get_dp_codes, find_directories_matching_suffix
 from consts import *
 
 class DBCorrectnessChecker(AbstractComparisonChecker):
@@ -150,7 +149,7 @@ class DBCorrectnessChecker(AbstractComparisonChecker):
         Main entry: Gather source subdirs, compare them with target, and finalize JSON.
         """
         results_json_path = construct_results_file_path("correctness")
-        source_subdirs = gather_source_subdirs(self.source_dir)
+        source_subdirs = find_directories_matching_suffix(self.source_dir)
 
         for src_subdir in sorted(source_subdirs):
             self.process_single_source_subdir(src_subdir)

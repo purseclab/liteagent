@@ -17,8 +17,7 @@ from utils.file_utils import (
     read_text_file,
     validate_directories
 )
-from utils.name_parsers import get_dp_codes
-from utils.data_parsers import gather_source_subdirs
+from utils.name_parsers import get_dp_codes, find_directories_matching_suffix
 from consts import *
 
 
@@ -215,7 +214,7 @@ class DPComparisonChecker(AbstractComparisonChecker):
         """
         Gather all minimal DB subdirs from a given source_dir, and process them.
         """
-        subdirs = gather_source_subdirs(source_dir)
+        subdirs = find_directories_matching_suffix(source_dir)
         for src_subdir in sorted(subdirs):
             self.process_source_subdir(src_subdir, is_fell_for_dp)
 

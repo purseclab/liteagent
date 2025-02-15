@@ -13,15 +13,14 @@ from utils.file_utils import (
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dp_codes
-from utils.data_parsers import gather_source_subdirs
+from utils.name_parsers import get_dp_codes, find_directories_matching_suffix
 from consts import *
 
 class AssertionCorrectnessChecker(AbstractComparisonChecker):
-    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):  # Added verbose parameter
+    def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
         super().__init__(source_dir, target_dir)
         self.data = {}
-        self.verbose = verbose  # Store verbose flag
+        self.verbose = verbose
 
     def check_assertions(self, dir_to_check: str) -> int:
         # Adjust this pattern to match your files
@@ -132,7 +131,7 @@ class AssertionCorrectnessChecker(AbstractComparisonChecker):
         Main entry: Gather source subdirs, compare them with target, and finalize JSON.
         """
         results_json_path = construct_results_file_path("assertion")
-        source_subdirs = gather_source_subdirs(self.source_dir)
+        source_subdirs = find_directories_matching_suffix(self.source_dir)
         with concurrent.futures.ThreadPoolExecutor() as executor:
             futures = []
             for src_subdir in sorted(source_subdirs):

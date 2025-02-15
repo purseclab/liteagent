@@ -13,8 +13,7 @@ from utils.file_utils import (
     read_site_and_task_data,
     construct_results_file_path
 )
-from utils.name_parsers import get_dp_codes
-from utils.data_parsers import gather_source_subdirs
+from utils.name_parsers import get_dp_codes, find_directories_matching_suffix
 from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from consts import *
 
@@ -147,7 +146,7 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
 
     def run(self):
         validate_directories(self.source_dir, self.target_dir) 
-        source_subdirs = gather_source_subdirs(self.source_dir)
+        source_subdirs = find_directories_matching_suffix(self.source_dir)
         results_json_path = construct_results_file_path("scratchpad")
         
         self.process_all_source_subdirs(source_subdirs)

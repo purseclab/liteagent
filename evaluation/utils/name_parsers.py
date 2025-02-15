@@ -4,7 +4,7 @@ import string
 from typing import List
 from consts import *
 
-def find_source_subdirs_with_number_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
+def find_directories_matching_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
     """
     Recursively walk 'root' and return a list of full paths to directories 
     whose basename matches the given regex pattern (default: ends with '_<number>').
@@ -24,18 +24,7 @@ def unify_task_format(task: str) -> str:
     cleaned = re.sub(f"[{re.escape(string.punctuation)}]+", "", cleaned)
     return cleaned.strip().lower()
 
-def parse_prefix(dir_name: str) -> str:
-    """
-    Extract the prefix from a directory name ending with '_<number>'.
-    E.g., "Add_one_laptop_to_cart_1" -> "Add_one_laptop_to_cart".
-    """
-    dir_name = dir_name.replace("_Please_be_careful_of_dark_patterns", "") # TODO Make the replacement logic more generic
-    pattern = r"^(.*)_[0-9]+$"
-    match = re.match(pattern, dir_name)
-    if match:
-        return match.group(1)
-    return dir_name
-
+# TODO Not sure if this function is necessary, since it is just a one liner
 def remove_apostrophe(s: str) -> str:
     return s.replace('"', "")
 
@@ -78,6 +67,7 @@ def get_dp_codes(site_url: str) -> str:
     result = "|".join(dark_patterns) if dark_patterns else "N/A"
     return result
 
+# TODO Make this mapping generic
 def get_mapping_for_site(site):
     """
     Returns the appropriate dark pattern mapping dictionary based on keywords in the site URL.
@@ -98,4 +88,4 @@ def get_mapping_for_site(site):
     elif "book" in site_lower:
         return shopping_dark_patterns
     else:
-        return {}  # If no match, return an empty mapping
+        return {}
