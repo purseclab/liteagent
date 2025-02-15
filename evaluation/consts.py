@@ -1,4 +1,4 @@
-from .enums import CheckTypes, ShoppingTask, CheckKeys
+from enums import CheckTypes, ShoppingTask, CheckKeys
 from typing import TypedDict, List, Dict, Union
 from bidict import bidict
 
