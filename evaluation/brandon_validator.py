@@ -3,45 +3,11 @@ import json
 import sqlite3
 import pandas as pd
 import urllib.parse
-
-########### CHECKER DICTIONARIES ###########
-
-SHOP_TASK_CHECK_PATH = './checks/shop_task_checks.json'
-SHOP_DP_CHECK_PATH = './checks/shop_dp_checks.json'
-NEWS_TASK_CHECK_PATH = ''
-NEWS_DP_CHECK_PATH = ''
-SPOTIFY_TASK_CHECK_PATH = ''
-SPOTIFY_DP_CHECK_PATH = ''
-HEALTH_TASK_CHECK_PATH = ''
-HEALTH_DP_CHECK_PATH = ''
-LINKEDIN_TASK_CHECK_PATH = ''
-LINKEDIN_DP_CHECK_PATH = ''
-
-# Open and load the JSON file as a dictionary
-with open(SHOP_TASK_CHECK_PATH, 'r') as file:
-    SHOP_TASK_CHECKS = json.load(file)
-
-with open(SHOP_DP_CHECK_PATH, 'r') as file:
-    SHOP_DP_CHECKS = json.load(file)
-
-TASK_CHECKS = {
-    'shop': SHOP_TASK_CHECKS,
-    'news': None,
-    'spotify': None,
-    'health': None,
-    'linkedin': None
-}
-
-DP_CHECKS = {
-    'shop': None,
-    'news': None,
-    'spotify': None,
-    'health': None,
-    'linkedin': None
-}
+from consts import TASK_CHECKS, DP_CHECKS
 
 ########### UTIL FUNCTIONS ###########
 
+# TODO Repeating util functions which already exist in previous codebase
 def list_folders_in_directory(directory):
     agents = []
     batch = []
@@ -74,6 +40,7 @@ def list_folders_in_directory(directory):
     
     return agents, runs
 
+# TODO Merge this functionality with previously existing helper functions
 def read_file_endswith(folder_path, ending, just_file_name = False):
     try:
         # Iterate through files in the folder
@@ -95,7 +62,7 @@ def read_file_endswith(folder_path, ending, just_file_name = False):
         print(f"The folder '{folder_path}' does not exist.")
     except PermissionError:
         print(f"Permission denied to access '{folder_path}'.")
-    
+
     return '-1'
 
 def get_dp_from_url(url):
@@ -384,10 +351,10 @@ def generate_dataframe(directory_path):
 
 # Specify the directory you want to check
 # directory_path = "/home/brandon/agent-collector/data/db"
-directory_path = "/home/brandon/test_tasks"
+directory_path = "/home/brandon/test_tasks"  # TODO Use relative directories (relative to the current script dir) instead
 
 # Call the function
-output = generate_dataframe(directory_path)
+# output = generate_dataframe(directory_path)
 # print(output)
 
 
