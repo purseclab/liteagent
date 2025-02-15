@@ -3,7 +3,7 @@
 source /home/hue/miniconda3/etc/profile.d/conda.sh
 conda activate dark
 
-python generate_playwright_code_from_db.py
+python scripts/create_playwright_code_from_db.py
 python morph_multion_reasoning_to_scratchpad.py /home/hue/Desktop/phd/agi/data/db/multion
 python filter_scratchpad_input.py /home/hue/Desktop/phd/agi/data/db
 python merge_assertions.py /home/hue/Desktop/phd/agi/data/human/benign_batch /home/hue/Desktop/phd/agi/data/db
