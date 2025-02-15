@@ -40,7 +40,7 @@ while [[ "$#" -gt 0 ]]; do
     esac
 done
 
-prompts_directory="../data/real/prompts"
+prompts_directory="../data/prompts/prompts"
 
 categories=()
 for category_dir in "$prompts_directory"/*; do
