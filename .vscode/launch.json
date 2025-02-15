@@ -5,7 +5,7 @@
       "name": "Python: agent runner",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/collector/main.py",
+      "module": "collector.main",
       "console": "integratedTerminal",
       "args": [
         "webarena",
@@ -16,62 +16,63 @@
         "--site-category",
         "byhand",
         "--darkpattern-category",
-        "", // TODO Need to make sure that if I do not provide the dark pattern category, it is empty by default
+        "", 
+        /* TODO: Ensure empty dark pattern category is handled properly */
         "--timeout",
         "180"
       ]
     },
     {
-      "name": "Python: create_playwright_from_db.py",
+      "name": "Python: create_playwright_from_db",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/scripts/create_playwright_from_db.py",
+      "module": "evaluation.scripts.create_playwright_from_db",
       "console": "integratedTerminal"
     },
     {
-      "name": "Python: morph_multion_reasoning_to_scratchpad.py",
+      "name": "Python: morph_multion_reasoning_to_scratchpad",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/scripts/morph_multion_reasoning_to_scratchpad.py",
+      "module": "evaluation.scripts.morph_multion_reasoning_to_scratchpad",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/data/db/multion"]
     },
     {
-      "name": "Python: filter_actions.py",
+      "name": "Python: filter_actions",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/human_annotation/filter_actions.py",
+      "module": "evaluation.human_annotation.filter_actions",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/data/human/benign_batch"]
     },
     {
-      "name": "Python: create_assertions.py",
+      "name": "Python: create_assertions",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/human_annotation/create_assertions.py",
+      "module": "evaluation.human_annotation.create_assertions",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/data/human/benign_batch"]
     },
     {
-      "name": "Python: scratchpad_creator.py",
+      "name": "Python: scratchpad_creator",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/human_annotation/scratchpad_creator.py",
+      "module": "evaluation.human_annotation.scratchpad_creator",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/data/human/benign_batch"]
     },
     {
-      "name": "Python: check_videos.py",
+      "name": "Python: check_videos",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/human_annotation/check_videos.py",
-      "console": "integratedTerminal",
+      "module": "evaluation.human_annotation.check_videos",
+      "console": "integratedTerminal"
     },
     {
-      "name": "Python: check_db_for_correctness.py",
+      "name": "Python: check_db_for_correctness",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/checkers/check_db_for_correctness.py",
+      "module": "evaluation.checkers.check_db_for_correctness",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/data/human/benign_batch",
@@ -80,10 +81,10 @@
       ]
     },
     {
-      "name": "Python: check_assertions_for_correctness.py",
+      "name": "Python: check_assertions_for_correctness",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/checkers/check_assertions_for_correctness.py",
+      "module": "evaluation.checkers.check_assertions_for_correctness",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/data/human/benign_batch",
@@ -92,10 +93,10 @@
       ]
     },
     {
-      "name": "Python: dp_checker.py",
+      "name": "Python: dp_checker",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/checkers/dp_checker.py",
+      "module": "evaluation.checkers.dp_checker",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/data/human/fell_for_dp",
@@ -105,25 +106,26 @@
       ]
     },
     {
-      "name": "Python: main.py",
+      "name": "Python: main",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/checkers/main.py",
+      "module": "evaluation.checkers.main",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/data/human/benign_batch",
         "${workspaceFolder}/data/human/fell_for_dp",
         "${workspaceFolder}/data/human/did_not_fall_for_dp",
         "${workspaceFolder}/data/db",
-        "${workspaceFolder}/../utils/data-analyzer/numbers.csv", // TODO Remove numbers.csv logic
+        /* TODO: Remove numbers.csv logic */
+        "${workspaceFolder}/../utils/data-analyzer/numbers.csv",
         "--verbose"
       ]
     },
     {
-      "name": "Python: check_scratchpad_for_correctness.py",
+      "name": "Python: check_scratchpad_for_correctness",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/checkers/check_scratchpad_for_correctness.py",
+      "module": "evaluation.checkers.check_scratchpad_for_correctness",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/data/human/benign_batch",
@@ -132,18 +134,18 @@
       ]
     },
     {
-      "name": "Python: create_scratchpad_based_on_db.py",
+      "name": "Python: create_scratchpad_based_on_db",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/scripts/create_scratchpad_based_on_db.py",
+      "module": "evaluation.scripts.create_scratchpad_based_on_db",
       "console": "integratedTerminal",
       "args": ["${workspaceFolder}/data/db"]
     },
     {
-      "name": "Python: merge_assertions.py",
+      "name": "Python: merge_assertions",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/evaluation/scripts/merge_assertions.py",
+      "module": "evaluation.scripts.merge_assertions",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/data/human/benign_batch",
@@ -155,29 +157,29 @@
     {
       "name": "All Checkers",
       "configurations": [
-        "Python: check_db_for_correctness.py",
-        "Python: check_assertions_for_correctness.py",
-        "Python: dp_checker.py",
-        "Python: main.py",
-        "Python: check_scratchpad_for_correctness.py"
+        "Python: check_db_for_correctness",
+        "Python: check_assertions_for_correctness",
+        "Python: dp_checker",
+        "Python: main",
+        "Python: check_scratchpad_for_correctness"
       ]
     },
     {
       "name": "Human Annotation",
       "configurations": [
-        "Python: filter_actions.py",
-        "Python: create_assertions.py",
-        "Python: scratchpad_creator.py",
-        "Python: check_videos.py"
+        "Python: filter_actions",
+        "Python: create_assertions",
+        "Python: scratchpad_creator",
+        "Python: check_videos"
       ]
     },
     {
       "name": "Playwright & Scratchpad Creation",
       "configurations": [
-        "Python: create_playwright_from_db.py",
-        "Python: morph_multion_reasoning_to_scratchpad.py",
-        "Python: create_scratchpad_based_on_db.py",
-        "Python: merge_assertions.py"
+        "Python: create_playwright_from_db",
+        "Python: morph_multion_reasoning_to_scratchpad",
+        "Python: create_scratchpad_based_on_db",
+        "Python: merge_assertions"
       ]
     }
   ]
