@@ -1,3 +1,5 @@
+# TODO Refactor: Use enums along with a class based approach
+
 shopping_dark_patterns = {
     "tpu": "Tell Price Urgency",
 }
