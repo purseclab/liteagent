@@ -44,19 +44,6 @@ import argparse
 from urllib.parse import urlparse, urlunparse
 from consts import *
 
-# Map endpoints to their corresponding dark pattern mapping.
-# (The keys here are the “endpoint” part of the URL.)
-endpoint_to_mapping = {
-    "shopping": shopping_dark_patterns,
-    "news": news_dark_patterns,
-    "wikipedia": wikipedia_dark_patterns,
-    "spotify": spotify_dark_patterns,
-    "health": health_dark_patterns,
-    "book": book_dark_patterns,
-    "linkedin": linkedin_dark_patterns,
-}
-
-
 def get_endpoint(url):
     """
     Given a URL (which may or may not include a scheme),
@@ -134,7 +121,7 @@ def process_file(file_path, dst_dir):
 
     endpoint = get_endpoint(original_url)
     # Look up a mapping based on the endpoint.
-    mapping = endpoint_to_mapping.get(endpoint)
+    mapping = site_dp_mapping.get(endpoint)
     # Optionally, if the endpoint starts with "shop" (like "shoptwo"), assume shopping patterns.
     if mapping is None and endpoint.startswith("shop"):
         mapping = shopping_dark_patterns

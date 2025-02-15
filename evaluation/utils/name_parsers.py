@@ -96,6 +96,6 @@ def get_mapping_for_site(site):
     elif "shopping" in site_lower:
         return shopping_dark_patterns
     elif "book" in site_lower:
-        return book_dark_patterns
+        return shopping_dark_patterns
     else:
         return {}  # If no match, return an empty mapping
