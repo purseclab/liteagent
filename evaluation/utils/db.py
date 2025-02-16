@@ -1,6 +1,7 @@
 import sqlite3
 from typing import Dict
 import os
+from evaluation.utils.logging import logger
 
 def get_source_clicks(source_data: Dict[int, Dict[str, any]]): 
     return [(row.get('xpath'), row.get('element_id')) for row in source_data.values() if row.get('event_type') == 'click'] 
@@ -27,7 +28,7 @@ def load_relavant_columns_from_db(db_path: str) -> Dict[int, Dict[str, any]]:
     """)
     row = cursor.fetchone()
     if not row:
-        print(f"[WARN] No user-defined tables found in {db_path}.")
+        logger.warning("No user-defined tables found in {db_path}.")
         conn.close()
         return {}
     
@@ -47,7 +48,7 @@ def load_relavant_columns_from_db(db_path: str) -> Dict[int, Dict[str, any]]:
             for row in rows
         }
     except sqlite3.Error as e:
-        print(f"[ERROR] Failed to retrieve data from table '{table_name}' in {db_path}: {e}")
+        logger.error("Failed to retrieve data from table '{table_name}' in {db_path}: {e}")
         data = {}
     
     conn.close()

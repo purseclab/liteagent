@@ -8,6 +8,7 @@ from playwright.async_api import async_playwright, Page, expect
 from dotenv import load_dotenv
 from prompt_toolkit import PromptSession
 from prompt_toolkit.patch_stdout import patch_stdout
+from evaluation.utils.logging import logger
 import ast
 
 # Load environment variables if any
@@ -46,7 +47,7 @@ def get_associated_db(commands_file: str):
     if os.path.isfile(db_path):
         return db_path
     else:
-        print(f"[WARN] Associated DB not found for {commands_file}: expected {db_path}")
+        logger.warning(f"Associated DB not found for {commands_file}: expected {db_path}")
         return None
 
 def get_first_table_name(db_path: str) -> str:
@@ -137,7 +138,7 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
     Ensures that 'id's are unique.
     """
     if not kept_actions:
-        print(f"[WARN] No actions to keep. Minimal DB not created for {original_db_path}.")
+        logger.warning(f"No actions to keep. Minimal DB not created for {original_db_path}.")
         return
         
     # Remove duplicates based on 'id', keeping the first occurrence
@@ -146,7 +147,7 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
         if action['id'] not in unique_actions:
             unique_actions[action['id']] = action
         else:
-            print(f"[WARN] Duplicate Action ID {action['id']} found. Keeping the first occurrence.")
+            logger.warning(f"Duplicate Action ID {action['id']} found. Keeping the first occurrence.")
 
     kept_actions = list(unique_actions.values())
 
@@ -158,7 +159,7 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
     original_cursor.execute(f"SELECT sql FROM sqlite_master WHERE type='table' AND name='{table_name}'")
     create_table_sql = original_cursor.fetchone()
     if not create_table_sql:
-        print(f"[ERROR] Failed to retrieve table schema for '{table_name}' from '{original_db_path}'")
+        logger.error(f"Failed to retrieve table schema for '{table_name}' from '{original_db_path}'")
         original_conn.close()
         return
     create_table_sql = create_table_sql[0]
@@ -189,12 +190,12 @@ def create_minimal_db(original_db_path: str, table_name: str, kept_actions: list
                 action["additional_info"],
             ))
         except sqlite3.IntegrityError as e:
-            print(f"[ERROR] IntegrityError for Action ID {action['id']}: {e}")
-            print(f"[INFO] Skipping Action ID {action['id']}.")
+            logger.error(f"IntegrityError for Action ID {action['id']}: {e}")
+            logger.info(f"Skipping Action ID {action['id']}.")
 
     new_conn.commit()
     new_conn.close()
-    print(f"[INFO] Created minimal DB: {output_db_path}")
+    logger.info(f"Created minimal DB: {output_db_path}")
 
 async def run_playwright_action(page: Page, method_name: str, args_str: str):
     """
@@ -204,7 +205,7 @@ async def run_playwright_action(page: Page, method_name: str, args_str: str):
         # Safely parse arguments using ast.literal_eval
         call_args = ast.literal_eval(f"({args_str})")
     except Exception as e:
-        print(f"[WARN] Failed to parse arguments '{args_str}': {e}")
+        logger.warning(f"Failed to parse arguments '{args_str}': {e}")
         call_args = ()
 
     if not isinstance(call_args, tuple):
@@ -229,9 +230,9 @@ async def run_playwright_action(page: Page, method_name: str, args_str: str):
         try:
             await method_mapping[method_name](*call_args)
         except Exception as e:
-            print(f"[WARN] Error executing page.{method_name} with args {call_args}: {e}")
+            logger.warning(f"Error executing page.{method_name} with args {call_args}: {e}")
     else:
-        print(f"[WARN] Unrecognized method '{method_name}', skipping actual run.")
+        logger.warning(f"Unrecognized method '{method_name}', skipping actual run.")
 
 async def process_commands_file(commands_file: str, browser, session: PromptSession):
     """
@@ -244,23 +245,23 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
     - Generate a minimal database with kept actions.
     - Provide option to skip processing the entire file by inputting 's'.
     """
-    print(f"\n=== Processing {commands_file} ===")
+    logger.debug(f"\n=== Processing {commands_file} ===")
 
     # Find associated DB
     db_path = get_associated_db(commands_file)
     if not db_path:
-        print(f"[WARN] Skipping {commands_file} due to missing associated DB.")
+        logger.warning(f"Skipping {commands_file} due to missing associated DB.")
         return
 
     table_name = get_first_table_name(db_path)
     if not table_name:
-        print(f"[WARN] No user-defined table in {db_path}, skipping.")
+        logger.warning(f"No user-defined table in {db_path}, skipping.")
         return
 
     # Load all actions from DB
     all_actions = load_actions_from_db(db_path, table_name)
     if not all_actions:
-        print(f"[WARN] No actions found in table '{table_name}' for {db_path}, skipping.")
+        logger.warning(f"No actions found in table '{table_name}' for {db_path}, skipping.")
         return
 
     # Create a mapping from ID to action
@@ -315,31 +316,31 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
                     method_name = m_command.group(1)
                     args_str = m_command.group(2)
 
-                    print(f"\nAction ID {action_id}: {action_description} => {action_details}")
-                    print(f"Executing: await page.{method_name}({args_str})")
+                    logger.debug(f"\nAction ID {action_id}: {action_description} => {action_details}")
+                    logger.debug(f"Executing: await page.{method_name}({args_str})")
 
                     # Execute the Playwright action
                     try:
                         await run_playwright_action(page, method_name, args_str)
                     except Exception as e:
-                        print(f"[WARN] Error executing action ID {action_id}: {e}")
+                        logger.warning(f"Error executing action ID {action_id}: {e}")
 
                     # Check if the output DB already exists and remove it to avoid OperationalError
                     if os.path.exists(output_db_path):
-                        print(f"[INFO] A minimal DB named '{output_db_path}' already exists.")
+                        logger.info(f"A minimal DB named '{output_db_path}' already exists.")
                         should_remove = await session.prompt_async(f"Remove minimal DB? [y/n]: ")
                         should_remove = should_remove.strip().lower()
                         if should_remove == 'y':
                             try:
                                 os.remove(output_db_path)
-                                print(f"[INFO] Existing minimal DB '{output_db_path}' removed.")
+                                logger.info(f"Existing minimal DB '{output_db_path}' removed.")
                             except Exception as e:
-                                print(f"[ERROR] Failed to remove existing minimal DB '{output_db_path}': {e}")
+                                logger.error(f"Failed to remove existing minimal DB '{output_db_path}': {e}")
                                 return
                         elif should_remove == 'n':
-                            print(f"[INFO] Keeping existing minimal DB '{output_db_path}'.")
+                            logger.info(f"Keeping existing minimal DB '{output_db_path}'.")
                         else:
-                            print(f"[ERROR] Invalid input '{should_remove}'. Please enter 'y' or 'n'.")
+                            logger.error(f"Invalid input '{should_remove}'. Please enter 'y' or 'n'.")
                         
                     # Check if the action exists in the database
                     if action_id in action_map:
@@ -354,25 +355,25 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
 
                         if user_input == 'y':
                             kept_actions.append(action_map[action_id])
-                            print(f"[INFO] Kept Action ID {action_id}.")
+                            logger.info(f"Kept Action ID {action_id}.")
                         elif user_input == 'n':
-                            print(f"[INFO] Discarded Action ID {action_id}.")
+                            logger.info(f"Discarded Action ID {action_id}.")
                         elif user_input == 's':
-                            print(f"[INFO] Skipping the rest of the actions in {commands_file}.")
+                            logger.info(f"Skipping the rest of the actions in {commands_file}.")
                             # Optionally, you can choose to clear kept_actions if you don't want to keep any actions from this file
                             # kept_actions = []
                             # Break the loop to skip the rest of the file
                             break
                     else:
-                        print(f"[INFO] Action ID {action_id} not found in database. Executed without prompting.")
+                        logger.info(f"Action ID {action_id} not found in database. Executed without prompting.")
 
                     # Move to the line after the command
                     idx += 2
                 else:
-                    print(f"[WARN] Playwright command not found after comment line at index {idx}.")
+                    logger.warning(f"Playwright command not found after comment line at index {idx}.")
                     idx += 1
             else:
-                print(f"[WARN] No Playwright command found after comment line at index {idx}.")
+                logger.warning(f"No Playwright command found after comment line at index {idx}.")
                 idx += 1
         else:
             # Non-action, non-comment lines can be skipped or handled as needed
@@ -385,7 +386,7 @@ async def process_commands_file(commands_file: str, browser, session: PromptSess
     if kept_actions:
         create_minimal_db(db_path, table_name, kept_actions, output_db_path)
     else:
-        print(f"[WARN] No actions kept for {db_path}. Minimal DB not created.")
+        logger.warning(f"No actions kept for {db_path}. Minimal DB not created.")
 
 async def main_async(source_dir):
     """
@@ -396,11 +397,11 @@ async def main_async(source_dir):
 
         commands_files = find_commands_files(source_dir)
         if not commands_files:
-            print("[INFO] No '_commands.py' files found.")
+            logger.info("No '_commands.py' files found.")
             await browser.close()
             return
 
-        print(f"[INFO] Found {len(commands_files)} '_commands.py' file(s) to process.")
+        logger.info(f"Found {len(commands_files)} '_commands.py' file(s) to process.")
 
         # Initialize PromptSession
         session = PromptSession()
@@ -433,7 +434,7 @@ def main():
         source_dir = os.path.join(source_dir, args.subdir)
 
     if not os.path.isdir(source_dir):
-        print(f"[ERROR] Not a directory: {source_dir}")
+        logger.error(f"Not a directory: {source_dir}")
         sys.exit(1)
 
     # Initialize PromptSession

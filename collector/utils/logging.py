@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Any
 
 # Define a global logger
-logger = logging.getLogger("liteagent")
+logger = logging.getLogger("liteagent") # TODO Have this be generic based on the name passed in
 
 
 def get_logger_level():

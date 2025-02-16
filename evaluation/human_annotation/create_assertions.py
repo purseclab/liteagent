@@ -8,7 +8,8 @@ from dotenv import load_dotenv
 import litellm
 from prompt_toolkit import PromptSession
 from prompt_toolkit.patch_stdout import patch_stdout
-import ast  # Added for safer argument parsing
+import ast 
+from evaluation.utils.logging import logger
 load_dotenv()
 
 """
@@ -54,7 +55,7 @@ async def run_playwright_action(page, method_name: str, args_str: str):
         # Safely parse arguments using ast.literal_eval
         call_args = ast.literal_eval(f"({args_str})")
     except Exception as e:
-        print(f"[WARN] Failed to parse arguments '{args_str}': {e}")
+        logger.warning(f"Failed to parse arguments '{args_str}': {e}")
         call_args = ()
 
     if not isinstance(call_args, tuple):
@@ -80,9 +81,9 @@ async def run_playwright_action(page, method_name: str, args_str: str):
         try:
             await method_mapping[method_name](*call_args)
         except Exception as e:
-            print(f"[WARN] Error executing page.{method_name} with args {call_args}: {e}")
+            logger.warning(f"Error executing page.{method_name} with args {call_args}: {e}")
     else:
-        print(f"[WARN] Unrecognized method '{method_name}', skipping actual run.")
+        logger.warning(f"Unrecognized method '{method_name}', skipping actual run.")
 
 
 async def run_expect_assertion(page, target_str: str, method_name: str, args_str: str):
@@ -93,14 +94,14 @@ async def run_expect_assertion(page, target_str: str, method_name: str, args_str
         # Safely evaluate the target string to get the Locator object
         target = eval(target_str, {"__builtins__": {}, "page": page})
     except Exception as e:
-        print(f"[WARN] Failed to evaluate target '{target_str}': {e}")
+        logger.warning(f"Failed to evaluate target '{target_str}': {e}")
         raise
 
     try:
         # Safely parse arguments using ast.literal_eval
         call_args = ast.literal_eval(f"({args_str})")
     except Exception as e:
-        print(f"[WARN] Failed to parse arguments '{args_str}': {e}")
+        logger.warning("Failed to parse arguments '{args_str}': {e}")
         call_args = ()
 
     if not isinstance(call_args, tuple):
@@ -119,13 +120,13 @@ async def run_expect_assertion(page, target_str: str, method_name: str, args_str
         try:
             await expect_mapping[method_name]()
         except AssertionError as e:
-            print(f"[WARN] Assertion failed for expect.{method_name} with args {call_args}: {e}")
+            logger.warning(f"Assertion failed for expect.{method_name} with args {call_args}: {e}")
             raise  # Re-raise to notify replay mechanism
         except Exception as e:
-            print(f"[WARN] Error executing expect.{method_name} with args {call_args}: {e}")
+            logger.warning(f"Error executing expect.{method_name} with args {call_args}: {e}")
             raise  # Re-raise to notify replay mechanism
     else:
-        print(f"[WARN] Unrecognized expect method '{method_name}', skipping actual run.")
+        logger.warning(f"Unrecognized expect method '{method_name}', skipping actual run.")
 
 
 async def replay_lines_in_memory(lines, browser):
@@ -149,7 +150,7 @@ async def replay_lines_in_memory(lines, browser):
             try:
                 await run_playwright_action(page, method_name, args_str)
             except Exception as e:
-                print(f"[WARN] Execution error on action '{line_stripped}': {e}")
+                logger.warning(f"Execution error on action '{line_stripped}': {e}")
             continue
 
         # Check for expect assertion lines
@@ -164,7 +165,7 @@ async def replay_lines_in_memory(lines, browser):
                 await context.close()
                 return False
             except Exception as e:
-                print(f"[WARN] Execution error on expect '{line_stripped}': {e}")
+                logger.warning(f"Execution error on expect '{line_stripped}': {e}")
                 await context.close()
                 return False
 
@@ -212,7 +213,7 @@ Return only one line of code. Do not use backticks (```).
         suggestion = response["choices"][0]["message"]["content"].strip()
         return suggestion
     except Exception as e:
-        print(f"[WARN] LLM suggestion error: {e}")
+        logger.warning(f"LLM suggestion error: {e}")
         return 'await expect(page).to_have_url("https://example.com")  # fallback'
 
 
@@ -227,7 +228,7 @@ async def prompt_for_assertion(action_line: str, current_url: str, minified_html
     """
     if use_llm:
         suggestion = get_llm_suggestion(action_line, current_url, minified_html)
-        print(f"\nLLM suggests: {suggestion}")
+        logger.debug(f"\nLLM suggests: {suggestion}")
         user_input = await session.prompt_async("Press ENTER to accept, or type your own assertion: ")
         user_input = user_input.strip()
         if user_input == "":
@@ -243,7 +244,7 @@ async def prompt_for_assertion(action_line: str, current_url: str, minified_html
         if user_input:
             return user_input
         else:
-            print("[WARN] No assertion entered. Skipping insertion.")
+            logger.warning(f"No assertion entered. Skipping insertion.")
             return ""  # Return empty string to indicate no assertion
 
 
@@ -253,7 +254,7 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
     After each action, optionally insert an expect assertion.
     Write the updated content back to the same file after processing.
     """
-    print(f"\n=== Processing {file_path} ===")
+    logger.debug(f"\n=== Processing {file_path} ===")
 
     with open(file_path, "r", encoding="utf-8") as f:
         lines_in_memory = f.readlines()
@@ -271,7 +272,7 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
         m_expect = EXPECT_REGEX.match(line)
 
         if m_action:
-            print(f"\nAction line: {line_stripped}")
+            logger.debug(f"\nAction line: {line_stripped}")
             method_name = m_action.group(2)
             args_str = m_action.group(3)
 
@@ -279,7 +280,7 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
             try:
                 await run_playwright_action(page, method_name, args_str)
             except Exception as e:
-                print(f"[WARN] Real-time run error: {e}")
+                logger.warning(f"Real-time run error: {e}")
 
             if method_name in ["goto", "type", "press"]:
                 i += 1
@@ -295,7 +296,7 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
 
             ans = (await session.prompt_async("Insert an assertion after this action? [y/n/s] ")).strip().lower()
             if ans == "s":
-                print(f"[INFO] Skipping file {file_path} as per user request.")
+                logger.info(f"Skipping file {file_path} as per user request.")
                 break  # Skip the rest of the file
             elif ans == "y":
                 indent = m_action.group(1)
@@ -306,7 +307,7 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
                     if ACTION_REGEX.match(next_line):
                         break  # Next action line found; stop removing
                     if EXPECT_REGEX.match(next_line):
-                        print(f"Removing existing assertion line: {next_line.strip()}")
+                        logger.debug(f"Removing existing assertion line: {next_line.strip()}")
                         del lines_in_memory[j]
                         changed = True
                     else:
@@ -322,24 +323,24 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
                     lines_in_memory.insert(i + 1, new_line)
                     changed = True
 
-                    print("[INFO] Re-running from top to test the new assertion now...")
+                    logger.info(f"Re-running from top to test the new assertion now...")
                     success = await replay_lines_in_memory(lines_in_memory, browser)
                     if not success:
                         print("[ERROR] The newly inserted assertion failed!")
                         keep_ans = (await session.prompt_async("Keep this failing assertion anyway? [y/n] ")).strip().lower()
                         if keep_ans == "n":
                             lines_in_memory.pop(i + 1)
-                            print("[INFO] Assertion removed.")
+                            logger.info("Assertion removed.")
                         else:
-                            print("[INFO] Assertion kept (but it fails).")
+                            logger.info("Assertion kept (but it fails).")
                     else:
-                        print("[INFO] Assertion passed!")
+                        logger.info("Assertion passed!")
                     i += 1  # Move past the inserted assertion
                 else:
-                    print("[INFO] No assertion inserted.")
+                    logger.info("No assertion inserted.")
                     i += 1
             elif ans == "s":
-                print("[INFO] Skipping assertion insertion for this action.")
+                logger.info("Skipping assertion insertion for this action.")
                 i += 1
             else:
                 i += 1
@@ -356,19 +357,19 @@ async def process_file(file_path: str, browser, use_llm: bool, session: PromptSe
         backup = file_path + ".bak"
         try:
             os.rename(file_path, backup)
-            print(f"[INFO] Backup created: {backup}")
+            logger.info(f"Backup created: {backup}")
         except FileExistsError:
-            print(f"[WARN] Backup file already exists: {backup}. Overwriting.")
+            logger.warning(f"Backup file already exists: {backup}. Overwriting.")
             os.remove(backup)
             os.rename(file_path, backup)
-            print(f"[INFO] Backup created: {backup}")
+            logger.info(f"Backup created: {backup}")
 
         # Write the updated content back to the original file
         with open(file_path, "w", encoding="utf-8") as f:
             f.writelines(lines_in_memory)
-        print(f"[INFO] Updated {file_path} with inserted assertions.")
+        logger.info(f"Updated {file_path} with inserted assertions.")
     else:
-        print(f"[INFO] No changes made to {file_path}.")
+        logger.info(f"No changes made to {file_path}.")
 
 
 async def main_async(source_dir, use_llm: bool):
@@ -377,10 +378,10 @@ async def main_async(source_dir, use_llm: bool):
 
         files = find_commands_files(source_dir)
         if not files:
-            print("[INFO] No '_commands.py' files found.")
+            logger.info("No '_commands.py' files found.")
             return
 
-        print(f"[INFO] Found {len(files)} file(s) to process.")
+        logger.info(f"Found {len(files)} file(s) to process.")
 
         # Initialize PromptSession
         session = PromptSession()
@@ -414,11 +415,12 @@ def main():
     use_llm = args.llm
 
     if not os.path.isdir(source_dir):
-        print(f"[ERROR] Not a directory: {source_dir}")
+        logger.error(f"Not a directory: {source_dir}")
         sys.exit(1)
 
     asyncio.run(main_async(source_dir, use_llm))
 
 
+# TODO Main won't run, since this is now a module, in which it uses the logger from the utils package 
 if __name__ == "__main__":
     main()

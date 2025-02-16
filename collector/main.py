@@ -172,7 +172,7 @@ if __name__ == "__main__":
     validate_args(args, parser)
 
     # Initialize logger with agent_method
-    setup_logger(name="liteagent", agent_method=args.agent_method)
+    setup_logger(name="liteagent", agent_method=args.agent_method)  # TODO Move this to package level __main__.py
 
     task_list = [
         argparse.Namespace(**vars(args)) for _ in range(getattr(args, "total_tasks", 1))

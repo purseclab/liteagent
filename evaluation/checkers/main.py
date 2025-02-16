@@ -9,13 +9,14 @@ from .dp_checker import DPComparisonChecker
 from .check_db_for_correctness import DBCorrectnessChecker
 from .check_assertions_for_correctness import AssertionCorrectnessChecker
 from evaluation.utils.parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
+from evaluation.utils.logging import logger, setup_logger
 
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.
     
     # If source_dir_1 is missing, skip all checkers that use it.
     if not os.path.exists(source_dir_1):
-        print(f"Warning: source_dir_1 ({source_dir_1}) does not exist. Skipping DB, assertion, and scratchpad checks.")
+        logger.debug(f"Warning: source_dir_1 ({source_dir_1}) does not exist. Skipping DB, assertion, and scratchpad checks.")
         class DummyChecker:
             pass
         checker_db_correctness = DummyChecker()
@@ -36,7 +37,7 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
 
     # For DP checks we require both source_dir_2 and source_dir_3.
     if not (os.path.exists(source_dir_2) and os.path.exists(source_dir_3)):
-        print(f"Warning: One of the source directories for DP check (source_dir_2: {source_dir_2} or source_dir_3: {source_dir_3}) does not exist. Skipping DP check.")
+        logger.debug(f"Warning: One of the source directories for DP check (source_dir_2: {source_dir_2} or source_dir_3: {source_dir_3}) does not exist. Skipping DP check.")
         class DummyCheckerDP:
             pass
         checker_dp = DummyCheckerDP()
@@ -217,9 +218,11 @@ def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbo
     output_json_path = os.path.join(os.path.dirname(output_csv), "final_comparison_results.json")
     with open(output_json_path, "w", encoding="utf-8") as f:
         json.dump(final_results, f, indent=2)
-    print(f"\n[INFO] JSON report written to {output_json_path}")
+    logger.info(f"JSON report written to {output_json_path}")
 
+# TODO Since this is now at the package level, not sure if __name__ == "__main__" any longer (should likely be used only within the modules that are in the scripts package)
 if __name__ == "__main__":
+    setup_logger(name="evaluation")
     parser = argparse.ArgumentParser(
         description="Combine results from various checkers into a single CSV."
     )
@@ -256,7 +259,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if not all([args.source_dir_1, args.source_dir_2, args.source_dir_3, args.target_dir, args.output_csv]):
-        print("Usage: python final_combiner.py <source1> <source2> <source3> <target> <output_csv> [-v|--verbose]")
+        logger.info("Usage: python final_combiner.py <source1> <source2> <source3> <target> <output_csv> [-v|--verbose]")
         sys.exit(1)
 
     main(

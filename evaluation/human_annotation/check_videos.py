@@ -3,6 +3,7 @@ import os
 import glob
 import subprocess
 import threading
+from evaluation.utils.logging import logger
 
 input_lock = threading.Lock()
 
@@ -25,9 +26,9 @@ def extract_details(item):
                         detail["_detail_type"] = key
                         details_list.append(detail)
                     else:
-                        print(f"Skipping non-dict detail in key '{key}'.")
+                        logger.debug(f"Skipping non-dict detail in key '{key}'.")
             else:
-                print(f"Expected a list for key '{key}', but got {type(value).__name__}. Skipping.")
+                logger.debug(f"Expected a list for key '{key}', but got {type(value).__name__}. Skipping.")
     elif isinstance(details_container, list):
         details_list = details_container
     return details_list
@@ -53,12 +54,12 @@ def process_details_by_group(item):
     
     # Process each group.
     for target_dir, group_details in groups.items():
-        print(f"\nProcessing group for target directory: {target_dir}")
+        logger.debug(f"\nProcessing group for target directory: {target_dir}")
         
         video_pattern = os.path.join(target_dir, "video", "*.mp4")
         video_files = glob.glob(video_pattern)
         if not video_files:
-            print(f"No video found for target directory: {target_dir}. Marking group as no_video_found.")
+            logger.debug(f"No video found for target directory: {target_dir}. Marking group as no_video_found.")
             for detail in group_details:
                 detail["manual_verification"] = "no_video_found"
                 detail["extra_details"] = ""
@@ -66,7 +67,7 @@ def process_details_by_group(item):
             continue
         
         video_file = video_files[0]
-        print(f"Playing video for group (target directory: {target_dir}): {video_file}")
+        logger.debug(f"Playing video for group (target directory: {target_dir}): {video_file}")
         subprocess.run(
             ["vlc", video_file],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -132,7 +133,7 @@ def main():
         data = json.load(f)
 
     for i, item in enumerate(data):
-        print(f"\n=== Processing Item #{i} ===")
+        logger.debug(f"\n=== Processing Item #{i} ===")
         correct_count, incorrect_count = process_details_by_group(item)
         item["manual_verification_result"] = {
             "correct": correct_count,
@@ -143,11 +144,11 @@ def main():
         
         with open(output_json_file, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
-        print(f"Item #{i} done. Aggregated result: correct={correct_count}, incorrect={incorrect_count}")
+        logger.debug(f"Item #{i} done. Aggregated result: correct={correct_count}, incorrect={incorrect_count}")
 
     with open(output_json_file, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    print(f"\nAll items processed. Full results saved to {output_json_file}.")
+    logger.debug(f"\nAll items processed. Full results saved to {output_json_file}.")
 
 if __name__ == "__main__":
     main()

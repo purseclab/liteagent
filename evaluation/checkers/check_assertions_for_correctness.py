@@ -2,7 +2,6 @@ import os
 import concurrent.futures
 import argparse
 import subprocess
-import csv
 import json
 import concurrent.futures
 from .abstract_comparison_checker import AbstractComparisonChecker
@@ -15,6 +14,7 @@ from evaluation.utils.file_utils import (
 )
 from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
 from evaluation.consts import *
+from evaluation.utils.logging import logger
 
 class AssertionCorrectnessChecker(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
@@ -123,9 +123,9 @@ class AssertionCorrectnessChecker(AbstractComparisonChecker):
 
             with open(results_json_path, "w", encoding="utf-8") as jsonfile:
                 json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)
-            print(f"\n[INFO] JSON report written to {results_json_path}")
+            logger.info(f"JSON report written to {results_json_path}")
         except Exception as e:
-            print(f"[ERROR] Failed to write JSON file {results_json_path}: {e}")
+            logger.error(f"Failed to write JSON file {results_json_path}: {e}")
 
     def run(self):
         """

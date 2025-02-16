@@ -16,6 +16,7 @@ from evaluation.utils.file_utils import (
 from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
 from evaluation.utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from evaluation.consts import *
+from evaluation.utils.logging import logger
 
 class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
@@ -39,7 +40,7 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
                     if clean_line:
                         lines.append(clean_line)
         except Exception as e:
-            print(f"[ERROR] Failed to read scratchpad file {file_path}: {e}")
+            logger.error(f"Failed to read scratchpad file {file_path}: {e}")
         return lines
 
     def compare_scratchpad(self, source_file: str, target_file: str) -> bool:
@@ -54,7 +55,7 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
             with open(target_file, "r", encoding="utf-8") as f:
                 target_text = f.read()
         except Exception as e:
-            print(f"[ERROR] Failed to read scratchpad file {target_file}: {e}")
+            logger.error(f"Failed to read scratchpad file {target_file}: {e}")
             return False
 
         for line in src_lines:
@@ -79,9 +80,9 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
 
             with open(results_json_path, "w", encoding="utf-8") as jsonfile:
                 json.dump(data_to_dump, jsonfile, ensure_ascii=False, indent=2)
-            print(f"\n[INFO] JSON report written to {results_json_path}")
+            logger.info(f"JSON report written to {results_json_path}")
         except Exception as e:
-            print(f"[ERROR] Failed to write JSON file {results_json_path}: {e}")
+            logger.error(f"Failed to write JSON file {results_json_path}: {e}")
 
     # TODO This relies on subdir path names, which may be an issue when the directory name has to be shortened
     def compare_single_target_subdir(

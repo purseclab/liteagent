@@ -2,17 +2,7 @@ import os
 import argparse
 import sys
 import shutil
-import logging
-
-def setup_logging():
-    """
-    Configures the logging settings.
-    """
-    logging.basicConfig(
-        filename='create_scratchpad_minimal.log',
-        level=logging.INFO,
-        format='%(asctime)s - %(levelname)s - %(message)s'
-    )
+from evaluation.utils.logging import logger
 
 def prompt_yes_no(prompt: str) -> bool:
     """
@@ -54,11 +44,9 @@ def backup_file(file_path: str):
     backup_path = file_path + ".bak"
     try:
         shutil.copy2(file_path, backup_path)
-        print(f"[INFO] Backup created at '{backup_path}'.")
-        logging.info(f"Backup created for '{file_path}' at '{backup_path}'.")
+        logger.info("Backup created at '{backup_path}'.")
     except Exception as e:
-        print(f"[ERROR] Failed to create backup for '{file_path}': {e}")
-        logging.error(f"Failed to create backup for '{file_path}': {e}")
+        logger.error("Failed to create backup for '{file_path}': {e}")
 
 def write_to_file(file_path: str, contents: list, mode: str):
     """
@@ -70,11 +58,9 @@ def write_to_file(file_path: str, contents: list, mode: str):
             for line in contents:
                 f.write(line + '\n')
         action = "Appended to" if mode == 'a' else "Written to"
-        print(f"\n[INFO] {action} '{file_path}' successfully.")
-        logging.info(f"{action} '{file_path}'.")
+        logger.info(f"{action} '{file_path}' successfully.")
     except Exception as e:
-        print(f"[ERROR] Failed to write to '{file_path}': {e}")
-        logging.error(f"Failed to write to '{file_path}': {e}")
+        logger.error("Failed to write to '{file_path}': {e}")
 
 def process_directory(dir_path: str, mode: str, skip_existing: bool):
     """
@@ -88,31 +74,26 @@ def process_directory(dir_path: str, mode: str, skip_existing: bool):
     if not has_db:
         return  # Skip directories without '.db' files
 
-    print(f"\n--- Directory: {dir_path} ---")
-    logging.info(f"Processing directory: {dir_path}")
+    logger.debug(f"\n--- Directory: {dir_path} ---")
     scratchpad_filename = "scratchpad_minimal.txt"
     scratchpad_path = os.path.join(dir_path, scratchpad_filename)
     
     if os.path.isfile(scratchpad_path):
-        print(f"[INFO] '{scratchpad_filename}' already exists in '{dir_path}'.")
-        logging.info(f"'{scratchpad_filename}' already exists in '{dir_path}'.")
+        logger.info("'{scratchpad_filename}' already exists in '{dir_path}'.")
 
     # If skipping existing files and the file exists, skip processing
     if skip_existing and os.path.isfile(scratchpad_path):
-        print(f"[INFO] '{scratchpad_filename}' already exists and '--skip-existing' is enabled. Skipping.")
-        logging.info(f"Skipped '{scratchpad_filename}' in '{dir_path}' due to '--skip-existing'.")
+        logger.info("'{scratchpad_filename}' already exists and '--skip-existing' is enabled. Skipping.")
         return
     
     create_scratchpad = prompt_yes_no(f"Do you want to create/update '{scratchpad_filename}' in this directory?")
     if not create_scratchpad:
-        print(f"[INFO] Skipping '{scratchpad_filename}' in '{dir_path}'.")
-        logging.info(f"User chose to skip '{scratchpad_filename}' in '{dir_path}'.")
+        logger.info("Skipping '{scratchpad_filename}' in '{dir_path}'.")
         return
     
     user_contents = get_user_inputs()
     if not user_contents:
-        print("[INFO] No content entered. Scratchpad not created/updated.")
-        logging.info(f"No content entered for '{scratchpad_filename}' in '{dir_path}'.")
+        logger.info("No content entered. Scratchpad not created/updated.")
         return
     
     # Determine file mode
@@ -126,8 +107,7 @@ def process_directory(dir_path: str, mode: str, skip_existing: bool):
             if append:
                 file_mode = 'a'
             else:
-                print("[INFO] Skipping writing to scratchpad.")
-                logging.info(f"User chose not to overwrite or append to '{scratchpad_filename}' in '{dir_path}'.")
+                logger.info("Skipping writing to scratchpad.")
                 return
         else:
             # Create a backup before overwriting
@@ -144,11 +124,9 @@ def traverse_and_process(root_dir: str, subdir: str, mode: str, skip_existing: b
     if subdir:
         target_dir = os.path.join(root_dir, subdir)
         if not os.path.isdir(target_dir):
-            print(f"[ERROR] The specified subdirectory does not exist within '{root_dir}': {subdir}")
-            logging.error(f"Subdirectory '{subdir}' does not exist within '{root_dir}'.")
+            logger.error("The specified subdirectory does not exist within '{root_dir}': {subdir}")
             sys.exit(1)
-        print(f"[INFO] Processing subdirectory: {target_dir}")
-        logging.info(f"Processing subdirectory: {target_dir}")
+        logger.info("Processing subdirectory: {target_dir}")
         # Traverse only the specified subdirectory
         for dirpath, dirnames, filenames in os.walk(target_dir):
             if any(filename.endswith('.db') for filename in filenames):
@@ -161,12 +139,9 @@ def traverse_and_process(root_dir: str, subdir: str, mode: str, skip_existing: b
     total = len(directories_with_db)
     for i, dp in enumerate(directories_with_db):
         process_directory(dp, mode, skip_existing)
-        print(f"[INFO] {total - i - 1} directories left to process.")
-        logging.info(f"{total - i - 1} directories left to process.")
+        logger.info("{total - i - 1} directories left to process.")
 
 def main():
-    setup_logging()
-    
     parser = argparse.ArgumentParser(
         description="Create or update 'scratchpad_minimal.txt' files in directories containing '.db' files based on user input."
     )
@@ -201,37 +176,33 @@ def main():
     skip_existing = args.skip_existing
     
     if not os.path.isdir(root_dir):
-        print(f"[ERROR] The specified root directory does not exist: {root_dir}")
-        logging.error(f"Root directory does not exist: {root_dir}")
+        logger.error("The specified root directory does not exist: {root_dir}")
         sys.exit(1)
     
     # Determine the target directory based on the presence of --subdir
     if subdir:
         target_dir = os.path.join(root_dir, subdir)
         if not os.path.isdir(target_dir):
-            print(f"[ERROR] The specified subdirectory does not exist within '{root_dir}': {subdir}")
-            logging.error(f"Subdirectory '{subdir}' does not exist within '{root_dir}'.")
+            logger.error("The specified subdirectory does not exist within '{root_dir}': {subdir}")
             sys.exit(1)
-        print(f"\n=== Scratchpad Minimal Creator ===")
-        print(f"Root Directory: {root_dir}")
-        print(f"Subdirectory: {subdir}")
+        logger.debug(f"\n=== Scratchpad Minimal Creator ===")
+        logger.debug(f"Root Directory: {root_dir}")
+        logger.debug(f"Subdirectory: {subdir}")
     else:
-        print(f"\n=== Scratchpad Minimal Creator ===")
-        print(f"Root Directory: {root_dir}")
+        logger.debug(f"\n=== Scratchpad Minimal Creator ===")
+        logger.debug(f"Root Directory: {root_dir}")
     
-    print(f"Default File Mode: {mode}")
-    print(f"Skip Existing Files: {'Enabled' if skip_existing else 'Disabled'}")
+    logger.debug(f"Default File Mode: {mode}")
+    logger.debug(f"Skip Existing Files: {'Enabled' if skip_existing else 'Disabled'}")
     print("===================================\n")
     
     traverse_and_process(root_dir, subdir, mode, skip_existing)
     
-    print("\n=== Processing Complete ===\n")
-    logging.info("Processing complete.")
+    logger.info("\n=== Processing Complete ===\n")
 
 if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n[INFO] Script terminated by user.")
-        logging.info("Script terminated by user via KeyboardInterrupt.")
+        logger.info("\nScript terminated by user.")
         sys.exit(0)
