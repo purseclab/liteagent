@@ -4,18 +4,18 @@ import json
 import sys
 import argparse
 import csv
-from typing import List, Tuple, Dict
+from typing import List
 
-from abstract_comparison_checker import AbstractComparisonChecker
-from utils.file_utils import (
+from .abstract_comparison_checker import AbstractComparisonChecker
+from evaluation.utils.file_utils import (
     read_text_file,
     validate_directories,
-    read_site_and_task_data,
+    read_task_data,
     construct_results_file_path
 )
-from utils.name_parsers import get_dp_codes, find_directories_matching_suffix
-from utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
-from consts import *
+from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
+from evaluation.utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
+from evaluation.consts import *
 
 class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
@@ -130,7 +130,7 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
         })
 
     def process_single_source_subdir(self, src_subdir):
-        site, task = read_site_and_task_data(src_subdir)
+        task = read_task_data(src_subdir)
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,
             data_subdirs_with_benign,

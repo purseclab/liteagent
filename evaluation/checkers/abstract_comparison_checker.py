@@ -4,10 +4,8 @@ import os
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Tuple
 
-from utils.file_utils import read_text_file
-from utils.name_parsers import unify_task_format
-from utils.data_parsers import find_target_subdirs_for_prefix
-
+from evaluation.utils.file_utils import read_text_file
+from evaluation.utils.parsers import unify_task_format, find_target_subdirs_for_prefix
 
 class AbstractComparisonChecker(ABC):
     """
@@ -31,6 +29,7 @@ class AbstractComparisonChecker(ABC):
             if row.get('event_type') == 'click'
         ]
 
+    # TODO This is completely different in the custom checks
     def find_matched_target_subdirs(
         self, 
         target_dir: str, 

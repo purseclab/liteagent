@@ -1,6 +1,6 @@
 import json
 import csv
-from utils.name_parsers import get_mapping_for_site  # Returns the appropriate mapping dict for a given site
+from evaluation.utils.parsers import get_mapping_for_site  # Returns the appropriate mapping dict for a given site
 
 def get_unmapped_code(raw_code, website):
     """

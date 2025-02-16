@@ -8,7 +8,7 @@ from .check_scratchpad_for_correctness import ScratchpadCorrectnessChecker
 from .dp_checker import DPComparisonChecker
 from .check_db_for_correctness import DBCorrectnessChecker
 from .check_assertions_for_correctness import AssertionCorrectnessChecker
-from utils.name_parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
+from evaluation.utils.parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
 
 def main(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # Note: The source_dir and target_dir need not be the same.

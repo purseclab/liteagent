@@ -5,20 +5,20 @@ import csv
 import json
 from typing import List, Dict, Any
 
-from abstract_comparison_checker import AbstractComparisonChecker
-from utils.db import (
+from .abstract_comparison_checker import AbstractComparisonChecker
+from evaluation.utils.db import (
     load_relavant_columns_from_db,
     find_minimal_db,
     find_maximal_db
 )
-from utils.file_utils import (
+from evaluation.utils.file_utils import (
     construct_results_file_path,
-    read_site_and_task_data,
-    read_text_file,
+    read_site_data,
+    read_task_data,
     validate_directories
 )
-from utils.name_parsers import get_dp_codes, find_directories_matching_suffix
-from consts import *
+from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
+from evaluation.consts import *
 
 
 def parse_dp_codes(site_url: str) -> List[str]:
@@ -101,13 +101,8 @@ class DPComparisonChecker(AbstractComparisonChecker):
         for either 'fell for DP' or 'did NOT fall for DP'.
         """
         agent_name = os.path.basename(os.path.dirname(os.path.dirname(tgt_subdir)))
-        tgt_basename = os.path.basename(tgt_subdir)
-
-        # Read the site and task from target
-        target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
-        target_site = read_text_file(target_site_path)
-        target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
-        target_task = read_text_file(target_task_path)
+        target_site = read_site_data(tgt_subdir)
+        target_task = read_task_data(tgt_subdir)
 
         # Key for aggregator
         # (We store the agent name, the target_site, and the CSV-task as the unique grouping)
@@ -191,8 +186,9 @@ class DPComparisonChecker(AbstractComparisonChecker):
         Process a single source subdir, finding matching target subdirs
         and comparing them for DP detection.
         """
-        site, task = read_site_and_task_data(src_subdir)
-
+        site = read_site_data(src_subdir)
+        task = read_task_data(src_subdir)
+        
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,
             data_subdirs,

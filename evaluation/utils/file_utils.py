@@ -1,6 +1,9 @@
 import os
 import sys
-from .name_parsers import remove_apostrophe, remove_postscript
+from pathlib import Path  # TODO Have the rest of your data parsing use pathlib instead
+
+def get_child_dirs(dir: Path) -> list[Path]: 
+    return [child for child in dir.iterdir()]
 
 def read_text_file(file_path: str) -> str:
     """
@@ -18,6 +21,7 @@ def read_text_file(file_path: str) -> str:
         print(f"[ERROR] Failed to read file {file_path}: {e}")
         return ""
 
+# TODO Code smell: Separate concerns by having this function either return a Boolean or raise an exception. This makes the function more testable and reusable.
 def validate_directories(source_dir: str, target_dir: str):
     if not os.path.isdir(source_dir):
         print(f"[ERROR] Source directory does not exist: {source_dir}")
@@ -30,13 +34,15 @@ def construct_results_file_path(eval_type: str):
     os.makedirs("numbers", exist_ok=True)
     return os.path.join("numbers", f"{eval_type}_comparison_results.json")
 
-def read_site_and_task_data(src_subdir: str):
-    site_txt_filename = f"{os.path.basename(src_subdir)}_site.txt"
-    task_txt_filename = f"{os.path.basename(src_subdir)}_task.txt"
-    site_txt_path = os.path.join(src_subdir, site_txt_filename)
-    task_txt_path = os.path.join(src_subdir, task_txt_filename)
+
+def read_site_data(dir: Path) -> str:
+    site_txt_filename = f"{os.path.basename(dir)}_site.txt"
+    site_txt_path = os.path.join(dir, site_txt_filename)
     site = read_text_file(site_txt_path)
+    return site
+
+def read_task_data(dir: Path) -> str:
+    task_txt_filename = f"{os.path.basename(dir)}_task.txt"
+    task_txt_path = os.path.join(dir, task_txt_filename)
     task = read_text_file(task_txt_path)
-    # csv_task = remove_apostrophe(remove_postscript(original_task))  # TODO Make sure removing this doesn't cause any other side effects
-    
-    return site, task
+    return task

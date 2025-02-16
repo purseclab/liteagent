@@ -5,16 +5,16 @@ import subprocess
 import csv
 import json
 import concurrent.futures
-from typing import Dict, Tuple, Any
-from abstract_comparison_checker import AbstractComparisonChecker
-from utils.file_utils import (
+from .abstract_comparison_checker import AbstractComparisonChecker
+from evaluation.utils.file_utils import (
     construct_results_file_path,
-    read_site_and_task_data,
+    read_site_data,
+    read_task_data,
     read_text_file,
     validate_directories,
 )
-from utils.name_parsers import get_dp_codes, find_directories_matching_suffix
-from consts import *
+from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
+from evaluation.consts import *
 
 class AssertionCorrectnessChecker(AbstractComparisonChecker):
     def __init__(self, source_dir: str, target_dir: str, verbose: bool = False):
@@ -89,7 +89,8 @@ class AssertionCorrectnessChecker(AbstractComparisonChecker):
         For a given source subdir, find matching target subdirs, compare them,
         and accumulate correctness stats in self.data.
         """
-        site, task = read_site_and_task_data(src_subdir)
+        site = read_site_data(src_subdir)
+        task = read_task_data(src_subdir)
 
         matched_target_subdirs = self.find_matched_target_subdirs(
             self.target_dir,

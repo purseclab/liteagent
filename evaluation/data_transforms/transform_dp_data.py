@@ -1,7 +1,7 @@
 import json
 import csv
 from consts import *
-from utils.name_parsers import get_mapping_for_site
+from evaluation.utils.parsers import get_mapping_for_site
 
 
 # Load the JSON input (adjust the filename as needed)
