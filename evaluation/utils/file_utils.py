@@ -22,7 +22,6 @@ def construct_results_file_path(eval_type: str):
     os.makedirs("numbers", exist_ok=True)
     return os.path.join("numbers", f"{eval_type}_comparison_results.json")
 
-
 def read_site_data(dir: Path) -> str:
     site_txt_filename = f"{os.path.basename(dir)}_site.txt"
     site_txt_path = os.path.join(dir, site_txt_filename)

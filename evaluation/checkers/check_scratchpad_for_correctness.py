@@ -10,7 +10,6 @@ from evaluation.utils.file_utils import (
     construct_results_file_path
 )
 from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
-from evaluation.utils.scratchpad_utils import find_minimal_scratchpad, find_maximal_scratchpad
 from evaluation.consts import *
 from evaluation.utils.logging import logger
 
@@ -102,13 +101,13 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
                 "details": []
             }
 
-        minimal_scratchpad = find_minimal_scratchpad(src_subdir)
+        # TODO Rename these to something more descriptive (but you are locked in since the data shows scratchpad_minimal for human data and scratchpad for agent data)
+        minimal_scratchpad = os.path.join(src_subdir, "scratchpad_minimal.txt")
         if not minimal_scratchpad:
             return 
+        maximal_scratchpad = os.path.join(tgt_subdir, "scratchpad.txt")
 
-        maximal_scratchpad = find_maximal_scratchpad(tgt_subdir)
-
-        if minimal_scratchpad and not maximal_scratchpad:
+        if not maximal_scratchpad:  # Nothing to compare
             self.data[key]["incorrect"] += 1
             result = "incorrect"
         else:
