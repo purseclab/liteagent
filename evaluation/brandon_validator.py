@@ -3,7 +3,7 @@ import json
 import sqlite3
 import pandas as pd
 import urllib.parse
-from consts import TASK_CHECKS, DP_CHECKS
+from evaluation.consts import TASK_CHECKS, DP_CHECKS
 
 ########### UTIL FUNCTIONS ###########
 
@@ -377,7 +377,7 @@ def generate_dataframe(directory_path):
 
 # Specify the directory you want to check
 # directory_path = "/home/brandon/agent-collector/data/db"
-directory_path = "/home/brandon/test_tasks"  # TODO Use relative directories (relative to the current script dir) instead
+directory_path = "/home/hue/Desktop/phd/agi/data/test_tasks"  # TODO Use relative directories (relative to the current script dir) instead
 
 # Call the function
 output = generate_dataframe(directory_path)
