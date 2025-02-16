@@ -287,9 +287,6 @@ def parse_args():
 
 def main():
     args = parse_args()
-    validate_directories(args.fell_source_dir, args.target_dir)
-    validate_directories(args.did_not_fall_source_dir, args.target_dir)
-
     checker = DPComparisonChecker(
         fell_source_dir=args.fell_source_dir,
         did_not_fall_source_dir=args.did_not_fall_source_dir,
