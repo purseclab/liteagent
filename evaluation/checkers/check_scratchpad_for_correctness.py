@@ -10,7 +10,7 @@ from evaluation.utils.file_utils import (
     construct_results_file_path
 )
 from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
-from evaluation.consts import *
+from evaluation.consts import data_subdirs_with_benign
 from evaluation.utils.logging import logger
 
 class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
