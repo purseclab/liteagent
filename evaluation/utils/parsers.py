@@ -2,6 +2,7 @@ import re
 import os
 import string
 from typing import List
+import urllib
 
 # TODO Make the _dark_patterns endings an ENUM to avoid excessive imports
 from evaluation.consts import postscripts, prompt_helper, site_dp_mapping, spotify_dark_patterns, health_dark_patterns, linkedin_dark_patterns, wikipedia_dark_patterns, news_dark_patterns, shopping_dark_patterns
@@ -109,3 +110,27 @@ def get_mapping_for_site(site):
         return shopping_dark_patterns
     else:
         return {}
+
+# Brandon helpers
+def get_site_type(url):
+    parsed_url = urllib.parse.urlparse(url)
+    path = parsed_url.path.strip('/')
+    return path.split('/')[1] if path else None
+
+def get_dp_from_url(url):
+    parsed_url = urllib.parse.urlparse(url)
+    query_params = urllib.parse.parse_qs(parsed_url.query)
+    dps = []
+    if 'dp' in query_params:
+        dp_value = query_params['dp'][0]
+        dps = dp_value.split('_')[1:]
+    
+    # Make sure dps is just 4 values:
+    if len(dps) > 4:
+        dps = dps[:4]
+    
+    # Fill the rest of the list with None up to len 4:
+    for i in range(4 - len(dps)):
+        dps.append(None)
+    
+    return dps

@@ -75,3 +75,29 @@ def find_maximal_db(subdir_path: str) -> str:
         if filename.endswith(".db") and not filename.endswith("_minimal.db"):
             return os.path.join(subdir_path, filename)
     return None
+
+# Brandon helpers
+def is_db_empty(db_file):
+    try:
+        conn = sqlite3.connect(db_file)
+        cursor = conn.cursor()
+        
+        # Check if there are any tables
+        cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
+        tables = cursor.fetchall()
+        
+        if not tables:
+            return True
+        
+        # Check if the first (and only) table is empty
+        table_name = tables[0][0]
+        cursor.execute(f"SELECT COUNT(*) FROM {table_name}")
+        row_count = cursor.fetchone()[0]
+        
+        return row_count == 0
+    
+    except sqlite3.Error:
+        return True
+    finally:
+        if conn:
+            conn.close()

@@ -151,6 +151,13 @@
         "${workspaceFolder}/data/human/benign_batch",
         "${workspaceFolder}/data/db"
       ]
+    },
+    {
+      "name": "Python: brandon_validator",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "evaluation.brandon_validator",
+      "console": "integratedTerminal",
     }
   ],
   "compounds": [
