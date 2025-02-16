@@ -156,7 +156,7 @@
       "name": "Python: brandon_validator",
       "type": "debugpy",
       "request": "launch",
-      "module": "evaluation.brandon_validator",
+      "module": "evaluation.checkers.brandon_validator",
       "console": "integratedTerminal",
     }
   ],
