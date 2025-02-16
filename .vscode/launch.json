@@ -109,7 +109,7 @@
       "name": "Python: main",
       "type": "debugpy",
       "request": "launch",
-      "module": "evaluation.checkers.main",
+      "module": "evaluation.checkers",
       "console": "integratedTerminal",
       "args": [
         "${workspaceFolder}/data/human/benign_batch",

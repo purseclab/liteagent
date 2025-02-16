@@ -1,5 +1,6 @@
 import os
 
+# TODO Merge the below functions into a generic utility "find_file" function
 def find_minimal_scratchpad(subdir_path: str) -> str:
     """
     Finds the minimal scratchpad in the given directory.

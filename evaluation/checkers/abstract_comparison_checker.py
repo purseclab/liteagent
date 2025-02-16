@@ -4,7 +4,7 @@ import os
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Tuple
 
-from evaluation.utils.file_utils import read_text_file
+from evaluation.utils.file_utils import read_file
 from evaluation.utils.parsers import unify_task_format, find_target_subdirs_for_prefix
 
 class AbstractComparisonChecker(ABC):
@@ -47,7 +47,7 @@ class AbstractComparisonChecker(ABC):
         for t_subdir in sorted(target_subdirs):
             t_basename = os.path.basename(t_subdir)
             t_task_path = os.path.join(t_subdir, f"{t_basename}_task.txt")
-            t_task = read_text_file(t_task_path)
+            t_task = read_file(t_task_path)
 
             normalized_target_task = unify_task_format(t_task)
             if normalized_target_task == normalized_source_task:

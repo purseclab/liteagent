@@ -15,7 +15,6 @@ from evaluation.utils.file_utils import (
     construct_results_file_path,
     read_site_data,
     read_task_data,
-    validate_directories
 )
 from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
 from evaluation.consts import *

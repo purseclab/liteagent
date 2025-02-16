@@ -9,7 +9,7 @@ from .dp_checker import DPComparisonChecker
 from .check_db_for_correctness import DBCorrectnessChecker
 from .check_assertions_for_correctness import AssertionCorrectnessChecker
 from evaluation.utils.parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
-from evaluation.utils.logging import logger, setup_logger
+from evaluation.utils.logging import logger
 
 def combine_results(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
     # If source_dir_1 is missing, skip all checkers that use it.

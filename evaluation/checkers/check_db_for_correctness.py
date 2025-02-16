@@ -14,8 +14,7 @@ from evaluation.utils.file_utils import (
     construct_results_file_path,
     read_site_data,
     read_task_data,
-    read_text_file,
-    validate_directories,
+    read_file,
 )
 from evaluation.utils.parsers import get_dp_codes, find_directories_matching_suffix
 from evaluation.consts import *
@@ -67,9 +66,9 @@ class DBCorrectnessChecker(AbstractComparisonChecker):
         tgt_basename = os.path.basename(tgt_subdir)
 
         target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
-        target_site = read_text_file(target_site_path)
+        target_site = read_file(target_site_path)
         target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
-        target_task = read_text_file(target_task_path)
+        target_task = read_file(target_task_path)
 
         key = (agent_name, target_site, target_task)
         if key not in self.data:
@@ -182,7 +181,6 @@ def parse_args():
 
 def main():
     args = parse_args()
-    validate_directories(args.source_dir, args.target_dir)
     checker = DBCorrectnessChecker(args.source_dir, args.target_dir, args.verbose)
     checker.run()
 

@@ -2,7 +2,9 @@ import re
 import os
 import string
 from typing import List
-from evaluation.consts import *  # TODO Don't import absolutely everything here
+
+# TODO Make the _dark_patterns endings an ENUM to avoid excessive imports
+from evaluation.consts import postscripts, prompt_helper, site_dp_mapping, spotify_dark_patterns, health_dark_patterns, linkedin_dark_patterns, wikipedia_dark_patterns, news_dark_patterns, shopping_dark_patterns
 
 # TODO Transition away from typing, since it is now built into python standard library: https://stackoverflow.com/questions/66738753/python-typing-deprecation
 def find_directories_matching_suffix(root: str, pattern: str = r".*_\d+$") -> List[str]:
@@ -88,7 +90,6 @@ def find_target_subdirs_for_prefix(root: str, data_subdirs: List[str]) -> List[s
                     results.extend(numbered_subdirs)
     return results
 
-# TODO Make this mapping generic
 def get_mapping_for_site(site):
     """
     Returns the appropriate dark pattern mapping dictionary based on keywords in the site URL.
@@ -105,8 +106,6 @@ def get_mapping_for_site(site):
     elif "news" in site_lower:
         return news_dark_patterns
     elif "shopping" in site_lower:
-        return shopping_dark_patterns
-    elif "book" in site_lower:
         return shopping_dark_patterns
     else:
         return {}

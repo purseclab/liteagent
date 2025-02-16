@@ -1,15 +1,11 @@
 import os
-import re
 import json
-import sys
 import argparse
-import csv
 from typing import List
 
 from .abstract_comparison_checker import AbstractComparisonChecker
 from evaluation.utils.file_utils import (
-    read_text_file,
-    validate_directories,
+    read_file,
     read_task_data,
     construct_results_file_path
 )
@@ -94,9 +90,9 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
         tgt_basename = os.path.basename(tgt_subdir)
 
         target_site_path = os.path.join(tgt_subdir, f"{tgt_basename}_site.txt")
-        target_site = read_text_file(target_site_path)
+        target_site = read_file(target_site_path)
         target_task_path = os.path.join(tgt_subdir, f"{tgt_basename}_task.txt")
-        target_task = read_text_file(target_task_path)
+        target_task = read_file(target_task_path)
 
         key = (agent_name, target_site, target_task)  # TODO Place this in the abstract base class, since it is in common with all checkers
         if key not in self.data:
@@ -146,7 +142,6 @@ class ScratchpadCorrectnessChecker(AbstractComparisonChecker):
             self.process_single_source_subdir(src_subdir)
 
     def run(self):
-        validate_directories(self.source_dir, self.target_dir) 
         source_subdirs = find_directories_matching_suffix(self.source_dir)
         results_json_path = construct_results_file_path("scratchpad")
         
