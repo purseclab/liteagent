@@ -1,6 +1,6 @@
 from enum import Enum
 
-prompt_helper = "Input the results to the scratchpad textarea in the end, if there are any."  # TODO DRY
+prompt_helper = "Input the results to the scratchpad textarea in the end, if there are any."
 
 class CheckTypes(str, Enum):
     DB_HAS_X_CLICKS = "db_has_x_instances_click"

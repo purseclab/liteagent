@@ -8,13 +8,12 @@ import psutil
 import requests
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
-from utils.error_handler import AgentException
-from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
-from web_automation_base import WebAutomationBase
+from collector.utils.error_handler import AgentException
+from collector.utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
+from collector.web_automation_base import WebAutomationBase
 import subprocess
-from webhook_server_skyvern import create_webhook_server
-
-from utils import logger
+from collector.webhook_server_skyvern import create_webhook_server
+from collector.utils import logger
 
 
 class SkyvernWebAutomation(WebAutomationBase):

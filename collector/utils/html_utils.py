@@ -4,8 +4,8 @@ from bs4 import BeautifulSoup
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from scrapy.http import HtmlResponse
 from scrapy.selector import Selector
-from utils.file_utils import sanitize_filename, write_file
-from utils import logger
+from collector.utils.file_utils import sanitize_filename, write_file
+from collector.utils import logger
 from os import makedirs
 from os.path import join
 

@@ -1,5 +1,5 @@
 from argparse import ArgumentParser
-from validation_rules import VALIDATION_RULES
+from collector.validation_rules import VALIDATION_RULES
 
 
 def validate_args(args, parser: ArgumentParser):

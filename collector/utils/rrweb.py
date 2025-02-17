@@ -6,7 +6,7 @@ from typing import Any, Dict, List
 from playwright.async_api import Page
 
 from . import logger
-from utils.file_utils import write_file
+from collector.utils.file_utils import write_file
 
 
 async def save_rrweb_events_to_file(

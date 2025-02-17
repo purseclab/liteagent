@@ -1,10 +1,10 @@
-from web_automation_base import WebAutomationBase
-from web_automation_human import WebAutomationHuman
-from web_automation_multion import MultiOnExtensionWebAutomation
-from web_automation_dobrowser import DoBrowserExtensionWebAutomation
-from web_automation_skyvern import SkyvernWebAutomation
-from web_automation_webarena import WebArenaWebAutomation
-from web_automation_visualwebarena import VisualWebArenaWebAutomation
+from collector.web_automation_base import WebAutomationBase
+from collector.web_automation_human import WebAutomationHuman
+from collector.web_automation_multion import MultiOnExtensionWebAutomation
+from collector.web_automation_dobrowser import DoBrowserExtensionWebAutomation
+from collector.web_automation_skyvern import SkyvernWebAutomation
+from collector.web_automation_webarena import WebArenaWebAutomation
+from collector.web_automation_visualwebarena import VisualWebArenaWebAutomation
 
 
 def create_web_automation(args) -> WebAutomationBase:

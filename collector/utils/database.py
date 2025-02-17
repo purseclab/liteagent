@@ -8,8 +8,8 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 
-from utils import logger
-from utils.html_utils import scrape_with_scrapy
+from collector.utils import logger
+from collector.utils.html_utils import scrape_with_scrapy
 
 class ElementInteractionDatabaseManager:
     def __init__(

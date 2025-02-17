@@ -4,18 +4,19 @@ from os.path import basename, dirname, join, realpath
 from typing import List
 from urllib.parse import urlparse
 
-from db_model import create_interaction_event_class
+from collector.db_model import create_interaction_event_class
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
-from utils.database import ElementInteractionDatabaseManager
-from utils.file_utils import get_new_db_path, sanitize, shorten_url, write_file
+from collector.utils.database import ElementInteractionDatabaseManager
+from collector.utils.file_utils import get_new_db_path, sanitize, shorten_url, write_file
 
-from utils import logger
-from utils.recorder import Recorder
+from collector.utils import logger
+from collector.utils.recorder import Recorder
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import sessionmaker
+from evaluation.consts import prompt_helper
 import asyncio
 
 class WebAutomationBase(ABC):
@@ -29,7 +30,7 @@ class WebAutomationBase(ABC):
     ):
         self.original_site = site
         self.script_dir = dirname(realpath(__file__))
-        self.task = task + " Input the results to the scratchpad textarea in the end, if there are any."
+        self.task = f"{task} {prompt_helper}"
         self.sanitized_task = sanitize(task)
         self.agent_method = agent_method
 

@@ -3,7 +3,7 @@ import os
 from os.path import exists, join
 
 from playwright.async_api import Browser, BrowserContext
-from utils.file_utils import sanitize_filename
+from collector.utils.file_utils import sanitize_filename
 
 from . import logger
 

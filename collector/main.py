@@ -7,13 +7,13 @@ import os
 import glob
 
 from dotenv import load_dotenv
-from utils.error_handler import stop_flag, timeout_handler
-from utils.logging import setup_logger, print_browser_and_js_logs
-from validate import validate_args
-from web_automation_factory import create_web_automation
+from collector.utils.error_handler import stop_flag, timeout_handler
+from collector.utils.logging import setup_logger, print_browser_and_js_logs
+from collector.validate import validate_args
+from collector.web_automation_factory import create_web_automation
 
-from utils import logger
-from args_parser import build_parser
+from collector.utils import logger
+from collector.args_parser import build_parser
 
 
 async def run_task_with_semaphore(args, semaphore):

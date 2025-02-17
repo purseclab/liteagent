@@ -5,19 +5,15 @@ from os.path import join
 from typing import List
 
 import tempfile
-import utils.consts as consts
+import collector.utils.consts as consts
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
-from scrapy.http import HtmlResponse
-from scrapy.selector import Selector
-from utils.cookies import load_cookies, save_cookies
-from utils.error_handler import AgentException
-from utils.file_utils import sanitize_filename, write_file
-from utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
-from web_automation_base import WebAutomationBase
-
-from utils import logger
-
+from collector.utils.cookies import load_cookies, save_cookies
+from collector.utils.error_handler import AgentException
+from collector.utils.file_utils import sanitize_filename, write_file
+from collector.utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
+from collector.utils import logger
+from collector.web_automation_base import WebAutomationBase
 
 class WebAutomationHuman(WebAutomationBase):
     def __init__(
