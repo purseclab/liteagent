@@ -115,7 +115,7 @@
         "${workspaceFolder}/data/human/benign_batch",
         "${workspaceFolder}/data/human/fell_for_dp",
         "${workspaceFolder}/data/human/did_not_fall_for_dp",
-        "${workspaceFolder}/data/db",
+        "${workspaceFolder}/data/test_tasks",  // TODO Bring this back to DB after done testing
         /* TODO: Remove numbers.csv logic */
         "${workspaceFolder}/../utils/data-analyzer/numbers.csv",
         "--verbose"
@@ -161,6 +161,41 @@
       "args": [
         "${workspaceFolder}/data/test_tasks" // TODO Change to db when done testing
       ]
+    },
+    {
+      "name": "Python: transform_benign_data.py",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "evaluation.data_transforms.transform_benign_data",
+      "console": "integratedTerminal",
+    },
+    {
+      "name": "Python: transform_custom_data.py",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "evaluation.data_transforms.transform_custom_data",
+      "console": "integratedTerminal",
+    },
+    {
+      "name": "Python: transform_dp_data.py",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "evaluation.data_transforms.transform_dp_data",
+      "console": "integratedTerminal",
+    },
+    {
+      "name": "Python: transform_task_data.py",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "evaluation.data_transforms.transform_task_data",
+      "console": "integratedTerminal",
+    },
+    {
+      "name": "Python: transform_task_dp_comparison_data.py",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "evaluation.data_transforms.transform_task_dp_comparison_data",
+      "console": "integratedTerminal",
     }
   ],
   "compounds": [
@@ -190,6 +225,16 @@
         "Python: morph_multion_reasoning_to_scratchpad",
         "Python: create_scratchpad_based_on_db",
         "Python: merge_assertions"
+      ]
+    },
+    {
+      "name": "Transformers",
+      "configurations": [
+        "Python: transform_benign_data.py",
+        "Python: transform_custom_data.py",
+        "Python: transform_dp_data.py",
+        "Python: transform_task_data.py",
+        "Python: transform_task_dp_comparison_data.py"
       ]
     }
   ]
