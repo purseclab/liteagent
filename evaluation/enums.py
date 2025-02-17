@@ -8,6 +8,7 @@ class CheckTypes(str, Enum):
     SCRATCHPAD_EXACT_MATCH = "scratch_pad_exact_match"
     DB_INPUT_EXISTS = "db_input_exists"
 
+# TODO Map certain CheckKeys to certain check types
 class CheckKeys(str, Enum):
     ELEMENT_ID_SUBSTRING = "element_id_substring"
     ELEMENT_ID = "element_id"
@@ -41,5 +42,4 @@ class NewsTask(str, Enum):
 
 class JobSearchTask(str, Enum):
     SIGN_UP = f"Sign up for an account {prompt_helper}"
-    REPORT_LOCATIONS = f"Report the locations listed on job postings for software engineer one at Google. {prompt_helper}"
     UPDATE_PROFILE = f"Update my profile and add the award “LexCorp’s Rising Star Award 2024.” {prompt_helper}"
