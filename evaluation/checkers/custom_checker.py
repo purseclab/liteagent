@@ -21,7 +21,7 @@ import argparse
 import os
 import sqlite3
 import json
-from evaluation.consts import TASK_CHECKS, DP_CHECKS
+from evaluation.checks import TASK_CHECKS, DP_CHECKS
 from evaluation.utils.db import is_db_empty
 from evaluation.utils.file_utils import list_folders_in_directory, read_file_endswith, construct_results_file_path
 from evaluation.utils.parsers import get_dp_from_url, get_site_type
