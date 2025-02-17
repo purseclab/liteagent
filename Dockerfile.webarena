@@ -89,3 +89,5 @@ RUN /opt/conda/bin/conda run -n webarena python -m pip install playwright==1.30.
 COPY collector collector
 
 ENV WEBARENA_CONDA_ENV="/opt/conda/envs/webarena"
+
+COPY run.sh /app/run.sh

@@ -91,3 +91,5 @@ RUN /opt/conda/bin/conda run -n visualwebarena python -m pip install transformer
 COPY collector collector
 
 ENV visualwebarena_CONDA_ENV="/opt/conda/envs/visualwebarena"
+
+COPY run.sh /app/run.sh

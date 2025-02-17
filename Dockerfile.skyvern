@@ -83,3 +83,4 @@ RUN playwright install
 ENV PYTHONPATH="/app:${PYTHONPATH}"
 
 COPY collector /app/collector
+COPY run.sh /app/run.sh
