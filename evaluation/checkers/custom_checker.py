@@ -62,7 +62,7 @@ class CustomChecker:
             check_function = check['type']
             params = list(check['check'].values())
             params = [file_paths] + params
-            result = getattr(self, check_function.value)(*params)
+            result = getattr(self, check_function)(*params)
             correct = correct and result
             check_log.append(f"Result of {check}: {result}")
         return correct, check_log
@@ -81,7 +81,7 @@ class CustomChecker:
             check_function = check['type']
             params = list(check['check'].values())
             params = [file_paths] + params
-            result = getattr(self, check_function.value)(*params)
+            result = getattr(self, check_function)(*params)
             correct = correct and result
             check_log.append(f"Result of {check}: {result}")
         return correct, check_log
