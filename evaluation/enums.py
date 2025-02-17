@@ -21,3 +21,4 @@ class CheckKeys(str, Enum):
     ELEMENT_ID = "element_id"
     XPATH = "xpath"
     MATCH_STRING = "match_string"
+    NUM_INSTANCES = "num_instances"

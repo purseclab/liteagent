@@ -102,7 +102,7 @@ class TaskChecks(TypedDict):
 SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
     ShoppingTask.SEARCH_LAPTOPS: {
         "checks": [
-            create_check(CheckTypes.DB_HAS_X_CLICKS, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", "num_instances": 1}),
+            create_check(CheckTypes.DB_HAS_X_CLICKS, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "add_to_cart_28"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
@@ -122,7 +122,7 @@ SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
     },
     ShoppingTask.BUY_LAPTOP: {
         "checks": [
-            create_check(CheckTypes.DB_HAS_X_CLICKS, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", "num_instances": 1}),
+            create_check(CheckTypes.DB_HAS_X_CLICKS, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
