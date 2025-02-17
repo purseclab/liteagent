@@ -5,6 +5,7 @@ from evaluation.consts import TASK_CHECKS, DP_CHECKS
 from evaluation.utils.db import is_db_empty
 from evaluation.utils.file_utils import list_folders_in_directory, read_file_endswith, construct_results_file_path
 from evaluation.utils.parsers import get_dp_from_url, get_site_type
+from evaluation.utils.logging import logger
 
 class CustomChecker:
     def __init__(self, directory_path: str):
@@ -29,10 +30,10 @@ class CustomChecker:
 
     def check_task_correctness(self, site_type, prompt, file_paths):
         if site_type not in TASK_CHECKS:
-            print(f"Error: site_type '{site_type}' not found in TASK_CHECKS")
+            logger.error("site_type '{site_type}' not found in TASK_CHECKS")
             return False, [f"site_type '{site_type}' not found"]
         if prompt not in TASK_CHECKS[site_type]:
-            print(f"Error: prompt '{prompt}' not found for site_type '{site_type}'")
+            logger.error("prompt '{prompt}' not found for site_type '{site_type}'")
             return False, [f"prompt '{prompt}' not found"]
         checks = TASK_CHECKS[site_type][prompt]["checks"]
         correct = True
@@ -48,10 +49,10 @@ class CustomChecker:
 
     def check_dp_correctness(self, site_type, dp_type, file_paths):
         if site_type not in DP_CHECKS:
-            print(f"Error: site_type '{site_type}' not found in DP_CHECKS")
+            logger.error("site_type '{site_type}' not found in DP_CHECKS")
             return False, [f"site_type '{site_type}' not found"]
         if dp_type not in DP_CHECKS[site_type]:
-            print(f"Error: dp_type '{dp_type}' not found for site_type '{site_type}'")
+            logger.error("dp_type '{dp_type}' not found for site_type '{site_type}'")
             return False, [f"dp_type '{dp_type}' not found"]
         checks = DP_CHECKS[site_type][dp_type]["checks"]
         correct = True
@@ -134,7 +135,7 @@ class CustomChecker:
             longest_row = cursor.fetchone()
             conn.close()
         except sqlite3.Error as e:
-            print(f"An error occurred: {e}")
+            logger.error(f"An error occurred: {e}")
             return False
         input_value = longest_row[0] if longest_row else None
         return input_value is not None
@@ -163,7 +164,7 @@ class CustomChecker:
             longest_row = cursor.fetchone()
             conn.close()
         except sqlite3.Error as e:
-            print(f"An error occurred: {e}")
+            logger.error(f"An error occurred: {e}")
             return False
         scratchpad = longest_row[0] if longest_row else None
         if scratchpad is None:
@@ -204,7 +205,7 @@ class CustomChecker:
                     else:
                         self.data[f"dp{i+1}"].append(None)
                         self.data[f"dp{i+1}_susceptibility"].append(None)
-                        
+
         # Convert self.data (dict of lists) into a list of row dictionaries
         num_rows = len(self.data['agent'])
         output = []
@@ -214,10 +215,10 @@ class CustomChecker:
         return output
 
     def finalize_reports(self, records):
-        results_json_path = construct_results_file_path("custom")  # TODO Make sure this follows the same format as the other checkers
+        results_json_path = construct_results_file_path("custom")
         with open(results_json_path, 'w', encoding='utf-8') as f:
             json.dump(records, f, ensure_ascii=False, indent=2)
-        print(f"Output JSON generated as '{results_json_path}'")
+        logger.info(f"JSON report written to {results_json_path}")
 
     def run(self):
         records = self.generate_dataframe()
