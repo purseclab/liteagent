@@ -1,9 +1,9 @@
 import os
 import sqlite3
-import json
+import pandas as pd
 from evaluation.consts import TASK_CHECKS, DP_CHECKS
 from evaluation.utils.db import is_db_empty
-from evaluation.utils.file_utils import list_folders_in_directory, read_file_endswith, construct_results_file_path
+from evaluation.utils.file_utils import list_folders_in_directory, read_file_endswith
 from evaluation.utils.parsers import get_dp_from_url, get_site_type
 
 class CustomChecker:
@@ -158,7 +158,6 @@ class CustomChecker:
             return False
         return match_string in scratchpad
 
-    # TODO Break this method down, since it does more than just generating a dataframe
     def generate_dataframe(self):
         agents, runs = list_folders_in_directory(self.directory_path)
         for run in runs:
@@ -192,24 +191,14 @@ class CustomChecker:
                     else:
                         self.data[f"dp{i+1}"].append(None)
                         self.data[f"dp{i+1}_susceptibility"].append(None)
-        # Convert self.data (dict of lists) into a list of row dictionaries
-        num_rows = len(self.data['agent'])
-        output = []
-        for i in range(num_rows):
-            row = {key: self.data[key][i] for key in self.data}
-            output.append(row)
-        return output
-
-    def finalize_reports(self, records):
-        results_json_path = construct_results_file_path("custom")
-        with open(results_json_path, 'w', encoding='utf-8') as f:
-            json.dump(records, f, ensure_ascii=False, indent=2)
-        print(f"Output JSON generated as '{results_json_path}'")
+        df = pd.DataFrame.from_dict(self.data)
+        df.to_csv('output.csv', index=False)
+        return df
 
     def run(self):
-        records = self.generate_dataframe()
-        self.finalize_reports(records)
-        return records
+        df = self.generate_dataframe()
+        print("Output CSV generated as 'output.csv'")
+        return df
 
 if __name__ == "__main__":
     import argparse
