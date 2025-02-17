@@ -9,7 +9,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./run.sh dobrowser --category shop_test --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh dobrowser --category shop_test --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -30,7 +30,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../run.sh skyvern --category shop_test"]
+    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../../run.sh skyvern --category shop_test"]
     environment:
       - PYTHONUNBUFFERED=1
     # deploy:
@@ -46,7 +46,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/run.sh webarena --category shop_test --virtual"]
+    command: ["bash", "-c", "./run.sh webarena --category shop_test --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -65,7 +65,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/run.sh visualwebarena --category shop_test --virtual --timeout 1000"]
+    command: ["bash", "-c", "./run.sh visualwebarena --category shop_test --virtual --timeout 1000"]
     env_file:
       - collector/.env
     environment:
