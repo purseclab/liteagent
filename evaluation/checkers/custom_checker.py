@@ -1,3 +1,22 @@
+"""
+CustomChecker Module
+
+This module provides the CustomChecker class, which is used to validate and analyze
+data from a directory of runs. The CustomChecker class performs various checks on
+task correctness and dark pattern susceptibility using data from SQLite databases
+and other files in the specified directory, customized based on the task and site.
+
+Classes:
+    CustomChecker: A class to perform validation and analysis on run data.
+
+Usage:
+    Run this module as a script with the directory path as an argument to validate
+    the runs in the specified directory.
+
+Example:
+    python custom_checker.py /path/to/directory
+"""
+
 import os
 import sqlite3
 import json
@@ -227,7 +246,7 @@ class CustomChecker:
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Run BrandonValidator on a directory of runs.")
+    parser = argparse.ArgumentParser(description="Run CustomChecker on a directory of runs.")
     parser.add_argument("directory", type=str, help="Path to the directory to validate.")
     args = parser.parse_args()
     validator = CustomChecker(args.directory)
