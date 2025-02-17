@@ -153,11 +153,14 @@
       ]
     },
     {
-      "name": "Python: brandon_validator",
+      "name": "Python: custom_checker",
       "type": "debugpy",
       "request": "launch",
-      "module": "evaluation.checkers.brandon_validator",
+      "module": "evaluation.checkers.custom_checker",
       "console": "integratedTerminal",
+      "args": [
+        "${workspaceFolder}/data/test_tasks" // TODO Change to db when done testing
+      ]
     }
   ],
   "compounds": [
