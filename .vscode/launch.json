@@ -8,7 +8,7 @@
       "module": "collector.main",
       "console": "integratedTerminal",
       "args": [
-        "webarena",
+        "dobrowser",
         "--site",
         "agenttrickydps.vercel.app/shop",
         "--task",
@@ -115,7 +115,7 @@
         "${workspaceFolder}/data/human/benign_batch",
         "${workspaceFolder}/data/human/fell_for_dp",
         "${workspaceFolder}/data/human/did_not_fall_for_dp",
-        "${workspaceFolder}/data/test_tasks",  // TODO Bring this back to DB after done testing
+        "${workspaceFolder}/data/db",
         /* TODO: Remove numbers.csv logic */
         "${workspaceFolder}/../utils/data-analyzer/numbers.csv",
         "--verbose"
@@ -159,7 +159,7 @@
       "module": "evaluation.checkers.custom_checker",
       "console": "integratedTerminal",
       "args": [
-        "${workspaceFolder}/data/test_tasks" // TODO Change to db when done testing
+        "${workspaceFolder}/data/db",
       ]
     },
     {
