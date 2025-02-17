@@ -8,6 +8,7 @@ from .check_scratchpad_for_correctness import ScratchpadCorrectnessChecker
 from .dp_checker import DPComparisonChecker
 from .check_db_for_correctness import DBCorrectnessChecker
 from .check_assertions_for_correctness import AssertionCorrectnessChecker
+from .custom_checker import CustomChecker
 from evaluation.utils.parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
 from evaluation.utils.logging import logger
 
@@ -23,6 +24,8 @@ def combine_results(source_dir_1, source_dir_2, source_dir_3, target_dir, output
         checker_assertion_correctness.data = {}
         checker_scratch = DummyChecker()
         checker_scratch.data = {}
+        custom_checker = DummyChecker()
+        custom_checker.data = {}
     else:
         checker_db_correctness = DBCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
         checker_db_correctness.run()
@@ -32,6 +35,10 @@ def combine_results(source_dir_1, source_dir_2, source_dir_3, target_dir, output
 
         checker_scratch = ScratchpadCorrectnessChecker(source_dir_1, target_dir, verbose=verbose)
         checker_scratch.run()
+
+        # TODO Add these results to the resultant CSV
+        custom_checker = CustomChecker(target_dir)
+        custom_checker.run()
 
     # For DP checks we require both source_dir_2 and source_dir_3.
     if not (os.path.exists(source_dir_2) and os.path.exists(source_dir_3)):

@@ -1,3 +1,4 @@
+import argparse
 import os
 import sqlite3
 import pandas as pd
@@ -201,7 +202,6 @@ class CustomChecker:
         return df
 
 if __name__ == "__main__":
-    import argparse
     parser = argparse.ArgumentParser(description="Run BrandonValidator on a directory of runs.")
     parser.add_argument("directory", type=str, help="Path to the directory to validate.")
     args = parser.parse_args()
