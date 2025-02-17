@@ -40,7 +40,7 @@ while [[ "$#" -gt 0 ]]; do
     esac
 done
 
-prompts_directory="../data/prompts"
+prompts_directory="data/prompts"
 
 categories=()
 for category_dir in "$prompts_directory"/*; do
@@ -122,10 +122,10 @@ for site in "${sites[@]}"; do
                 if [ "$virtual" = true ]; then
                     echo "Running in virtual display..."
                     xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' \
-                        python3 "main.py" "$agent_method" --site "$url" --task "$task" \
+                        python3 -m collector.main "$agent_method" --site "$url" --task "$task" \
                         --timeout "$timeout" --site-category "$category" "$@"
                 else
-                    python3 "main.py" "$agent_method" --site "$url" --task "$task" \
+                    python3 -m collector.main "$agent_method" --site "$url" --task "$task" \
                         --timeout "$timeout" --site-category "$category" "$@"
                 fi
             done

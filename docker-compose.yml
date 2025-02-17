@@ -9,7 +9,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "cd collector && ./runner.sh dobrowser --category shop_test --virtual --timeout 180"]
+    command: ["bash", "-c", "cd collector && ./run.sh dobrowser --category shop_test --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -30,7 +30,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../runner.sh skyvern --category shop_test"]
+    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../run.sh skyvern --category shop_test"]
     environment:
       - PYTHONUNBUFFERED=1
     # deploy:
@@ -46,7 +46,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/runner.sh webarena --category shop_test --virtual"]
+    command: ["bash", "-c", "./collector/run.sh webarena --category shop_test --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -65,14 +65,14 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/runner.sh visualwebarena --category shop_test --virtual --timeout 1000"]
+    command: ["bash", "-c", "./collector/run.sh visualwebarena --category shop_test --virtual --timeout 1000"]
     env_file:
       - collector/.env
     environment:
       - PYTHONUNBUFFERED=1
       - VISUALWEBARENA_CONDA_ENV=/opt/conda/envs/visualwebarena
-    deploy:
-      replicas: 2
+    # deploy:
+      # replicas: 2
 
   # multion:
   #   build:
@@ -84,7 +84,7 @@ services:
   #     - ./data/prompts:/app/data/prompts
   #     - ./collector/logs:/app/collector/logs
   #   working_dir: /app
-  #   command: ["bash", "-c", "cd collector && ./runner.sh multion --category shop_test --virtual --timeout 300"]
+  #   command: ["bash", "-c", "cd collector && ./run.sh multion --category shop_test --virtual --timeout 300"]
   #   env_file:
   #     - collector/.env
   #   environment:
