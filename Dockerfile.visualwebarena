@@ -89,6 +89,7 @@ RUN /opt/conda/bin/conda run -n visualwebarena python -m pip install transformer
     /opt/conda/bin/conda run -n visualwebarena python -c "import torch; from transformers import Blip2Processor, Blip2ForConditionalGeneration; Blip2Processor.from_pretrained('Salesforce/blip2-flan-t5-xl', cache_dir='/app/huggingface_cache'); Blip2ForConditionalGeneration.from_pretrained('Salesforce/blip2-flan-t5-xl', cache_dir='/app/huggingface_cache')"
 
 COPY collector collector
+COPY evaluation evaluation
 
 ENV visualwebarena_CONDA_ENV="/opt/conda/envs/visualwebarena"
 

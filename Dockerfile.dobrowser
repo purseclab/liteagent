@@ -80,5 +80,6 @@ RUN playwright install-deps
 RUN playwright install
 
 COPY collector /app/collector
+COPY evaluation /app/evaluation
 COPY data/browser_data /app/data/browser_data
 COPY run.sh /app/run.sh

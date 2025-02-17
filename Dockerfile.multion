@@ -79,4 +79,5 @@ RUN playwright install-deps
 RUN playwright install
 
 COPY collector /app/collector
+COPY evaluation /app/evaluation
 COPY run.sh /app/run.sh
