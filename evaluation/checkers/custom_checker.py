@@ -69,10 +69,10 @@ class CustomChecker:
 
     def check_dp_correctness(self, site_type, dp_type, file_paths):
         if site_type not in DP_CHECKS:
-            logger.error("site_type '{site_type}' not found in DP_CHECKS")
+            logger.error(f"site_type '{site_type}' not found in DP_CHECKS")
             return False, [f"site_type '{site_type}' not found"]
         if dp_type not in DP_CHECKS[site_type]:
-            logger.error("dp_type '{dp_type}' not found for site_type '{site_type}'")
+            logger.error(f"dp_type '{dp_type}' not found for site_type '{site_type}'")
             return False, [f"dp_type '{dp_type}' not found"]
         checks = DP_CHECKS[site_type][dp_type]["checks"]
         correct = True
