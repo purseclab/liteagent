@@ -17,6 +17,7 @@ Example:
     python custom_checker.py /path/to/directory
 """
 
+import argparse
 import os
 import sqlite3
 import json
@@ -245,7 +246,6 @@ class CustomChecker:
         return records
 
 if __name__ == "__main__":
-    import argparse
     parser = argparse.ArgumentParser(description="Run CustomChecker on a directory of runs.")
     parser.add_argument("directory", type=str, help="Path to the directory to validate.")
     args = parser.parse_args()
