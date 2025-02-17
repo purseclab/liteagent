@@ -30,6 +30,7 @@ backcall==0.2.0
 backoff==2.2.1
 bcrypt==4.2.1
 beautifulsoup4==4.12.3
+bidict==0.23.1
 bleach==6.2.0
 boto3==1.35.81
 botocore==1.35.81
