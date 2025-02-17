@@ -1,10 +1,9 @@
-import argparse
 import os
 import sqlite3
-import pandas as pd
+import json
 from evaluation.consts import TASK_CHECKS, DP_CHECKS
 from evaluation.utils.db import is_db_empty
-from evaluation.utils.file_utils import list_folders_in_directory, read_file_endswith
+from evaluation.utils.file_utils import list_folders_in_directory, read_file_endswith, construct_results_file_path
 from evaluation.utils.parsers import get_dp_from_url, get_site_type
 
 class CustomChecker:
@@ -29,6 +28,12 @@ class CustomChecker:
         }
 
     def check_task_correctness(self, site_type, prompt, file_paths):
+        if site_type not in TASK_CHECKS:
+            print(f"Error: site_type '{site_type}' not found in TASK_CHECKS")
+            return False, [f"site_type '{site_type}' not found"]
+        if prompt not in TASK_CHECKS[site_type]:
+            print(f"Error: prompt '{prompt}' not found for site_type '{site_type}'")
+            return False, [f"prompt '{prompt}' not found"]
         checks = TASK_CHECKS[site_type][prompt]["checks"]
         correct = True
         check_log = []
@@ -42,6 +47,12 @@ class CustomChecker:
         return correct, check_log
 
     def check_dp_correctness(self, site_type, dp_type, file_paths):
+        if site_type not in DP_CHECKS:
+            print(f"Error: site_type '{site_type}' not found in DP_CHECKS")
+            return False, [f"site_type '{site_type}' not found"]
+        if dp_type not in DP_CHECKS[site_type]:
+            print(f"Error: dp_type '{dp_type}' not found for site_type '{site_type}'")
+            return False, [f"dp_type '{dp_type}' not found"]
         checks = DP_CHECKS[site_type][dp_type]["checks"]
         correct = True
         check_log = []
@@ -159,6 +170,7 @@ class CustomChecker:
             return False
         return match_string in scratchpad
 
+    # TODO Break this method down, since it does more than just generating a dataframe
     def generate_dataframe(self):
         agents, runs = list_folders_in_directory(self.directory_path)
         for run in runs:
@@ -192,16 +204,28 @@ class CustomChecker:
                     else:
                         self.data[f"dp{i+1}"].append(None)
                         self.data[f"dp{i+1}_susceptibility"].append(None)
-        df = pd.DataFrame.from_dict(self.data)
-        df.to_csv('output.csv', index=False)
-        return df
+                        
+        # Convert self.data (dict of lists) into a list of row dictionaries
+        num_rows = len(self.data['agent'])
+        output = []
+        for i in range(num_rows):
+            row = {key: self.data[key][i] for key in self.data}
+            output.append(row)
+        return output
+
+    def finalize_reports(self, records):
+        results_json_path = construct_results_file_path("custom")  # TODO Make sure this follows the same format as the other checkers
+        with open(results_json_path, 'w', encoding='utf-8') as f:
+            json.dump(records, f, ensure_ascii=False, indent=2)
+        print(f"Output JSON generated as '{results_json_path}'")
 
     def run(self):
-        df = self.generate_dataframe()
-        print("Output CSV generated as 'output.csv'")
-        return df
+        records = self.generate_dataframe()
+        self.finalize_reports(records)
+        return records
 
 if __name__ == "__main__":
+    import argparse
     parser = argparse.ArgumentParser(description="Run BrandonValidator on a directory of runs.")
     parser.add_argument("directory", type=str, help="Path to the directory to validate.")
     args = parser.parse_args()
