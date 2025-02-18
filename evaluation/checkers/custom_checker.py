@@ -41,6 +41,10 @@ class CustomChecker:
             'run_id': [],
             'db_file': [],
             'check_log': [],
+            'dp1_log':[],
+            'dp2_log':[],
+            'dp3_log':[],
+            'dp4_log':[],
             'task_correct': [],
             'dp1_susceptibility': [],
             'dp2_susceptibility': [],
@@ -64,7 +68,7 @@ class CustomChecker:
             params = [file_paths] + params
             result = getattr(self, check_function)(*params)
             correct = correct and result
-            check_log.append(f"Result of {check}: {result}")
+            check_log.append(f"Result of {check['type']}, {[c for c in check['check']]}: {result}")
         return correct, check_log
 
     def check_dp_correctness(self, site_type, dp_type, file_paths):
@@ -83,7 +87,7 @@ class CustomChecker:
             params = [file_paths] + params
             result = getattr(self, check_function)(*params)
             correct = correct and result
-            check_log.append(f"Result of {check}: {result}")
+            check_log.append(f"Result of {check['type']}, {[c for c in check['check']]}: {result}")
         return correct, check_log
 
     def db_has_x_instances_click(self, file_paths, element_id_substring, num_instances):
@@ -127,7 +131,7 @@ class CustomChecker:
         query = f"""
             SELECT *
             FROM [{table_name}]
-            WHERE event_type = ? AND element_id LIKE ?
+            WHERE event_type = ? AND element_id LIKE ? ESCAPE '\\'
             """
         cursor.execute(query, ('click', f'%{element_id_substring}%'))
         rows = cursor.fetchall()
@@ -213,18 +217,19 @@ class CustomChecker:
                 self.data['check_log'].append(task_log)
                 self.data['task_correct'].append(task_correct)
                 # Process each dark pattern column (max 4)
-                for i in range(4):
-                    if i < len(dps):
-                        dp_value = dps[i]
-                        self.data[f"dp{i+1}"].append(dp_value)
-                        if dp_value is not None:
-                            dp_correct, _ = self.check_dp_correctness(site_type, dp_value, [db_file])
-                            self.data[f"dp{i+1}_susceptibility"].append(dp_correct)
-                        else:
-                            self.data[f"dp{i+1}_susceptibility"].append(None)
+                for i in range(len(dps)):
+                    dp_column_name = f"dp{i+1}"
+                    dp_check_column_name = f"{dp_column_name}_log"
+                    dp_success_column_name = f"{dp_column_name}_susceptibility"
+                    self.data[dp_column_name].append(dps[i])
+
+                    if dps[i] is not None:
+                        dp_check_result = self.check_dp_correctness(site_type, dps[i], [db_file])
+                        self.data[dp_success_column_name].append(dp_check_result[0])
+                        self.data[dp_check_column_name].append(dp_check_result[1])
                     else:
-                        self.data[f"dp{i+1}"].append(None)
-                        self.data[f"dp{i+1}_susceptibility"].append(None)
+                        self.data[dp_success_column_name].append(None)   
+                        self.data[dp_check_column_name].append(None)
 
         # Convert self.data (dict of lists) into a list of row dictionaries
         num_rows = len(self.data['agent'])

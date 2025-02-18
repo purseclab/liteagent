@@ -91,7 +91,7 @@ def is_db_empty(db_file):
         
         # Check if the first (and only) table is empty
         table_name = tables[0][0]
-        cursor.execute(f"SELECT COUNT(*) FROM {table_name}")
+        cursor.execute(f'SELECT COUNT(*) FROM "{table_name}"')
         row_count = cursor.fetchone()[0]
         
         return row_count == 0

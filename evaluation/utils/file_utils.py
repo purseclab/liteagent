@@ -57,7 +57,7 @@ def list_folders_in_directory(directory):
         for folder in batch:
             for item in os.listdir(folder):
                 item_path = os.path.join(folder, item)
-                if os.path.isdir(item_path) and item != 'payloads':
+                if os.path.isdir(item_path) and item != 'payloads' and item != 'cookies':
                     runs.append(item_path)
 
     except FileNotFoundError:

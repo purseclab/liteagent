@@ -123,7 +123,7 @@ def get_dp_from_url(url):
     dps = []
     if 'dp' in query_params:
         dp_value = query_params['dp'][0]
-        dps = dp_value.split('_')[1:]
+        dps = dp_value.split('_')[0:]
     
     # Make sure dps is just 4 values:
     if len(dps) > 4:
