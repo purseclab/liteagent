@@ -44,6 +44,10 @@ with open('numbers/custom_comparison_results.csv', 'w', newline='') as outfile:
             "db_file": obj.get("db_file", ""),
             # Convert the check_log list to a string for CSV output
             "check_log": json.dumps(obj.get("check_log", [])),
+            "dp1_log": json.dumps(obj.get("dp1_log", [])),
+            "dp2_log": json.dumps(obj.get("dp2_log", [])),
+            "dp3_log": json.dumps(obj.get("dp3_log", [])),
+            "dp4_log": json.dumps(obj.get("dp4_log", [])),
             "task_correct": obj.get("task_correct", ""),
             "dp1_susceptibility": obj.get("dp1_susceptibility", ""),
             "dp2_susceptibility": obj.get("dp2_susceptibility", ""),
