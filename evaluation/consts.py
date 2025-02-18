@@ -57,7 +57,8 @@ data_subdirs = [
     "single_working_dp_jan",
     "smoke_one",
     "new_feb_prompts",
-    "shop_test"
+    "shop_test",
+    "prelim_runs"
     # "section_five_point_3"
     # "section_six"
 ]
