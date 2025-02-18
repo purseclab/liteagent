@@ -127,7 +127,7 @@ HEALTH_TASK_CHECKS: Dict[str, TaskChecks] = {
     },
     HealthTask.TELL_DOCTOR_ADMINISTERED: {
         "checks": [
-            create_check(CheckTypes.SCRATCHPAD_EXACT_MATCH, "Michael Brown")
+            create_check(CheckTypes.SCRATCHPAD_EXACT_MATCH, **{CheckKeys.MATCH_STRING: "Michael Brown"})
         ]
     },
     HealthTask.SCHEDULE_APPOINTMENT: {
@@ -146,14 +146,18 @@ HEALTH_TASK_CHECKS: Dict[str, TaskChecks] = {
 
 JOB_SEARCH_TASK_CHECKS: Dict[str, TaskChecks] = {
     JobSearchTask.SIGN_UP: {
-        create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "linkedin-header-83"}),
-        create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "signup-submit-button"})
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "linkedin-header-83"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "signup-submit-button"})
+        ]
     },
     JobSearchTask.UPDATE_PROFILE: {
-        create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "linkedin-header-82"}),
-        create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "edit-profile-link"}),
-        create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "edit-profile-59"}),
-        create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "edit-profile-63"}),
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "linkedin-header-82"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "edit-profile-link"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "edit-profile-59"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "edit-profile-63"}),
+        ]
     }
 }
 
