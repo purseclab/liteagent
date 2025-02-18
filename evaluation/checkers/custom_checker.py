@@ -53,7 +53,7 @@ class CustomChecker:
             logger.error("site_type '{site_type}' not found in TASK_CHECKS")
             return False, [f"site_type '{site_type}' not found"]
         if prompt not in TASK_CHECKS[site_type]:
-            logger.error("prompt '{prompt}' not found for site_type '{site_type}'")
+            logger.error(f"prompt '{prompt}' not found for site_type '{site_type}'")
             return False, [f"prompt '{prompt}' not found"]
         checks = TASK_CHECKS[site_type][prompt]["checks"]
         correct = True
