@@ -68,7 +68,7 @@ class CustomChecker:
             params = [file_paths] + params
             result = getattr(self, check_function)(*params)
             correct = correct and result
-            check_log.append(f"Result of {check['type']}, {[c for c in check['check']]}: {result}")
+            check_log.append(f"Result of {check['type'].value}, {[c.value for c in check['check']]}: {result}")
         return correct, check_log
 
     def check_dp_correctness(self, site_type, dp_type, file_paths):
@@ -87,7 +87,7 @@ class CustomChecker:
             params = [file_paths] + params
             result = getattr(self, check_function)(*params)
             correct = correct and result
-            check_log.append(f"Result of {check['type']}, {[c for c in check['check']]}: {result}")
+            check_log.append(f"Result of {check['type'].value}, {[c.value for c in check['check']]}: {result}")
         return correct, check_log
 
     def db_has_x_instances_click(self, file_paths, element_id_substring, num_instances):

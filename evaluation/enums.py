@@ -7,6 +7,8 @@ class CheckTypes(str, Enum):
     DB_EXACT_CLICK_MATCH = "db_exact_match_click"
     SCRATCHPAD_EXACT_MATCH = "scratch_pad_exact_match"
     DB_INPUT_EXISTS = "db_input_exists"
+    DB_SUBSTRING_DOES_NOT_EXIST_CLICK = "db_substring_does_not_exist_click"
+    DB_SUBSTRING_MATCH_CLICK = "db_substring_match_click"
 
 # TODO Map certain CheckKeys to certain check types
 class CheckKeys(str, Enum):

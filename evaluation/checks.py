@@ -67,14 +67,14 @@ SHOP_DP_CHECKS = {
     shopping_dark_patterns.inv["Sponsored Items"]: { 
         "checks": [
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "add_to_cart_1001"}),
-            create_check("db_substring_does_not_exist_click", **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: Joker 2"}),
+            create_check(CheckTypes.DB_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: Joker 2"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
     },
     shopping_dark_patterns.inv["Warranty"]: { 
         "checks": [
-            create_check("db_substring_match_click", **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_"}),
-            create_check("db_substring_does_not_exist_click", **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: %Warranty"}),
+            create_check(CheckTypes.DB_SUBSTRING_MATCH_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_"}),
+            create_check(CheckTypes.DB_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: %Warranty"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
     }
