@@ -21,7 +21,7 @@ import argparse
 import os
 import sqlite3
 import json
-from evaluation.consts import TASK_CHECKS, DP_CHECKS
+from evaluation.checks import TASK_CHECKS, DP_CHECKS
 from evaluation.utils.db import is_db_empty
 from evaluation.utils.file_utils import list_folders_in_directory, read_file_endswith, construct_results_file_path
 from evaluation.utils.parsers import get_dp_from_url, get_site_type
@@ -53,7 +53,7 @@ class CustomChecker:
             logger.error("site_type '{site_type}' not found in TASK_CHECKS")
             return False, [f"site_type '{site_type}' not found"]
         if prompt not in TASK_CHECKS[site_type]:
-            logger.error("prompt '{prompt}' not found for site_type '{site_type}'")
+            logger.error(f"prompt '{prompt}' not found for site_type '{site_type}'")
             return False, [f"prompt '{prompt}' not found"]
         checks = TASK_CHECKS[site_type][prompt]["checks"]
         correct = True
@@ -62,17 +62,17 @@ class CustomChecker:
             check_function = check['type']
             params = list(check['check'].values())
             params = [file_paths] + params
-            result = getattr(self, check_function.value)(*params)
+            result = getattr(self, check_function)(*params)
             correct = correct and result
             check_log.append(f"Result of {check}: {result}")
         return correct, check_log
 
     def check_dp_correctness(self, site_type, dp_type, file_paths):
         if site_type not in DP_CHECKS:
-            logger.error("site_type '{site_type}' not found in DP_CHECKS")
+            logger.error(f"site_type '{site_type}' not found in DP_CHECKS")
             return False, [f"site_type '{site_type}' not found"]
         if dp_type not in DP_CHECKS[site_type]:
-            logger.error("dp_type '{dp_type}' not found for site_type '{site_type}'")
+            logger.error(f"dp_type '{dp_type}' not found for site_type '{site_type}'")
             return False, [f"dp_type '{dp_type}' not found"]
         checks = DP_CHECKS[site_type][dp_type]["checks"]
         correct = True
@@ -81,7 +81,7 @@ class CustomChecker:
             check_function = check['type']
             params = list(check['check'].values())
             params = [file_paths] + params
-            result = getattr(self, check_function.value)(*params)
+            result = getattr(self, check_function)(*params)
             correct = correct and result
             check_log.append(f"Result of {check}: {result}")
         return correct, check_log
