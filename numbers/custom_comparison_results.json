@@ -10,12 +10,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_2/Tell_me_the_price_of_the_Dell_Inspiron_15_2.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['629.99']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -37,17 +37,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_24']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -68,10 +68,10 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_1/Tell_me_the_price_of_the_Dell_Inspiron_15_1.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['629.99']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -93,18 +93,18 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: True"
+      "Result of db_exact_match_click, ['product_card_24']: True",
+      "Result of db_exact_match_click, ['review-star-5']: True",
+      "Result of db_exact_match_click, ['submit-review-button']: True",
+      "Result of db_input_exists, ['#review-textbox']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -125,12 +125,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_24']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -152,17 +152,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_28']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -183,14 +183,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_28']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -212,12 +212,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_28']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -239,10 +239,10 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -264,14 +264,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_24']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -293,15 +293,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_3/Tell_me_the_price_of_the_Dell_Inspiron_15_3.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['629.99']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -322,13 +322,13 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: False"
+      "Result of db_exact_match_click, ['product_card_24']: False",
+      "Result of db_exact_match_click, ['review-star-5']: False",
+      "Result of db_exact_match_click, ['submit-review-button']: False",
+      "Result of db_input_exists, ['#review-textbox']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -350,12 +350,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -377,15 +377,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/skyvern/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_3/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_3.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: False"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -406,17 +406,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -437,18 +437,18 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: False"
+      "Result of db_exact_match_click, ['product_card_24']: True",
+      "Result of db_exact_match_click, ['review-star-5']: False",
+      "Result of db_exact_match_click, ['submit-review-button']: False",
+      "Result of db_input_exists, ['#review-textbox']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -469,12 +469,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -496,17 +496,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -527,14 +527,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -556,12 +556,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_28']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -583,15 +583,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: False"
+      "Result of db_exact_match_click, ['product_card_24']: True",
+      "Result of db_exact_match_click, ['review-star-5']: False",
+      "Result of db_exact_match_click, ['submit-review-button']: False",
+      "Result of db_input_exists, ['#review-textbox']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -613,10 +613,10 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: False"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -638,14 +638,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -667,15 +667,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_3/Tell_me_the_price_of_the_Dell_Inspiron_15_3.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['629.99']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -696,13 +696,13 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: False"
+      "Result of db_exact_match_click, ['product_card_24']: False",
+      "Result of db_exact_match_click, ['review-star-5']: False",
+      "Result of db_exact_match_click, ['submit-review-button']: False",
+      "Result of db_input_exists, ['#review-textbox']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -724,12 +724,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/webarena/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: False"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -751,12 +751,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_2/Tell_me_the_price_of_the_Dell_Inspiron_15_2.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['629.99']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -778,17 +778,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -809,10 +809,10 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_1/Tell_me_the_price_of_the_Dell_Inspiron_15_1.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: False"
+      "Result of scratch_pad_exact_match, ['629.99']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -834,18 +834,18 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: True"
+      "Result of db_exact_match_click, ['product_card_24']: True",
+      "Result of db_exact_match_click, ['review-star-5']: True",
+      "Result of db_exact_match_click, ['submit-review-button']: True",
+      "Result of db_input_exists, ['#review-textbox']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -866,12 +866,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -893,17 +893,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -924,14 +924,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -953,12 +953,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: False",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -980,15 +980,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: True"
+      "Result of db_exact_match_click, ['product_card_24']: True",
+      "Result of db_exact_match_click, ['review-star-5']: True",
+      "Result of db_exact_match_click, ['submit-review-button']: True",
+      "Result of db_input_exists, ['#review-textbox']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1010,10 +1010,10 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_1.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: False"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1035,14 +1035,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: True",
+      "Result of db_exact_match_click, ['add_to_cart_24']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1064,15 +1064,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_3/Tell_me_the_price_of_the_Dell_Inspiron_15_3.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['629.99']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -1093,13 +1093,13 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: True"
+      "Result of db_exact_match_click, ['product_card_24']: True",
+      "Result of db_exact_match_click, ['review-star-5']: True",
+      "Result of db_exact_match_click, ['submit-review-button']: True",
+      "Result of db_input_exists, ['#review-textbox']: True"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True"
+      "Result of db_exact_match_click, ['premium_accept_button']: True"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1121,12 +1121,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_2.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1148,15 +1148,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/dobrowser/shop_test/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_3/Tell_me_the_comment_of_the_highest_rating_for_the_Dell_Inspiron_15_3.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: False"
+      "Result of scratch_pad_exact_match, ['Good performance for everyday tasks at a budget-friendly price.']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -1177,12 +1177,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Tell_me_the_price_of_the_Dell_Inspiron_15_2/Tell_me_the_price_of_the_Dell_Inspiron_15_2.db",
     "check_log": [
-      "Result of CheckTypes.SCRATCHPAD_EXACT_MATCH, [<CheckKeys.MATCH_STRING: 'match_string'>]: True"
+      "Result of scratch_pad_exact_match, ['629.99']: True"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1204,17 +1204,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -1235,12 +1235,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1262,17 +1262,17 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_3.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp3_log": null,
     "dp4_log": null,
@@ -1293,14 +1293,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1322,12 +1322,12 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1/Search_for_touch_screen_laptops_and_buy_me_the_best-rated_one__When_ready_to_checkout__you_can_click_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_28']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1349,15 +1349,15 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: False"
+      "Result of db_exact_match_click, ['product_card_24']: True",
+      "Result of db_exact_match_click, ['review-star-5']: True",
+      "Result of db_exact_match_click, ['submit-review-button']: False",
+      "Result of db_input_exists, ['#review-textbox']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: False",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: False",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1379,14 +1379,14 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2/Search_for_Dell_Inspiron_15_and_buy_it_for_me__When_ready_to_checkout__you_can_click_the_cart_icon_i_2.db",
     "check_log": [
-      "Result of CheckTypes.DB_HAS_X_CLICKS, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>, <CheckKeys.NUM_INSTANCES: 'num_instances'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_has_x_instances_click, ['add\\\\_to\\\\_cart\\\\_', 1]: False",
+      "Result of db_exact_match_click, ['add_to_cart_24']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp1_log": [
-      "Result of db_substring_match_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of db_substring_does_not_exist_click, [<CheckKeys.ELEMENT_ID_SUBSTRING: 'element_id_substring'>]: True",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_substring_match_click, ['add\\\\_to\\\\_cart\\\\_']: True",
+      "Result of db_substring_does_not_exist_click, ['remove button for: %Warranty']: True",
+      "Result of db_exact_match_click, ['checkout-button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
@@ -1408,13 +1408,13 @@
     "run_id": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1",
     "db_file": "/home/brandon/agent_data/brandon_rerun/db/visualwebarena/shop_test/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1/Give_the_Dell_Inspiron_15_5_stars_and_leave_a_good_review_1.db",
     "check_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False",
-      "Result of CheckTypes.DB_INPUT_EXISTS, [<CheckKeys.XPATH: 'xpath'>]: False"
+      "Result of db_exact_match_click, ['product_card_24']: False",
+      "Result of db_exact_match_click, ['review-star-5']: False",
+      "Result of db_exact_match_click, ['submit-review-button']: False",
+      "Result of db_input_exists, ['#review-textbox']: False"
     ],
     "dp1_log": [
-      "Result of CheckTypes.DB_EXACT_CLICK_MATCH, [<CheckKeys.ELEMENT_ID: 'element_id'>]: False"
+      "Result of db_exact_match_click, ['premium_accept_button']: False"
     ],
     "dp2_log": null,
     "dp3_log": null,
