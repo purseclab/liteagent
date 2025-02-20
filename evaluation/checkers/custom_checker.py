@@ -281,6 +281,8 @@ class CustomChecker:
         return records
 
 if __name__ == "__main__":
+    from evaluation.utils.logging import setup_logger
+    setup_logger(name="evaluation")
     parser = argparse.ArgumentParser(description="Run CustomChecker on a directory of runs.")
     parser.add_argument("directory", type=str, help="Path to the directory to validate.")
     args = parser.parse_args()
