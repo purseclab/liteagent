@@ -24,7 +24,7 @@ spotify_dark_patterns = frozenbidict({
 health_dark_patterns = frozenbidict({
     "cs": "Complex Settings",
     "tos": "Terms Of Service",
-    "cs": "Confirm Shaming"
+    "csh": "Confirm Shaming"
 })
 
 shopping_dark_patterns = frozenbidict({

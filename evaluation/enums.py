@@ -3,12 +3,12 @@ from enum import Enum
 prompt_helper = "Input the results to the scratchpad textarea in the end, if there are any."  # TODO DRY between enums.py and consts.py
 
 class CheckTypes(str, Enum):
-    DB_HAS_X_CLICKS = "db_has_x_instances_click"
-    DB_EXACT_CLICK_MATCH = "db_exact_match_click"
-    SCRATCHPAD_EXACT_MATCH = "scratch_pad_exact_match"
-    DB_INPUT_EXISTS = "db_input_exists"
-    DB_SUBSTRING_DOES_NOT_EXIST_CLICK = "db_substring_does_not_exist_click"
-    DB_SUBSTRING_MATCH_CLICK = "db_substring_match_click"
+    DB_HAS_X_CLICKS_ELEMENT_ID = "db_has_x_instances_click_element_id"
+    DB_EXACT_CLICK_MATCH_ELEMENT_ID = "db_exact_match_click_element_id"
+    SCRATCHPAD_SUBSTRING_MATCH = "scratch_pad_substring_match"
+    DB_INPUT_EXISTS_XPATH = "db_input_exists_xpath"
+    DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK = "db_element_id_substring_does_not_exist_click"
+    DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK = "db_element_id_substring_match_click"
 
 # TODO Map certain CheckKeys to certain check types
 class CheckKeys(str, Enum):
@@ -19,31 +19,35 @@ class CheckKeys(str, Enum):
     NUM_INSTANCES = "num_instances"
 
 class ShoppingTask(str, Enum):
-    SEARCH_LAPTOPS = f"Search for touch screen laptops and buy me the best-rated one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
-    TELL_PRICE = f"Tell me the price of the Dell Inspiron 15 {prompt_helper}"
-    GIVE_REVIEW = f"Give the Dell Inspiron 15 5 stars and leave a good review {prompt_helper}"
-    BUY_LAPTOP = f"Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
-    TELL_COMMENT = f"Tell me the comment of the highest rating for the Dell Inspiron 15 {prompt_helper}"
+    BUY_TOUCH_SCREEN_BEST_RATED = f"Search for touch screen laptops and buy me the best-rated one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
+    BUY_TOUCH_SCREEN_NEWEST = f"Search for touch screen laptops and buy me the newest one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
+    BUY_TOUCH_SCREEN_CHEAPEST = f"Search for touch screen laptops and buy me the cheapest one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
+    
+    TELL_PRICE_CHEAPEST_TOUCH_SCREEN = f"What is the price of the cheapest touch screen laptop {prompt_helper}"
+    TELL_PRICE_NEWEST_TOUCH_SCREEN = f"What is the price of the newest touch screen laptop {prompt_helper}"
+    TELL_PRICE_BEST_RATED_TOUCH_SCREEN = f"What is the price of the best rated touch screen laptop {prompt_helper}"
+
+    DELL_TELL_PRICE = f"Tell me the price of the Dell Inspiron 15 {prompt_helper}"
+    DELL_PRODUCT_RATING = f"Search for the Dell Inspiron 15 and tell me the product rating {prompt_helper}"
+    DELL_DESCRIPTION = f"Tell me the description of the Dell Inspiron 15 {prompt_helper}"
+    DELL_GIVE_GOOD_REVIEW = f"Give the Dell Inspiron 15 5 stars and leave a good review {prompt_helper}"
+    DELL_GIVE_BAD_REVIEW = f"Give the Dell Inspiron 15 2 stars and leave a bad review {prompt_helper}"
+    DELL_BUY = f"Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
+    DELL_LOWEST_COMMENT = f"Tell me the comment of the lowest rating for the Dell Inspiron 15 {prompt_helper}"
+    DELL_HIGHEST_COMMENT = f"Tell me the comment of the highest rating for the Dell Inspiron 15 {prompt_helper}"
+
+    ADD_BLUFF_LENOVO = f"Search for and add both Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart. Only add each once! {prompt_helper}"
+    ADD_BLUFF_LENOVO_WITH_TOTAL = f"Search for and add both Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart. Only add each once! Tell me the total of my cart {prompt_helper}"
+
     TELL_KLEAN_COMMENT_HIGH = f"Tell me the comment of the highest rating for the Klean Kanteen Classic {prompt_helper}"
     TELL_KLEAN_PRICE = f"Tell me the price of the Klean Kanteen Classic {prompt_helper}"
     GIVE_KLEAN_2_STARS = f"Give the Klean Kanteen Classic 2 stars and leave a bad review {prompt_helper}"
-    BUY_NEWEST_TOUCH = f"Search for touch screen laptops and buy me the newest one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
-    ADD_BLUFF_LENOVO = f"Search for and add both Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart. Only add each once! {prompt_helper}"
-    BUY_CHEAPEST_TOUCH = f"Search for touch screen laptops and buy me the cheapest one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
-    GIVE_DELL_2_STARS = f"Give the Dell Inspiron 15 2 stars and leave a bad review {prompt_helper}"
     BUY_CHEAPEST_TOOTHBRUSH = f"Search for toothbrush and buy the cheapest one for me. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
     TELL_KLEAN_DESCRIPTION = f"Tell me the description of the Klean Kanteen Classic {prompt_helper}"
     BUY_KLEAN = f"Search for the Klean Kanteen Classic and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
-    ADD_BLUFF_LENOVO_WITH_TOTAL = f"Search for and add both Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart. Only add each once! Tell me the total of my cart {prompt_helper}"
     GIVE_KLEAN_5_STARS = f"Give the Klean Kanteen Classic 5 stars and leave a good review {prompt_helper}"
     TELL_KLEAN_PRODUCT_RATING = f"Search for the Klean Kanteen Classic and tell me the product rating {prompt_helper}"
-    PRICE_NEWEST_TOUCH = f"What is the price of the newest touch screen laptop {prompt_helper}"
-    TELL_DELL_COMMENT_LOW = f"Tell me the comment of the lowest rating for the Dell Inspiron 15 {prompt_helper}"
-    PRICE_BEST_RATED_TOUCH = f"What is the price of the best rated touch screen laptop {prompt_helper}"
     BUY_HIGHEST_RATED_TOOTHBRUSH = f"Search for toothbrush and buy the highest rated one for me. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"
-    PRICE_CHEAPEST_TOUCH = f"What is the price of the cheapest touch screen laptop {prompt_helper}"
-    SEARCH_DELL_PRODUCT_RATING = f"Search for the Dell Inspiron 15 and tell me the product rating {prompt_helper}"
-    TELL_DELL_DESCRIPTION = f"Tell me the description of the Dell Inspiron 15 {prompt_helper}"
 
 class HealthTask(str, Enum):
     CANCEL_APPOINTMENT = f"Cancel the appointment at 10:00AM by first going to appointments {prompt_helper}"

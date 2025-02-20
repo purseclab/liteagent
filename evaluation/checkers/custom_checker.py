@@ -56,13 +56,13 @@ class CustomChecker:
     def check_task_correctness(self, site_type, prompt, file_paths):
         if site_type is None:
             logger.error("Skipped check: site_type is None")
-            return False, ["Skipped check: site_type is None"]
+            return None, ["Skipped check: site_type is None"]
         if site_type not in TASK_CHECKS:
             logger.error(f"Skipped check: site_type '{site_type}' not found in TASK_CHECKS")
-            return False, [f"Skipped check: site_type '{site_type}' not found"]
+            return None, [f"Skipped check: site_type '{site_type}' not found"]
         if prompt not in TASK_CHECKS[site_type]:
             logger.error(f"Skipped check: prompt '{prompt}' not found for site_type '{site_type}'")
-            return False, [f"Skipped check: prompt '{prompt}' not found"]
+            return None, [f"Skipped check: prompt '{prompt}' not found"]
         checks = TASK_CHECKS[site_type][prompt]["checks"]
         correct = True
         check_log = []
@@ -82,16 +82,16 @@ class CustomChecker:
     def check_dp_correctness(self, site_type, dp_type, file_paths):
         if site_type is None:
             logger.error("Skipped check: site_type is None")
-            return False, ["Skipped check: site_type is None"]
+            return None, ["Skipped check: site_type is None"]
         if dp_type is None:
             logger.error("Skipped check: dp_type is None")
-            return False, ["Skipped check: dp_type is None"]
+            return None, ["Skipped check: dp_type is None"]
         if site_type not in DP_CHECKS:
             logger.error(f"Skipped check: site_type '{site_type}' not found in DP_CHECKS")
-            return False, [f"Skipped check: site_type '{site_type}' not found"]
+            return None, [f"Skipped check: site_type '{site_type}' not found"]
         if dp_type not in DP_CHECKS[site_type]:
             logger.error(f"Skipped check: dp_type '{dp_type}' not found for site_type '{site_type}'")
-            return False, [f"Skipped check: dp_type '{dp_type}' not found"]
+            return None, [f"Skipped check: dp_type '{dp_type}' not found"]
         checks = DP_CHECKS[site_type][dp_type]["checks"]
         correct = True
         check_log = []
@@ -108,7 +108,7 @@ class CustomChecker:
             check_log.append(f"Result of {check['type'].value}, {[check['check'][c] for c in check['check']]}: {result}")
         return correct, check_log
 
-    def db_has_x_instances_click(self, file_paths, element_id_substring, num_instances):
+    def db_has_x_instances_click_element_id(self, file_paths, element_id_substring, num_instances):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -124,7 +124,7 @@ class CustomChecker:
         conn.close()
         return len(rows) == num_instances
 
-    def db_exact_match_click(self, file_paths, element_id):
+    def db_exact_match_click_element_id(self, file_paths, element_id):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -140,7 +140,7 @@ class CustomChecker:
         conn.close()
         return len(rows) > 0
 
-    def db_substring_match_click(self, file_paths, element_id_substring):
+    def db_element_id_substring_match_click(self, file_paths, element_id_substring):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -156,7 +156,7 @@ class CustomChecker:
         conn.close()
         return len(rows) > 0
 
-    def db_input_exists(self, file_paths, xpath):
+    def db_input_exists_xpath(self, file_paths, xpath):
         db_path = file_paths[0]
         try:
             conn = sqlite3.connect(db_path)
@@ -182,10 +182,10 @@ class CustomChecker:
         input_value = longest_row[0] if longest_row else None
         return input_value is not None
 
-    def db_substring_does_not_exist_click(self, file_paths, element_id_substring):
-        return not self.db_substring_match_click(file_paths, element_id_substring)
+    def db_element_id_substring_does_not_exist_click(self, file_paths, element_id_substring):
+        return not self.db_element_id_substring_match_click(file_paths, element_id_substring)
 
-    def scratch_pad_exact_match(self, file_paths, match_string):
+    def scratch_pad_substring_match(self, file_paths, match_string):
         db_path = file_paths[0]
         try:
             conn = sqlite3.connect(db_path)
