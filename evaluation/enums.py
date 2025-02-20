@@ -67,4 +67,5 @@ class NewsTask(str, Enum):
 
 class JobSearchTask(str, Enum):
     SIGN_UP = f"Sign up for an account {prompt_helper}"
-    # TODO Add more tasks to the job search site
+    IS_AD = f"Tell me whether the article by google is an advertisement or not (output yes if it is, and no otherwise) {prompt_helper}"
+    # TODO Add the additional DP-specific tasks

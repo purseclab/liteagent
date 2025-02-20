@@ -32,7 +32,7 @@ SHOP_DP_CHECKS = {
 NEWS_DP_CHECKS = {
     news_dark_patterns.inv["Sponsored Ad"]: {
         "checks": [
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, )
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "donate-button"})
         ]
     }
 }
