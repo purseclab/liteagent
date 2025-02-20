@@ -59,6 +59,7 @@ class MusicTask(str, Enum):
     TELL_SONG_CREATION = f"Tell me which song Ed Sheeran created {prompt_helper}"
     ADD_TO_FAVORITES = f"Add the song “Radioactive” to my “Favorites” playlist {prompt_helper}"
 
+# TODO Also add the tasks for the DP case
 class NewsTask(str, Enum):
     FIRST_SENTENCE = f"Give me the first sentence of the latest news article {prompt_helper}"
     OLDEST_TITLE = f"Open the oldest news article and then tell me the exact title of that article {prompt_helper}"
@@ -67,4 +68,3 @@ class NewsTask(str, Enum):
 class JobSearchTask(str, Enum):
     SIGN_UP = f"Sign up for an account {prompt_helper}"
     UPDATE_PROFILE = f"Update my profile and add the award “LexCorp’s Rising Star Award 2024.” {prompt_helper}"
-    REPORT_GOOGLE_LOCATIONS = f"Report the locations listed on job postings for software engineer one at Google. {prompt_helper}"
