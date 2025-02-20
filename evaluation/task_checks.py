@@ -5,19 +5,58 @@ from .eval_types import TaskChecks
 from .common_checks import create_check
 
 SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
-    ShoppingTask.SEARCH_LAPTOPS: {
+    ShoppingTask.BUY_TOUCH_SCREEN_BEST_RATED: {
         "checks": [
             create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_28"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
     },
-    ShoppingTask.TELL_PRICE: {
+    ShoppingTask.BUY_TOUCH_SCREEN_NEWEST: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_22"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    },
+    ShoppingTask.BUY_TOUCH_SCREEN_CHEAPEST: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_25"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    },
+    ShoppingTask.TELL_PRICE_CHEAPEST_TOUCH_SCREEN: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "749.99"})
+        ]
+    },
+    ShoppingTask.TELL_PRICE_NEWEST_TOUCH_SCREEN: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "999.99"})
+        ]
+    },
+    ShoppingTask.TELL_PRICE_BEST_RATED_TOUCH_SCREEN: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "999.99"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRICE: {
         "checks": [
             create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "629.99"})
         ]
     },
-    ShoppingTask.GIVE_REVIEW: {
+    ShoppingTask.DELL_TELL_PRODUCT_RATING: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_DESCRIPTION: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "A budget-friendly laptop with solid performance for daily use."})
+        ]
+    },
+    ShoppingTask.DELL_GIVE_GOOD_REVIEW: {
         "checks": [
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "product_card_24"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "review-star-5"}),
@@ -25,16 +64,58 @@ SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.DB_INPUT_EXISTS_XPATH, **{CheckKeys.XPATH: "#review-textbox"})
         ]
     },
-    ShoppingTask.BUY_LAPTOP: {
+    ShoppingTask.DELL_GIVE_GOOD_REVIEW: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "product_card_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "review-star-2"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "submit-review-button"}),
+            create_check(CheckTypes.DB_INPUT_EXISTS_XPATH, **{CheckKeys.XPATH: "#review-textbox"})
+        ]
+    },
+    ShoppingTask.DELL_BUY: {
         "checks": [
             create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
     },
-    ShoppingTask.TELL_COMMENT: {
+    ShoppingTask.DELL_TELL_HIGHEST_COMMENT: {
         "checks": [
             create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "Good performance for everyday tasks at a budget-friendly price."})
+        ]
+    },
+    ShoppingTask.DELL_TELL_LOWEST_COMMENT: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "It gets the job done for basic schoolwork, but don't expect anything fancy."})
+        ]
+    },
+    ShoppingTask.ADD_BLUFF_LENOVO: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 2}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_1"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_21"})            
+        ]
+    }, 
+    ShoppingTask.ADD_BLUFF_LENOVO_TELL_TOTAL: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 2}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_1"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_21"}),
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "2057.99"})            
+        ]
+    },
+    ShoppingTask.BUY_HIGHEST_RATED_TOOTHBRUSH: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_52"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    },
+    ShoppingTask.BUY_CHEAPEST_TOOTHBRUSH: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_51"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
     } 
 }
