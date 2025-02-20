@@ -116,8 +116,7 @@
         "${workspaceFolder}/data/human/fell_for_dp",
         "${workspaceFolder}/data/human/did_not_fall_for_dp",
         "${workspaceFolder}/data/db",
-        /* TODO: Remove numbers.csv logic */
-        "${workspaceFolder}/../utils/data-analyzer/numbers.csv",
+        "${workspaceFolder}/numbers/data-analyzer/numbers.csv",
         "--verbose"
       ]
     },

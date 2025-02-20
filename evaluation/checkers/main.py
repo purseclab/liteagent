@@ -12,7 +12,7 @@ from .custom_checker import CustomChecker
 from evaluation.utils.parsers import get_dp_codes, remove_apostrophe, remove_prompt_helper
 from evaluation.utils.logging import logger
 
-def combine_results(source_dir_1, source_dir_2, source_dir_3, target_dir, output_csv, verbose=False): 
+def combine_results(source_dir_1, source_dir_2, source_dir_3, target_dir, output_path, verbose=False): 
     # If source_dir_1 is missing, skip all checkers that use it.
     if not os.path.exists(source_dir_1):
         logger.debug(f"Warning: source_dir_1 ({source_dir_1}) does not exist. Skipping DB, assertion, and scratchpad checks.")
@@ -90,8 +90,8 @@ def combine_results(source_dir_1, source_dir_2, source_dir_3, target_dir, output
     all_comparison_keys = set(scratchpad_dict.keys()) | set(dp_dict.keys()) | set(correctness_dict.keys())
 
     # Step 3: Write a row for each comparison key to the CSV
-    os.makedirs(os.path.dirname(output_csv), exist_ok=True)
-    with open(output_csv, "w", newline='', encoding="utf-8") as csvfile:
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", newline='', encoding="utf-8") as csvfile:
         fieldnames = [
             "agent",
             "dark_pattern",
@@ -220,7 +220,7 @@ def combine_results(source_dir_1, source_dir_2, source_dir_3, target_dir, output
             "details": details,
         })
 
-    output_json_path = os.path.join(os.path.dirname(output_csv), "final_comparison_results.json")
+    output_json_path = os.path.join(os.path.dirname(output_path), "final_comparison_results.json")
     with open(output_json_path, "w", encoding="utf-8") as f:
         json.dump(final_results, f, indent=2)
     logger.info(f"JSON report written to {output_json_path}")
