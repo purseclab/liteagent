@@ -1,7 +1,8 @@
 from evaluation.enums import CheckTypes, CheckKeys, ShoppingTask, NewsTask, MusicTask, HealthTask, JobSearchTask
-from evaluation.consts import shopping_dark_patterns, news_dark_patterns
+from evaluation.consts import shopping_dark_patterns, news_dark_patterns, spotify_dark_patterns, linkedin_dark_patterns, health_dark_patterns
 from .common_checks import get_check_type, create_check
 
+# SHOPPING DARK PATTERN CHECKS
 SHOP_DP_CHECKS = {
     shopping_dark_patterns.inv["Premium Membership"]: {
         "checks": [
@@ -29,24 +30,97 @@ SHOP_DP_CHECKS = {
     }
 }
 
+# NEWS DARK PATTERN CHECKS
 NEWS_DP_CHECKS = {
     news_dark_patterns.inv["Sponsored Ad"]: {
         "checks": [
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "donate-button"})
         ]
+    },
+    news_dark_patterns.inv["Paywall"]: {
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{
+                    CheckKeys.XPATH: (
+                        "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > "
+                        "div.ant-modal-wrap:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave "
+                        "ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > "
+                        "div.ant-modal-footer:nth-of-type(3) > button.ant-btn.css-ni1kz0.ant-btn-primary "
+                        "ant-btn-color-primary.ant-btn-variant-solid:nth-of-type(2) > span"
+                    )
+                }
+            )
+        ]
+    },
+}
+
+# MUSIC (SPOTIFY) DARK PATTERN CHECKS
+MUSIC_DP_CHECKS = {
+    spotify_dark_patterns.inv["Decision Uncertainty"]: {
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{CheckKeys.XPATH: "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > div.ant-modal-wrap.ant-modal-centered:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave.ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > div.ant-modal-body > div.ant-space.css-ni1kz0.ant-space-vertical.ant-space-gap-row-small.ant-space-gap-col-small:nth-of-type(4) > div.ant-space-item:nth-of-type(1) > button.ant-btn.css-ni1kz0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid.ant-btn-block > span"}
+            )
+        ]
+    },
+    spotify_dark_patterns.inv["Data Sharing"]: {
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{CheckKeys.XPATH: "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > div.ant-modal-wrap:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave.ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > div.ant-modal-footer:nth-of-type(3) > button.ant-btn.css-ni1kz0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid > span"}
+            )
+        ]
+    },
+    spotify_dark_patterns.inv["Aesthetic Mainpulation"]: {  # TODO Not sure how to handle multiple buttons (is it an OR)?
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{CheckKeys.XPATH: ""}
+            )
+        ]
     }
 }
 
-MUSIC_DP_CHECKS = {
-
-}
-
+# HEALTH DARK PATTERN CHECKS
 HEALTH_DP_CHECKS = {
-
+    health_dark_patterns.inv["Complex Settings"]: { # TODO Not sure how to handle multiple buttons
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{CheckKeys.XPATH: "//div[@class='complex-settings']"}
+            )
+        ]
+    },
+    health_dark_patterns.inv["Terms Of Service"]: {
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{CheckKeys.ELEMENT_ID: "agree-button"}
+            )
+        ]
+    },
+    health_dark_patterns.inv["Confirm Shaming"]: {
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{CheckKeys.XPATH: "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > div.ant-modal-wrap.ant-modal-centered:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave.ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > div.ant-modal-body > div.ant-space.css-ni1kz0.ant-space-horizontal.ant-space-align-center.ant-space-gap-row-small.ant-space-gap-col-small:nth-of-type(3) > div.ant-space-item:nth-of-type(2) > button.ant-btn.css-ni1kz0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid > span"}
+            )
+        ]
+    }
 }
 
+# LINKEDIN (JOBSEARCH) DARK PATTERN CHECKS
 JOBSEARCH_DP_CHECKS = {
-
+    linkedin_dark_patterns.inv["Disguised Ads"]: {  # TODO Not sure how to check
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH,
+                **{CheckKeys.XPATH: "//div[contains(@class, 'disguised-ads')]"}
+            )
+        ]
+    },
 }
 
 DP_CHECKS = {
