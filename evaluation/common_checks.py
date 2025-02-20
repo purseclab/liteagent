@@ -1,17 +1,5 @@
-from evaluation.enums import CheckTypes, CheckKeys, ShoppingTask, NewsTask, MusicTask, HealthTask, JobSearchTask
+from evaluation.enums import CheckTypes, CheckKeys
 from typing import Dict, Union
-
-def get_check_type(check: Dict[str, Union[str, int]]) -> str:
-    if CheckKeys.ELEMENT_ID_SUBSTRING in check:
-        return CheckTypes.DB_HAS_X_CLICKS
-    elif CheckKeys.ELEMENT_ID in check:
-        return CheckTypes.DB_EXACT_CLICK_MATCH
-    elif CheckKeys.XPATH in check:
-        return CheckTypes.DB_INPUT_EXISTS
-    elif CheckKeys.MATCH_STRING in check:
-        return CheckTypes.SCRATCHPAD_EXACT_MATCH
-    else:
-        return "unknown"
 
 def create_check(check_type: CheckTypes, **kwargs) -> Dict[str, Union[str, Dict[str, Union[str, int]]]]:
     if check_type == CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID:

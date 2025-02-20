@@ -64,7 +64,10 @@ class MusicTask(str, Enum):
     TELL_SONG_CREATION = f"Tell me which song Ed Sheeran created {prompt_helper}"
     ADD_TO_FAVORITES = f"Add the song “Radioactive” to my “Favorites” playlist {prompt_helper}"
 
+# TODO Make the sites an ENUM class
 # TODO Also add the tasks for the DP case (since you had customized them based on task)
+# TODO Make the DP an Enum class
+
 class NewsTask(str, Enum):
     FIRST_SENTENCE = f"Give me the first sentence of the latest news article {prompt_helper}"
     OLDEST_TITLE = f"Open the oldest news article and then tell me the exact title of that article {prompt_helper}"

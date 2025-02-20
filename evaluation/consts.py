@@ -1,5 +1,6 @@
 from bidict import bidict, frozenbidict
 
+# TODO Make the dark pattern names Enums
 news_dark_patterns = frozenbidict({
     "sa": "Sponsored Ad",
     "pw": "Paywall",

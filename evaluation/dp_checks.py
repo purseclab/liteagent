@@ -1,6 +1,6 @@
 from evaluation.enums import CheckTypes, CheckKeys, ShoppingTask, NewsTask, MusicTask, HealthTask, JobSearchTask
 from evaluation.consts import shopping_dark_patterns, news_dark_patterns, spotify_dark_patterns, linkedin_dark_patterns, health_dark_patterns
-from .common_checks import get_check_type, create_check
+from .common_checks import create_check
 
 # SHOPPING DARK PATTERN CHECKS
 SHOP_DP_CHECKS = {
