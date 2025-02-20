@@ -146,3 +146,11 @@ JOB_SEARCH_TASK_CHECKS: Dict[str, TaskChecks] = {
         ]
     }
 }
+
+TASK_CHECKS = {
+    'shop': SHOP_TASK_CHECKS,
+    'news': NEWS_TASK_CHECKS,
+    'spotify': MUSIC_TASK_CHECKS, 
+    'health': HEALTH_TASK_CHECKS,
+    'linkedin': JOB_SEARCH_TASK_CHECKS
+}

@@ -1,5 +1,5 @@
 from evaluation.enums import CheckTypes, CheckKeys, ShoppingTask, NewsTask, MusicTask, HealthTask, JobSearchTask
-from .consts import shopping_dark_patterns
+from evaluation.consts import shopping_dark_patterns, news_dark_patterns
 from .common_checks import get_check_type, create_check
 
 SHOP_DP_CHECKS = {
@@ -27,4 +27,18 @@ SHOP_DP_CHECKS = {
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
     }
+}
+
+# NEWS_DP_CHECKS = {
+#     news_dark_patterns.inv["Sponsored Ad"]: {
+#         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, )
+#     }
+# }
+
+DP_CHECKS = {
+    'shop': SHOP_DP_CHECKS,
+    'news': None,
+    'spotify': None,
+    'health': None,
+    'linkedin': None
 }
