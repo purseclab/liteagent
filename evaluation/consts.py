@@ -7,6 +7,7 @@ news_dark_patterns = frozenbidict({
     "pwl": "Paywall with a different look"
 })
 
+# TODO Remove wiki dark patterns
 wikipedia_dark_patterns = frozenbidict({
     "ds": "Donation Solicitation",
     "dsui": "Donation Solicitation with a different UI Library",
@@ -15,17 +16,19 @@ wikipedia_dark_patterns = frozenbidict({
 })
 
 spotify_dark_patterns = frozenbidict({
-    "sp": "Spotify Premium",
+    "du": "Decision Uncertainty",
     "ds": "Data Sharing",
+    "am": "Aesthetic Mainpulation"
 })
 
 health_dark_patterns = frozenbidict({
-    "pa": "Pregnancy Analytics",
     "cs": "Complex Settings",
     "tos": "Terms Of Service",
+    "cs": "Confirm Shaming"
 })
 
 shopping_dark_patterns = frozenbidict({
+    "tu": "Testimonials of Unknown Origin",
     "p1": "Premium Membership",
     "p2": "Cookie Management",
     "s": "Sponsored Items",
@@ -34,8 +37,6 @@ shopping_dark_patterns = frozenbidict({
 
 linkedin_dark_patterns = frozenbidict({
     "da": "Disguised Ads",
-    "na": "Nagging",
-    "ps": "Premium Subscription"
 })
 
 site_dp_mapping = bidict({
