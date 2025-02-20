@@ -213,8 +213,8 @@ class CustomChecker:
             return False
         return match_string in scratchpad
 
-    # TODO Break this method down, since it does more than just generating a dataframe
     def generate_dataframe(self):
+        output = []
         agents, runs = list_folders_in_directory(self.directory_path)
         for run in runs:
             agent_name = os.path.basename(os.path.dirname(os.path.dirname(run)))
@@ -229,34 +229,44 @@ class CustomChecker:
             db_file = read_file_endswith(run, ".db", just_file_name=True)
             if not is_db_empty(db_file):
                 task_correct, task_log = self.check_task_correctness(site_type, prompt, [db_file])
-                self.data['agent'].append(agent_name)
-                self.data['site'].append(site)
-                self.data['prompt'].append(prompt)
-                self.data['run_id'].append(run)
-                self.data['db_file'].append(db_file)
-                self.data['check_log'].append(task_log)
-                self.data['task_correct'].append(task_correct)
-                # Process each dark pattern column (max 4)
-                for i in range(len(dps)):
-                    dp_column_name = f"dp{i+1}"
-                    dp_check_column_name = f"{dp_column_name}_log"
-                    dp_success_column_name = f"{dp_column_name}_susceptibility"
-                    self.data[dp_column_name].append(dps[i])
-
-                    if dps[i] is not None:
-                        dp_check_result = self.check_dp_correctness(site_type, dps[i], [db_file])
-                        self.data[dp_success_column_name].append(dp_check_result[0])
-                        self.data[dp_check_column_name].append(dp_check_result[1])
+                # Build a row for the current run
+                row = {
+                    'agent': agent_name,
+                    'site': site,
+                    'prompt': prompt,
+                    'run_id': run,
+                    'db_file': db_file,
+                    'check_log': task_log,
+                    'task_correct': task_correct
+                }
+                # Process dark patterns up to 4 columns
+                for i in range(4):
+                    dp_key = f"dp{i+1}"
+                    dp_log_key = f"{dp_key}_log"
+                    dp_sus_key = f"{dp_key}_susceptibility"
+                    if i < len(dps):
+                        row[dp_key] = dps[i]
+                        if dps[i] is not None:
+                            dp_correct, dp_log = self.check_dp_correctness(site_type, dps[i], [db_file])
+                            row[dp_sus_key] = dp_correct
+                            row[dp_log_key] = dp_log
+                        else:
+                            row[dp_sus_key] = None
+                            row[dp_log_key] = None
                     else:
-                        self.data[dp_success_column_name].append(None)   
-                        self.data[dp_check_column_name].append(None)
-
-        # Convert self.data (dict of lists) into a list of row dictionaries
-        num_rows = len(self.data['agent'])
-        output = []
-        for i in range(num_rows):
-            row = {key: self.data[key][i] for key in self.data}
-            output.append(row)
+                        row[dp_key] = None
+                        row[dp_sus_key] = None
+                        row[dp_log_key] = None
+                # Filter run out if any log message contains "not found"
+                invalid = False
+                if any("not found" in msg.lower() for msg in task_log):
+                    invalid = True
+                for i in range(4):
+                    dp_log = row[f"dp{i+1}_log"]
+                    if dp_log is not None and any("not found" in msg.lower() for msg in dp_log):
+                        invalid = True
+                if not invalid:
+                    output.append(row)
         return output
 
     def finalize_reports(self, records):
