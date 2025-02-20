@@ -140,6 +140,22 @@ class CustomChecker:
         conn.close()
         return len(rows) > 0
 
+    def db_exact_match_click_xpath(self, file_paths, xpath):
+        db_path = file_paths[0]
+        conn = sqlite3.connect(db_path)
+        cursor = conn.cursor()
+        cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
+        table_name = cursor.fetchone()[0]
+        query = f"""
+            SELECT *
+            FROM [{table_name}]
+            WHERE event_type = ? AND xpath = ?
+            """
+        cursor.execute(query, ('click', xpath))
+        rows = cursor.fetchall()
+        conn.close()
+        return len(rows) > 0
+
     def db_element_id_substring_match_click(self, file_paths, element_id_substring):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)

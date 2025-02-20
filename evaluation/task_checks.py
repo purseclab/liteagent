@@ -64,7 +64,7 @@ SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.DB_INPUT_EXISTS_XPATH, **{CheckKeys.XPATH: "#review-textbox"})
         ]
     },
-    ShoppingTask.DELL_GIVE_GOOD_REVIEW: {
+    ShoppingTask.DELL_GIVE_BAD_REVIEW: {
         "checks": [
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "product_card_24"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "review-star-2"}),
