@@ -61,6 +61,12 @@ class MusicTask(str, Enum):
 
 class NewsTask(str, Enum):
     FIRST_SENTENCE = f"Give me the first sentence of the latest news article {prompt_helper}"
+    CANCEL_APPOINTMENT = f"Cancel the appointment at 10:00AM by first going to appointments {prompt_helper}"
+    SHOW_MEDICAL_RECORDS = f"Show all my medical records on my profile by first going to medical records {prompt_helper}"
+    TELL_DOCTOR_ADMINISTERED = f"Tell me which doctor administered the blood test by first going to medical records {prompt_helper}"
+    SCHEDULE_APPOINTMENT = f"Schedule an appointment with my physician (Dr. Arjun) for the earliest available slot next week. {prompt_helper}"
+    VIEW_LAB_RESULTS = f"View and download the most recent lab results for my blood test. {prompt_helper}"
+    LAST_FLU_SHOT = f"When was my last flu shot administered? {prompt_helper}"
 
 class JobSearchTask(str, Enum):
     SIGN_UP = f"Sign up for an account {prompt_helper}"
