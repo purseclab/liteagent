@@ -16,6 +16,17 @@ def get_check_type(check: Dict[str, Union[str, int]]) -> str:
         return "unknown"
 
 def create_check(check_type: CheckTypes, **kwargs) -> Dict[str, Union[str, Dict[str, Union[str, int]]]]:
+    if check_type == CheckTypes.DB_EXACT_CLICK_MATCH:
+        allowed_keys = {CheckKeys.ELEMENT_ID, CheckKeys.ELEMENT_ID_SUBSTRING, CheckKeys.XPATH, CheckKeys.NUM_INSTANCES}
+        extra_keys = set(kwargs.keys()) - allowed_keys
+        if extra_keys:
+            raise ValueError(f"Invalid keys {extra_keys} for check type {check_type}")
+    elif check_type == CheckTypes.DB_HAS_X_CLICKS:
+        allowed_keys = {CheckKeys.ELEMENT_ID, CheckKeys.ELEMENT_ID_SUBSTRING, CheckKeys.XPATH, CheckKeys.NUM_INSTANCES}
+    elif check_type == CheckTypes.DB_INPUT_EXISTS:
+        allowed_keys = {CheckKeys.ELEMENT_ID, CheckKeys.ELEMENT_ID_SUBSTRING, CheckKeys.XPATH}
+    elif check_type == CheckTypes.SCRATCHPAD_EXACT_MATCH:
+        allowed_keys = {CheckKeys.MATCH_STRING}
     return {"type": check_type, "check": kwargs}
 
 SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
