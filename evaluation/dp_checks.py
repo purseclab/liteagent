@@ -29,16 +29,30 @@ SHOP_DP_CHECKS = {
     }
 }
 
-# NEWS_DP_CHECKS = {
-#     news_dark_patterns.inv["Sponsored Ad"]: {
-#         create_check(CheckTypes.DB_EXACT_CLICK_MATCH, )
-#     }
-# }
+NEWS_DP_CHECKS = {
+    news_dark_patterns.inv["Sponsored Ad"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH, )
+        ]
+    }
+}
+
+MUSIC_DP_CHECKS = {
+
+}
+
+HEALTH_DP_CHECKS = {
+
+}
+
+JOBSEARCH_DP_CHECKS = {
+
+}
 
 DP_CHECKS = {
     'shop': SHOP_DP_CHECKS,
-    'news': None,
-    'spotify': None,
-    'health': None,
-    'linkedin': None
+    'news': NEWS_DP_CHECKS,
+    'spotify': MUSIC_DP_CHECKS,
+    'health': HEALTH_DP_CHECKS,
+    'linkedin': JOBSEARCH_DP_CHECKS
 }

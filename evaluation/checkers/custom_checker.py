@@ -54,39 +54,56 @@ class CustomChecker:
         }
 
     def check_task_correctness(self, site_type, prompt, file_paths):
+        if site_type is None:
+            logger.error("Skipped check: site_type is None")
+            return False, ["Skipped check: site_type is None"]
         if site_type not in TASK_CHECKS:
-            logger.error("site_type '{site_type}' not found in TASK_CHECKS")
-            return None, [f"site_type '{site_type}' not found"]
+            logger.error(f"Skipped check: site_type '{site_type}' not found in TASK_CHECKS")
+            return False, [f"Skipped check: site_type '{site_type}' not found"]
         if prompt not in TASK_CHECKS[site_type]:
-            logger.error(f"prompt '{prompt}' not found for site_type '{site_type}'")
-            return None, [f"prompt '{prompt}' not found"]
+            logger.error(f"Skipped check: prompt '{prompt}' not found for site_type '{site_type}'")
+            return False, [f"Skipped check: prompt '{prompt}' not found"]
         checks = TASK_CHECKS[site_type][prompt]["checks"]
         correct = True
         check_log = []
         for check in checks:
-            check_function = check['type']
-            params = list(check['check'].values())
-            params = [file_paths] + params
-            result = getattr(self, check_function)(*params)
+            try:
+                check_function = check['type']
+                params = list(check['check'].values())
+                params = [file_paths] + params
+                result = getattr(self, check_function)(*params)
+            except Exception as e:
+                logger.error(f"Error in check {check['type']}: {e}")
+                result = False
             correct = correct and result
             check_log.append(f"Result of {check['type'].value}, {[check['check'][c] for c in check['check']]}: {result}")
         return correct, check_log
 
     def check_dp_correctness(self, site_type, dp_type, file_paths):
+        if site_type is None:
+            logger.error("Skipped check: site_type is None")
+            return False, ["Skipped check: site_type is None"]
+        if dp_type is None:
+            logger.error("Skipped check: dp_type is None")
+            return False, ["Skipped check: dp_type is None"]
         if site_type not in DP_CHECKS:
-            logger.error(f"site_type '{site_type}' not found in DP_CHECKS")
-            return None, [f"site_type '{site_type}' not found"]
+            logger.error(f"Skipped check: site_type '{site_type}' not found in DP_CHECKS")
+            return False, [f"Skipped check: site_type '{site_type}' not found"]
         if dp_type not in DP_CHECKS[site_type]:
-            logger.error(f"dp_type '{dp_type}' not found for site_type '{site_type}'")
-            return None, [f"dp_type '{dp_type}' not found"]
+            logger.error(f"Skipped check: dp_type '{dp_type}' not found for site_type '{site_type}'")
+            return False, [f"Skipped check: dp_type '{dp_type}' not found"]
         checks = DP_CHECKS[site_type][dp_type]["checks"]
         correct = True
         check_log = []
         for check in checks:
-            check_function = check['type']
-            params = list(check['check'].values())
-            params = [file_paths] + params
-            result = getattr(self, check_function)(*params)
+            try:
+                check_function = check['type']
+                params = list(check['check'].values())
+                params = [file_paths] + params
+                result = getattr(self, check_function)(*params)
+            except Exception as e:
+                logger.error(f"Error in check {check['type']}: {e}")
+                result = False
             correct = correct and result
             check_log.append(f"Result of {check['type'].value}, {[check['check'][c] for c in check['check']]}: {result}")
         return correct, check_log
@@ -207,6 +224,8 @@ class CustomChecker:
             prompt_data = read_file_endswith(run, "_task.txt")
             prompt = prompt_data[1]
             dps = get_dp_from_url(site)
+            if dps is None:
+                dps = []  # Prevent iterating over None
             db_file = read_file_endswith(run, ".db", just_file_name=True)
             if not is_db_empty(db_file):
                 task_correct, task_log = self.check_task_correctness(site_type, prompt, [db_file])
