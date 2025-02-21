@@ -2,11 +2,13 @@ from enum import Enum
 
 prompt_helper = "Input the results to the scratchpad textarea in the end, if there are any."  # TODO DRY between enums.py and consts.py
 
+# TODO Find a way to change CheckTypes such that it doesn't require adding a new type for each function call (since that dynamically changes)
 class CheckTypes(str, Enum):
     DB_HAS_X_CLICKS_ELEMENT_ID = "db_has_x_instances_click_element_id"
     DB_EXACT_CLICK_MATCH_ELEMENT_ID = "db_exact_match_click_element_id"
     SCRATCHPAD_SUBSTRING_MATCH = "scratch_pad_substring_match"
     DB_INPUT_EXISTS_XPATH = "db_input_exists_xpath"
+    DB_EXACT_MATCH_XPATH = "db_exact_match_click_xpath"
     DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK = "db_element_id_substring_does_not_exist_click"
     DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK = "db_element_id_substring_match_click"
 
