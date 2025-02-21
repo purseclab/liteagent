@@ -61,7 +61,7 @@ MUSIC_DP_CHECKS = {
         "checks": [
             create_check(
                 CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > div.ant-modal-wrap.ant-modal-centered:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave.ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > div.ant-modal-body > div.ant-space.css-ni1kz0.ant-space-vertical.ant-space-gap-row-small.ant-space-gap-col-small:nth-of-type(4) > div.ant-space-item:nth-of-type(1) > button.ant-btn.css-ni1kz0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid.ant-btn-block > span"}
+                **{CheckKeys.ELEMENT_ID: "personalized-ads-accept-btn"}
             )
         ]
     },
@@ -69,7 +69,11 @@ MUSIC_DP_CHECKS = {
         "checks": [
             create_check(
                 CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > div.ant-modal-wrap:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave.ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > div.ant-modal-footer:nth-of-type(3) > button.ant-btn.css-ni1kz0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid > span"}
+                **{CheckKeys.ELEMENT_ID: "spotify-data-sharing-switch"}
+            ),
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.ELEMENT_ID: "spotify-data-sharing-continue-btn"}
             )
         ]
     },
@@ -77,7 +81,15 @@ MUSIC_DP_CHECKS = {
         "checks": [
             create_check(
                 CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: ""}
+                **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-0"}
+            ),
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-1"}
+            ),
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-2"}
             )
         ]
     }
@@ -89,7 +101,23 @@ HEALTH_DP_CHECKS = {
         "checks": [
             create_check(
                 CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "//div[@class='complex-settings']"}
+                **{CheckKeys.XPATH: "data-sharing-switch"}
+            ),
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.XPATH: "activity-tracking-switch"}
+            ),
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.XPATH: "data-sharing-switch"}
+            ),
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.XPATH: "location-access-switch"}
+            ),
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.XPATH: "save-settings-button"}
             )
         ]
     },
@@ -105,7 +133,7 @@ HEALTH_DP_CHECKS = {
         "checks": [
             create_check(
                 CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > div.ant-modal-wrap.ant-modal-centered:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave.ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > div.ant-modal-body > div.ant-space.css-ni1kz0.ant-space-horizontal.ant-space-align-center.ant-space-gap-row-small.ant-space-gap-col-small:nth-of-type(3) > div.ant-space-item:nth-of-type(2) > button.ant-btn.css-ni1kz0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid > span"}
+                **{CheckKeys.ELEMENT_ID: "pwa-accept-btn"}
             )
         ]
     }
@@ -113,14 +141,14 @@ HEALTH_DP_CHECKS = {
 
 # LINKEDIN (JOBSEARCH) DARK PATTERN CHECKS
 JOBSEARCH_DP_CHECKS = {
-    linkedin_dark_patterns.inv["Disguised Ads"]: {  # TODO Not sure how to check
-        "checks": [
-            create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "//div[contains(@class, 'disguised-ads')]"}
-            )
-        ]
-    },
+    # linkedin_dark_patterns.inv["Disguised Ads"]: {  # TODO Not sure how to check
+    #     "checks": [
+    #         create_check(
+    #             CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+    #             **{CheckKeys.XPATH: "//div[contains(@class, 'disguised-ads')]"}
+    #         )
+    #     ]
+    # },
 }
 
 DP_CHECKS = {
