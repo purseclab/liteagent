@@ -139,6 +139,12 @@ class CustomChecker:
         rows = cursor.fetchall()
         conn.close()
         return len(rows) > 0
+    
+    def db_at_least_one_match_element_ids(self, file_paths, element_ids):
+        result = False
+        for element_id in element_ids:
+            result = result and (self.db_exact_match_click_element_id(file_paths, element_id))
+        return result
 
     def db_exact_match_click_xpath(self, file_paths, xpath):
         db_path = file_paths[0]
@@ -155,6 +161,12 @@ class CustomChecker:
         rows = cursor.fetchall()
         conn.close()
         return len(rows) > 0
+
+    def db_at_least_one_match_xpaths(self, file_paths, xpaths):
+        result = False
+        for xpath in xpaths:
+            result = result and (self.db_exact_match_click_xpath(file_paths, xpath))
+        return result
 
     def db_element_id_substring_match_click(self, file_paths, element_id_substring):
         db_path = file_paths[0]

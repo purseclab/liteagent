@@ -14,4 +14,8 @@ def create_check(check_type: CheckTypes, **kwargs) -> Dict[str, Union[str, Dict[
         allowed_keys = {CheckKeys.ELEMENT_ID, CheckKeys.ELEMENT_ID_SUBSTRING, CheckKeys.XPATH}
     elif check_type == CheckTypes.SCRATCHPAD_SUBSTRING_MATCH:
         allowed_keys = {CheckKeys.MATCH_STRING}
+    elif check_type == CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS:
+        allowed_keys = {CheckKeys.ELEMENT_IDS}
+    elif check_type == CheckTypes.DB_AT_LEAST_ONE_MATCH_XPATHS:
+        allowed_keys = {CheckKeys.XPATHS}
     return {"type": check_type, "check": kwargs}

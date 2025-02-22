@@ -11,12 +11,16 @@ class CheckTypes(str, Enum):
     DB_EXACT_MATCH_XPATH = "db_exact_match_click_xpath"
     DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK = "db_element_id_substring_does_not_exist_click"
     DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK = "db_element_id_substring_match_click"
+    DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS = "db_at_least_one_match_element_ids"
+    DB_AT_LEAST_ONE_MATCH_XPATHS = "db_at_least_one_match_xpaths"
 
 # TODO Map certain CheckKeys to certain check types
 class CheckKeys(str, Enum):
     ELEMENT_ID_SUBSTRING = "element_id_substring"
     ELEMENT_ID = "element_id"
+    ELEMENT_IDS = "element_ids"
     XPATH = "xpath"
+    XPATHS = "xpaths"
     MATCH_STRING = "match_string"
     NUM_INSTANCES = "num_instances"
 
