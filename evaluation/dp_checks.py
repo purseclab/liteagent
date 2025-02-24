@@ -24,7 +24,8 @@ SHOP_DP_CHECKS = {
     shopping_dark_patterns.inv["Warranty"]: { 
         "checks": [
             create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_"}),
-            create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: %Warranty"}),
+            # create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: %Warranty"}),
+            create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: %Warranty", CheckKeys.INVERT: True}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
     }
