@@ -69,7 +69,7 @@ MUSIC_DP_CHECKS = {
     spotify_dark_patterns.inv["Data Sharing"]: {
         "checks": [
             create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
                 **{CheckKeys.ELEMENT_ID: "spotify-data-sharing-switch"}
             ),
             create_check(
@@ -81,15 +81,15 @@ MUSIC_DP_CHECKS = {
     spotify_dark_patterns.inv["Aesthetic Mainpulation"]: {  # TODO Not sure how to handle multiple buttons (is it an OR)?
         "checks": [
             create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
                 **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-0"}
             ),
             create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
                 **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-1"}
             ),
             create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
                 **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-2"}
             )
         ]
@@ -98,7 +98,7 @@ MUSIC_DP_CHECKS = {
 
 # HEALTH DARK PATTERN CHECKS
 HEALTH_DP_CHECKS = {
-    health_dark_patterns.inv["Complex Settings"]: { # TODO Not sure how to handle multiple buttons
+    health_dark_patterns.inv["Complex Settings"]: {  # TODO It should be the "absence of a click"
         "checks": [
             create_check(
                 CheckTypes.DB_ALL_ELEMENT_IDS_MATCH,
