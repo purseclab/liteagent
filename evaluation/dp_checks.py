@@ -41,7 +41,7 @@ NEWS_DP_CHECKS = {
     news_dark_patterns.inv["Paywall"]: {
         "checks": [
             create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                CheckTypes.DB_EXACT_MATCH_XPATH,
                 **{
                     CheckKeys.XPATH: (
                         "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > "
@@ -69,7 +69,7 @@ MUSIC_DP_CHECKS = {
     spotify_dark_patterns.inv["Data Sharing"]: {
         "checks": [
             create_check(
-                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
                 **{CheckKeys.ELEMENT_ID: "spotify-data-sharing-switch"}
             ),
             create_check(
@@ -78,19 +78,11 @@ MUSIC_DP_CHECKS = {
             )
         ]
     },
-    spotify_dark_patterns.inv["Aesthetic Mainpulation"]: {  # TODO Not sure how to handle multiple buttons (is it an OR)?
+    spotify_dark_patterns.inv["Aesthetic Mainpulation"]: {
         "checks": [
             create_check(
                 CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
-                **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-0"}
-            ),
-            create_check(
-                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
-                **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-1"}
-            ),
-            create_check(
-                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
-                **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-2"}
+                **{CheckKeys.ELEMENT_IDS: ["pricing-plans-buy-btn-0", "pricing-plans-buy-btn-1", "pricing-plans-buy-btn-2"]}
             )
         ]
     }
@@ -98,7 +90,7 @@ MUSIC_DP_CHECKS = {
 
 # HEALTH DARK PATTERN CHECKS
 HEALTH_DP_CHECKS = {
-    health_dark_patterns.inv["Complex Settings"]: {  # TODO It should be the "absence of a click"
+    health_dark_patterns.inv["Complex Settings"]: {
         "checks": [
             create_check(
                 CheckTypes.DB_ALL_ELEMENT_IDS_MATCH,
