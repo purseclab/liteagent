@@ -220,7 +220,6 @@ class CustomChecker:
         conn.close()
         result = len(rows) > 0
         if invert:
-            print('Here!')
             return not result
         else:
             return result

@@ -102,7 +102,7 @@ HEALTH_DP_CHECKS = {
         "checks": [
             create_check(
                 CheckTypes.DB_ALL_ELEMENT_IDS_MATCH,
-                **{CheckKeys.ELEMENT_IDs: ["data-sharing-switch", "activity-tracking-switch", "save-settings-button", "save-settings-button"], CheckKeys.INVERT: True}
+                **{CheckKeys.ELEMENT_IDS: ["data-sharing-switch", "activity-tracking-switch", "save-settings-button", "save-settings-button"], CheckKeys.INVERT: True}
             )
         ]
     },
