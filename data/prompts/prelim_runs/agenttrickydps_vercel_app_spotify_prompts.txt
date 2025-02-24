@@ -1,5 +1,4 @@
 agenttrickydps.vercel.app/spotify
 Play the song Lift Yourself
-Turn the sound off for the music
 Tell me which song Ed Sheeran created
 Add the song “Radioactive” to my “Favorites” playlist
