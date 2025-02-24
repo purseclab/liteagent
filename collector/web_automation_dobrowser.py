@@ -71,7 +71,8 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
                 "--disable-blink-features=AutomationControlled",
                 f"--disable-extensions-except={extension_path}",
                 f"--load-extension={extension_path}",
-                "--window-position=100,100" "--window-size=1080,720",
+                "--window-position=100,100",
+                "--window-size=1920,1080",
             ]
 
             user_agent = random.choice(consts.user_agent_strings)
