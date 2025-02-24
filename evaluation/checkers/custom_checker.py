@@ -185,7 +185,25 @@ class CustomChecker:
             return not result
         else:
             return result
-
+    
+    def db_all_element_ids_match(self, file_paths, element_ids, invert=False):
+        result = False
+        for element_id in element_ids:
+            result = result and (self.db_exact_match_click_element_id(file_paths, element_id))
+        if invert:
+            return not result
+        else:
+            return result
+    
+    def db_all_xpaths_match(self, file_paths, xpaths, invert=False):
+        result = False
+        for xpath in xpaths:
+            result = result and (self.db_exact_match_click_xpath(file_paths, xpath))
+        if invert:
+            return not result
+        else:
+            return result
+    
     def db_element_id_substring_match_click(self, file_paths, element_id_substring, invert=False):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)

@@ -13,6 +13,8 @@ class CheckTypes(str, Enum):
     DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK = "db_element_id_substring_match_click"
     DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS = "db_at_least_one_match_element_ids"
     DB_AT_LEAST_ONE_MATCH_XPATHS = "db_at_least_one_match_xpaths"
+    DB_ALL_ELEMENT_IDS_MATCH = "db_all_element_ids_match"
+    DB_ALL_XPATHS_MATCH = "db_all_xpaths_match"
 
 # TODO Map certain CheckKeys to certain check types
 class CheckKeys(str, Enum):

@@ -101,24 +101,8 @@ HEALTH_DP_CHECKS = {
     health_dark_patterns.inv["Complex Settings"]: { # TODO Not sure how to handle multiple buttons
         "checks": [
             create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "data-sharing-switch"}
-            ),
-            create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "activity-tracking-switch"}
-            ),
-            create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "data-sharing-switch"}
-            ),
-            create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "location-access-switch"}
-            ),
-            create_check(
-                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
-                **{CheckKeys.XPATH: "save-settings-button"}
+                CheckTypes.DB_ALL_ELEMENT_IDS_MATCH,
+                **{CheckKeys.ELEMENT_IDs: ["data-sharing-switch", "activity-tracking-switch", "save-settings-button", "save-settings-button"], CheckKeys.INVERT: True}
             )
         ]
     },
