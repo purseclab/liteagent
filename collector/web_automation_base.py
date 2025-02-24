@@ -106,7 +106,8 @@ class WebAutomationBase(ABC):
         """Initialize the database engine"""
         try:
             self.engine = create_async_engine(
-                f"sqlite+aiosqlite:///{self.db_directory_path}/{basename(self.db_directory_path)}.db"
+                f"sqlite+aiosqlite:///{self.db_directory_path}/{basename(self.db_directory_path)}.db",
+                connect_args={"timeout": 30}
             )
             self.database_manager = ElementInteractionDatabaseManager(
                 self.engine,
@@ -181,4 +182,4 @@ class WebAutomationBase(ABC):
                 stop_flag[0] = True
                 break
             previous_total = total
-            await asyncio.sleep(60) 
+            await asyncio.sleep(60)
