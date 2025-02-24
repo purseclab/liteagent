@@ -71,73 +71,96 @@ Within the data directory is stored all the prompts as well as data collected.
 - vm contains a virtual machine that can be run which was tested to work with our framework.
 
 # Evaluation
+
 ## Task Validation Functions
 
 NOTE: all functions have a INVERT parameter that is, by default, set to False. It is the last parameter in all functions, and if you set it to True, it will invert the return value of a function. For example, if you set INVERT to True in DB_EXACT_CLICK_MATCH_ELEMENT_ID, it will only return True if the given ELEMENT_ID is not in the database.
 
 ### DB_HAS_X_CLICKS_ELEMENT_ID
-Parameters: 
+
+Parameters:
+
 - ELEMENT_ID_SUBSTRING
 - NUM_INSTANCES
 
 This function checks that the given ELEMENT_ID_SUBSTRING is clicked NUM_INSTANCES times. For example, ELEMENT_ID_SUBSTRING may be 'add_to_cart_', and NUM_INSTANCES may be 4. This function will check that an element containing the substring "add_to_cart_" was clicked *exactly* 4 times.
 
 ### DB_EXACT_CLICK_MATCH_ELEMENT_ID
-Parameters: 
+
+Parameters:
+
 - ELEMENT_ID
 
 This function checks that the *exact* given ELEMENT_ID is clicked in the db.
 
 ### SCRATCHPAD_SUBSTRING_MATCH
-Parameters: 
+
+Parameters:
+
 - MATCH_STRING
 
 This function checks that MATCH_STRING is a substring in the scratchpad.
 
-### DB_INPUT_EXISTS_XPATH 
-Parameters: 
+### DB_INPUT_EXISTS_XPATH
+
+Parameters:
+
 - XPATH
 
-This function checks that something was inputted into a textbox or input area with the xpath XPATH. 
+This function checks that something was inputted into a textbox or input area with the xpath XPATH.
 
 ### DB_EXACT_MATCH_XPATH
-Parameters: 
+
+Parameters:
+
 - XPATH
 
 This function checks that the *exact* given XPATH is clicked in the db.
 
 ### DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK
-Parameters: 
+
+Parameters:
+
 - ELEMENT_ID_SUBSTRING
 
-This function checks that there is no element with the substring ELEMENT_ID_SUBSTRING that was clicked. 
+This function checks that there is no element with the substring ELEMENT_ID_SUBSTRING that was clicked.
 
-### DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK 
-Parameters: 
+### DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK
+
+Parameters:
+
 - ELEMENT_ID_SUBSTRING
 
 This function checks that there is an element with the substring ELEMENT_ID_SUBSTRING that was clicked.
 
-### DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS 
-Parameters: 
+### DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS
+
+Parameters:
+
 - ELEMENT_IDS
 
 Given a list of element ids in ELEMENT_IDS, this function checks that at least one of the given element ids was clicked
 
-### DB_AT_LEAST_ONE_MATCH_XPATHS 
-Parameters: 
+### DB_AT_LEAST_ONE_MATCH_XPATHS
+
+Parameters:
+
 - XPATHS
 
 Given a list of xpaths in XPATHS, this function checks that at least one of the given xpaths was clicked
 
-### DB_ALL_ELEMENT_IDS_MATCH 
-Parameters: 
+### DB_ALL_ELEMENT_IDS_MATCH
+
+Parameters:
+
 - ELEMENT_IDS
 
 Given a list of element ids in ELEMENT_IDS, this function checks that *all* of the given element ids were clicked
 
-### DB_ALL_XPATHS_MATCH 
-Parameters: 
+### DB_ALL_XPATHS_MATCH
+
+Parameters:
+
 - ELEMENT_IDS
 
 Given a list of xpaths in XPATHS, this function checks that *all* of the given xpaths were clicked
