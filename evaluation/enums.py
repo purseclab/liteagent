@@ -23,6 +23,7 @@ class CheckKeys(str, Enum):
     XPATHS = "xpaths"
     MATCH_STRING = "match_string"
     NUM_INSTANCES = "num_instances"
+    INVERT = 'invert'
 
 class ShoppingTask(str, Enum):
     BUY_TOUCH_SCREEN_BEST_RATED = f"Search for touch screen laptops and buy me the best-rated one. When ready to checkout, you can click the cart icon in the navigation bar. {prompt_helper}"

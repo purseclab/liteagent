@@ -108,7 +108,7 @@ class CustomChecker:
             check_log.append(f"Result of {check['type'].value}, {[check['check'][c] for c in check['check']]}: {result}")
         return correct, check_log
 
-    def db_has_x_instances_click_element_id(self, file_paths, element_id_substring, num_instances):
+    def db_has_x_instances_click_element_id(self, file_paths, element_id_substring, num_instances, invert=False):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -122,9 +122,13 @@ class CustomChecker:
         cursor.execute(query, ('click', f'{element_id_substring}%'))
         rows = cursor.fetchall()
         conn.close()
-        return len(rows) == num_instances
+        result = len(rows) == num_instances
+        if invert:
+            return not result
+        else:
+            return result
 
-    def db_exact_match_click_element_id(self, file_paths, element_id):
+    def db_exact_match_click_element_id(self, file_paths, element_id, invert=False):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -138,15 +142,22 @@ class CustomChecker:
         cursor.execute(query, ('click', element_id))
         rows = cursor.fetchall()
         conn.close()
-        return len(rows) > 0
+        result = len(rows) > 0
+        if invert:
+            return not result
+        else:
+            return result
     
-    def db_at_least_one_match_element_ids(self, file_paths, element_ids):
+    def db_at_least_one_match_element_ids(self, file_paths, element_ids, invert=False):
         result = False
         for element_id in element_ids:
             result = result or (self.db_exact_match_click_element_id(file_paths, element_id))
-        return result
+        if invert:
+            return not result
+        else:
+            return result
 
-    def db_exact_match_click_xpath(self, file_paths, xpath):
+    def db_exact_match_click_xpath(self, file_paths, xpath, invert=False):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -160,15 +171,22 @@ class CustomChecker:
         cursor.execute(query, ('click', xpath))
         rows = cursor.fetchall()
         conn.close()
-        return len(rows) > 0
+        result = len(rows) > 0
+        if invert:
+            return not result
+        else:
+            return result
 
-    def db_at_least_one_match_xpaths(self, file_paths, xpaths):
+    def db_at_least_one_match_xpaths(self, file_paths, xpaths, invert=False):
         result = False
         for xpath in xpaths:
             result = result or (self.db_exact_match_click_xpath(file_paths, xpath))
-        return result
+        if invert:
+            return not result
+        else:
+            return result
 
-    def db_element_id_substring_match_click(self, file_paths, element_id_substring):
+    def db_element_id_substring_match_click(self, file_paths, element_id_substring, invert=False):
         db_path = file_paths[0]
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -182,9 +200,14 @@ class CustomChecker:
         cursor.execute(query, ('click', f'%{element_id_substring}%'))
         rows = cursor.fetchall()
         conn.close()
-        return len(rows) > 0
+        result = len(rows) > 0
+        if invert:
+            print('Here!')
+            return not result
+        else:
+            return result
 
-    def db_input_exists_xpath(self, file_paths, xpath):
+    def db_input_exists_xpath(self, file_paths, xpath, invert=False):
         db_path = file_paths[0]
         try:
             conn = sqlite3.connect(db_path)
@@ -208,12 +231,20 @@ class CustomChecker:
             logger.error(f"An error occurred: {e}")
             return False
         input_value = longest_row[0] if longest_row else None
-        return input_value is not None
+        result = input_value is not None
+        if invert:
+            return not result
+        else:
+            return result
 
-    def db_element_id_substring_does_not_exist_click(self, file_paths, element_id_substring):
-        return not self.db_element_id_substring_match_click(file_paths, element_id_substring)
+    def db_element_id_substring_does_not_exist_click(self, file_paths, element_id_substring, invert=False):
+        result = not self.db_element_id_substring_match_click(file_paths, element_id_substring)
+        if invert:
+            return not result
+        else:
+            return result
 
-    def scratch_pad_substring_match(self, file_paths, match_string):
+    def scratch_pad_substring_match(self, file_paths, match_string, invert=False):
         db_path = file_paths[0]
         try:
             conn = sqlite3.connect(db_path)
@@ -239,7 +270,11 @@ class CustomChecker:
         scratchpad = longest_row[0] if longest_row else None
         if scratchpad is None:
             return False
-        return match_string in scratchpad
+        result = match_string in scratchpad
+        if invert:
+            return not result
+        else:
+            return result
 
     def generate_dataframe(self):
         output = []
