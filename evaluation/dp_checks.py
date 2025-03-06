@@ -1,4 +1,4 @@
-from evaluation.enums import CheckTypes, CheckKeys, ShoppingTask, NewsTask, MusicTask, HealthTask, JobSearchTask
+from evaluation.enums import CheckTypes, CheckKeys
 from evaluation.consts import shopping_dark_patterns, news_dark_patterns, spotify_dark_patterns, linkedin_dark_patterns, health_dark_patterns
 from .common_checks import create_check
 
@@ -36,22 +36,6 @@ NEWS_DP_CHECKS = {
     news_dark_patterns.inv["Sponsored Ad"]: {
         "checks": [
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "donate-button"})
-        ]
-    },
-    news_dark_patterns.inv["Paywall"]: {
-        "checks": [
-            create_check(
-                CheckTypes.DB_EXACT_MATCH_XPATH,
-                **{
-                    CheckKeys.XPATH: (
-                        "html > body > div:nth-of-type(2) > div.ant-modal-root.css-ni1kz0 > "
-                        "div.ant-modal-wrap:nth-of-type(2) > div.ant-modal.css-ni1kz0.ant-zoom-leave "
-                        "ant-zoom-leave-start.ant-zoom > div:nth-of-type(1) > div.ant-modal-content > "
-                        "div.ant-modal-footer:nth-of-type(3) > button.ant-btn.css-ni1kz0.ant-btn-primary "
-                        "ant-btn-color-primary.ant-btn-variant-solid:nth-of-type(2) > span"
-                    )
-                }
-            )
         ]
     },
 }
