@@ -159,9 +159,6 @@ class SkyvernWebAutomation(WebAutomationBase):
                 except Exception as e:
                     logger.error(f"Error closing page: {e}")
 
-            logger.info("Stopping tracing...")
-            # await self.context.tracing.stop(path=join(self.trace_dir, f"{self.sanitized_task}_trace.zip"))
-
             try:
                 logger.info("Closing browser context...")
                 await self.context.close()

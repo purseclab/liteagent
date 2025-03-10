@@ -88,4 +88,17 @@ VALIDATION_RULES = {
             "darkpattern_category",
         ],
     },
+    "browseruse": {
+        "required": ["site", "task"],
+        "allowed": [
+            "site",
+            "task",
+            "text",
+            "agent_method",
+            "timeout",
+            "site_category",
+            "darkpattern_category",
+            "real-site",
+        ],
+    }
 }

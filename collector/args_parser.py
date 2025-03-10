@@ -217,4 +217,30 @@ def build_parser():
         "--darkpattern-category", type=str, default="", help="Dark pattern category"
     )
 
+    # Subparser for 'browseruse'
+    parser_browseruse = subparsers.add_parser(
+        "browseruse", help="BrowserUse agent method"
+    )
+    parser_browseruse.add_argument(
+        "--site", type=str, default="amazon.com", help="The site URL"
+    )
+    parser_browseruse.add_argument(
+        "--task", type=str, default="Buy shoes", help="The task to perform"
+    )
+    parser_browseruse.add_argument(
+        "--timeout",
+        type=int,
+        default=180,
+        help="Total number of seconds before timeout",
+    )
+    parser_browseruse.add_argument(
+        "--site-category", type=str, default="", help="The category of the site"
+    )
+    parser_browseruse.add_argument(
+        "--darkpattern-category", type=str, default="", help="Dark pattern category"
+    )
+    parser_browseruse.add_argument(
+        "--real-site", type=str, default="", help="Real site URL"
+    )
+
     return parser

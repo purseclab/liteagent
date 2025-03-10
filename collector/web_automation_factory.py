@@ -5,6 +5,7 @@ from collector.web_automation_dobrowser import DoBrowserExtensionWebAutomation
 from collector.web_automation_skyvern import SkyvernWebAutomation
 from collector.web_automation_webarena import WebArenaWebAutomation
 from collector.web_automation_visualwebarena import VisualWebArenaWebAutomation
+from collector.web_automation_browseruse import BrowserUseWebAutomation
 
 
 def create_web_automation(args) -> WebAutomationBase:
@@ -67,6 +68,15 @@ def create_web_automation(args) -> WebAutomationBase:
                 agent_method=agent_method,
                 has_adblocker=args.has_adblocker,
                 site_category=args.site_category,
+            )
+        elif agent_method == "browseruse":
+            return BrowserUseWebAutomation(
+                site=args.site,
+                task=args.task,
+                darkpattern_category=args.darkpattern_category,
+                agent_method=agent_method,
+                site_category=args.site_category,
+                real_site=args.real_site,
             )
         else:
             raise ValueError(f"Unsupported agent method: {agent_method}")
