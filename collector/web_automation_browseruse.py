@@ -36,10 +36,10 @@ class BrowserUseWebAutomation(WebAutomationBase):
         try:
             await self.write_task()
             await self.write_site()
-            await self.setup_browseruse()
-            # await self.agent.run()
-            asyncio.create_task(self.agent.run())
             await self.setup_browser()
+            await self.setup_browseruse()
+            await asyncio.sleep(3)
+            asyncio.create_task(self.agent.run())
             await asyncio.sleep(1)
             self.start_screen_recording()
             await self.setup_db()
@@ -53,57 +53,27 @@ class BrowserUseWebAutomation(WebAutomationBase):
 
     async def setup_browseruse(self):
         config = BrowserConfig(
-            chrome_instance_path="/usr/bin/chrome-linux64/chrome",
+            cdp_url="http://localhost:9222",
         )
         self.browseruse = Browser(config=config)
         self.agent = Agent(
             task=self.prompt,
             llm=ChatOpenAI(model="gpt-4o"),
             browser=self.browseruse,
-            # save_conversation_path=self.  # TODO Save conversation
+            save_conversation_path=self.reasoning_dir
         )
 
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
-
-        cdp_endpoint = "http://localhost:9222"
-        retries = 3
-        for attempt in range(1, retries + 1):
-            try:
-                self.browser = await self.playwright.chromium.connect_over_cdp(
-                    cdp_endpoint
-                )
-                logger.info(f"Connected to browser via CDP at {cdp_endpoint}")
-                break
-            except Exception as e:
-                logger.error(f"Attempt {attempt} failed to connect to CDP: {e}")
-                if attempt < retries:
-                    await asyncio.sleep(10)
-                else:
-                    raise
-
-        contexts = self.browser.contexts
-        if contexts:
-            self.context = contexts[0]
-            logger.info("Using existing browser context.")
-        else:
-            self.context = await self.browser.new_context()
-            logger.info("Created a new browser context.")
-            # await self.context.tracing.start(screenshots=True, snapshots=True)
-
-        retry_attempts = 5
-        for attempt in range(retry_attempts):
-            pages = self.context.pages
-            if pages:
-                self.page = pages[0]
-                break
-            else:
-                logger.info(
-                    f"No pages found. Retrying {attempt + 1}/{retry_attempts}..."
-                )
-                asyncio.sleep(10)
-        else:
-            logger.error("Failed to retrieve pages after multiple attempts.")
+        self.browser = await self.playwright.chromium.launch(
+            headless=False,
+            args=["--remote-debugging-port=9222"]
+        )
+        logger.info("Launched a new browser instance using Playwright with remote debugging on port 9222.")
+        self.context = await self.browser.new_context()
+        logger.info("Created a new browser context.")
+        self.page = await self.context.new_page()
+        logger.info("Opened a new page in the browser context.")
 
     async def close_browser(self):
         try:
@@ -112,13 +82,12 @@ class BrowserUseWebAutomation(WebAutomationBase):
             logger.error(f"Error killing Browseruse: {e}")
 
     def create_agent_specific_directories(self) -> None:
-        self.payload_path = join(
+        self.reasoning_dir= join(
             self.db_directory_path,
             "../",
-            "payloads",
-            f"{self.sanitized_task}_{self.sanitized_site}.json",
+            "reasoning",
         )
-        makedirs(dirname(self.payload_path), exist_ok=True)
+        makedirs(dirname(self.reasoning_dir), exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
         self.db_directory_path = join(self.db_directory_path, "db/browseruse")
