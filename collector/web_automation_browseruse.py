@@ -8,6 +8,7 @@ from collector.utils.error_handler import AgentException
 from collector.utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from collector.web_automation_base import WebAutomationBase
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from browser_use import Agent, Browser, BrowserConfig
 from collector.utils import logger
 
@@ -58,7 +59,7 @@ class BrowserUseWebAutomation(WebAutomationBase):
         self.browseruse = Browser(config=config)
         self.agent = Agent(
             task=self.prompt,
-            llm=ChatOpenAI(model="gpt-4o"),
+            llm=ChatOllama(model="deepseek-r1"),
             browser=self.browseruse,
             save_conversation_path=self.reasoning_dir
         )
