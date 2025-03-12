@@ -81,5 +81,5 @@ RUN playwright install
 
 COPY collector /app/collector
 COPY evaluation /app/evaluation
-COPY data/browser_data /app/data/browser_data
+COPY data/browser_data/dobrowser /app/data/browser_data/dobrowser
 COPY run.sh /app/run.sh
