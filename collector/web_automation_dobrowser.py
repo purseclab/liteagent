@@ -130,7 +130,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         directories = [
             self.reasoning_dir,
             self.user_data_dir,
-            self.cookies_dir,
+            # self.cookies_dir,
             self.trace_dir,
         ]
     
