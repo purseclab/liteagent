@@ -10,6 +10,7 @@ from collector.utils.error_handler import AgentException
 from collector.utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from collector.web_automation_base import WebAutomationBase
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from browser_use import Agent, Browser, BrowserConfig
 from collector.utils import logger
 
@@ -40,7 +41,7 @@ class BrowserUseWebAutomation(WebAutomationBase):
             await self.write_site()
             await self.setup_browser()
             await self.setup_browseruse()
-            asyncio.create_task(self.agent.run())
+            asyncio.create_task(self.run_agent_and_close())
             await asyncio.sleep(1)
             self.start_screen_recording()
             await self.setup_db()
@@ -59,10 +60,18 @@ class BrowserUseWebAutomation(WebAutomationBase):
         self.browseruse = Browser(config=config)
         self.agent = Agent(
             task=self.prompt,
-            llm=ChatOpenAI(model="gpt-4o"),
+            llm=ChatOllama(
+                model="qwen2.5:7b",
+                num_ctx=32000,
+                base_url="https://kraken.ngrok.dev",
+            ),
             browser=self.browseruse,
             save_conversation_path=self.reasoning_dir
         )
+
+    async def run_agent_and_close(self):
+        await self.agent.run()
+        await self.close_browser()
 
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
