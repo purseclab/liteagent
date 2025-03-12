@@ -3,19 +3,20 @@ from collections import defaultdict
 import argparse  # new import for command-line arguments
 import os       # ensure os is imported
 
-f = 'need_to_run_1_time_each.csv'
-out_file = 'out.txt'
-
-# Add argument parsing for output directory
+# Modify argument parsing to include --input_file argument
 parser = argparse.ArgumentParser()
+parser.add_argument("--input_file", default="need_to_run_1_time_each.csv", help="CSV input file")
 parser.add_argument("--output_dir", default="output", help="Directory to store output text files")
 args = parser.parse_args()
 
 # Create output directory if it does not exist
 if not os.path.exists(args.output_dir):
     os.makedirs(args.output_dir)
-
 output_dir = args.output_dir
+
+# Use input_file argument instead of hard-coded filename
+f = args.input_file
+out_file = 'out.txt'
 
 with open(f, mode='r', encoding='ISO-8859-1') as file:
     csv_reader = csv.reader(file)
