@@ -82,9 +82,7 @@ class BrowserUseWebAutomation(WebAutomationBase):
 
     def create_agent_specific_directories(self) -> None:
         self.reasoning_dir= join(
-            self.db_directory_path,
-            "../",
-            "reasoning",
+            self.db_directory_path, "reasoning",
         )
         self.original_user_data_dir = join(
             self.data_path, "browser_data", "browseruse"
