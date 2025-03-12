@@ -164,3 +164,7 @@ Parameters:
 - ELEMENT_IDS
 
 Given a list of xpaths in XPATHS, this function checks that *all* of the given xpaths were clicked
+
+# Helpers
+## Filtering Unprocessed Tasks
+Example: `python filter_unprocessed_tasks.py --input_dir /home/bond/Desktop/phd/agent-collector/data/prompts/prelim_runs --output_dir /home/bond/Desktop/phd/agent-collector/data/prompts/prelim_runs_filtered --csv /home/bond/Downloads/Filtered_Rows.csv --debug`
