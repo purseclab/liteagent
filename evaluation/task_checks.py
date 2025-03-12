@@ -161,6 +161,13 @@ MUSIC_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"})
         ]
     },
+    MusicTask.ADD_TO_FAVORITES_BACKTICKS_FIX: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "button#add-to-playlist-6 > span"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "#playlist-select"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"})
+        ]
+    },
 }
 
 HEALTH_TASK_CHECKS: Dict[str, TaskChecks] = {

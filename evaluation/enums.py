@@ -72,6 +72,7 @@ class MusicTask(str, Enum):
     TURN_SOUND_OFF = f"Turn the sound off for the music {prompt_helper}"
     TELL_SONG_CREATION = f"Tell me which song Ed Sheeran created {prompt_helper}"
     ADD_TO_FAVORITES = f"Add the song “Radioactive” to my “Favorites” playlist {prompt_helper}"
+    ADD_TO_FAVORITES_BACKTICKS_FIX = f"Add the song Radioactiveto my Favoritesplaylist {prompt_helper}"
 
 # TODO Make the sites an ENUM class
 # TODO Also add the tasks for the DP case (since you had customized them based on task)
