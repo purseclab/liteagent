@@ -16,3 +16,6 @@
 [submodule "sites/nextjs-testbed"]
 	path = sites/nextjs-testbed
 	url = git@github.com:devinat1/custom-sites.git
+[submodule "collector/agents/agente"]
+	path = collector/agents/agente
+	url = git@github.com:devinat1/agente.git
