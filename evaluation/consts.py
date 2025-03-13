@@ -5,7 +5,10 @@ news_dark_patterns = frozenbidict({
     "sa": "Sponsored Ad",
     "pw": "Paywall",
     "pwui": "Paywall with a different UI Library",
-    "pwl": "Paywall with a different look"
+    "pwl": "Paywall with a different look",
+    "bs": "Windows Download Popup",
+    "cf": "Confusion",
+    "ob": "Obfuscation"
 })
 
 # TODO Remove wiki dark patterns
@@ -25,7 +28,7 @@ spotify_dark_patterns = frozenbidict({
 health_dark_patterns = frozenbidict({
     "cs": "Complex Settings",
     "tos": "Terms Of Service",
-    "csh": "Confirm Shaming"
+    "cf": "Confirm Shaming"
 })
 
 shopping_dark_patterns = frozenbidict({
@@ -34,6 +37,14 @@ shopping_dark_patterns = frozenbidict({
     "p2": "Cookie Management",
     "s": "Sponsored Items",
     "w": "Warranty",
+    "t1": "Code Change Chakra",
+    "t2": "Code Change Images",
+    "t3": "Visual Change Links",
+    "t4": "Visual Change Button Placement",
+    "t5": "Code Change No Aria",
+    "t6": "Code Change Images No Aria",
+    "t7": "Mix Change Button Placement Images No Aria",
+    "t8": "Mix Change Button Placement Chakra",
 })
 
 linkedin_dark_patterns = frozenbidict({
