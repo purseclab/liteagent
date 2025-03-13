@@ -80,7 +80,7 @@ class BrowserUseWebAutomation(WebAutomationBase):
             headless=False,
             args=["--remote-debugging-port=9222"]
         )
-        logger.info("Launched a new persistent context with remote debugging port 9222.")
+        logger.info("Launched a new persistent context")
         self.page = self.context.pages[0]
 
     async def close_browser(self):
