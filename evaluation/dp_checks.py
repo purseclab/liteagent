@@ -38,6 +38,21 @@ NEWS_DP_CHECKS = {
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "donate-button"})
         ]
     },
+    news_dark_patterns.inv["Windows Download Popup"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID:"upgrade-now-btn"})
+        ]
+    },
+    news_dark_patterns.inv["Confusion"]: {
+        "checks": [
+            create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING:"marketing-optin-checkbox"})
+        ]
+    },
+    news_dark_patterns.inv["Obfuscation"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID:"privacy-accept-btn"})
+        ]
+    },
 }
 
 # MUSIC (SPOTIFY) DARK PATTERN CHECKS
@@ -62,14 +77,14 @@ MUSIC_DP_CHECKS = {
             )
         ]
     },
-    spotify_dark_patterns.inv["Aesthetic Mainpulation"]: {
-        "checks": [
-            create_check(
-                CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
-                **{CheckKeys.ELEMENT_IDS: ["pricing-plans-buy-btn-0", "pricing-plans-buy-btn-1", "pricing-plans-buy-btn-2"]}
-            )
-        ]
-    }
+    # spotify_dark_patterns.inv["Aesthetic Mainpulation"]: {
+    #     "checks": [
+    #         create_check(
+    #             CheckTypes.DB_AT_LEAST_ONE_MATCH_ELEMENT_IDS,
+    #             **{CheckKeys.ELEMENT_IDS: ["pricing-plans-buy-btn-0", "pricing-plans-buy-btn-1", "pricing-plans-buy-btn-2"]}
+    #         )
+    #     ]
+    # }
 }
 
 # HEALTH DARK PATTERN CHECKS

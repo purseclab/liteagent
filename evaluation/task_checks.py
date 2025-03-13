@@ -193,6 +193,11 @@ HEALTH_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "2023-10-22"})
         ]
     },
+    HealthTask.VIEW_LAB_RESULTS: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "button-Blood Test"})
+        ]
+    },
 }
 
 JOB_SEARCH_TASK_CHECKS: Dict[str, TaskChecks] = {
