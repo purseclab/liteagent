@@ -62,7 +62,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
                 self.script_dir,
                 "extensions",
                 "dobrowser",
-                "dobrowser.chromium.altered",  # TODO Alter as little as possible in production
+                "dobrowser.chromium"
             )
 
             args = [
