@@ -241,7 +241,7 @@ class SkyvernWebAutomation(WebAutomationBase):
         else:
             payload = self.generate_payload()
             logger.debug(f"Payload: {json.dumps(payload, indent=2)}")
-            self.save_payload_to_file(payload)
+            self.save_payload_to_file(payload)  # TODO Remove side effect
 
         return payload
 

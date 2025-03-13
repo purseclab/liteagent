@@ -9,7 +9,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh dobrowser --category shop_test --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh dobrowser --category missing_prelim_runs_single_mar --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -17,6 +17,23 @@ services:
     # deploy:
     #   replicas: 2
 
+  browseruse:
+    build:
+      context: .
+      dockerfile: Dockerfile.browseruse
+    image: browseruse-runner
+    volumes:
+      - ./data/db:/app/data/db
+      - ./data/prompts:/app/data/prompts
+      - ./collector/logs:/app/collector/logs
+    working_dir: /app
+    command: ["bash", "-c", "./run.sh browseruse --category missing_prelim_runs_single_mar --virtual --timeout 180"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    # deploy:
+    #   replicas: 2
 
   skyvern:
     build:
@@ -30,7 +47,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../../run.sh skyvern --category shop_test"]
+    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../../run.sh skyvern --category missing_prelim_runs_single_mar"]
     environment:
       - PYTHONUNBUFFERED=1
     # deploy:
@@ -46,7 +63,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh webarena --category shop_test --virtual"]
+    command: ["bash", "-c", "./run.sh webarena --category missing_prelim_runs_single_mar --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -65,7 +82,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh visualwebarena --category shop_test --virtual --timeout 1000"]
+    command: ["bash", "-c", "./run.sh visualwebarena --category missing_prelim_runs_single_mar --virtual --timeout 1000"]
     env_file:
       - collector/.env
     environment:
@@ -73,6 +90,24 @@ services:
       - VISUALWEBARENA_CONDA_ENV=/opt/conda/envs/visualwebarena
     # deploy:
       # replicas: 2
+
+  agente:
+    build:
+      context: .
+      dockerfile: Dockerfile.agente
+    image: agente-runner
+    volumes:
+      - ./data/db:/app/data/db
+      - ./data/prompts:/app/data/prompts
+      - ./collector/logs:/app/collector/logs
+    working_dir: /app
+    command: ["bash", "-c", "./run.sh agente --category missing_prelim_runs_single_mar --virtual --timeout 180"]
+    env_file:
+      - collector/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    # deploy:
+    #   replicas: 2
 
   # multion:
   #   build:
@@ -84,7 +119,7 @@ services:
   #     - ./data/prompts:/app/data/prompts
   #     - ./collector/logs:/app/collector/logs
   #   working_dir: /app
-  #   command: ["bash", "-c", "cd collector && ./run.sh multion --category shop_test --virtual --timeout 300"]
+  #   command: ["bash", "-c", "cd collector && ./run.sh multion --category missing_prelim_runs_single_mar --virtual --timeout 300"]
   #   env_file:
   #     - collector/.env
   #   environment:

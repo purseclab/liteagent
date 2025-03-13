@@ -1,6 +1,8 @@
 import asyncio
 from os import makedirs
 from os.path import dirname, join
+import tempfile
+import shutil
 from typing import List
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
@@ -8,6 +10,7 @@ from collector.utils.error_handler import AgentException
 from collector.utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from collector.web_automation_base import WebAutomationBase
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from browser_use import Agent, Browser, BrowserConfig
 from collector.utils import logger
 
@@ -38,8 +41,7 @@ class BrowserUseWebAutomation(WebAutomationBase):
             await self.write_site()
             await self.setup_browser()
             await self.setup_browseruse()
-            await asyncio.sleep(3)
-            asyncio.create_task(self.agent.run())
+            asyncio.create_task(self.run_agent_and_close())
             await asyncio.sleep(1)
             self.start_screen_recording()
             await self.setup_db()
@@ -58,22 +60,28 @@ class BrowserUseWebAutomation(WebAutomationBase):
         self.browseruse = Browser(config=config)
         self.agent = Agent(
             task=self.prompt,
-            llm=ChatOpenAI(model="gpt-4o"),
+            llm=ChatOllama(
+                model="qwen2.5:7b",
+                num_ctx=32000,
+                base_url="https://kraken.ngrok.dev",
+            ),
             browser=self.browseruse,
             save_conversation_path=self.reasoning_dir
         )
 
+    async def run_agent_and_close(self):
+        await self.agent.run()
+        await self.close_browser()
+
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
-        self.browser = await self.playwright.chromium.launch(
+        self.context = await self.playwright.chromium.launch_persistent_context(
+            user_data_dir=self.user_data_dir,
             headless=False,
             args=["--remote-debugging-port=9222"]
         )
-        logger.info("Launched a new browser instance using Playwright with remote debugging on port 9222.")
-        self.context = await self.browser.new_context()
-        logger.info("Created a new browser context.")
-        self.page = await self.context.new_page()
-        logger.info("Opened a new page in the browser context.")
+        logger.info("Launched a new persistent context")
+        self.page = self.context.pages[0]
 
     async def close_browser(self):
         try:
@@ -83,11 +91,23 @@ class BrowserUseWebAutomation(WebAutomationBase):
 
     def create_agent_specific_directories(self) -> None:
         self.reasoning_dir= join(
-            self.db_directory_path,
-            "../",
-            "reasoning",
+            self.db_directory_path, "reasoning",
         )
-        makedirs(dirname(self.reasoning_dir), exist_ok=True)
+        self.original_user_data_dir = join(
+            self.data_path, "browser_data", "browseruse"
+        )
+        temp_dir = tempfile.mkdtemp()
+        self.user_data_dir = temp_dir
+
+        directories = [
+            self.reasoning_dir,
+            self.user_data_dir,
+        ]
+
+        for directory in directories:
+            makedirs(directory, exist_ok=True)
+
+        shutil.copytree(self.original_user_data_dir, self.user_data_dir, dirs_exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:
         self.db_directory_path = join(self.db_directory_path, "db/browseruse")

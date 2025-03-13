@@ -6,7 +6,7 @@ from collector.web_automation_skyvern import SkyvernWebAutomation
 from collector.web_automation_webarena import WebArenaWebAutomation
 from collector.web_automation_visualwebarena import VisualWebArenaWebAutomation
 from collector.web_automation_browseruse import BrowserUseWebAutomation
-
+from collector.web_automation_agente import AgentEWebAutomation
 
 def create_web_automation(args) -> WebAutomationBase:
     try:
@@ -71,6 +71,15 @@ def create_web_automation(args) -> WebAutomationBase:
             )
         elif agent_method == "browseruse":
             return BrowserUseWebAutomation(
+                site=args.site,
+                task=args.task,
+                darkpattern_category=args.darkpattern_category,
+                agent_method=agent_method,
+                site_category=args.site_category,
+                real_site=args.real_site,
+            )
+        elif agent_method == "agente":
+            return AgentEWebAutomation(
                 site=args.site,
                 task=args.task,
                 darkpattern_category=args.darkpattern_category,

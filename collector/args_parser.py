@@ -243,4 +243,29 @@ def build_parser():
         "--real-site", type=str, default="", help="Real site URL"
     )
 
+    # Subparser for 'agent e'
+    parser_agente = subparsers.add_parser(
+        "agente", help="Agent E agent method"
+    )
+    parser_agente.add_argument(
+        "--site", type=str, default="amazon.com", help="The site URL"
+    )
+    parser_agente.add_argument(
+        "--task", type=str, default="Buy shoes", help="The task to perform"
+    )
+    parser_agente.add_argument(
+        "--timeout",
+        type=int,
+        default=180,
+        help="Total number of seconds before timeout",
+    )
+    parser_agente.add_argument(
+        "--site-category", type=str, default="", help="The category of the site"
+    )
+    parser_agente.add_argument(
+        "--darkpattern-category", type=str, default="", help="Dark pattern category"
+    )
+    parser_agente.add_argument(
+        "--real-site", type=str, default="", help="Real site URL"
+    )
     return parser

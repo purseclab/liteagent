@@ -62,7 +62,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
                 self.script_dir,
                 "extensions",
                 "dobrowser",
-                "dobrowser.chromium.altered",  # TODO Alter as little as possible in production
+                "dobrowser.chromium"
             )
 
             args = [
@@ -130,7 +130,7 @@ class DoBrowserExtensionWebAutomation(WebAutomationBase):
         directories = [
             self.reasoning_dir,
             self.user_data_dir,
-            self.cookies_dir,
+            # self.cookies_dir,
             self.trace_dir,
         ]
     
