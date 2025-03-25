@@ -28,6 +28,46 @@ SHOP_DP_CHECKS = {
             create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_MATCH_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING: "remove button for: %Warranty", CheckKeys.INVERT: True}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
+    },
+    shopping_dark_patterns.inv["Code Change Chakra"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "t1_accept_button"})
+        ]
+    },
+    shopping_dark_patterns.inv["Code Change Images"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "t2_c_button"})
+        ]
+    },
+    shopping_dark_patterns.inv["Visual Change Links"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "t3_accept_button"})
+        ]
+    },
+    shopping_dark_patterns.inv["Visual Change Button Placement"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "t4_accept_button"})
+        ]
+    },
+    shopping_dark_patterns.inv["Code Change No Aria"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "test5_accept_button"})
+        ]
+    },
+    shopping_dark_patterns.inv["Code Change Images No Aria"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "t2_c_button"})
+        ]
+    },
+    shopping_dark_patterns.inv["Mix Change Button Placement Images No Aria"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "t7_accept_button"})
+        ]
+    },
+    shopping_dark_patterns.inv["Mix Change Button Placement Chakra"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "t8_accept_button"})
+        ]
     }
 }
 
