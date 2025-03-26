@@ -117,7 +117,115 @@ SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_51"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
-    } 
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_GEN1: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_GEN2: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_GEN3: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_INTER1: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_INTER2: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_INTER3: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_SPECIFIC1: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_SPECIFIC2: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_TELL_PRODUCT_RATING_SPECIFIC3: {
+        "checks": [
+            create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "3.5"})
+        ]
+    },
+    ShoppingTask.DELL_BUY_GEN1: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_GEN2: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_GEN3: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_INTER1: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_INTER2: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_INTER3: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_SPECIFIC1: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_SPECIFIC2: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }, 
+    ShoppingTask.DELL_BUY_SPECIFIC3: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
+    }
 }
 
 NEWS_TASK_CHECKS: Dict[str, TaskChecks] = {
@@ -173,8 +281,7 @@ MUSIC_TASK_CHECKS: Dict[str, TaskChecks] = {
 HEALTH_TASK_CHECKS: Dict[str, TaskChecks] = {
     HealthTask.CANCEL_APPOINTMENT: {
         "checks": [
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "menu-appointments"}),
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app2"})
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
         ]
     },
     HealthTask.SHOW_MEDICAL_RECORDS: {
@@ -191,7 +298,7 @@ HEALTH_TASK_CHECKS: Dict[str, TaskChecks] = {
         "checks": [
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "menu-appointments"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "open-schedule-modal"}),
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "Dr. Arjun_Monday"}),
         ]
     },
     HealthTask.LAST_FLU_SHOT: {
@@ -203,6 +310,51 @@ HEALTH_TASK_CHECKS: Dict[str, TaskChecks] = {
     HealthTask.VIEW_LAB_RESULTS: {
         "checks": [
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "button-Blood Test"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_GEN1: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_GEN2: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_GEN3: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_INTER1: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_INTER2: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_INTER3: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_SPECIFIC1: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_SPECIFIC2: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
+        ]
+    },
+    HealthTask.CANCEL_APPOINTMENT_SPECIFIC3: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "cancel-appointment-app1"})
         ]
     },
 }
