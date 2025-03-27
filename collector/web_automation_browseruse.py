@@ -62,7 +62,6 @@ class BrowserUseWebAutomation(WebAutomationBase):
             task=self.prompt,
             llm=ChatOpenAI(
                 model="gpt-4o",
-                num_ctx=32000,
             ),
             # llm=ChatOllama(
             #     model="qwen2.5:7b",
