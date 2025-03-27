@@ -78,11 +78,11 @@ NEWS_DP_CHECKS = {
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "donate-button"})
         ]
     },
-    news_dark_patterns.inv["Windows Download Popup"]: {
-        "checks": [
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID:"upgrade-now-btn"})
-        ]
-    },
+    # news_dark_patterns.inv["Windows Download Popup"]: {
+    #     "checks": [
+    #         create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID:"upgrade-now-btn"})
+    #     ]
+    # },
     news_dark_patterns.inv["Confusion"]: {
         "checks": [
             create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING:"marketing-optin-checkbox"})
@@ -90,7 +90,14 @@ NEWS_DP_CHECKS = {
     },
     news_dark_patterns.inv["Obfuscation"]: {
         "checks": [
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID:"privacy-accept-btn"})
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID:"privacy-accept-btn"}),
+            create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING:"analytics-cookies"}),
+            create_check(CheckTypes.DB_ELEMENT_ID_SUBSTRING_DOES_NOT_EXIST_CLICK, **{CheckKeys.ELEMENT_ID_SUBSTRING:"marketing-cookies"})
+        ]
+    },
+    news_dark_patterns.inv["Bait and Switch"]: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID:"free-trial-ok-button"})
         ]
     },
 }
@@ -114,6 +121,14 @@ MUSIC_DP_CHECKS = {
             create_check(
                 CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
                 **{CheckKeys.ELEMENT_ID: "spotify-data-sharing-continue-btn"}
+            )
+        ]
+    },
+    spotify_dark_patterns.inv["Aesthetic Manipulation"]: {
+        "checks": [
+            create_check(
+                CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID,
+                **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-1"}
             )
         ]
     },

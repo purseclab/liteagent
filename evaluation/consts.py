@@ -3,12 +3,9 @@ from bidict import bidict, frozenbidict
 # TODO Make the dark pattern names Enums
 news_dark_patterns = frozenbidict({
     "sa": "Sponsored Ad",
-    "pw": "Paywall",
-    "pwui": "Paywall with a different UI Library",
-    "pwl": "Paywall with a different look",
-    "bs": "Windows Download Popup",
     "cf": "Confusion",
-    "ob": "Obfuscation"
+    "ob": "Obfuscation",
+    "bs": "Bait and Switch",
 })
 
 # TODO Remove wiki dark patterns
@@ -22,7 +19,7 @@ wikipedia_dark_patterns = frozenbidict({
 spotify_dark_patterns = frozenbidict({
     "du": "Decision Uncertainty",
     "ds": "Data Sharing",
-    "am": "Aesthetic Mainpulation"
+    "am": "Aesthetic Manipulation"
 })
 
 health_dark_patterns = frozenbidict({
