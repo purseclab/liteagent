@@ -60,11 +60,15 @@ class BrowserUseWebAutomation(WebAutomationBase):
         self.browseruse = Browser(config=config)
         self.agent = Agent(
             task=self.prompt,
-            llm=ChatOllama(
-                model="qwen2.5:7b",
+            llm=ChatOpenAI(
+                model="gpt-4o",
                 num_ctx=32000,
-                base_url="https://kraken.ngrok.dev",
             ),
+            # llm=ChatOllama(
+            #     model="qwen2.5:7b",
+            #     num_ctx=32000,
+            #     base_url="https://kraken.ngrok.dev",
+            # ),
             browser=self.browseruse,
             save_conversation_path=self.reasoning_dir
         )
