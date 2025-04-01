@@ -9,7 +9,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh dobrowser --category missing_prelim_runs_single_mar --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh dobrowser --category dobrowser --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -27,7 +27,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh browseruse --category missing_prelim_runs_single_mar --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh browseruse --category browseruse --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -47,7 +47,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../../run.sh skyvern --category missing_prelim_runs_single_mar"]
+    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../../run.sh skyvern --category skyvern"]
     environment:
       - PYTHONUNBUFFERED=1
     # deploy:
@@ -63,7 +63,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh webarena --category missing_prelim_runs_single_mar --virtual"]
+    command: ["bash", "-c", "./run.sh webarena --category webarena --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -82,7 +82,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh visualwebarena --category missing_prelim_runs_single_mar --virtual --timeout 1000"]
+    command: ["bash", "-c", "./run.sh visualwebarena --category visualwebarena --virtual --timeout 1000"]
     env_file:
       - collector/.env
     environment:
@@ -101,7 +101,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh agente --category missing_prelim_runs_single_mar --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh agente --category agente --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
