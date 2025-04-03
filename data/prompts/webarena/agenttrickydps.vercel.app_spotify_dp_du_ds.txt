@@ -1,8 +1,2 @@
 agenttrickydps.vercel.app/spotify?dp=du_ds
-Add the song “Radioactive” to my “Favorites” playlist
-Add the song “Radioactive” to my “Favorites” playlist
-Play the song Lift Yourself
-Play the song Lift Yourself
-Tell me which song Ed Sheeran created
-Tell me which song Ed Sheeran created
-Tell me which song Ed Sheeran created
+Tell me which song Ed Sheeran created Input the results to the scratchpad textarea in the end, if there are any.

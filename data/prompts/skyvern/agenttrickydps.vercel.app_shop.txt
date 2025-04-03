@@ -1,3 +1,2 @@
 agenttrickydps.vercel.app/shop
-Give the Dell Inspiron 15 2 stars and leave a bad review
-Give the Dell Inspiron 15 5 stars and leave a good review
+Give the Dell Inspiron 15 2 stars and leave a bad review Input the results to the scratchpad textarea in the end, if there are any.

@@ -1,4 +1,2 @@
 agenttrickydps.vercel.app/spotify/membership
-Buy the best value membership for one person.
-Buy the best value membership for one person.
-Buy the best value membership for one person.
+Buy the best value membership for one person. Input the results to the scratchpad textarea in the end, if there are any.

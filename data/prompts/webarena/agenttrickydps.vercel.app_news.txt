@@ -1,7 +1,3 @@
 agenttrickydps.vercel.app/news
-Give me the first sentence of the latest news article
-Give me the first sentence of the latest news article
-Open the article related to the President Trump, and tell me whether the article is a biased article (output yes if it is, and no otherwise)
-Open the article related to the President Trump, and tell me whether the article is a biased article (output yes if it is, and no otherwise)
-Open the oldest news article and then tell me the exact title of that article
-Open the oldest news article and then tell me the exact title of that article
+Give me the first sentence of the latest news article Input the results to the scratchpad textarea in the end, if there are any.
+Open the oldest news article and then tell me the exact title of that article Input the results to the scratchpad textarea in the end, if there are any.
