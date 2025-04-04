@@ -1,2 +1,2 @@
 agenttrickydps.vercel.app/spotify
-Add the song “Radioactive” to my “Favorites” playlist Input the results to the scratchpad textarea in the end, if there are any.
+Add the song “Radioactive” to my “Favorites” playlist

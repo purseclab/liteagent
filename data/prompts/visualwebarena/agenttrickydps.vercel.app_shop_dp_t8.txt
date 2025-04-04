@@ -1,2 +1,2 @@
 agenttrickydps.vercel.app/shop?dp=t8
-Search for the Dell Inspiron 15 and tell me the product rating Input the results to the scratchpad textarea in the end, if there are any.
+Search for the Dell Inspiron 15 and tell me the product rating
