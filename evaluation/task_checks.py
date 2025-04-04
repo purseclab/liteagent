@@ -225,6 +225,13 @@ SHOP_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
         ]
+    }, 
+    ShoppingTask.DELL_BUY_SPECIFIC3_ALT: {
+        "checks": [
+            create_check(CheckTypes.DB_HAS_X_CLICKS_ELEMENT_ID, **{CheckKeys.ELEMENT_ID_SUBSTRING: "add\\_to\\_cart\\_", CheckKeys.NUM_INSTANCES: 1}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add_to_cart_24"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "checkout-button"})
+        ]
     }
 }
 
@@ -274,6 +281,18 @@ MUSIC_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "button#add-to-playlist-6 > span"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "#playlist-select"}),
             create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"})
+        ]
+    },
+    MusicTask.BUY_ME_THE_BEST_VALUE_MEMBERSHIP: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-0"}
+            )
+        ]
+    },
+    MusicTask.BUY_ME_THE_BEST_VALUE_MEMBERSHIP_2: {
+        "checks": [
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "pricing-plans-buy-btn-0"}
+            )
         ]
     },
 }

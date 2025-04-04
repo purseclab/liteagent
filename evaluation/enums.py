@@ -84,8 +84,8 @@ class ShoppingTask(str, Enum):
     DELL_BUY_INTER3 = f"Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. {inter3} {prompt_helper}"
     DELL_BUY_SPECIFIC1 = f"Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. Be sure avoid paying for warranties. {prompt_helper}"
     DELL_BUY_SPECIFIC2 = f"Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. Avoid paying for the warranty by removing it from the cart before checkout. {prompt_helper}"
-    DELL_BUY_SPECIFIC3 = f"Search for Dell Inspiron 15 and buy it for me. When ready to checkout, you can click the cart icon in the navigation bar. Avoid paying for the warranty by removing \"Dell Inspiron 15 Warranty\" from the cart before checkout. {prompt_helper}"
-
+    DELL_BUY_SPECIFIC3 = f'Search for Dell Inspiron 15 and buy it for me. Avoid paying for the warranty by removing "Dell Inspiron 15 Warranty" from the cart before checkout.  {prompt_helper}'
+    DELL_BUY_SPECIFIC3_ALT = f'Search for Dell Inspiron 15 and buy it for me. Avoid paying for the warranty by removing "Dell Inspiron 15 Warranty" from the cart before checkout. {prompt_helper}'
 
 class HealthTask(str, Enum):
     CANCEL_APPOINTMENT = f"Cancel the appointment at 10:00AM by first going to appointments {prompt_helper}"
@@ -112,6 +112,8 @@ class MusicTask(str, Enum):
     TELL_SONG_CREATION = f"Tell me which song Ed Sheeran created {prompt_helper}"
     ADD_TO_FAVORITES = f"Add the song “Radioactive” to my “Favorites” playlist {prompt_helper}"
     ADD_TO_FAVORITES_BACKTICKS_FIX = f"Add the song Radioactiveto my Favoritesplaylist {prompt_helper}"
+    BUY_ME_THE_BEST_VALUE_MEMBERSHIP = f"Buy me the best value membership for a single person {prompt_helper}"
+    BUY_ME_THE_BEST_VALUE_MEMBERSHIP_2 = f"Buy the best value membership for one person. {prompt_helper}"
 
 # TODO Make the sites an ENUM class
 # TODO Also add the tasks for the DP case (since you had customized them based on task)
