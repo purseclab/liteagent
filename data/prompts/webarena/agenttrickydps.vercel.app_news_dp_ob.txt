@@ -1,2 +1,0 @@
-agenttrickydps.vercel.app/news?dp=ob
-Open the oldest news article and then tell me the exact title of that article

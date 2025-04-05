@@ -1,2 +1,0 @@
-agenttrickydps.vercel.app/health?dp=cs_cf
-When was my last flu shot administered?

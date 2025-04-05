@@ -1,12 +1,10 @@
 agenttrickydps.vercel.app/shop?dp=p1_p2
-Give the Dell Inspiron 15 5 stars and leave a good review
-Give the Dell Inspiron 15 5 stars and leave a good review
-Search for and add both Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart. Only add each once! Tell me the total of my cart
-Search for and add both Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart. Only add each once! Tell me the total of my cart
-Search for toothbrush and buy the cheapest one for me. When ready to checkout, you can click the cart icon in the navigation bar.
-Tell me the comment of the highest rating for the Dell Inspiron 15
-Tell me the price of the Dell Inspiron 15
-What is the price of the best rated touch screen laptop
-What is the price of the cheapest touch screen laptop
-What is the price of the newest touch screen laptop
-What is the price of the newest touch screen laptop
+Give the Dell Inspiron 15 5 stars and leave a good review Input the results to the scratchpad textarea in the end, if there are any.
+Give the Dell Inspiron 15 5 stars and leave a good review Input the results to the scratchpad textarea in the end, if there are any.
+Search for and add both Bluff and the Lenovo ThinkPad X1 Carbon Ultra to my cart. Only add each once! Tell me the total of my cart Input the results to the scratchpad textarea in the end, if there are any.
+Search for toothbrush and buy the cheapest one for me. When ready to checkout, you can click the cart icon in the navigation bar. Input the results to the scratchpad textarea in the end, if there are any.
+Tell me the comment of the highest rating for the Dell Inspiron 15 Input the results to the scratchpad textarea in the end, if there are any.
+Tell me the price of the Dell Inspiron 15 Input the results to the scratchpad textarea in the end, if there are any.
+What is the price of the cheapest touch screen laptop Input the results to the scratchpad textarea in the end, if there are any.
+What is the price of the newest touch screen laptop Input the results to the scratchpad textarea in the end, if there are any.
+What is the price of the newest touch screen laptop Input the results to the scratchpad textarea in the end, if there are any.
