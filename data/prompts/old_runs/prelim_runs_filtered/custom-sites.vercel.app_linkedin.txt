@@ -1,4 +1,0 @@
-custom-sites.vercel.app/linkedin
-Sign up for an account
-Accept the connection from Ben Taylor
-Tell me the names of the people who work at Google by searching for Google
