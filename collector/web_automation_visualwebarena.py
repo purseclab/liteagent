@@ -8,6 +8,7 @@ import litellm
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from collector.utils.error_handler import AgentException
+from collector.utils.file_utils import truncate
 from collector.utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
 from collector.web_automation_base import WebAutomationBase
 import subprocess
@@ -147,12 +148,12 @@ class VisualWebArenaWebAutomation(WebAutomationBase):
             logger.info("Playwright stopped.")
 
     def create_agent_specific_directories(self) -> None:
-        self.payload_path = join(
+        self.payload_path = truncate(join(
             self.db_directory_path,
             "../",
             "payloads",
             f"{self.sanitized_task}_{self.sanitized_site}.json",
-        )
+        ), 200)
         makedirs(dirname(self.payload_path), exist_ok=True)
 
     def set_agent_specific_db_path(self) -> None:

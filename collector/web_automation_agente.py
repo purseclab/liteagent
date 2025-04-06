@@ -12,6 +12,7 @@ from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from collector.utils.error_handler import AgentException
 from collector.utils.rrweb import inject_rrweb_script, save_rrweb_events_to_file
+from collector.utils.file_utils import truncate
 from collector.web_automation_base import WebAutomationBase
 from collector.utils import logger
 import json
@@ -154,12 +155,12 @@ class AgentEWebAutomation(WebAutomationBase):
             self.db_directory_path, "reasoning",
         )
 
-        self.payload_path = join(
+        self.payload_path = truncate(join(
             self.db_directory_path,
             "../",
             "payloads",
             f"{self.sanitized_task}_{self.sanitized_site}.json",
-        )
+        ), 200)
 
         directories = [
             self.reasoning_dir,

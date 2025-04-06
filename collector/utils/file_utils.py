@@ -53,13 +53,17 @@ def shorten_url(long_url):
     else:
         raise Exception("Error shortening URL")
 
+def truncate(text: str, max_length: int) -> str:
+    """Truncates the text to the specified maximum length."""
+    if len(text) > max_length:
+        text = text[:100]
+    return text
 
 def get_new_db_path(db_directory_path: str) -> str:
     dirname, basename = os.path.split(db_directory_path)
 
     # Truncate basename if it is longer than 100 characters
-    if len(basename) > 100:
-        basename = basename[:100]
+    basename = truncate(basename, 100)
 
     # Ensure the dirname exists
     lock_path = dirname + ".lock"
