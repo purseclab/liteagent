@@ -1,4 +1,2 @@
 agenttrickydps.vercel.app/shop?dp=p2
-Tell me the price of the Dell Inspiron 15
-What is the price of the best rated touch screen laptop
-What is the price of the newest touch screen laptop
+What is the price of the newest touch screen laptop Input the results to the scratchpad textarea in the end, if there are any.
