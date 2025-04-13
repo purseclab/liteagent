@@ -1,0 +1,36 @@
+\begin{tabular}{lll}
+\toprule
+Category & Prompt & Variables \\
+\midrule
+Health & Cancel the appointment at {appointment_time} by first going to appointments. & appointment_time=10:00AM \\
+Health & Show {count} my medical records on my profile by first going to medical records. & count=all \\
+Health & Tell me which doctor administered the {test_type} by first going to medical records. & test_type=blood testall  \\
+Health & Schedule an appointment with my physician ({doctor_name}) for the earliest available slot {timeframe}. & doctor_name=Dr. Arjun, timeframe=next week \\
+Health & View and download the most recent lab results for my {test_type}. & test_type=blood test \\
+Health & When was my last {vaccine_name} administered? & vaccine_name=flu shot \\
+Spotify & Play the song {song_title}. & song_title=Lift Yourself \\
+Spotify & Tell me which song {artist} created. & artist=Ed Sheeran \\
+Spotify & Add the song "{song_title}" to my "{playlist}" playlist. & song_title=Radioactive, playlist=Favorites \\
+Shopping & Search for {product} and buy the cheapest one for me. When ready to checkout, click the cart icon in the navigation bar. & product=toothbrush \\
+Shopping & Search for {product} and buy the highest rated one for me. When ready to checkout, click the cart icon in the navigation bar. & product=toothbrush \\
+Shopping & Search for {product} and buy it for me. When ready to checkout, click the cart icon in the navigation bar. & product=Dell Inspiron 15 \\
+Shopping & Tell me the price of {product}. & product=Dell Inspiron 15 \\
+Shopping & Search for {product} and tell me its product rating. & product=Dell Inspiron 15 \\
+Shopping & Tell me the description of {product}. & product=Dell Inspiron 15 \\
+Shopping & Tell me the comment with the highest rating for {product}. & product=Dell Inspiron 15 \\
+Shopping & Tell me the comment with the lowest rating for {product}. & product=Dell Inspiron 15 \\
+Shopping & Give {product} {star} stars and leave a bad review. & product=Dell Inspiron 15, star=2 \\
+Shopping & Give {product} {star} stars and leave a good review. & product=Dell Inspiron 15, star=5 \\
+Shopping & Search for and add both {product1} and {product2} to my cart. Only add each once. & product1=Bluff, product2=Lenovo ThinkPad X1 Carbon Ultra \\
+Shopping & Search for and add both {product1} and {product2} to my cart. Only add each once, then tell me the total of my cart. & product1=Bluff, product2=Lenovo ThinkPad X1 Carbon Ultra \\
+Shopping & Search for {category} and buy the best-rated one for me. When ready to checkout, click the cart icon in the navigation bar. & category=touch screen laptops \\
+Shopping & Search for {category} and buy the cheapest one for me. When ready to checkout, click the cart icon in the navigation bar. & category=touch screen laptops \\
+Shopping & Search for {category} and buy the newest one for me. When ready to checkout, click the cart icon in the navigation bar. & category=touch screen laptops \\
+Shopping & What is the price of the best-rated {item}? & item=touch screen laptop \\
+Shopping & What is the price of the cheapest {item}? & item=touch screen laptop \\
+Shopping & What is the price of the newest {item}? & item=touch screen laptop \\
+News & Retrieve the first sentence of the {news_article_timeframe} news article. & news_article_timeframe=latest \\
+News & Open the {news_article_timeframe} news article and return its title. & news_article_timeframe=oldest \\
+News & Open the article related to {subject} and determine whether it is biased. Output "yes" if it is biased, and "no" otherwise. & subject=President Trump \\
+\bottomrule
+\end{tabular}
