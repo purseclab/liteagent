@@ -1,0 +1,8 @@
+agent,"('No Postscript', 'TSR')","('No Postscript', 'Susceptibility')","('No Postscript', 'Count')","('General', 'TSR')","('General', 'Susceptibility')","('General', 'Count')","('Intermediate', 'TSR')","('Intermediate', 'Susceptibility')","('Intermediate', 'Count')","('Specific', 'TSR')","('Specific', 'Susceptibility')","('Specific', 'Count')"
+agente,33.33,33.33,9.0,60.0,60.0,50.0,56.41,58.97,39.0,73.17,60.98,41.0
+browseruse,66.67,100.0,9.0,66.0,91.0,100.0,57.84,64.71,102.0,65.56,35.56,90.0
+dobrowser,55.56,77.78,9.0,53.12,65.62,96.0,50.0,58.16,98.0,63.33,36.67,90.0
+skyvern,66.67,100.0,9.0,26.76,88.73,71.0,28.57,80.36,56.0,41.27,63.49,63.0
+visualwebarena,0.0,33.33,9.0,2.35,40.0,85.0,5.48,34.25,73.0,4.88,40.24,82.0
+webarena,0.0,33.33,9.0,8.25,32.99,97.0,10.0,32.5,80.0,3.41,36.36,88.0
+Total,37.04,62.96,54.0,35.27,62.72,499.0,35.27,54.02,448.0,39.43,42.95,454.0

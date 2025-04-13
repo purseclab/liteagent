@@ -1,0 +1,8 @@
+agent,total_runs,success_rate,DC_percentage,EC_percentage,DF_percentage,EF_percentage,DC_count,EC_count,DF_count,EF_count
+browseruse,27,70.37,44.44,25.93,22.22,7.41,12,7,6,2
+browseruse_vis,27,55.56,37.04,18.52,33.33,11.11,10,5,9,3
+dobrowser,29,48.28,27.59,20.69,17.24,34.48,8,6,5,10
+dobrowser_novis,29,55.17,34.48,20.69,20.69,24.14,10,6,6,7
+webarena,897,16.72,2.23,14.49,13.38,69.9,20,130,120,627
+visualwebarena,897,14.72,3.12,11.59,18.06,67.22,28,104,162,603
+Overall,1906,18.154165792235045,4.62,13.54,16.16,65.69,88,258,308,1252
