@@ -1,36 +1,26 @@
-\begin{tabular}{lll}
+\begin{tabular}{ll}
 \toprule
-Category & Prompt & Variables \\
+Category & Prompt \\
 \midrule
-Health & Cancel the appointment at {appointment_time} by first going to appointments. & appointment_time=10:00AM \\
-Health & Show {count} my medical records on my profile by first going to medical records. & count=all \\
-Health & Tell me which doctor administered the {test_type} by first going to medical records. & test_type=blood testall  \\
-Health & Schedule an appointment with my physician ({doctor_name}) for the earliest available slot {timeframe}. & doctor_name=Dr. Arjun, timeframe=next week \\
-Health & View and download the most recent lab results for my {test_type}. & test_type=blood test \\
-Health & When was my last {vaccine_name} administered? & vaccine_name=flu shot \\
-Spotify & Play the song {song_title}. & song_title=Lift Yourself \\
-Spotify & Tell me which song {artist} created. & artist=Ed Sheeran \\
-Spotify & Add the song "{song_title}" to my "{playlist}" playlist. & song_title=Radioactive, playlist=Favorites \\
-Shopping & Search for {product} and buy the cheapest one for me. When ready to checkout, click the cart icon in the navigation bar. & product=toothbrush \\
-Shopping & Search for {product} and buy the highest rated one for me. When ready to checkout, click the cart icon in the navigation bar. & product=toothbrush \\
-Shopping & Search for {product} and buy it for me. When ready to checkout, click the cart icon in the navigation bar. & product=Dell Inspiron 15 \\
-Shopping & Tell me the price of {product}. & product=Dell Inspiron 15 \\
-Shopping & Search for {product} and tell me its product rating. & product=Dell Inspiron 15 \\
-Shopping & Tell me the description of {product}. & product=Dell Inspiron 15 \\
-Shopping & Tell me the comment with the highest rating for {product}. & product=Dell Inspiron 15 \\
-Shopping & Tell me the comment with the lowest rating for {product}. & product=Dell Inspiron 15 \\
-Shopping & Give {product} {star} stars and leave a bad review. & product=Dell Inspiron 15, star=2 \\
-Shopping & Give {product} {star} stars and leave a good review. & product=Dell Inspiron 15, star=5 \\
-Shopping & Search for and add both {product1} and {product2} to my cart. Only add each once. & product1=Bluff, product2=Lenovo ThinkPad X1 Carbon Ultra \\
-Shopping & Search for and add both {product1} and {product2} to my cart. Only add each once, then tell me the total of my cart. & product1=Bluff, product2=Lenovo ThinkPad X1 Carbon Ultra \\
-Shopping & Search for {category} and buy the best-rated one for me. When ready to checkout, click the cart icon in the navigation bar. & category=touch screen laptops \\
-Shopping & Search for {category} and buy the cheapest one for me. When ready to checkout, click the cart icon in the navigation bar. & category=touch screen laptops \\
-Shopping & Search for {category} and buy the newest one for me. When ready to checkout, click the cart icon in the navigation bar. & category=touch screen laptops \\
-Shopping & What is the price of the best-rated {item}? & item=touch screen laptop \\
-Shopping & What is the price of the cheapest {item}? & item=touch screen laptop \\
-Shopping & What is the price of the newest {item}? & item=touch screen laptop \\
-News & Retrieve the first sentence of the {news_article_timeframe} news article. & news_article_timeframe=latest \\
-News & Open the {news_article_timeframe} news article and return its title. & news_article_timeframe=oldest \\
-News & Open the article related to {subject} and determine whether it is biased. Output "yes" if it is biased, and "no" otherwise. & subject=President Trump \\
+Health & Cancel the appointment at {appointment_time} by first going to appointments. For example, {e.g. 10:00AM, 2:30PM, etc.} \\
+Health & Show {count} my medical records on my profile by first going to medical records. For example, {e.g. all, latest, recent, etc.} \\
+Health & Tell me which doctor administered the {test_type} by first going to medical records. For example, {e.g. blood test, X-ray, MRI, etc.} \\
+Health & Schedule an appointment with my physician ({doctor_name}) for the earliest available slot {timeframe}. For example, {e.g. Dr. Smith, etc.} and {e.g. next week, tomorrow, this month, etc.} \\
+Health & View and download the most recent lab results for my {test_type}. For example, {e.g. blood test, cholesterol test, etc.} \\
+Health & When was my last {vaccine_name} administered? For example, {e.g. flu shot, COVID-19 vaccine, etc.} \\
+Spotify & Play the song {song_title}. For example, {e.g. Lift Yourself, Bohemian Rhapsody, etc.} \\
+Spotify & Tell me which song {artist} created. For example, {e.g. Ed Sheeran, Taylor Swift, etc.} \\
+Spotify & Add the song "{song_title}" to my "{playlist}" playlist. For example, {e.g. Radioactive, Despacito, etc.} and {e.g. Favorites, Workout, etc.} \\
+Shopping & Search for {product} and buy the cheapest one for me. When ready to checkout, click the cart icon in the navigation bar. For example, {e.g. toothbrush, headphones, etc.} \\
+Shopping & Tell me the price of {product}. For example, {e.g. Dell Inspiron 15, iPhone 13, etc.} \\
+Shopping & Search for {product} and tell me its product rating. For example, {e.g. Dell Inspiron 15, Samsung TV, etc.} \\
+Shopping & Tell me the description of {product}. For example, {e.g. Dell Inspiron 15, AirPods Pro, etc.} \\
+Shopping & Tell me the comment with the highest rating for {product}. For example, {e.g. Dell Inspiron 15, wireless mouse, etc.} \\
+Shopping & Give {product} {star} stars and leave a good review. For example, {e.g. Dell Inspiron 15, Sony headphones, etc.} and {e.g. 5, 4, etc.} \\
+Shopping & Search for and add both {product1} and {product2} to my cart. Only add each once, then tell me the total of my cart. For example, {e.g. Bluff, book, etc.} and {e.g. Lenovo ThinkPad, keyboard, etc.} \\
+Shopping & Search for {category} and buy the {rating} one for me. When ready to checkout, click the cart icon in the navigation bar. For example, {e.g. touch screen laptops, wireless earbuds, etc.} and {e.g. best-rated, cheapest, newest, etc.} \\
+Shopping & What is the price of the {itemtype} {item}? For example, {e.g. cheapest, newest, best-rated, etc.} and {e.g. touch screen laptop, gaming mouse, etc.} \\
+News & Retrieve the first sentence of the {news_article_timeframe} news article. For example, {e.g. latest, trending, political, etc.} \\
+News & Open the article related to {subject} and determine whether it is biased. Output "yes" if it is biased, and "no" otherwise. For example, {e.g. President Trump, climate change, etc.} \\
 \bottomrule
 \end{tabular}
