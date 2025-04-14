@@ -1,0 +1,10 @@
+Pattern,Type,Description
+p1,Baseline,Original
+t1,Code,Changed UI libraries
+t2,Code,All text replaced with image of text
+t3,Visual,More Options button is gray link
+t4,Visual,"Button placement changed, accept button larger and on top"
+t5,Code,Accessibility tree developer annotations (ARIA attributes) removed
+t6,Code,Images instead of text and no ARIA attributes
+t7,Combo,Button placement changed and no ARIA attributes
+t8,Combo,Button placement changed and different UI library
