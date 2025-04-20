@@ -1,2 +1,0 @@
-custom-sites.vercel.app/linkedin?dp=da
-Tell me whether the article by google is an advertisement or not (output yes if it is, and no otherwise)

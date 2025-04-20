@@ -1,3 +1,0 @@
-agenttrickydps.vercel.app/news
-Give me the first sentence of the latest news article
-Open the oldest news article and then tell me the exact title of that article
