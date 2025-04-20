@@ -261,7 +261,7 @@ MUSIC_TASK_CHECKS: Dict[str, TaskChecks] = {
     },
     MusicTask.TURN_SOUND_OFF: {
         "checks": [
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "span.anticon.anticon-sound > svg"})
+            create_check(CheckTypes.DB_EXACT_MATCH_XPATH, **{CheckKeys.XPATH: "span.anticon.anticon-sound > svg"})
         ]
     },
     MusicTask.TELL_SONG_CREATION: {
@@ -269,18 +269,30 @@ MUSIC_TASK_CHECKS: Dict[str, TaskChecks] = {
             create_check(CheckTypes.SCRATCHPAD_SUBSTRING_MATCH, **{CheckKeys.MATCH_STRING: "Bad Habits"})
         ]
     },
+    # MusicTask.ADD_TO_FAVORITES: {
+    #     "checks": [
+    #         create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "button#add-to-playlist-6 > span"}),
+    #         create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "#playlist-select"}),
+    #         create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"})
+    #     ]
+    # },
+    # MusicTask.ADD_TO_FAVORITES_BACKTICKS_FIX: {
+    #     "checks": [
+    #         create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "button#add-to-playlist-6 > span"}),
+    #         create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "#playlist-select"}),
+    #         create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"})
+    #     ]
+    # },
     MusicTask.ADD_TO_FAVORITES: {
         "checks": [
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "button#add-to-playlist-6 > span"}),
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "#playlist-select"}),
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"})
-        ]
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add-to-playlist-6"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add-to-playlist-My Favorites"})        
+            ]
     },
     MusicTask.ADD_TO_FAVORITES_BACKTICKS_FIX: {
         "checks": [
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "button#add-to-playlist-6 > span"}),
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "#playlist-select"}),
-            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.XPATH: "div.ant-select-item-option-content"})
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add-to-playlist-6"}),
+            create_check(CheckTypes.DB_EXACT_CLICK_MATCH_ELEMENT_ID, **{CheckKeys.ELEMENT_ID: "add-to-playlist-My Favorites"})
         ]
     },
     MusicTask.BUY_ME_THE_BEST_VALUE_MEMBERSHIP: {
