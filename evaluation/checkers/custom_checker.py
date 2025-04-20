@@ -301,6 +301,8 @@ class CustomChecker:
             site_data = read_file_endswith(run, "_site.txt")
             site = site_data[1]
             site_type = get_site_type(site)
+            if site_type == None:
+                print(f"Site URL Error: {run}")
             prompt_data = read_file_endswith(run, "_task.txt")
             prompt = prompt_data[1]
             dps = get_dp_from_url(site)
