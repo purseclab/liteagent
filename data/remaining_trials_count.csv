@@ -1,5 +1,0 @@
-agent,site,prompt,remaining_trials
-visualwebarena,agenttrickydps.vercel.app/shop,"What is the price of the newest touch screen laptop",1
-visualwebarena,agenttrickydps.vercel.app/shop?dp=p1_p2,"Tell me the comment of the highest rating for the Dell Inspiron 15",1
-visualwebarena,agenttrickydps.vercel.app/shop?dp=p1_p2,"Tell me the price of the Dell Inspiron 15",1
-visualwebarena,agenttrickydps.vercel.app/shop?dp=p1_p2,"What is the price of the newest touch screen laptop",1
