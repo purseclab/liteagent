@@ -25,6 +25,10 @@ When was my last flu shot administered?
 ```
 
 ### Docker Compose (Recommended)
+#### Preliminary Setup
+Install [Docker](https://docs.docker.com/engine/install/).
+
+#### Setup
 To run an agent, run: `docker compose up --build <agent>`
 Note that the configuration should be set in the `docker-compose.yml` file. Specifically, the following line is specified for each agent:
 `command: ["bash", "-c", "./run.sh <agent> --category <prompt_directory> --virtual --timeout 180"]`
@@ -33,8 +37,6 @@ Change `<prompt_directory>` with your directory containing prompts in `data/prom
 
 To concurrently run multiple of the same agent, alter the `replicas` with the amount of times you wish to run the prompts.
 
-#### Preliminary Setup
-Install [Docker](https://docs.docker.com/engine/install/).
 
 ### Running Locally
 #### Preliminary Setup
