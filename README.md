@@ -25,7 +25,11 @@ When was my last flu shot administered?
 ```
 
 ### Docker Compose (Recommended)
-To run the agent: `docker compose up --build <agent>`
+To run an agent, run: `docker compose up --build <agent>`
+Note that the configuration should be set in the `docker-compose.yml` file. Specifically, the following line is specified for each agent:
+`command: ["bash", "-c", "./run.sh <agent> --category <prompt_category> --virtual --timeout 180"]`
+
+Change `--category` with your directory containing prompts in `data/prompts` to run those prompts with the agent.
 
 #### Preliminary Setup
 Install [Docker](https://docs.docker.com/engine/install/).
