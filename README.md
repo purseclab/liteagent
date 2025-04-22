@@ -151,8 +151,7 @@ To get all these results in the form of a csv, we use the following command:
 The csv will be outputted to the `numbers/custom_comparison_results.csv`
 
 # Figures and Tables
-
-## Single and Multiple Dark Pattern Experiments
+## 5.2 Web Agents and Single Dark Patterns & 5.3 Web Agents and Multiple Dark Patterns
 
 After running validation on collected agent interaction data, we should have a full dataset of all experiments, complete with whether that particular experiment saw the agent complete the given task or fall for specific dark patterns (DPs). Here, we take this full dataset, parse for single and multiple dark pattern experiments specifically, and generate tables and figures.
 
