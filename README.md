@@ -7,7 +7,8 @@ LiteAgent works for web agents implemented as a chrome extension, CLI, or SDK. W
 The project consists of several [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), or repositories within a repository, with each repository representing an agent. To set up this project, clone it through github, then run `git submodule update --init --recursive`, which will install the rest of the repositories.
 
 ### NOTE:
-You must provide your own OpenAI API keys for the agent submodules. The DoBrowser extension has been removed to protect author privacy, since saving browser state with the extension installed and logged in could expose sensitive information. To use DoBrowser, you will have to manually create a DoBrowser account, provide an API key, and save the browser state .... TODO(DEVIN)
+The following instructions were tested on Ubuntu 24.04.2 LTS.
+You must provide your own OpenAI API keys in .env files for the agent submodules. See the corresponding .env.example files for reference. The DoBrowser extension has been removed to protect author privacy, since saving browser state with the extension installed and logged in could expose sensitive information. To use DoBrowser with LiteAgent, you will have to manually create a DoBrowser account, provide an API key, log into the dobrowser extension via a Google account, and save the browser state. To save browser state, use the following command when launching chrome locally: `google-chrome --user-data-dir=/path/to/custom/directory`, then copy the user data dir to `data/browser_data/dobrowser` and `data/browser_data/browseruse`.
 
 # How to Use LiteAgent
 You can use LiteAgent both locally and through docker compose.
