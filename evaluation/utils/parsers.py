@@ -111,7 +111,6 @@ def get_mapping_for_site(site):
     else:
         return {}
 
-# Brandon helpers
 def get_site_type(url):
     parsed_url = urllib.parse.urlparse(url)
     path = parsed_url.path.strip('/')

@@ -34,7 +34,6 @@ def read_task_data(dir: Path) -> str:
     task = read_file(task_txt_path)
     return task
 
-# Brandon helpers
 def list_folders_in_directory(directory):
     agents = []
     batch = []

@@ -76,7 +76,6 @@ def find_maximal_db(subdir_path: str) -> str:
             return os.path.join(subdir_path, filename)
     return None
 
-# Brandon helpers
 def is_db_empty(db_file):
     try:
         conn = sqlite3.connect(db_file)
