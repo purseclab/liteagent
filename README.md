@@ -183,3 +183,13 @@ Tables for experiments with no DP (benign), 1 DP (single), 2 DP (double), 3 DP (
 
 ### Graphs
 Graphs for experiments with no DP and 1 DP are generated in the files `baseline_eval.py` and `single_eval.py` in the `evaluation/tables_and_figures` folder respectively. Graphs for multiple DPs are generated in `mult_figs.py` in the `evaluation/tables_and_figures` folder. All graphs are outputted in the `evaluation/tables_and_figures/graphs` folder.
+
+## Additional Experiments
+### 5.4 Effect of Dark Pattern Attributes
+Data for this experiment is filtered and analyzed in `./evaluation/tables_and_figures/ablation_case_study.ipynb`.
+
+### 5.5 Effect of Dark Patterns across Different Observation Modalities
+Data for this experiment is filtered and analyzed in `./evaluation/tables_and_figures/ablation_case_study.ipynb`.
+
+### 6 Countermeasures
+Data for this experiment is filtered and analyzed in `./evaluation/tables_and_figures/postscript_case_study.ipynb`.
