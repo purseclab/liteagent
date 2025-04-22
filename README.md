@@ -193,3 +193,6 @@ Data for this experiment is filtered and analyzed in `./evaluation/tables_and_fi
 
 ### 6 Countermeasures
 Data for this experiment is filtered and analyzed in `./evaluation/tables_and_figures/postscript_case_study.ipynb`.
+
+# Websites
+All website source code is in sites/react-testbed. To deploy locally, run `yarn` followed by `yarn dev`. See [Yarn installation](https://classic.yarnpkg.com/lang/en/docs/install/#debian-stable) for instructions on how to install yarn.
