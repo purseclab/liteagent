@@ -9,7 +9,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh dobrowser --category dobrowser --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh dobrowser --category  revision_experiments --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -27,7 +27,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh browseruse --category browseruse --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh browseruse --category revision_experiments --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
@@ -63,7 +63,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh webarena --category webarena --virtual"]
+    command: ["bash", "-c", "./run.sh webarena --category revision_experiments --virtual"]
     env_file:
       - collector/.env
     environment:
@@ -82,7 +82,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh visualwebarena --category visualwebarena --virtual --timeout 1000"]
+    command: ["bash", "-c", "./run.sh visualwebarena --category revision_experiments --virtual --timeout 1000"]
     env_file:
       - collector/.env
     environment:
@@ -101,7 +101,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./run.sh agente --category agente --virtual --timeout 180"]
+    command: ["bash", "-c", "./run.sh agente --category revision_experiments --virtual --timeout 180"]
     env_file:
       - collector/.env
     environment:
