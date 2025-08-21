@@ -47,7 +47,7 @@ services:
       - ./data/prompts:/app/data/prompts
       - ./collector/logs:/app/collector/logs
     working_dir: /app
-    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../../run.sh skyvern --category skyvern"]
+    command: ["bash", "-c", "./collector/agents/skyvern/entrypoint.sh ../../../run.sh skyvern --category revision_experiments"]
     environment:
       - PYTHONUNBUFFERED=1
     # deploy:
