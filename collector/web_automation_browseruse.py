@@ -54,6 +54,7 @@ class BrowserUseWebAutomation(WebAutomationBase):
             raise
 
     async def setup_browseruse(self):
+        await asyncio.sleep(5)
         config = BrowserConfig(
             cdp_url="http://localhost:9222",
         )
@@ -78,13 +79,59 @@ class BrowserUseWebAutomation(WebAutomationBase):
 
     async def setup_browser(self):
         self.playwright = await async_playwright().start()
-        self.context = await self.playwright.chromium.launch_persistent_context(
-            user_data_dir=self.user_data_dir,
-            headless=False,
-            args=["--remote-debugging-port=9222"]
-        )
-        logger.info("Launched a new persistent context")
-        self.page = self.context.pages[0]
+        
+        # Add retry logic for browser launch
+        max_retries = 3
+        retry_delay = 2
+        
+        for attempt in range(max_retries):
+            try:
+                # Check if running in virtual display mode
+                import os
+                display = os.environ.get('DISPLAY')
+                if display:
+                    logger.info(f"Using display: {display}")
+                
+                # Launch browser first
+                self.browser = await self.playwright.chromium.launch(
+                    headless=False if display else True,  # Use headless if no display
+                    args=[
+                        "--remote-debugging-port=9222",
+                        "--disable-blink-features=AutomationControlled",
+                        "--disable-dev-shm-usage",
+                        "--no-sandbox",
+                        "--disable-setuid-sandbox",
+                        "--disable-gpu",
+                        "--disable-software-rasterizer",
+                        "--disable-web-security",
+                        "--disable-features=IsolateOrigins,site-per-process",
+                        "--disable-site-isolation-trials"
+                    ]
+                )
+                
+                # Create context from the browser
+                self.context = await self.browser.new_context()
+                logger.info("Launched a new persistent context")
+                
+                # Wait for browser to be ready
+                await asyncio.sleep(3)
+                
+                # Ensure we have at least one page
+                if not self.context.pages:
+                    self.page = await self.context.new_page()
+                else:
+                    self.page = self.context.pages[0]
+                
+                logger.info("Browser setup completed successfully")
+                return
+                
+            except Exception as e:
+                logger.warning(f"Browser launch attempt {attempt + 1} failed: {e}")
+                if attempt < max_retries - 1:
+                    await asyncio.sleep(retry_delay)
+                else:
+                    logger.error(f"Failed to launch browser after {max_retries} attempts")
+                    raise
 
     async def close_browser(self):
         try:
