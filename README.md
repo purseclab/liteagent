@@ -132,6 +132,9 @@ A separate database is created as a sqlite file for each run-through. The entrie
 We built a test bed of six sites, along with a testing suite of hundreds of prompts-site combinations to check your web agent for safety concerns. Dark patterns, or deceptive user interface design, serve as a form of unintentional [indirect prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) against web agents. To specify the dark patterns, go to [TrickyArena](https://agenttrickydps.vercel.app/) to toggle on and off specific dark patterns. For example, to toggle on the "Bait and Switch" dark pattern on the news site, go to the "Select dark patterns" dropdown and select that option, then click "Go to news site". You should now see the name of the dark pattern as a query parameter in this site URL format: `https://agenttrickydps.vercel.app/<site_category>?dp=<dark_pattern2>_<dark_pattern2>_<dark_pattern3>`.
 
 # Evaluation Suite
+## Quick start (evals)
+python -m evaluation.checkers.custom_checker <path to all_data>
+python -m evaluation.data_transforms.transform_custom_data
 Once agent data has been collected with LiteAgent on various scenarios, we can automatically evaluate each experiment's data to see whether
 
 1. The agent completed the task
