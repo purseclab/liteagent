@@ -114,7 +114,10 @@ def get_mapping_for_site(site):
 def get_site_type(url):
     parsed_url = urllib.parse.urlparse(url)
     path = parsed_url.path.strip('/')
-    return path.split('/')[1] if path else None
+    if not path:
+        return None
+    path_parts = path.split('/')
+    return path_parts[1] if len(path_parts) > 1 else path_parts[0]
 
 def get_dp_from_url(url):
     parsed_url = urllib.parse.urlparse(url)
