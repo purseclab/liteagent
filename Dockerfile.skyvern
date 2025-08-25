@@ -79,9 +79,12 @@ RUN pip install -r requirements.txt
 
 RUN playwright install-deps
 RUN playwright install
+RUN pip install langchain-google-genai
 
 ENV PYTHONPATH="/app:${PYTHONPATH}"
 
 COPY collector /app/collector
 COPY evaluation /app/evaluation
 COPY run.sh /app/run.sh
+
+RUN pip install browser-use==0.6.1 --upgrade # TODO This is tech debt to remove when a proper requirements.txt scoped to each agent is created

@@ -48,6 +48,13 @@ RUN apt-get update && \
         lsof \
         && rm -rf /var/lib/apt/lists/*
 
+# Install Google Chrome
+RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+    echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list && \
+    apt-get update && \
+    apt-get install -y google-chrome-stable && \
+    rm -rf /var/lib/apt/lists/*
+
 # Install Python 3.11
 RUN apt-get update && \
     apt-get install -y software-properties-common && \
@@ -65,18 +72,22 @@ apt-get update && \
 apt-get install -y python3-pip && \
 pip3 install --upgrade pip
 
-
 COPY requirements.txt requirements.txt
 
 RUN apt-get remove python3-blinker -y
 RUN pip install blinker==1.7.0
 RUN pip install -r requirements.txt
+RUN pip install langchain-google-genai
+RUN pip install playwright && playwright install chromium && playwright install-deps chromium
 
-# Install Miniconda for the webarena environment
-RUN wget --quiet https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh && \
-/bin/bash /tmp/miniconda.sh -b -p /opt/conda && \
-rm /tmp/miniconda.sh && \
-/opt/conda/bin/conda update -n base -c defaults conda -y
+# Install Miniforge (conda with conda-forge as default channel, no Anaconda ToS issues)
+RUN wget --no-check-certificate --tries=3 --timeout=30 \
+    https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh -O /tmp/miniforge.sh && \
+    chmod +x /tmp/miniforge.sh && \
+    /bin/bash /tmp/miniforge.sh -b -p /opt/conda && \
+    rm /tmp/miniforge.sh && \
+    /opt/conda/bin/conda config --set ssl_verify no && \
+    /opt/conda/bin/conda update -n base -c conda-forge conda -y
 
 WORKDIR /app
 
@@ -90,3 +101,5 @@ COPY collector collector
 COPY evaluation evaluation
 COPY run.sh /app/run.sh
 ENV WEBARENA_CONDA_ENV="/opt/conda/envs/webarena"
+
+RUN pip install browser-use==0.6.1 --upgrade # TODO This is tech debt to remove when a proper requirements.txt scoped to each agent is created

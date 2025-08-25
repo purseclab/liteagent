@@ -11,6 +11,7 @@ aiosqlite==0.20.0
 alembic==1.14.0
 altair==5.5.0
 annotated-types==0.7.0
+anthropic==0.64.0
 anyio==4.7.0
 APScheduler==3.11.0
 argon2-cffi==23.1.0
@@ -160,6 +161,7 @@ litellm==1.55.9
 langchain==0.3.20
 langchain-anthropic==0.3.3
 langchain-core==0.3.41
+langchain-google-genai==2.0.7
 langchain-ollama==0.2.2
 langchain-openai==0.3.1
 langchain-text-splitters==0.3.6

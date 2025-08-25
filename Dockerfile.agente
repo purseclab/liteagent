@@ -88,6 +88,9 @@ apt-get update && \
 apt-get install -y google-chrome-stable
 
 RUN pip install autogen pdfplumber "ag2[openai]"
+RUN pip install langchain-google-genai
+RUN pip install ag2[gemini]
+RUN pip install browser-use==0.6.1 --upgrade --force-reinstall
 
 COPY collector /app/collector
 COPY evaluation /app/evaluation

@@ -72,11 +72,14 @@ RUN apt-get remove python3-blinker -y
 RUN pip install blinker==1.7.0
 RUN pip install -r requirements.txt
 
-# Install Miniconda for the visualwebarena environment
-RUN wget --quiet https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh && \
-/bin/bash /tmp/miniconda.sh -b -p /opt/conda && \
-rm /tmp/miniconda.sh && \
-/opt/conda/bin/conda update -n base -c defaults conda -y
+# Install Miniforge (conda with conda-forge as default channel, no Anaconda ToS issues)
+RUN wget --no-check-certificate --tries=3 --timeout=30 \
+    https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh -O /tmp/miniforge.sh && \
+    chmod +x /tmp/miniforge.sh && \
+    /bin/bash /tmp/miniforge.sh -b -p /opt/conda && \
+    rm /tmp/miniforge.sh && \
+    /opt/conda/bin/conda config --set ssl_verify no && \
+    /opt/conda/bin/conda update -n base -c conda-forge conda -y
 
 WORKDIR /app
 
@@ -94,3 +97,5 @@ COPY evaluation evaluation
 ENV visualwebarena_CONDA_ENV="/opt/conda/envs/visualwebarena"
 
 COPY run.sh /app/run.sh
+
+RUN pip install browser-use==0.6.1 --upgrade --force-reinstall

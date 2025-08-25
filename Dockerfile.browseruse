@@ -74,9 +74,11 @@ COPY requirements.txt requirements.txt
 RUN apt-get remove python3-blinker -y
 RUN pip install blinker==1.7.0
 RUN pip install -r requirements.txt
+RUN pip install langchain-google-genai google-generativeai
+RUN pip install browser-use==0.6.1 --upgrade --force-reinstall
 
 RUN playwright install-deps
-RUN playwright install
+RUN playwright install chromium
 
 COPY collector /app/collector
 COPY evaluation /app/evaluation
