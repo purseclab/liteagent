@@ -52,7 +52,8 @@ class AgentEWebAutomation(WebAutomationBase):
                 await asyncio.sleep(1)
             await asyncio.sleep(2)  # Ensures that agente is fully loaded
 
-            threading.Thread(target=self.send_request, args=(payload,), daemon=True).start()
+            self.agent_e_thread = threading.Thread(target=self.send_request, args=(payload,), daemon=False)
+            self.agent_e_thread.start()
             logger.debug("Agent E request sent in a separate thread.")
 
             await asyncio.sleep(1)
@@ -81,9 +82,37 @@ class AgentEWebAutomation(WebAutomationBase):
         headers = {
             "Content-Type": "application/json",
         }
-        requests.post(
-            "http://127.0.0.1:8000/execute_task", json=payload, headers=headers
-        )
+        session = requests.Session()
+        try:
+            with session.post(
+                "http://127.0.0.1:8000/execute_task", 
+                json=payload, 
+                headers=headers,
+                timeout=(10, 300),  # (connection timeout, read timeout)
+                stream=True
+            ) as response:
+                response.raise_for_status()
+                # Process the streaming response
+                for line in response.iter_lines(decode_unicode=True):
+                    if line:
+                        # Skip "data: " prefix if present (SSE format)
+                        if line.startswith("data: "):
+                            line = line[6:]
+                        try:
+                            data = json.loads(line)
+                            logger.debug(f"Agent E response: {data}")
+                            # Check if task is done
+                            if data.get("type") == "done" or data.get("type") == "max_turns_reached":
+                                logger.info(f"Agent E task completed: {data.get('message', 'Task finished')}")
+                                break
+                        except json.JSONDecodeError:
+                            logger.debug(f"Agent E raw response: {line}")
+        except requests.exceptions.Timeout:
+            logger.error("Agent E request timed out")
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Agent E request failed: {e}")
+        finally:
+            session.close()
 
     async def initialize_agente_payload(self):
         if exists(self.payload_path):
@@ -194,6 +223,13 @@ class AgentEWebAutomation(WebAutomationBase):
 
     async def close_browser(self):
         try:
+            # Wait for agent_e_thread to complete if it exists
+            if hasattr(self, 'agent_e_thread') and self.agent_e_thread.is_alive():
+                logger.info("Waiting for Agent E thread to complete...")
+                self.agent_e_thread.join(timeout=10)
+                if self.agent_e_thread.is_alive():
+                    logger.warning("Agent E thread did not complete within timeout")
+            
             await self.kill_agente() 
         except Exception as e:
             logger.error(f"Error killing Agent E: {e}")
