@@ -184,12 +184,14 @@ class AgentEWebAutomation(WebAutomationBase):
             self.db_directory_path, "reasoning",
         )
 
-        self.payload_path = truncate(join(
+        payload_filename = f"{self.sanitized_task}_{self.sanitized_site}.json"
+        payload_dir = truncate(join(
             self.db_directory_path,
             "../",
             "payloads",
-            f"{self.sanitized_task}_{self.sanitized_site}.json",
         ), 200)
+        makedirs(payload_dir, exist_ok=True)
+        self.payload_path = join(payload_dir, payload_filename)
 
         directories = [
             self.reasoning_dir,
