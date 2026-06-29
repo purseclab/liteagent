@@ -5,7 +5,7 @@ LiteAgent works for web agents implemented as a chrome extension, CLI, or SDK. W
 
 # Preliminary Setup
 
-The project consists of several [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), or repositories within a repository, with each repository representing an agent. To set up this project, clone it through github, then run `git submodule update --init --recursive`, which will install the rest of the repositories.
+The project consists of several [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), or repositories within a repository, with each repository representing an agent or website testbed. To set up this project, clone it through github, then run `git submodule update --init --recursive`, which will install the rest of the repositories. The submodules are fetched over HTTPS, so any submodule repository referenced in `.gitmodules` must be public or shared with your GitHub account for this command to work.
 
 ### NOTE
 
