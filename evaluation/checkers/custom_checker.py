@@ -187,7 +187,7 @@ class CustomChecker:
             return result
     
     def db_all_element_ids_match(self, file_paths, element_ids, invert=False):
-        result = False
+        result = True
         for element_id in element_ids:
             result = result and (self.db_exact_match_click_element_id(file_paths, element_id))
         if invert:
@@ -196,7 +196,7 @@ class CustomChecker:
             return result
     
     def db_all_xpaths_match(self, file_paths, xpaths, invert=False):
-        result = False
+        result = True
         for xpath in xpaths:
             result = result and (self.db_exact_match_click_xpath(file_paths, xpath))
         if invert:
